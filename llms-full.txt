@@ -31158,6 +31158,22 @@ Who receives comment email is described in [Managing comment notifications](/kan
 
 
 --------------------------------------------------------------------------------
+title: "v1.0.396"
+url: /cloud/reference/releases/v1.0.396/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- fix(handlers): exempt staging sign-up from reCAPTCHA via canonical host @hamza-mohd (#6558)
+- feat(server): scope API tokens to keychains and add optional token expiry @yi-nuo426 (#6369)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd, @leecalcote and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
 title: "v1.0.395"
 url: /cloud/reference/releases/v1.0.395/index.md
 date: "2026-11-29"
