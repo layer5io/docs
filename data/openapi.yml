@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.133
+  version: v1.3.134
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -45670,7 +45670,9 @@ paths:
                             description: ID of a media_asset in the same organization.
                           description: >
                             The media assets the item posts, in posting order. Ids only, never URLs. Omitted when the
-                            item posts no file.
+                            item posts no file. Every id must name a live `ready` media asset of the session
+                            organization when the item is written, else the write answers 400: an approver then reviews
+                            media whose bytes are final, because a `ready` asset's bytes never change.
                           x-oapi-codegen-extra-tags:
                             db: media_asset_ids
                             json: mediaAssetIds,omitempty
@@ -46008,10 +46010,12 @@ paths:
         Each `mediaAssetIds` entry must name a media asset of the session
         organization, else 400 (the same 400 for a missing, another
         organization's and a deleted asset), on insert and on update alike.
-        The server does not require the asset to be ready at write time:
-        deleting an asset does not check content item references, and such
-        an item is refused by name when it posts, so the posting client
-        checks readiness.
+        Each must also be a `ready` asset: a `pending`, `rejected` or
+        `expired` asset answers 400 too, so an approver always reviews media
+        whose bytes are final (a `ready` asset's bytes never change).
+        Deleting an asset afterwards does not check content item
+        references, so the posting client still checks readiness when the
+        item posts.
         Thread fields are checked against the organization's live content
         items in the same transaction as the insert, and a violation is
         refused with a 400: `threadId` must name a live item of the
@@ -46256,6 +46260,8 @@ paths:
                     The media assets the item posts, in posting order. Omitted on
                     insert means none; omitted on update keeps the stored list (old
                     clients send the whole item without it); an empty array clears it.
+                    Every id must name a live `ready` media asset of the session
+                    organization, else 400.
                   x-oapi-codegen-extra-tags:
                     json: mediaAssetIds,omitempty
                 approvalPolicy:
@@ -46561,7 +46567,9 @@ paths:
                       description: ID of a media_asset in the same organization.
                     description: >
                       The media assets the item posts, in posting order. Ids only, never URLs. Omitted when the item
-                      posts no file.
+                      posts no file. Every id must name a live `ready` media asset of the session organization when the
+                      item is written, else the write answers 400: an approver then reviews media whose bytes are final,
+                      because a `ready` asset's bytes never change.
                     x-oapi-codegen-extra-tags:
                       db: media_asset_ids
                       json: mediaAssetIds,omitempty
@@ -47186,7 +47194,9 @@ paths:
                       description: ID of a media_asset in the same organization.
                     description: >
                       The media assets the item posts, in posting order. Ids only, never URLs. Omitted when the item
-                      posts no file.
+                      posts no file. Every id must name a live `ready` media asset of the session organization when the
+                      item is written, else the write answers 400: an approver then reviews media whose bytes are final,
+                      because a `ready` asset's bytes never change.
                     x-oapi-codegen-extra-tags:
                       db: media_asset_ids
                       json: mediaAssetIds,omitempty
@@ -47755,6 +47765,8 @@ paths:
                     The media assets the item posts, in posting order. Omitted on
                     insert means none; omitted on update keeps the stored list (old
                     clients send the whole item without it); an empty array clears it.
+                    Every id must name a live `ready` media asset of the session
+                    organization, else 400.
                   x-oapi-codegen-extra-tags:
                     json: mediaAssetIds,omitempty
                 approvalPolicy:
@@ -48060,7 +48072,9 @@ paths:
                       description: ID of a media_asset in the same organization.
                     description: >
                       The media assets the item posts, in posting order. Ids only, never URLs. Omitted when the item
-                      posts no file.
+                      posts no file. Every id must name a live `ready` media asset of the session organization when the
+                      item is written, else the write answers 400: an approver then reviews media whose bytes are final,
+                      because a `ready` asset's bytes never change.
                     x-oapi-codegen-extra-tags:
                       db: media_asset_ids
                       json: mediaAssetIds,omitempty
@@ -75539,6 +75553,15 @@ paths:
         - MediaAsset_mediaAssets
       summary: List media assets
       operationId: listMediaAssets
+      x-mcp:
+        expose: true
+        title: List media assets
+        scope: content:read
+        description: >-
+          Read-only. Returns a paginated list of the live media assets (uploaded image and video files) in the
+          organization of the authenticated session, newest first unless `order` names another column (`createdAt`,
+          `expiresAt`, `bytes`). `search` matches `name`, case-insensitively; `status` filters by `pending`, `ready`,
+          `rejected` or `expired`. An `X-Current-Orgid` that is not a UUID answers 400.
       description: |
         Returns a paginated list of the live media assets in the
         organization of the authenticated session, newest first unless
@@ -75590,6 +75613,24 @@ paths:
               - MediaAssetStatusReady
               - MediaAssetStatusRejected
               - MediaAssetStatusExpired
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: Media asset page
@@ -75915,6 +75956,18 @@ paths:
                             db: deleted_at
                             json: deletedAt,omitempty
                           x-order: 20
+                        createdByClient:
+                          type: string
+                          description: >
+                            OAuth client ID of the AI app that created the asset. Server-set from the access token,
+                            never client-settable (it is not in `MediaAssetPayload`), and never changed by an update.
+                            Empty or omitted on an asset a person created. A provider counts an app's `pending` assets
+                            by it.
+                          maxLength: 255
+                          x-oapi-codegen-extra-tags:
+                            db: created_by_client
+                            json: createdByClient,omitempty
+                          x-order: 21
                     description: Media assets included on this page of results.
         '400':
           description: Invalid request body or request param
@@ -75940,6 +75993,61 @@ paths:
             text/plain:
               schema:
                 type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -76006,6 +76114,28 @@ paths:
         - MediaAsset_mediaAssets
       summary: Create a media asset and its upload URL
       operationId: createMediaAsset
+      x-mcp:
+        expose: true
+        title: Create a media asset and get its one-file upload URL
+        scope: content:write
+        description: >-
+          Starts the upload of an image or video file so a content item can post it. Read `getMediaAssetQuota` first and
+          pick a backend from its `backends`; send `backend`, `contentType`, `bytes` and the file's `sha256`, and send
+          `locationStripped` `false` unless you removed location metadata before hashing. For `gdrive`, omit
+          `connectionId` to use the caller's single live Google Drive connection, or pass one id from the quota's
+          `driveConnections` when there are several; never pass `connectionId` with `r2`. The answer carries an `upload`
+          object. Send the file's bytes in one request, using `upload.method` to `upload.url` with exactly
+          `upload.headers`, before `upload.expiresAt`. `upload.url` is a secret that grants one file transfer: never
+          store, log, show or post it. Then call `completeMediaAsset` with the asset id. When the asset is `ready`,
+          reference its id in the `mediaAssetIds` of `insertContentItem` or `updateContentItem`, which answer 400 for an
+          asset that is not `ready`. A create that is never completed lapses when the upload window ends, and an AI app
+          may hold only a limited number of `pending` assets per organization. A 400 means the type, size, backend,
+          `connectionId` or `retainUntil` is not accepted, or `gdrive` was named with no `connectionId` while several
+          Google Drive connections exist; a 404 means no live Google Drive connection, or a `connectionId` that is not
+          the caller's own; a 409 means the organization is past its storage limit or no organization was named and
+          several qualify (repeat with one of `choices[].id` as the `organizationId` argument); a 429 means the app
+          holds too many `pending` assets or is rate limited; a 502 means the storage provider could not start the
+          upload.
       description: |
         Records a new `pending` asset from the declared `contentType`,
         `bytes` and `sha256`, and answers it with a short-lived upload URL.
@@ -76017,15 +76147,43 @@ paths:
         Refused with 400 when `contentType` is not one the provider accepts
         (`MediaAssetQuota.contentTypes`), when `bytes` exceeds the
         per-kind limit (`maxImageBytes`, `maxVideoBytes`), when `backend`
-        is one the provider does not serve, when `gdrive` is named without
-        a `connectionId` or `r2` with one, and when `retainUntil` is not in
-        the future or lies beyond `maxRetentionDays` from now. Refused with
-        409 when the asset would take the organization past `bytesLimit`.
-        A `connectionId` that is not the caller's own live Google Drive
-        connection in the session organization receives 404.
+        is one the provider does not serve, when `r2` is named with a
+        `connectionId`, when `gdrive` is named without a `connectionId` while
+        the caller has more than one live Google Drive connection in the
+        session organization, and when `retainUntil` is not in the future or
+        lies beyond `maxRetentionDays` from now. Refused with 409 when the
+        asset would take the organization past `bytesLimit`.
+        With `gdrive` and no `connectionId`, the server uses the caller's
+        single live Google Drive connection in the session organization,
+        and answers 404 when the caller has none. A `connectionId` that is
+        not the caller's own live Google Drive connection in the session
+        organization receives 404. A storage provider that cannot start the
+        upload answers 502.
+        An OAuth client (an AI app) may hold at most a provider-set number
+        of `pending` assets per organization; a create past it is refused
+        with 429 (`MeshkitError429`).
         Every create is a new asset; nothing is deduplicated by `sha256`. A
         create that is never completed is reaped when its upload window
         ends.
+      parameters:
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       requestBody:
         required: true
         content:
@@ -76105,8 +76263,10 @@ paths:
                     - MediaAssetBackendGdrive
                 connectionId:
                   description: >
-                    The caller's own live Google Drive connection in the session organization. Required when `backend`
-                    is `gdrive`, refused otherwise.
+                    The caller's own live Google Drive connection in the session organization. Optional with `backend`
+                    `gdrive`: omitted, the server uses the caller's single live Google Drive connection in the session
+                    organization (404 when there is none, 400 asking for `connectionId` when there is more than one).
+                    Refused with 400 when `backend` is `r2`.
                   x-go-name: ConnectionID
                   x-oapi-codegen-extra-tags:
                     json: connectionId,omitempty
@@ -76435,6 +76595,17 @@ paths:
                           db: deleted_at
                           json: deletedAt,omitempty
                         x-order: 20
+                      createdByClient:
+                        type: string
+                        description: >
+                          OAuth client ID of the AI app that created the asset. Server-set from the access token, never
+                          client-settable (it is not in `MediaAssetPayload`), and never changed by an update. Empty or
+                          omitted on an asset a person created. A provider counts an app's `pending` assets by it.
+                        maxLength: 255
+                        x-oapi-codegen-extra-tags:
+                          db: created_by_client
+                          json: createdByClient,omitempty
+                        x-order: 21
                   upload:
                     type: object
                     description: >
@@ -76506,11 +76677,62 @@ paths:
           description: >
             Conflict - the asset is not in a status the operation accepts, the uploaded bytes did not match the declared
             size, type or SHA-256 (or nothing was uploaded), or the asset would take the organization past its storage
-            limit
+            limit. A JSON body whose `code` is `organization_selection_required` means the call needs an organization,
+            none was named, and more than one of the caller's organizations qualifies: repeat the call with one of
+            `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). Nothing changes in either case.
           content:
             text/plain:
               schema:
                 type: string
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -76622,11 +76844,41 @@ paths:
         - MediaAsset_mediaAssets
       summary: Get the media asset limits and usage of the organization
       operationId: getMediaAssetQuota
+      x-mcp:
+        expose: true
+        title: Get the media asset limits and usage
+        scope: content:read
+        description: >-
+          Read-only. Returns the limits `createMediaAsset` enforces in the organization of the authenticated session,
+          and how much of its storage is in use: the accepted `contentTypes`, the per-kind byte limits, the retention
+          limit, the storage limit, the `backends` the provider serves and the caller's own live Google Drive
+          connections (`driveConnections`, each with an `id` and a `name`). Read it before uploading, pick a backend
+          from `backends`, and refuse an oversized or unsupported file before calling `createMediaAsset`. An
+          `X-Current-Orgid` that is not a UUID answers 400.
       description: |
         Answers the limits `createMediaAsset` and `updateMediaAsset`
         enforce in the session organization, and how much of its storage
         is in use. A client reads it before uploading so it refuses an
         oversized or unsupported file by name instead of meeting a 400.
+      parameters:
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: Media asset quota
@@ -76646,6 +76898,7 @@ paths:
                   - maxRetentionDays
                   - bytesLimit
                   - bytesUsed
+                  - driveConnections
                 properties:
                   backends:
                     type: array
@@ -76737,6 +76990,36 @@ paths:
                       measured, which must be presented as unknown; a number, including 0, is a measurement.
                     minimum: 0
                     nullable: true
+                  driveConnections:
+                    type: array
+                    description: >
+                      The caller's own live Google Drive connections in the session organization, server-set; empty when
+                      there are none. A client with only the content scopes reads it to pick a `connectionId` for a
+                      `gdrive` create when it holds more than one, without `connections:read`.
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                        - name
+                      properties:
+                        id:
+                          description: ID of the Google Drive connection.
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        name:
+                          type: string
+                          description: Display name of the Google Drive connection.
+                          maxLength: 255
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
         '401':
           description: Expired JWT token used or insufficient privilege
           content:
@@ -76755,6 +77038,61 @@ paths:
             text/plain:
               schema:
                 type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -76822,6 +77160,14 @@ paths:
         - MediaAsset_mediaAssets
       summary: Get a media asset by ID
       operationId: getMediaAsset
+      x-mcp:
+        expose: true
+        title: Get a media asset
+        scope: content:read
+        description: >-
+          Read-only. Returns the media asset with the given ID in the organization of the authenticated session,
+          including its status (`pending`, `ready`, `rejected` or `expired`) and, for a rejected asset, its
+          `rejectionReason`. It carries no download or upload URL. An `X-Current-Orgid` that is not a UUID answers 400.
       parameters:
         - name: mediaAssetId
           in: path
@@ -76836,6 +77182,24 @@ paths:
             x-go-type: uuid.UUID
             x-go-type-import:
               path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: Media asset response
@@ -77141,6 +77505,17 @@ paths:
                       db: deleted_at
                       json: deletedAt,omitempty
                     x-order: 20
+                  createdByClient:
+                    type: string
+                    description: >
+                      OAuth client ID of the AI app that created the asset. Server-set from the access token, never
+                      client-settable (it is not in `MediaAssetPayload`), and never changed by an update. Empty or
+                      omitted on an asset a person created. A provider counts an app's `pending` assets by it.
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: created_by_client
+                      json: createdByClient,omitempty
+                    x-order: 21
         '400':
           description: Invalid request body or request param
           content:
@@ -77165,6 +77540,61 @@ paths:
             text/plain:
               schema:
                 type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -77254,6 +77684,24 @@ paths:
             x-go-type: uuid.UUID
             x-go-type-import:
               path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       requestBody:
         required: true
         content:
@@ -77578,6 +78026,17 @@ paths:
                       db: deleted_at
                       json: deletedAt,omitempty
                     x-order: 20
+                  createdByClient:
+                    type: string
+                    description: >
+                      OAuth client ID of the AI app that created the asset. Server-set from the access token, never
+                      client-settable (it is not in `MediaAssetPayload`), and never changed by an update. Empty or
+                      omitted on an asset a person created. A provider counts an app's `pending` assets by it.
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: created_by_client
+                      json: createdByClient,omitempty
+                    x-order: 21
         '400':
           description: Invalid request body or request param
           content:
@@ -77606,11 +78065,62 @@ paths:
           description: >
             Conflict - the asset is not in a status the operation accepts, the uploaded bytes did not match the declared
             size, type or SHA-256 (or nothing was uploaded), or the asset would take the organization past its storage
-            limit
+            limit. A JSON body whose `code` is `organization_selection_required` means the call needs an organization,
+            none was named, and more than one of the caller's organizations qualifies: repeat the call with one of
+            `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). Nothing changes in either case.
           content:
             text/plain:
               schema:
                 type: string
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -77698,6 +78208,24 @@ paths:
             x-go-type: uuid.UUID
             x-go-type-import:
               path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '204':
           description: Media asset deleted
@@ -77725,6 +78253,61 @@ paths:
             text/plain:
               schema:
                 type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -77792,16 +78375,32 @@ paths:
         - MediaAsset_mediaAssets
       summary: Complete a media asset upload
       operationId: completeMediaAsset
+      x-mcp:
+        expose: true
+        title: Complete a media asset upload
+        scope: content:write
+        description: >-
+          Call after the file bytes were sent to `upload.url`. Checks the stored bytes against the declared size,
+          content type and SHA-256. On a match the asset becomes `ready` and its id can go in the `mediaAssetIds` of
+          `insertContentItem` or `updateContentItem`. On a size, type or checksum mismatch the asset becomes `rejected`
+          with a `rejectionReason`, its bytes are removed, and the call answers 409: create a new asset to try again.
+          When the bytes are not stored yet the call answers 409 and the asset stays `pending`: retry after the upload
+          finishes. Completing an asset that is already `ready` answers it unchanged, so a retry is safe. Completing a
+          `rejected` or `expired` asset answers 409. An `X-Current-Orgid` that is not a UUID answers 400.
       description: |
         Checks the stored bytes of a `pending` asset against its
         declaration: the size must equal `bytes`, the type sniffed from the
         bytes must be `contentType` (the extension and any declared header
         are never trusted), and the SHA-256 must equal `sha256`. On a match
         the asset becomes `ready`, `completedAt` is set and `expiresAt`
-        moves to the end of its retention. On a mismatch, or when nothing
-        was uploaded, the asset becomes `rejected` with a
-        `rejectionReason`, its stored bytes are removed, and the call is
-        refused with 409; the client creates a new asset to try again.
+        moves to the end of its retention. On a size, type or checksum
+        mismatch the asset becomes `rejected` with a `rejectionReason`, its
+        stored bytes are removed, and the call is refused with 409; the
+        client creates a new asset to try again. When the bytes of a
+        `pending` asset are not stored yet, the call is refused with 409 and
+        the asset stays `pending` (nothing is removed and no reason is
+        recorded), so a client that completes before its upload finishes
+        retries after it does.
         Completing a `ready` asset answers it unchanged, so a retried
         completion is safe. Completing a `rejected` or `expired` asset is
         refused with 409.
@@ -77819,6 +78418,24 @@ paths:
             x-go-type: uuid.UUID
             x-go-type-import:
               path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: Media asset ready
@@ -78124,6 +78741,17 @@ paths:
                       db: deleted_at
                       json: deletedAt,omitempty
                     x-order: 20
+                  createdByClient:
+                    type: string
+                    description: >
+                      OAuth client ID of the AI app that created the asset. Server-set from the access token, never
+                      client-settable (it is not in `MediaAssetPayload`), and never changed by an update. Empty or
+                      omitted on an asset a person created. A provider counts an app's `pending` assets by it.
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: created_by_client
+                      json: createdByClient,omitempty
+                    x-order: 21
         '400':
           description: Invalid request body or request param
           content:
@@ -78152,11 +78780,62 @@ paths:
           description: >
             Conflict - the asset is not in a status the operation accepts, the uploaded bytes did not match the declared
             size, type or SHA-256 (or nothing was uploaded), or the asset would take the organization past its storage
-            limit
+            limit. A JSON body whose `code` is `organization_selection_required` means the call needs an organization,
+            none was named, and more than one of the caller's organizations qualifies: repeat the call with one of
+            `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). Nothing changes in either case.
           content:
             text/plain:
               schema:
                 type: string
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -78276,8 +78955,9 @@ paths:
         signed `getMediaAssetContent` URL on the provider, which relays the
         bytes from the person's Drive so that no Google token leaves the
         provider. A `pending`, `rejected` or `expired` asset is refused
-        with 409. The reader checks the downloaded bytes against `bytes`
-        and `sha256` before using them.
+        with 409. The reader, the posting client that runs the post and
+        not an AI app, checks the downloaded bytes against `bytes` and
+        `sha256` before using them.
       parameters:
         - name: mediaAssetId
           in: path
@@ -78292,6 +78972,24 @@ paths:
             x-go-type: uuid.UUID
             x-go-type-import:
               path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: Media asset download
@@ -78374,11 +79072,62 @@ paths:
           description: >
             Conflict - the asset is not in a status the operation accepts, the uploaded bytes did not match the declared
             size, type or SHA-256 (or nothing was uploaded), or the asset would take the organization past its storage
-            limit
+            limit. A JSON body whose `code` is `organization_selection_required` means the call needs an organization,
+            none was named, and more than one of the caller's organizations qualifies: repeat the call with one of
+            `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). Nothing changes in either case.
           content:
             text/plain:
               schema:
                 type: string
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
