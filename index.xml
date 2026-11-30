@@ -1977,7 +1977,18 @@ to read the relationship indicator, and how to diagnose results that look wrong.
 &lt;/h2&gt;
 &lt;p&gt;A support request never leaves your browser for a third party. Kanvas submits the form to Meshery Server, which forwards it to your provider&amp;rsquo;s support intake:&lt;/p&gt;</description></item><item><title>Notification Preferences</title><link>/cloud/concepts/identity-and-security/users/notification-preferences/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/notification-preferences/</guid><description>&lt;p&gt;Layer5 Cloud sends email when something happens that involves you: you earn a badge, your role changes, someone comments on your design. Notification preferences decide which of those emails reach you. Preferences belong to your account, so they apply in every organization you belong to.&lt;/p&gt;
 &lt;p&gt;Email is the only channel. Layer5 Cloud has no per-event choice between email and another channel.&lt;/p&gt;
-&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.403</title><link>/cloud/reference/releases/v1.0.403/</link><pubDate>Mon, 30 Nov 2026 00:42:12 +0000</pubDate><guid>/cloud/reference/releases/v1.0.403/</guid><description>&lt;ul&gt;
+&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.404</title><link>/cloud/reference/releases/v1.0.404/</link><pubDate>Mon, 30 Nov 2026 02:06:52 +0000</pubDate><guid>/cloud/reference/releases/v1.0.404/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Sign unbranded (canonical-host) mail with the built-in product name \Layer5\ for the From display name and footer copyright, instead of the Provider Organization&amp;rsquo;s live or internal name (#6569).&lt;/li&gt;
+&lt;li&gt;Keep &lt;code&gt;OrganizationVars.Name&lt;/code&gt; empty on the provider path so verification subjects stay \Verify your email address.&lt;/li&gt;
+&lt;li&gt;Clear &lt;code&gt;Name&lt;/code&gt; when the reader organization is the Provider Organization itself, so a live internal name cannot reach the subject.&lt;/li&gt;
+&lt;li&gt;Custom-domain tenant branding is unchanged and still uses the tenant organization&amp;rsquo;s own name.&lt;/li&gt;
+&lt;li&gt;Docs: AGENTS.md, the organization SMTP configuration, and the email runbook now describe this built-in product-name contract.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;fix(email): sign provider-path mail with the built-in product name @yi-nuo426 (#6569)&lt;/p&gt;</description></item><item><title>v1.0.403</title><link>/cloud/reference/releases/v1.0.403/</link><pubDate>Mon, 30 Nov 2026 00:42:12 +0000</pubDate><guid>/cloud/reference/releases/v1.0.403/</guid><description>&lt;ul&gt;
 &lt;li&gt;fix(signup): tenant-host sign-up, verification code in mail, self route statuses, connection edit timestamps @leecalcote (#6567)&lt;/li&gt;
 &lt;/ul&gt;
 
