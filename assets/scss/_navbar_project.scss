@@ -15,7 +15,7 @@
   border-bottom: 1px solid #333;
   background-color: $body-bg;
 
-  @include media-breakpoint-up(md) {
+  @include media-breakpoint-up(xl) {
     padding: 0 5rem;
   }
 
