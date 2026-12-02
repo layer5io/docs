@@ -74,6 +74,14 @@ class WriteReleaseNotesTests(unittest.TestCase):
                 "See [coding agent guide](https://docs.example.com/guide\u2014v1)",
             ),
             (
+                f'See [guide](https://docs.example.com/guide\u2014v1 "{AGENT_TITLE} Guide")',
+                'See [guide](https://docs.example.com/guide\u2014v1 "assistant Guide")',
+            ),
+            (
+                f'See [details](https://www.{provider_lower}.com/news "News")',
+                "See details",
+            ),
+            (
                 "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
                 "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
             ),

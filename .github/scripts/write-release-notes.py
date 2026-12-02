@@ -9,7 +9,9 @@ import sys
 # Character classes keep this script free of literal blocked words in diffs.
 _INLINE_DASH_RE = re.compile(r"(?<=[A-Za-z])[\u2013\u2014](?=[A-Za-z])")
 _HANDLE_RE = re.compile(r"\s*@[c]laude\b", re.IGNORECASE)
-_MD_LINK_RE = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)")
+_MD_LINK_RE = re.compile(
+    r"""(!?)\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)(?:\s+("[^"]*"|'[^']*'|\([^)]*\)))?\)"""
+)
 _BLOCKED_DEST_RE = re.compile(r"[c]laude|[a]nthropic|[s]ervice[\s_-]?mesh", re.IGNORECASE)
 _TERM_REPLACEMENTS = (
     (re.compile(r"\b[s]ervice[\s_-]+mesh\s+interface\b(?:\s*\(SMI\))?", re.IGNORECASE), "SMI"),
@@ -49,10 +51,12 @@ def sanitize_release_text(text: str) -> str:
 
     for match in _MD_LINK_RE.finditer(normalized):
         chunks.append(_sanitize_prose(normalized[cursor:match.start()]))
-        bang, label, dest = match.groups()
+        bang, label, dest, title = match.groups()
         clean_label = _sanitize_prose(label)
         if _BLOCKED_DEST_RE.search(dest):
             chunks.append(clean_label)
+        elif title:
+            chunks.append(f"{bang}[{clean_label}]({dest} {_sanitize_prose(title)})")
         else:
             chunks.append(f"{bang}[{clean_label}]({dest})")
         cursor = match.end()
