@@ -140,6 +140,32 @@ class WriteReleaseNotesTests(unittest.TestCase):
             rendered = (out_dir / "v1.2.4.md").read_text(encoding="utf-8")
             self.assertTrue(rendered.endswith("toc_hide: true\n---\n\n"))
 
+    def test_cli_rejects_malformed_release_payload(self) -> None:
+        invalid_payloads = [
+            ('{"published_at": "2026-12-02T00:00:00Z"}', "missing tag_name or published_at"),
+            ('{"tag_name": "v1.2.5", "published_at": "  "}', "missing tag_name or published_at"),
+            ('{"tag_name": "..", "published_at": "2026-12-02T00:00:00Z"}', "invalid tag_name"),
+            ("[]", "must be an object"),
+            ("{not-json", "failed to read release JSON"),
+        ]
+        for raw_json, expected_err in invalid_payloads:
+            with self.subTest(raw_json=raw_json), tempfile.TemporaryDirectory() as tmp:
+                tmp_dir = Path(tmp)
+                payload_file = tmp_dir / "latest_release.json"
+                out_dir = tmp_dir / "releases"
+                payload_file.write_text(raw_json, encoding="utf-8")
+
+                proc = subprocess.run(
+                    [sys.executable, str(SCRIPT_PATH), str(payload_file), str(out_dir)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 1)
+                self.assertIn(expected_err, proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
+                self.assertFalse(out_dir.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -70,10 +70,28 @@ def main() -> int:
         print(f"Usage: {sys.argv[0]} <release.json> <output-dir>", file=sys.stderr)
         return 1
 
-    release = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    tag = Path(str(release["tag_name"]).strip()).name
-    date = str(release["published_at"]).strip()
-    prerelease = str(release["prerelease"]).lower()
+    try:
+        release = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"failed to read release JSON: {exc}", file=sys.stderr)
+        return 1
+
+    if not isinstance(release, dict):
+        print("release JSON must be an object", file=sys.stderr)
+        return 1
+
+    tag_raw = str(release.get("tag_name") or "").strip()
+    date = str(release.get("published_at") or "").strip()
+    if not tag_raw or not date:
+        print("release JSON is missing tag_name or published_at", file=sys.stderr)
+        return 1
+
+    tag = Path(tag_raw).name
+    if not tag or tag in (".", ".."):
+        print("release JSON has invalid tag_name", file=sys.stderr)
+        return 1
+
+    prerelease = str(bool(release.get("prerelease", False))).lower()
     body = sanitize_release_text(release.get("body") or "").strip()
 
     frontmatter = (
