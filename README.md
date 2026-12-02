@@ -71,7 +71,7 @@ Running the site locally is simple. Provided you have Docker installed, clone th
       
 ### Search Configuration (Pagefind)
 
-This theme supports static site search powered by [Pagefind](https://pagefind.app/) with a global `Cmd+K` (macOS) / `Ctrl+K` (Windows/Linux) keyboard shortcut (`Esc` to dismiss).
+This theme supports static site search powered by [Pagefind](https://pagefind.app/) with a global `Cmd+K` (macOS) / `Ctrl+K` (Windows/Linux) keyboard shortcut (`/` also opens search; `Esc` to dismiss).
 
 To enable Pagefind in `hugo.toml` (or in a downstream site inheriting this theme):
 
