@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
+
+const source = readFileSync(new URL('./docs-toc-scrollspy.js', import.meta.url), 'utf8');
+
+function makeLink(href) {
+  const attrs = { href };
+  return {
+    getAttribute: (k) => attrs[k] ?? null,
+    setAttribute: (k, v) => { attrs[k] = v; },
+    removeAttribute: (k) => { delete attrs[k]; },
+    ariaCurrent: () => attrs['aria-current'] ?? null,
+  };
+}
+
+test('sets aria-current="location" on the topmost intersecting heading link', () => {
+  const linkA = makeLink('#download');
+  const linkB = makeLink('#install');
+  const headingA = { id: 'download' };
+  const headingB = { id: 'install' };
+  let observerCallback = null;
+
+  class MockIntersectionObserver {
+    constructor(cb) { observerCallback = cb; }
+    observe() {}
+  }
+
+  const toc = { querySelectorAll: () => [linkA, linkB] };
+  const byId = {
+    TableOfContents: toc,
+    download: headingA,
+    install: headingB,
+  };
+
+  vm.runInNewContext(source, {
+    document: { getElementById: (id) => byId[id] ?? null },
+    IntersectionObserver: MockIntersectionObserver,
+  });
+
+  observerCallback([
+    { isIntersecting: true, target: headingB, boundingClientRect: { top: 200 } },
+    { isIntersecting: true, target: headingA, boundingClientRect: { top: 50 } },
+  ]);
+  assert.equal(linkA.ariaCurrent(), 'location');
+  assert.equal(linkB.ariaCurrent(), null);
+
+  observerCallback([
+    { isIntersecting: false, target: headingA, boundingClientRect: { top: -120 } },
+    { isIntersecting: true, target: headingB, boundingClientRect: { top: 40 } },
+  ]);
+  assert.equal(linkA.ariaCurrent(), null);
+  assert.equal(linkB.ariaCurrent(), 'location');
+});
+
+test('is harmless when TableOfContents or IntersectionObserver is absent', () => {
+  vm.runInNewContext(source, {
+    document: { getElementById: () => null },
+  });
+});
