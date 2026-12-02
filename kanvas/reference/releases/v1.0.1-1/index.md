@@ -10,7 +10,7 @@ date: 2026-04-06
 - fix duplicate element test @leecalcote (#4063)
 - fix: correct URL query string in deploy/undeploy endpoints @alexquincy (#4058)
 - chore: fix import order in designs.ts @leecalcote (#4055)
-- chore: add .claude/settings.local.json to .gitignore @alexquincy (#4056)
+- chore: add agent config to .gitignore @alexquincy (#4056)
 - additional package added @leecalcote (#4044)
 
 ## 🖌️ Designer

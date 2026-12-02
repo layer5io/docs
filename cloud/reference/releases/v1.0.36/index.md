@@ -20,7 +20,7 @@ date: 2026-04-29
 - fix(wire-format): flip Role-resource JSON tags to canonical camelCase @leecalcote (#5127)
 - fix(wire-format): flip Event-resource JSON tags to canonical camelCase @leecalcote (#5126)
 - fix(wire-format): use camelCase sort order strings throughout UI @leecalcote (#5122)
-- chore(claude): GitHub MCP server + environment & cross-repo guidance in AGENTS.md @leecalcote (#5125)
+- chore(assistant): GitHub MCP server + environment & cross-repo guidance in AGENTS.md @leecalcote (#5125)
 
 ### 👨🏽‍💻 Contributors
 

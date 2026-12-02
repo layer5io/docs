@@ -10,6 +10,6 @@ date: 2026-06-02
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@claude, @leecalcote and @ritzorama
+@leecalcote and @ritzorama
 
 

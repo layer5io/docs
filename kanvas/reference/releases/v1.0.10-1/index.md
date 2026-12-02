@@ -11,7 +11,7 @@ date: 2026-04-22
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 

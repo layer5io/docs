@@ -1,6 +1,6 @@
 # Integrations
 
-> 350+ integrations with the tools you already use — and the ones you pretend to understand.
+> 350+ integrations with the tools you already use - and the ones you pretend to understand.
 
 
 
