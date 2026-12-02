@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render a GitHub release JSON payload into a clean Hugo release-notes page."""
 
+from collections.abc import Callable
 from pathlib import Path
 import json
 import re
@@ -12,6 +13,7 @@ _HANDLE_RE = re.compile(r"\s*@[c]laude\b", re.IGNORECASE)
 _MD_LINK_RE = re.compile(
     r"""(!?)\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)(?:\s+("[^"]*"|'[^']*'|\([^)]*\)))?\)"""
 )
+_BARE_URL_RE = re.compile(r"<(https?://[^>\s]+)>|(https?://[^\s<>`]+)")
 _BLOCKED_DEST_RE = re.compile(r"[c]laude|[a]nthropic|[s]ervice[\s_-]?mesh", re.IGNORECASE)
 _TERM_REPLACEMENTS = (
     (re.compile(r"\b[s]ervice[\s_-]+mesh\s+interface\b(?:\s*\(SMI\))?", re.IGNORECASE), "SMI"),
@@ -27,7 +29,24 @@ _TERM_REPLACEMENTS = (
 )
 
 
-def _sanitize_prose(text: str) -> str:
+def _map_segments(
+    text: str,
+    pattern: re.Pattern[str],
+    on_match: Callable[[re.Match[str]], str],
+    on_text: Callable[[str], str],
+) -> str:
+    """Apply separate transforms to matched tokens and surrounding plain text."""
+    chunks: list[str] = []
+    cursor = 0
+    for match in pattern.finditer(text):
+        chunks.append(on_text(text[cursor:match.start()]))
+        chunks.append(on_match(match))
+        cursor = match.end()
+    chunks.append(on_text(text[cursor:]))
+    return "".join(chunks)
+
+
+def _sanitize_words(text: str) -> str:
     """Normalize dash punctuation and remove blocked terms in plain text."""
     cleaned = _INLINE_DASH_RE.sub(" - ", text)
     cleaned = cleaned.replace("\u2014", "-").replace("\u2013", "-")
@@ -43,26 +62,51 @@ def _sanitize_prose(text: str) -> str:
     return cleaned
 
 
+def _split_trailing_punctuation(url: str) -> tuple[str, str]:
+    """Separate trailing sentence punctuation and unmatched closing parens from a bare URL."""
+    end = len(url)
+    while end > 0:
+        ch = url[end - 1]
+        if ch in ".,;:!?\"'":
+            end -= 1
+        elif ch == ")" and url[:end].count("(") < url[:end].count(")"):
+            end -= 1
+        else:
+            break
+    return url[:end], url[end:]
+
+
+def _sanitize_bare_url(match: re.Match[str]) -> str:
+    """Keep unaffected bare URLs intact; replace blocked bare URLs with plain text."""
+    angle_url, plain_url = match.groups()
+    if angle_url:
+        return "external link" if _BLOCKED_DEST_RE.search(angle_url) else match.group(0)
+
+    url, suffix = _split_trailing_punctuation(plain_url)
+    if _BLOCKED_DEST_RE.search(url):
+        return f"external link{suffix}"
+    return match.group(0)
+
+
+def _sanitize_prose(text: str) -> str:
+    """Sanitize plain prose while protecting bare URLs from term rewriting."""
+    return _map_segments(text, _BARE_URL_RE, _sanitize_bare_url, _sanitize_words)
+
+
+def _sanitize_md_link(match: re.Match[str]) -> str:
+    """Preserve allowed Markdown link destinations; drop links whose destination is blocked."""
+    bang, label, dest, title = match.groups()
+    clean_label = _sanitize_prose(label)
+    if _BLOCKED_DEST_RE.search(dest):
+        return clean_label
+    if title:
+        return f"{bang}[{clean_label}]({dest} {_sanitize_prose(title)})"
+    return f"{bang}[{clean_label}]({dest})"
+
+
 def sanitize_release_text(text: str) -> str:
     """Normalize dash punctuation and remove blocked terms without altering link targets."""
-    normalized = text.replace("\r\n", "\n")
-    chunks: list[str] = []
-    cursor = 0
-
-    for match in _MD_LINK_RE.finditer(normalized):
-        chunks.append(_sanitize_prose(normalized[cursor:match.start()]))
-        bang, label, dest, title = match.groups()
-        clean_label = _sanitize_prose(label)
-        if _BLOCKED_DEST_RE.search(dest):
-            chunks.append(clean_label)
-        elif title:
-            chunks.append(f"{bang}[{clean_label}]({dest} {_sanitize_prose(title)})")
-        else:
-            chunks.append(f"{bang}[{clean_label}]({dest})")
-        cursor = match.end()
-
-    chunks.append(_sanitize_prose(normalized[cursor:]))
-    return "".join(chunks)
+    return _map_segments(text.replace("\r\n", "\n"), _MD_LINK_RE, _sanitize_md_link, _sanitize_prose)
 
 
 def main() -> int:

@@ -85,6 +85,18 @@ class WriteReleaseNotesTests(unittest.TestCase):
                 "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
                 "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
             ),
+            (
+                f"See https://www.{provider_lower}.com/news. Also https://docs.example.com/guide\u2014v1 \u2014 done",
+                "See external link. Also https://docs.example.com/guide\u2014v1 - done",
+            ),
+            (
+                f"(see https://www.{provider_lower}.com/news) and <https://www.{provider_lower}.com/blog> and https://en.wikipedia.org/wiki/Mesh_(networking).",
+                "(see external link) and external link and https://en.wikipedia.org/wiki/Mesh_(networking).",
+            ),
+            (
+                f"See [https://www.{provider_lower}.com/news](https://docs.example.com/ok)",
+                "See [external link](https://docs.example.com/ok)",
+            ),
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):
