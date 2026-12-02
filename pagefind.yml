@@ -1,0 +1,12 @@
+# Pagefind configuration (https://pagefind.app/docs/config-options/)
+# Used by `npm run search:index` and Hugo build scripts to index the generated site.
+site: public
+output_subdir: pagefind
+exclude_selectors:
+  - "[data-search='hide']"
+  - "header"
+  - "footer"
+  - "nav"
+  - ".td-sidebar"
+  - ".td-sidebar-toc"
+  - ".pagefind-modal"

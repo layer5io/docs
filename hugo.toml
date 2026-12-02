@@ -171,8 +171,26 @@ github_branch = "master"
 # Layer5 search engine link https://cse.google.com/cse?cx=f475448a7bc1d43a4
 # Customization link https://programmablesearchengine.google.com/controlpanel/lookandfeel?cx=f475448a7bc1d43a4
 
-# Enable Lunr.js offline search
-offlineSearch = true
+# Enable Lunr.js offline search (disable when using Pagefind)
+offlineSearch = false
+
+# Pagefind static site search (https://pagefind.app/)
+# Downstream sites inheriting this theme can opt in by setting enable = true
+# and ensuring other search providers (offlineSearch, gcs_engine_id, algolia) are disabled.
+[params.search.pagefind]
+  enable = true
+  # Output directory name relative to the site root where Pagefind writes its index and UI assets.
+  bundlePath = "pagefind"
+  # Show matching sub-headings beneath each page result.
+  showSubResults = true
+  # Show page thumbnails in search results.
+  showImages = false
+  # Approximate word length for result excerpts.
+  excerptLength = 30
+  # Placeholder text shown in the search trigger and modal input.
+  placeholder = "Search documentation..."
+  # Whether Pagefind UI should reset its own styles.
+  resetStyles = false
 
 # Enable syntax highlighting and copy buttons on code blocks with Prism
 prism_syntax_highlighting = false
