@@ -92,7 +92,7 @@ class WriteReleaseNotesTests(unittest.TestCase):
 
     def test_cli_renders_markdown_and_preserves_quotes(self) -> None:
         payload = {
-            "tag_name": "../v1.2.3",
+            "tag_name": "v1.2.3",
             "published_at": "2026-12-02T00:00:00Z",
             "prerelease": False,
             "body": (
@@ -145,6 +145,9 @@ class WriteReleaseNotesTests(unittest.TestCase):
             ('{"published_at": "2026-12-02T00:00:00Z"}', "missing tag_name or published_at"),
             ('{"tag_name": "v1.2.5", "published_at": "  "}', "missing tag_name or published_at"),
             ('{"tag_name": "..", "published_at": "2026-12-02T00:00:00Z"}', "invalid tag_name"),
+            ('{"tag_name": "../v1.2.3", "published_at": "2026-12-02T00:00:00Z"}', "invalid tag_name"),
+            ('{"tag_name": "foo/bar", "published_at": "2026-12-02T00:00:00Z"}', "invalid tag_name"),
+            (r'{"tag_name": "foo\\bar", "published_at": "2026-12-02T00:00:00Z"}', "invalid tag_name"),
             ("[]", "must be an object"),
             ("{not-json", "failed to read release JSON"),
         ]

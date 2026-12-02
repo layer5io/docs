@@ -80,14 +80,13 @@ def main() -> int:
         print("release JSON must be an object", file=sys.stderr)
         return 1
 
-    tag_raw = str(release.get("tag_name") or "").strip()
+    tag = str(release.get("tag_name") or "").strip()
     date = str(release.get("published_at") or "").strip()
-    if not tag_raw or not date:
+    if not tag or not date:
         print("release JSON is missing tag_name or published_at", file=sys.stderr)
         return 1
 
-    tag = Path(tag_raw).name
-    if not tag or tag in (".", ".."):
+    if "/" in tag or "\\" in tag or tag in (".", ".."):
         print("release JSON has invalid tag_name", file=sys.stderr)
         return 1
 
