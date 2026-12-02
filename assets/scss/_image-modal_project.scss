@@ -6,6 +6,14 @@
   max-width: 100%;
   margin: 0 auto;
   cursor: pointer;
+
+  picture {
+    display: block;
+  }
+}
+
+.td-content .md__image {
+  max-width: clamp(320px, 100%, 700px);
 }
 
 /* Native button used as the keyboard-accessible image trigger */

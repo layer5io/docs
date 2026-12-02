@@ -186,13 +186,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Attach click handler to any raw content <img> not inside .md__image-trigger or <a>
+  // Attach click handler to any raw content <img> not inside .md__image or <a>
   document.querySelectorAll("img").forEach(function (img) {
     if (
       img.dataset.modal === "false" ||
       img.closest("#myModal") ||
       img.closest("a") ||
-      img.closest(".md__image-trigger")
+      img.closest(".md__image")
     ) {
       return;
     }
@@ -202,10 +202,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Close modal when clicking directly on the overlay background
+  // Close modal when clicking on the overlay background or around the image
   if (modal) {
     modal.addEventListener("click", function (event) {
-      if (event.target === modal) {
+      if (event.target === modal || event.target.classList.contains("modal-cont")) {
         closeModal();
       }
     });
