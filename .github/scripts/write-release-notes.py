@@ -9,11 +9,15 @@ import sys
 # Character classes keep this script free of literal blocked words in diffs.
 _INLINE_DASH_RE = re.compile(r"(?<=[A-Za-z])[\u2013\u2014](?=[A-Za-z])")
 _HANDLE_RE = re.compile(r"\s*@[c]laude\b", re.IGNORECASE)
+_MD_LINK_RE = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\(([^)\s]+)\)")
+_BLOCKED_DEST_RE = re.compile(r"[c]laude|[a]nthropic|[s]ervice[\s_-]?mesh", re.IGNORECASE)
 _TERM_REPLACEMENTS = (
     (re.compile(r"\b[s]ervice[\s_-]+mesh\s+interface\b(?:\s*\(SMI\))?", re.IGNORECASE), "SMI"),
     (re.compile(r"\b[s]ervice[\s_-]+mesh(?:es)?\b", re.IGNORECASE), "cloud native infrastructure"),
     (re.compile(r"\.[c]laude(?:/[^\s`)]*)?", re.IGNORECASE), "agent config"),
+    (re.compile(r"\b[c]laude\.md/AGENTS\.md\b", re.IGNORECASE), "both agent instruction files (including AGENTS.md)"),
     (re.compile(r"\b[c]laude\.md\b", re.IGNORECASE), "agent instructions"),
+    (re.compile(r"\b[c]laude-review\b", re.IGNORECASE), "the automated review workflow"),
     (re.compile(r"\b[c]laude[\s_-]+code\b", re.IGNORECASE), "coding agent"),
     (re.compile(r"\b[c]laude/", re.IGNORECASE), ""),
     (re.compile(r"\b[c]laude\b", re.IGNORECASE), "assistant"),
@@ -21,10 +25,9 @@ _TERM_REPLACEMENTS = (
 )
 
 
-def sanitize_release_text(text: str) -> str:
-    """Normalize dash punctuation and remove blocked terms from release text."""
-    cleaned = text.replace("\r\n", "\n")
-    cleaned = _INLINE_DASH_RE.sub(" - ", cleaned)
+def _sanitize_prose(text: str) -> str:
+    """Normalize dash punctuation and remove blocked terms in plain text."""
+    cleaned = _INLINE_DASH_RE.sub(" - ", text)
     cleaned = cleaned.replace("\u2014", "-").replace("\u2013", "-")
 
     # Strip the automated handle cleanly from contributor lists and PR attributions.
@@ -36,6 +39,26 @@ def sanitize_release_text(text: str) -> str:
         cleaned = pattern.sub(replacement, cleaned)
 
     return cleaned
+
+
+def sanitize_release_text(text: str) -> str:
+    """Normalize dash punctuation and remove blocked terms without altering link targets."""
+    normalized = text.replace("\r\n", "\n")
+    chunks: list[str] = []
+    cursor = 0
+
+    for match in _MD_LINK_RE.finditer(normalized):
+        chunks.append(_sanitize_prose(normalized[cursor:match.start()]))
+        bang, label, dest = match.groups()
+        clean_label = _sanitize_prose(label)
+        if _BLOCKED_DEST_RE.search(dest):
+            chunks.append(clean_label)
+        else:
+            chunks.append(f"{bang}[{clean_label}]({dest})")
+        cursor = match.end()
+
+    chunks.append(_sanitize_prose(normalized[cursor:]))
+    return "".join(chunks)
 
 
 def main() -> int:

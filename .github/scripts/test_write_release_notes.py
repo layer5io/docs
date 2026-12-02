@@ -51,11 +51,32 @@ class WriteReleaseNotesTests(unittest.TestCase):
             (f"Remove {MESH_TITLE} Interface (SMI)", "Remove SMI"),
             (f"Refactor {MESH} tags and {MESH_TITLE}es", "Refactor cloud native infrastructure tags and cloud native infrastructure"),
             (f"Ignore .{AGENT}/settings.local.json", "Ignore agent config"),
+            (f"Refactor {AGENT_UPPER}.md/AGENTS.md", "Refactor both agent instruction files (including AGENTS.md)"),
             (f"Symlink {AGENT_UPPER}.md to AGENTS.md", "Symlink agent instructions to AGENTS.md"),
             (f"Add {AGENT_TITLE} Code automations", "Add coding agent automations"),
             (f"{AGENT}/fix-ci-errors", "fix-ci-errors"),
-            (f"breaks {AGENT}-review on PRs", "breaks assistant-review on PRs"),
+            (f"breaks {AGENT}-review on PRs", "breaks the automated review workflow on PRs"),
             (f"Switch {PROVIDER} model", "Switch AI provider model"),
+        ]
+        for raw, expected in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(_MOD.sanitize_release_text(raw), expected)
+
+    def test_preserves_unaffected_links_and_drops_blocked_destinations(self) -> None:
+        provider_lower = PROVIDER.lower()
+        cases = [
+            (
+                f"See [details](https://www.{provider_lower}.com/news)",
+                "See details",
+            ),
+            (
+                f"See [{AGENT_TITLE} Code guide](https://docs.example.com/guide\u2014v1)",
+                "See [coding agent guide](https://docs.example.com/guide\u2014v1)",
+            ),
+            (
+                "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
+                "@[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)",
+            ),
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):
