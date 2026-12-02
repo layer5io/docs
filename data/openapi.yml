@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.135
+  version: v1.3.137
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -1705,11 +1705,12 @@ paths:
                       meshery-cloud#6057. `ignored` means an administrator turned it off.
 
 
-                      The writers are disjoint on purpose: only an administrator writes `ignored`, and only a delivery
-                      outcome writes `connected` or `disconnected`. That is what keeps a deliberate opt-out
-                      distinguishable from a failing relay. It also makes "enabled while the from domain is unverified"
-                      unrepresentable rather than merely forbidden, which is why this property replaces the separate
-                      `enabled` and `verificationState` pair it supersedes.
+                      `connected` and `disconnected` are written by a delivery outcome, by a successful or failed
+                      connection probe (the `to`-omitted mode of the test operation) and by a test delivery. Only an
+                      administrator writes `ignored`; the enable switch is separate from the verdict. That is what keeps
+                      a deliberate opt-out distinguishable from a failing relay. It also makes "enabled while the from
+                      domain is unverified" unrepresentable rather than merely forbidden, which is why this property
+                      replaces the separate `enabled` and `verificationState` pair it supersedes.
                     enum:
                       - registered
                       - connected
@@ -1894,7 +1895,7 @@ paths:
         written separately.
 
         The new configuration starts unproven, so mail continues to take the provider relay until the from domain is
-        verified and a test delivery succeeds.
+        verified and a connection test or test delivery passes.
 
         Declares no 404 for the same reason the delete does not: this operation brings the configuration into existence,
         so its absence beforehand is the normal case rather than an error.
@@ -2242,11 +2243,12 @@ paths:
                       meshery-cloud#6057. `ignored` means an administrator turned it off.
 
 
-                      The writers are disjoint on purpose: only an administrator writes `ignored`, and only a delivery
-                      outcome writes `connected` or `disconnected`. That is what keeps a deliberate opt-out
-                      distinguishable from a failing relay. It also makes "enabled while the from domain is unverified"
-                      unrepresentable rather than merely forbidden, which is why this property replaces the separate
-                      `enabled` and `verificationState` pair it supersedes.
+                      `connected` and `disconnected` are written by a delivery outcome, by a successful or failed
+                      connection probe (the `to`-omitted mode of the test operation) and by a test delivery. Only an
+                      administrator writes `ignored`; the enable switch is separate from the verdict. That is what keeps
+                      a deliberate opt-out distinguishable from a failing relay. It also makes "enabled while the from
+                      domain is unverified" unrepresentable rather than merely forbidden, which is why this property
+                      replaces the separate `enabled` and `verificationState` pair it supersedes.
                     enum:
                       - registered
                       - connected
@@ -2752,11 +2754,12 @@ paths:
                       meshery-cloud#6057. `ignored` means an administrator turned it off.
 
 
-                      The writers are disjoint on purpose: only an administrator writes `ignored`, and only a delivery
-                      outcome writes `connected` or `disconnected`. That is what keeps a deliberate opt-out
-                      distinguishable from a failing relay. It also makes "enabled while the from domain is unverified"
-                      unrepresentable rather than merely forbidden, which is why this property replaces the separate
-                      `enabled` and `verificationState` pair it supersedes.
+                      `connected` and `disconnected` are written by a delivery outcome, by a successful or failed
+                      connection probe (the `to`-omitted mode of the test operation) and by a test delivery. Only an
+                      administrator writes `ignored`; the enable switch is separate from the verdict. That is what keeps
+                      a deliberate opt-out distinguishable from a failing relay. It also makes "enabled while the from
+                      domain is unverified" unrepresentable rather than merely forbidden, which is why this property
+                      replaces the separate `enabled` and `verificationState` pair it supersedes.
                     enum:
                       - registered
                       - connected
@@ -3186,11 +3189,12 @@ paths:
                       meshery-cloud#6057. `ignored` means an administrator turned it off.
 
 
-                      The writers are disjoint on purpose: only an administrator writes `ignored`, and only a delivery
-                      outcome writes `connected` or `disconnected`. That is what keeps a deliberate opt-out
-                      distinguishable from a failing relay. It also makes "enabled while the from domain is unverified"
-                      unrepresentable rather than merely forbidden, which is why this property replaces the separate
-                      `enabled` and `verificationState` pair it supersedes.
+                      `connected` and `disconnected` are written by a delivery outcome, by a successful or failed
+                      connection probe (the `to`-omitted mode of the test operation) and by a test delivery. Only an
+                      administrator writes `ignored`; the enable switch is separate from the verdict. That is what keeps
+                      a deliberate opt-out distinguishable from a failing relay. It also makes "enabled while the from
+                      domain is unverified" unrepresentable rather than merely forbidden, which is why this property
+                      replaces the separate `enabled` and `verificationState` pair it supersedes.
                     enum:
                       - registered
                       - connected
@@ -3622,11 +3626,12 @@ paths:
                       meshery-cloud#6057. `ignored` means an administrator turned it off.
 
 
-                      The writers are disjoint on purpose: only an administrator writes `ignored`, and only a delivery
-                      outcome writes `connected` or `disconnected`. That is what keeps a deliberate opt-out
-                      distinguishable from a failing relay. It also makes "enabled while the from domain is unverified"
-                      unrepresentable rather than merely forbidden, which is why this property replaces the separate
-                      `enabled` and `verificationState` pair it supersedes.
+                      `connected` and `disconnected` are written by a delivery outcome, by a successful or failed
+                      connection probe (the `to`-omitted mode of the test operation) and by a test delivery. Only an
+                      administrator writes `ignored`; the enable switch is separate from the verdict. That is what keeps
+                      a deliberate opt-out distinguishable from a failing relay. It also makes "enabled while the from
+                      domain is unverified" unrepresentable rather than merely forbidden, which is why this property
+                      replaces the separate `enabled` and `verificationState` pair it supersedes.
                     enum:
                       - registered
                       - connected
@@ -3819,18 +3824,33 @@ paths:
       tags:
         - Organization_SMTP_Configuration_OrganizationSmtp
       operationId: testOrganizationSmtpConfiguration
-      summary: Send a test message through an organization's SMTP configuration
+      summary: Test an organization's SMTP configuration, optionally by sending a test message
       description: >-
-        Delivers a real message through the configured server and reports a classified outcome. A real delivery rather
-        than a connection probe on purpose: a server that connects and authenticates but refuses the sender or the
-        recipient is the most common misconfiguration, and a probe reports it healthy.
+        Two modes, chosen by whether `to` is supplied. With `to`, delivers a real, clearly-labelled test message to a
+        single address through the configured server and reports a classified outcome. While the configuration's from
+        domain is not yet verified (`fromDomainVerifiedAt` unset) the recipient must be the calling administrator's own
+        account address; any other recipient is refused with `400` and nothing is sent. Once the from domain is verified
+        any single address is allowed. A real delivery rather than only a connection probe on purpose: a server that
+        connects and authenticates but refuses the sender or the recipient is the most common misconfiguration, and a
+        probe reports it healthy. With `to` omitted (including an empty body), nothing is sent: the server only
+        connects, negotiates encryption and authenticates, then hangs up, and the result carries neither `sentTo` nor
+        `messageId`.
 
-        A successful test is also what promotes a verified configuration from `registered` to `connected`, so this
-        operation is part of the lifecycle rather than a convenience. It takes the same permission as a write, because
-        there is no read-only form of dialling an arbitrary host, and it is rate limited per organization.
+        A test records only the transport verdict: `connected` or `disconnected` with `lastSuccessAt` or
+        `lastFailureReason`. A success (an accepted message, or a probe whose connection, encryption and authentication
+        all succeeded) records `connected`; any other outcome records `disconnected` and `lastFailureReason`, EXCEPT a
+        recipient refusal (`relay_rejected_recipient`): that outcome is reported, but the stored relay verdict is left
+        unchanged, because a refused recipient is evidence about the address and not about the relay. A test never
+        switches the relay on or off. The administrator's enable switch (`setOrganizationSmtpEnablement`) is separate,
+        and a configuration that is `ignored` stays `ignored`.
 
-        The recipient defaults to the calling administrator's own address. The outcome is a classification, never the
-        remote server's own text.
+        The operation takes the same permission as a write, because there is no read-only form of dialling an arbitrary
+        host, and a test that sends a message is rate limited per organization, per caller and globally (`429` with
+        `Retry-After`).
+
+        Failures are classified outcomes and carry no text from the remote server. The one exception is `serverReply`,
+        present only when `sentTo` is present and the outcome is `delivered`: the server's sanitized final reply,
+        returned once in this response and never stored, so an administrator can trace the message in the relay's logs.
       parameters:
         - name: orgId
           in: path
@@ -3852,10 +3872,18 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              description: Options for a test delivery.
+              description: Options for testing an organization's SMTP configuration, with or without a test delivery.
               properties:
                 to:
-                  description: Recipient of the test message. Defaults to the calling administrator's own address.
+                  description: >-
+                    Recipient of the test message. While the configuration's from domain is not yet verified
+                    (`fromDomainVerifiedAt` unset) it must be the calling administrator's own account address; any other
+                    recipient is refused with `400` and nothing is sent. Once the from domain is verified any single
+                    address is allowed. When supplied, a real, clearly-labelled test message is delivered to this single
+                    address through the organization's configured mail server, even before the configuration is enabled
+                    or its from domain is verified. When omitted, nothing is sent: the server only connects, negotiates
+                    encryption and authenticates, and hangs up (`sentTo` and `messageId` are then absent in the result).
+                    The API does not guess a recipient.
                   x-order: 1
                   x-oapi-codegen-extra-tags:
                     json: to,omitempty
@@ -3864,15 +3892,17 @@ paths:
                   x-go-type-skip-optional-pointer: true
       responses:
         '200':
-          description: The classified outcome of the delivery attempt.
+          description: The classified outcome of the test, whether a delivery attempt or a connection probe.
           content:
             application/json:
               schema:
                 type: object
                 additionalProperties: false
                 description: >-
-                  Classified outcome of a test delivery. Carries no text from the remote server, so a refusal reveals
-                  nothing about what the network can reach.
+                  Classified outcome of a test delivery or connection probe. Failures carry no text from the remote
+                  server, so a refusal reveals nothing about what the network can reach. The single exception is
+                  `serverReply`, which the server sanitizes and bounds and which is present only when `sentTo` is
+                  present and the outcome is `delivered`.
                 required:
                   - outcome
                   - testedAt
@@ -3880,8 +3910,11 @@ paths:
                   outcome:
                     type: string
                     description: >-
-                      What happened. `delivered` means the server accepted the message; every other value names the
-                      stage that refused it.
+                      What happened. `delivered` means every stage that ran succeeded. With `sentTo` present it means
+                      the server accepted the message for that recipient. In the `to`-omitted probe mode it means the
+                      connection, encryption negotiation and authentication succeeded and no message was sent. A
+                      successful probe also records `connected` (the transport verdict), as a successful delivery does.
+                      Every other value names the stage that refused.
                     enum:
                       - delivered
                       - blocked_target
@@ -3905,7 +3938,9 @@ paths:
                     x-oapi-codegen-extra-tags:
                       json: message,omitempty
                   sentTo:
-                    description: Address the test message was addressed to.
+                    description: >-
+                      Address the test message was addressed to. Present if and only if the request supplied `to`,
+                      whatever the outcome; absent in the `to`-omitted probe mode, together with `messageId`.
                     x-order: 3
                     x-oapi-codegen-extra-tags:
                       json: sentTo,omitempty
@@ -3915,10 +3950,33 @@ paths:
                   testedAt:
                     type: string
                     format: date-time
-                    description: When the delivery was attempted.
+                    description: When the test was attempted.
                     x-go-type: time.Time
                     x-order: 4
                     x-go-type-skip-optional-pointer: true
+                  messageId:
+                    type: string
+                    description: >-
+                      RFC 5322 Message-ID, without angle brackets, the server minted for the test message; the part
+                      after `@` is the domain of the configured from address, never a Layer5 host name. Present if and
+                      only if the request supplied `to`, whatever the outcome (so exactly when `sentTo` is present);
+                      absent in the `to`-omitted probe mode.
+                    maxLength: 255
+                    x-order: 5
+                    x-oapi-codegen-extra-tags:
+                      json: messageId,omitempty
+                  serverReply:
+                    type: string
+                    description: >-
+                      The mail server's final reply to the end of DATA (for example `250 2.0.0 Ok: queued as 4FJ2K1`).
+                      Printable ASCII (0x20-0x7E) only, with control characters removed; a multi-line reply is joined
+                      with single spaces and the result is truncated to 200 characters. Present only when `sentTo` is
+                      present and `outcome` is `delivered`. Returned once in this response, never stored and never
+                      re-served by a read; clients must render it as plain text.
+                    maxLength: 200
+                    x-order: 6
+                    x-oapi-codegen-extra-tags:
+                      json: serverReply,omitempty
         '400':
           description: Invalid request body or request param
           content:
@@ -67754,7 +67812,12 @@ paths:
             type: string
         - name: filter
           in: query
-          description: Get filtered reponses
+          required: false
+          description: >-
+            JSON-encoded filter string for getEvents; see EventsFilter for the shape. `createdAfter` and `createdBefore`
+            bound `createdAt`, so a client can page one time window instead of the whole history, once the server
+            applies them (meshery/schemas#1397). Until then the bounds are accepted and ignored. Unknown fields are
+            ignored.
           schema:
             type: string
         - name: scope
