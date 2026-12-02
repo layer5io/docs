@@ -121,11 +121,18 @@ Two controls in the **Delivery health** panel test the server. They answer diffe
 Because the connection test hangs up before naming a sender or a recipient, it cannot detect a server that accepts your credentials but refuses to send as your from address. Google's Gmail SMTP server is the common case: in practice it accepts the login and then sends from the signed-in account's address instead. A passing test followed by mail arriving from the wrong address is that situation, and the fix is on the provider's side. Use **Send test email**, below, to see it before you turn the server on. See [Google Workspace](/cloud/guides/organizations/org-management/bring-your-own-mail-server/#google-workspace).
 {{< /alert >}}
 
-**Send test email** delivers one clearly labelled message, "Test email from *your Organization* mail server", to the address in **Send test email to**. The field starts with your own address and you can change it to any single address. The message is sent through your saved configuration even before the server is turned on or the from domain is verified, and it names your from address and, if you set one, your reply-to address.
+**Send test email** delivers one clearly labelled message, "Test email from *your Organization* mail server", to the address in **Send test email to**. The message is sent through your saved configuration even before the server is turned on or the from domain is verified, and it names your from address and, if you set one, your reply-to address.
 
-When the server accepts the message, the tab shows the address it was accepted for, the **Message ID**, and the **Server reply** your mail server returned. Search your provider's mail logs for either one to follow the message. Acceptance by the server does not guarantee the message reached the inbox, so check the mailbox as well. If the server refuses, the tab names the stage that refused: for example, a refused from address or a refused recipient. A refused recipient is reported but does not mark your server as disconnected, because it says something about that address and not about the server.
+Who you can send it to depends on whether the from domain is verified:
 
-Each Organization can send five test emails in ten minutes. Past that, the tab asks you to wait a few minutes. **Test connection** is not limited.
+-   **Until the from domain is verified**, the test can only go to your own account address. The field is read-only and the tab explains why.
+-   **After the from domain is verified**, you can enter any single address.
+
+When the server accepts the message, the tab shows the address it was accepted for, the **Message ID**, and the **Server reply** your mail server returned. Search your provider's mail logs for either one to follow the message. Acceptance by the server does not guarantee the message reached the inbox, so check the mailbox as well.
+
+If the server refuses, the tab names the stage that refused: for example, a refused from address or a refused recipient. A refused recipient is reported but does not change the stored status of your server, because it says something about that address and not about the server. If the server stops answering after it may already have taken the message, the tab says the message may have been delivered. Check the mailbox before you send another.
+
+Test emails are limited to 5 per Organization, 10 per person, and 100 across all of Layer5 Cloud, each in ten minutes. Past a limit, the tab asks you to wait a few minutes. **Test connection** is not limited.
 
 A passing test of either kind is a prerequisite for turning the server on, and it stamps **Last success** in the **Delivery health** panel. A failing test names the stage that refused; use [Troubleshooting](#troubleshooting) to act on it.
 
