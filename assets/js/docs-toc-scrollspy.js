@@ -9,9 +9,11 @@
 
   var pairs = [];
   links.forEach(function (link) {
-    var id = link.getAttribute('href').slice(1);
-    if (!id) return;
-    var heading = document.getElementById(decodeURIComponent(id));
+    var rawId = link.getAttribute('href').slice(1);
+    if (!rawId) return;
+    var id;
+    try { id = decodeURIComponent(rawId); } catch (e) { return; }
+    var heading = document.getElementById(id);
     if (heading) pairs.push({ heading: heading, link: link });
   });
   if (!pairs.length) return;

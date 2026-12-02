@@ -26,7 +26,7 @@
     "precheck:links": "npm run build",
     "postbuild:preview": "npm run _check:links",
     "postbuild:production": "npm run _check:links",
-    "test": "npm run check:links",
+    "test": "npm run check:links && npm run test:toc-scrollspy",
     "test:toc-scrollspy": "node --test assets/js/docs-toc-scrollspy.test.mjs",
     "_lint:md": "markdownlint-cli2 \"content/**/*.md\"",
     "lint": "npm run _lint:md",

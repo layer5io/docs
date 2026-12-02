@@ -59,3 +59,29 @@ test('is harmless when TableOfContents or IntersectionObserver is absent', () =>
     document: { getElementById: () => null },
   });
 });
+
+test('skips links with malformed percent-encoded hrefs without throwing', () => {
+  const badLink = makeLink('#bad%E0%A4%A');
+  const goodLink = makeLink('#install');
+  const heading = { id: 'install' };
+  let observerCallback = null;
+
+  class MockIntersectionObserver {
+    constructor(cb) { observerCallback = cb; }
+    observe() {}
+  }
+
+  const toc = { querySelectorAll: () => [badLink, goodLink] };
+  const byId = { TableOfContents: toc, install: heading };
+
+  vm.runInNewContext(source, {
+    document: { getElementById: (id) => byId[id] ?? null },
+    IntersectionObserver: MockIntersectionObserver,
+  });
+
+  observerCallback([
+    { isIntersecting: true, target: heading, boundingClientRect: { top: 40 } },
+  ]);
+  assert.equal(goodLink.ariaCurrent(), 'location');
+  assert.equal(badLink.ariaCurrent(), null);
+});
