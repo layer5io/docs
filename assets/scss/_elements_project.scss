@@ -185,6 +185,12 @@ div.tip {
     opacity: 0.85;
   }
 
+  @media (hover: none) {
+    .heading-anchor {
+      opacity: 0.85;
+    }
+  }
+
   &:hover .heading-anchor:hover,
   &:focus-within .heading-anchor:focus,
   &:focus-within .heading-anchor:focus-visible {
