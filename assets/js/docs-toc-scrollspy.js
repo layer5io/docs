@@ -25,10 +25,16 @@
     });
   }
 
+  var intersecting = new Map();
+
   var observer = new IntersectionObserver(
     function (entries) {
-      var visible = entries.filter(function (e) { return e.isIntersecting; });
-      if (!visible.length) return;
+      entries.forEach(function (e) {
+        if (e.isIntersecting) intersecting.set(e.target, e);
+        else intersecting.delete(e.target);
+      });
+      if (!intersecting.size) return;
+      var visible = Array.from(intersecting.values());
       visible.sort(function (a, b) {
         return a.boundingClientRect.top - b.boundingClientRect.top;
       });

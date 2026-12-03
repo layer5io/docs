@@ -85,3 +85,46 @@ test('skips links with malformed percent-encoded hrefs without throwing', () => 
   assert.equal(goodLink.ariaCurrent(), 'location');
   assert.equal(badLink.ariaCurrent(), null);
 });
+
+test('keeps the topmost heading active across separate observer batches', () => {
+  const linkA = makeLink('#download');
+  const linkB = makeLink('#install');
+  const headingA = { id: 'download' };
+  const headingB = { id: 'install' };
+  let observerCallback = null;
+
+  class MockIntersectionObserver {
+    constructor(cb) { observerCallback = cb; }
+    observe() {}
+  }
+
+  const toc = { querySelectorAll: () => [linkA, linkB] };
+  const byId = {
+    TableOfContents: toc,
+    download: headingA,
+    install: headingB,
+  };
+
+  vm.runInNewContext(source, {
+    document: { getElementById: (id) => byId[id] ?? null },
+    IntersectionObserver: MockIntersectionObserver,
+  });
+
+  observerCallback([
+    { isIntersecting: true, target: headingA, boundingClientRect: { top: 50 } },
+  ]);
+  assert.equal(linkA.ariaCurrent(), 'location');
+  assert.equal(linkB.ariaCurrent(), null);
+
+  observerCallback([
+    { isIntersecting: true, target: headingB, boundingClientRect: { top: 200 } },
+  ]);
+  assert.equal(linkA.ariaCurrent(), 'location');
+  assert.equal(linkB.ariaCurrent(), null);
+
+  observerCallback([
+    { isIntersecting: false, target: headingA, boundingClientRect: { top: -120 } },
+  ]);
+  assert.equal(linkA.ariaCurrent(), null);
+  assert.equal(linkB.ariaCurrent(), 'location');
+});
