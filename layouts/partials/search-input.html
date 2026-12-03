@@ -50,6 +50,28 @@
 
 {{- end -}}
 
+
+{{ with .Site.Params.search.pagefind -}}
+{{ if .enable -}}
+{{ $.Scratch.Add "docsy-search" 1 -}}
+{{ $placeholder := .placeholder | default (T "ui_search") -}}
+<div class="td-search td-search--pagefind">
+  <button
+    type="button"
+    class="form-control td-search__input td-search--pagefind__trigger"
+    data-pagefind-trigger
+    aria-label="{{ $placeholder }}"
+    aria-haspopup="dialog"
+    aria-controls="pagefind-search-modal"
+  >
+    <span class="td-search__icon" aria-hidden="true"></span>
+    <span class="td-search--pagefind__placeholder">{{ $placeholder }}</span>
+    <kbd class="td-search--pagefind__kbd" data-pagefind-shortcut aria-hidden="true">⌘K</kbd>
+  </button>
+</div>
+{{- end -}}
+{{- end -}}
+
 {{ if gt (.Scratch.Get "docsy-search") 1 -}}
 {{ warnf `You have more than one site-search option configured: choose only one.
       For details, see https://www.docsy.dev/docs/adding-content/search.` -}}

@@ -47,6 +47,14 @@
   crossorigin="anonymous"></script>
 {{ end -}}
 
+{{ with .Site.Params.search.pagefind -}}
+{{ if .enable -}}
+{{ $bundlePath := strings.TrimRight "/" (.bundlePath | default "pagefind") -}}
+<link rel="stylesheet" href="{{ printf "%s/pagefind-ui.css" $bundlePath | relURL }}">
+<script defer src="{{ printf "%s/pagefind-ui.js" $bundlePath | relURL }}"></script>
+{{ end -}}
+{{ end -}}
+
 {{ if .Site.Params.prism_syntax_highlighting -}}
 <link rel="stylesheet" href="{{ "css/prism.css" | relURL }}"/>
 {{ end -}}

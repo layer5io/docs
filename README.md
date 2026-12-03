@@ -69,6 +69,28 @@ Running the site locally is simple. Provided you have Docker installed, clone th
 </details>
 
       
+### Search Configuration (Pagefind)
+
+This theme supports static site search powered by [Pagefind](https://pagefind.app/) with a global `Cmd+K` (macOS) / `Ctrl+K` (Windows/Linux) keyboard shortcut (`/` also opens search; `Esc` to dismiss).
+
+To enable Pagefind in `hugo.toml` (or in a downstream site inheriting this theme):
+
+```toml
+[params]
+offlineSearch = false
+
+[params.search.pagefind]
+  enable = true
+  bundlePath = "pagefind"
+  showSubResults = true
+  showImages = false
+  excerptLength = 30
+  placeholder = "Search documentation..."
+  resetStyles = false
+```
+
+Running `npm run build`, `npm run build:preview`, or `npm run build:production` builds the Hugo site and runs `pagefind --site public` to generate the search index under `public/pagefind/`. You can also run indexing standalone with `npm run search:index`. Indexing selectors are configured in `pagefind.yml`.
+
 ### Contribution Guidelines
 
 **--> See https://docs.layer5.io/contributing <--** for a detailed contribution guide.

@@ -1,0 +1,55 @@
+{{- with .Site.Params.search.pagefind -}}
+{{- if .enable -}}
+{{- $bundlePath := printf "%s/" (strings.TrimRight "/" (.bundlePath | default "pagefind")) | relURL -}}
+{{- $showSubResults := true -}}
+{{- if isset . "showSubResults" }}{{ $showSubResults = .showSubResults }}{{ end -}}
+{{- $showImages := false -}}
+{{- if isset . "showImages" }}{{ $showImages = .showImages }}{{ end -}}
+{{- $excerptLength := .excerptLength | default 30 -}}
+{{- $placeholder := .placeholder | default (T "ui_search") -}}
+{{- $resetStyles := false -}}
+{{- if isset . "resetStyles" }}{{ $resetStyles = .resetStyles }}{{ end -}}
+
+<div
+  id="pagefind-search-modal"
+  class="pagefind-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ $placeholder }}"
+  hidden
+  data-pagefind-bundle-path="{{ $bundlePath }}"
+  data-pagefind-show-sub-results="{{ $showSubResults }}"
+  data-pagefind-show-images="{{ $showImages }}"
+  data-pagefind-excerpt-length="{{ $excerptLength }}"
+  data-pagefind-placeholder="{{ $placeholder }}"
+  data-pagefind-reset-styles="{{ $resetStyles }}"
+>
+  <div class="pagefind-modal__backdrop" data-pagefind-close></div>
+  <div class="pagefind-modal__dialog">
+    <div class="pagefind-modal__header">
+      <span class="pagefind-modal__title">Search Documentation</span>
+      <div class="pagefind-modal__header-actions">
+        <kbd class="pagefind-modal__esc-hint" aria-hidden="true">Esc</kbd>
+        <button
+          type="button"
+          class="pagefind-modal__close"
+          data-pagefind-close
+          aria-label="Close search"
+        >&times;</button>
+      </div>
+    </div>
+    <div class="pagefind-modal__body">
+      <div id="pagefind-search-container"></div>
+    </div>
+  </div>
+</div>
+
+{{- $js := resources.Get "js/pagefind-search.js" -}}
+{{- if $js -}}
+  {{- if hugo.IsProduction -}}
+    {{- $js = $js | minify | fingerprint -}}
+  {{- end -}}
+  <script defer src="{{ $js.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $js.Data.Integrity }}"{{ end }}></script>
+{{- end -}}
+{{- end -}}
+{{- end -}}
