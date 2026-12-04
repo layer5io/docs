@@ -127,32 +127,6 @@
   align-content: space-between;
   gap: 20px;
 }
-.handbook-section {
-  display: flex;
-  align-items: center;
-  background: linear-gradient(112deg, #000 34.88%, rgba(0, 110, 88, 0.82) 92.89%, #000 159.16%);
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
-}
-.handbook-image{
-  width: 110%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  @media (max-width: 768px) {
-    width: 100%;
-
-  }
-  img{
-    box-shadow: -8px 4px 25px 0px rgba(0, 211, 169, 0.50), 0px -8px 25px 0px rgba(0, 211, 169, 0.50);
-    border-radius: 20px;
-    width: 100%;
-  }
-  
-}
 .landing-card-text{
   display: flex;
   line-height: 30px;
@@ -212,10 +186,6 @@
   @media (max-width:768px){
     max-width: 100%;
   }
-}
-
-.handbook-card {
-  max-width: 723.78px;
 }
 
 .forum-card {
