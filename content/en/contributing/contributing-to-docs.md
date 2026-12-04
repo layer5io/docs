@@ -496,6 +496,36 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 {{< alert color="warning" >}}This is a warning.{{< /alert >}}
 {{< alert color="warning" title="Warning" >}}This is a warning with a title.{{< /alert >}}
 
+### Tables
+
+Wrap a Markdown table in the `docs-table` shortcode to give it a bordered box that scrolls
+sideways when the table is too wide, and an optional caption:
+
+{{< docs-table caption="Supported providers" >}}
+| Provider | Sign-in | Status |
+|----------|---------|--------|
+| GitHub   | OAuth   | GA     |
+| Google   | OAuth   | GA     |
+| GitLab   | OAuth   | Beta   |
+{{< /docs-table >}}
+
+```markdown
+{{</* docs-table caption="Supported providers" striped="false" compact="true" */>}}
+| Provider | Sign-in | Status |
+|----------|---------|--------|
+| GitHub   | OAuth   | GA     |
+{{</* /docs-table */>}}
+```
+
+- `caption` is optional. It becomes the table's caption and labels the scrollable region for screen readers.
+  The region is focusable only when it has a caption, so give any table wide enough to scroll a
+  caption; without one, keyboard users cannot scroll it.
+- `striped` defaults to `true`; pass `false` to drop the row shading.
+- `compact` defaults to `false`; pass `true` for tighter cells.
+
+Keep the table rows flush left inside the shortcode. Rows indented four spaces render as a
+code block, and the build prints a `docs-table ... contains no Markdown table` warning.
+
 ## Another Heading
 
 Add some sections here to see how the ToC looks like. Bacon ipsum dolor sit amet t-bone doner shank drumstick, pork belly porchetta chuck sausage brisket ham hock rump pig. Chuck kielbasa leberkas, pork bresaola ham hock filet mignon cow shoulder short ribs biltong.
