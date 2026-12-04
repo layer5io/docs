@@ -1,0 +1,34 @@
+{{- /*
+  docs-table: wrap a Markdown table in a bordered, horizontally scrollable box.
+
+    {{< docs-table caption="Supported providers" striped="false" compact="true" >}}
+    | Provider | Status |
+    |----------|--------|
+    | GitHub   | GA     |
+    {{< /docs-table >}}
+
+  caption  optional; rendered as the table's <caption> and names the scroll region
+  striped  default true; pass false to drop the row shading
+  compact  default false; pass true for tighter cells
+
+  striped and compact accept quoted or unquoted values. Keep the table rows flush
+  left: lines indented four spaces render as a code block, not a table.
+*/ -}}
+{{- $caption := .Get "caption" -}}
+{{- $striped := ne (lower (printf "%v" (.Get "striped"))) "false" -}}
+{{- $compact := eq (lower (printf "%v" (.Get "compact"))) "true" -}}
+{{- $html := .Inner | .Page.RenderString (dict "display" "block") -}}
+{{- if not (strings.Contains $html "<table") -}}
+  {{- warnf "docs-table at %s contains no Markdown table; check that its rows are not indented" .Position -}}
+{{- end -}}
+{{- with $caption -}}
+  {{- $cap := replace (htmlEscape .) "$" "$$" -}}
+  {{- $html = replaceRE `(<table[^>]*>)` (printf "${1}<caption>%s</caption>" $cap) $html 1 -}}
+{{- end -}}
+{{- $class := slice "docs-table-wrap" -}}
+{{- if $striped }}{{ $class = $class | append "docs-table--striped" }}{{ end -}}
+{{- if $compact }}{{ $class = $class | append "docs-table--compact" }}{{ end }}
+<div class="{{ delimit $class " " }}"{{ with $caption }} role="region" aria-label="{{ . }}" tabindex="0"{{ end }}>
+{{ $html | safeHTML }}
+</div>
+{{- /* keep a blank line after the shortcode in Markdown sources */ -}}
