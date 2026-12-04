@@ -7,7 +7,7 @@ date: 2024-08-28
 ## What's New
 **General**
 - Update Token handlers with API standards @singh1203 (#2705)
-- [chore] Rename service mesh keys to cloud native infrastructure  @dragon-slayer875 (#2595)
+- [chore] Rename mesh-networking keys to cloud native infrastructure  @dragon-slayer875 (#2595)
 - Migrate connection APIs to follow API standards @Yashsharma1911 (#2711)
 - sistent bump @captain-Akshay (#2743)
 - learning-path theme colors @captain-Akshay (#2742)

@@ -6,7 +6,7 @@ date: 2026-08-03
 
 - fix(roles): let a Provider Admin list organization and team roles @jijillery (#5847)
 - [UI] Wire allure-playwright e2e reporter so the Layer5 Cloud QA report can repopulate @fitzergerald (#5846)
-- chore: track shared Claude Code hook registrations and harden the guards @jijillery (#5830)
+- chore: track shared coding agent hook registrations and harden the guards @jijillery (#5830)
 - chore(skills): fix iterate-pr feedback fetcher and bump vendored skill to 2.3.1 @jijillery (#5827)
 
 ## ⬆️ Dependencies

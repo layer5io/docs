@@ -15,7 +15,7 @@ date: 2024-10-18
 
 ## ☁️ Api Specifications
 
-- Refactor service mesh performance tags in schema.yml @leecalcote (#2850)
+- Refactor mesh-networking performance tags in schema.yml @leecalcote (#2850)
 -  Complete rtk migration @sudhanshutech (#2791)
 
 ## 🐛 Bug Fixes

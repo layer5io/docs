@@ -1,4 +1,41 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/pr-preview/pr-1210/kanvas/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/pr-preview/pr-1210/kanvas/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.83-1</title><link>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.83-1/</link><pubDate>Sat, 21 Nov 2026 23:39:52 +0000</pubDate><guid>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.83-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/pr-preview/pr-1210/kanvas/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/pr-preview/pr-1210/kanvas/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.85-1</title><link>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.85-1/</link><pubDate>Sun, 29 Nov 2026 23:11:06 +0000</pubDate><guid>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.85-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+ What&amp;rsquo;s New
+ &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+
+&lt;h2 id="-general" class="heading-link"&gt;
+ 🔤 General
+ &lt;a href="#-general" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;No changes&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@l5io and @yi-nuo426&lt;/p&gt;</description></item><item><title>v1.0.84-1</title><link>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.84-1/</link><pubDate>Sat, 28 Nov 2026 22:01:40 +0000</pubDate><guid>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.84-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+ What&amp;rsquo;s New
+ &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+
+&lt;h2 id="-general" class="heading-link"&gt;
+ 🔤 General
+ &lt;a href="#-general" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(ui): type-check Kanvas against Sistent 0.24.3 @leecalcote (#4456)&lt;/li&gt;
+&lt;li&gt;ci: derive MESHERY_EXTENSIONS_PATH from github.workspace for self-hosted runners @leecalcote (#4455)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@hortison, @l5io and @leecalcote&lt;/p&gt;</description></item><item><title>v1.0.83-1</title><link>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.83-1/</link><pubDate>Sat, 21 Nov 2026 23:39:52 +0000</pubDate><guid>/pr-preview/pr-1210/kanvas/reference/releases/v1.0.83-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
  What&amp;rsquo;s New
  &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
@@ -226,7 +263,7 @@
 &lt;li&gt;fix(renderer): lay out only unpositioned alias children, once, and persist their positions @yi-nuo426 (#4424)&lt;/li&gt;
 &lt;li&gt;fix(renderer): position compound leaves only and keep on-axis stored positions @yi-nuo426 (#4415)&lt;/li&gt;
 &lt;li&gt;test(capture): measure Kanvas capture defects live and record a kanvas.new baseline @yi-nuo426 (#4414)&lt;/li&gt;
-&lt;li&gt;docs: make CLAUDE.md a symlink to AGENTS.md @ritzorama (#4400)&lt;/li&gt;
+&lt;li&gt;docs: symlink the secondary agent instruction file to AGENTS.md @ritzorama (#4400)&lt;/li&gt;
 &lt;li&gt;docs: add worktree and no-mistakes workflow guidance to AGENTS.md @CodeAhmedJamil (#4399)&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -852,7 +889,7 @@
  &lt;a href="#-general" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;docs: rendering-engine diligence — React Flow vs Cytoscape (+ POC) @ritzorama (#4283)&lt;/li&gt;
+&lt;li&gt;docs: rendering-engine diligence - React Flow vs Cytoscape (+ POC) @ritzorama (#4283)&lt;/li&gt;
 &lt;li&gt;docs: progressive-disclosure agent instructions + ecosystem-shared directives @leecalcote (#4282)&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -1649,7 +1686,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1678,7 +1715,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1707,7 +1744,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1736,7 +1773,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1765,7 +1802,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1794,7 +1831,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1823,7 +1860,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1852,7 +1889,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -1881,7 +1918,7 @@
  &lt;a href="#-maintenance" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
+&lt;li&gt;test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)&lt;/li&gt;
 &lt;li&gt;Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)&lt;/li&gt;
 &lt;li&gt;CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)&lt;/li&gt;
 &lt;/ul&gt;
@@ -2277,7 +2314,7 @@
 &lt;li&gt;fix duplicate element test @leecalcote (#4063)&lt;/li&gt;
 &lt;li&gt;fix: correct URL query string in deploy/undeploy endpoints @alexquincy (#4058)&lt;/li&gt;
 &lt;li&gt;chore: fix import order in designs.ts @leecalcote (#4055)&lt;/li&gt;
-&lt;li&gt;chore: add .claude/settings.local.json to .gitignore @alexquincy (#4056)&lt;/li&gt;
+&lt;li&gt;chore: add agent config to .gitignore @alexquincy (#4056)&lt;/li&gt;
 &lt;li&gt;additional package added @leecalcote (#4044)&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -2375,7 +2412,7 @@
 &lt;ul&gt;
 &lt;li&gt;new skill @marblom007 (#4033)&lt;/li&gt;
 &lt;li&gt;[meshmap] Apply PR #4036 review follow-ups for SwipeableViews and Relay artifacts @&lt;a href="https://github.com/apps/copilot-swe-agent"&gt;copilot-swe-agent[bot]&lt;/a&gt; (#4037)&lt;/li&gt;
-&lt;li&gt;chore: add Claude Code automations @leecalcote (#4024)&lt;/li&gt;
+&lt;li&gt;chore: add coding agent automations @leecalcote (#4024)&lt;/li&gt;
 &lt;li&gt;feat: add Kanvas watch mode and configuration hooks @miacycle (#4034)&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -7592,7 +7629,7 @@ Thank you to our contributors for making this release possible:
 &lt;li&gt;fix: adjust AvatarGroup component styles for additional avatars @amitamrutiya (#3398)&lt;/li&gt;
 &lt;li&gt;add open as new option to merge modal @aabidsofi19 (#3394)&lt;/li&gt;
 &lt;li&gt;Fix some regression theme issue @amitamrutiya (#3388)&lt;/li&gt;
-&lt;li&gt;Final Meshery-Extensions Migration to MUI v5 / Sistent – (3/3) @amitamrutiya (#3385)&lt;/li&gt;
+&lt;li&gt;Final Meshery-Extensions Migration to MUI v5 / Sistent - (3/3) @amitamrutiya (#3385)&lt;/li&gt;
 &lt;li&gt;[Chore]: Bump Sistent v0.14.151 @l5io (#3386)&lt;/li&gt;
 &lt;/ul&gt;
 
@@ -7627,9 +7664,9 @@ Thank you to our contributors for making this release possible:
 &lt;ul&gt;
 &lt;li&gt;update design post endpoint @aabidsofi19 (#3384)&lt;/li&gt;
 &lt;li&gt;Add Terminal badge and make sessions collaborative @aabidsofi19 (#3382)&lt;/li&gt;
-&lt;li&gt;Upgrade Meshery-Extensions to MUI v5 / Sistent – (2/3) @amitamrutiya (#3383)&lt;/li&gt;
+&lt;li&gt;Upgrade Meshery-Extensions to MUI v5 / Sistent - (2/3) @amitamrutiya (#3383)&lt;/li&gt;
 &lt;li&gt;Remove unused visualizer dead code @amitamrutiya (#3381)&lt;/li&gt;
-&lt;li&gt;Upgrade Meshery-Extensions to MUI v5 / Sistent – (1/3) @amitamrutiya (#3375)&lt;/li&gt;
+&lt;li&gt;Upgrade Meshery-Extensions to MUI v5 / Sistent - (1/3) @amitamrutiya (#3375)&lt;/li&gt;
 &lt;li&gt;Bump @typescript-eslint/eslint-plugin from 8.12.0 to 8.23.0 in /meshmap @&lt;a href="https://github.com/apps/dependabot"&gt;dependabot[bot]&lt;/a&gt; (#3379)&lt;/li&gt;
 &lt;li&gt;update mime types for iac @aabidsofi19 (#3377)&lt;/li&gt;
 &lt;li&gt;[Chore]: Bump Sistent v0.14.150 @l5io (#3376)&lt;/li&gt;

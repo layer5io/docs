@@ -15,7 +15,7 @@ Subtitle: Same mind-melting infrastructure concepts, fewer headaches. Bring popc
 Subtitle: Video walkthroughs so good, you’ll forget you were ever confused.
 
 4. “Click ▶️ Before You Cry”
-Subtitle: When kubectl feels like a threat, let us walk you through it — literally.
+Subtitle: When kubectl feels like a threat, let us walk you through it - literally.
 
 5. “Streaming Sanity for Cloud Chaos”
 Subtitle: Kanvas, Meshery, and all the things you wish someone explained… in fewer than 10 minutes.
@@ -29,7 +29,7 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
    Subtitle: Watch how Layer5 tools help you automate, observe, and not get paged at 3 a.m.
 
 2. **"SLIs, SLOs, LOLs"**
-   Subtitle: Because a little clarity — and a lot of dashboards — goes a long way.
+   Subtitle: Because a little clarity - and a lot of dashboards - goes a long way.
 
 3. **"Infrastructure Doesn’t Sleep. But You Should."**
    Subtitle: Video playbooks to help you build resilience and hit your error budget targets.
@@ -54,13 +54,13 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
 ## For Multi-Cloud Wranglers
 
 1. **“Wrangle Clouds, Not Chaos”**
-   Subtitle: Visual workflows to help you tame clusters across AWS, GCP, Azure — or all three at once.
+   Subtitle: Visual workflows to help you tame clusters across AWS, GCP, Azure - or all three at once.
 
 2. **“One Mesh to Rule Them All”**
    Subtitle: Learn how to unify observability and policy across clouds without losing sleep (or context).
 
 3. **“Cloud-Agnostic, Engineer-Specific”**
-   Subtitle: Videos that make sense of multi-cloud reality — not just the marketing deck.
+   Subtitle: Videos that make sense of multi-cloud reality - not just the marketing deck.
 
 4. **“Kube Happens. Everywhere.”**
    Subtitle: Get the patterns and tools to scale your infrastructure without vendor lock-in headaches.
@@ -70,7 +70,7 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
 ## For Solution Architects
 
 1. **“Bridge the Gaps. Beautifully.”**
-   Subtitle: Walk through real-world designs that marry velocity with reliability — in motion.
+   Subtitle: Walk through real-world designs that marry velocity with reliability - in motion.
 
 2. **“From Whiteboard to Workload”**
    Subtitle: See how Layer5 tools help you go from architecture diagrams to real deployments, fast.

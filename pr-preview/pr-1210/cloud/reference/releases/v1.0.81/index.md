@@ -15,6 +15,6 @@ date: 2026-05-21
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@claude, @hortison, @l5io and @leecalcote
+@hortison, @l5io and @leecalcote
 
 

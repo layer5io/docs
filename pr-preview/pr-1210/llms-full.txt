@@ -8988,6 +8988,39 @@ The Help Center footer shows the installed Kanvas version and links to that vers
 
 
 --------------------------------------------------------------------------------
+title: "v1.0.85-1"
+url: /pr-preview/pr-1210/kanvas/reference/releases/v1.0.85-1/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+## What's New
+## 🔤 General
+* No changes
+
+## 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@l5io and @yi-nuo426
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.84-1"
+url: /pr-preview/pr-1210/kanvas/reference/releases/v1.0.84-1/index.md
+date: "2026-11-28"
+--------------------------------------------------------------------------------
+
+## What's New
+## 🔤 General
+- fix(ui): type-check Kanvas against Sistent 0.24.3 @leecalcote (#4456)
+- ci: derive MESHERY\_EXTENSIONS\_PATH from github.workspace for self-hosted runners @leecalcote (#4455)
+
+## 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hortison, @l5io and @leecalcote
+
+
+--------------------------------------------------------------------------------
 title: "v1.0.83-1"
 url: /pr-preview/pr-1210/kanvas/reference/releases/v1.0.83-1/index.md
 date: "2026-11-21"
@@ -9197,7 +9230,7 @@ date: "2026-11-03"
 - fix(renderer): lay out only unpositioned alias children, once, and persist their positions @yi-nuo426 (#4424)
 - fix(renderer): position compound leaves only and keep on-axis stored positions @yi-nuo426 (#4415)
 - test(capture): measure Kanvas capture defects live and record a kanvas.new baseline @yi-nuo426 (#4414)
-- docs: make CLAUDE.md a symlink to AGENTS.md @ritzorama (#4400)
+- docs: symlink the secondary agent instruction file to AGENTS.md @ritzorama (#4400)
 - docs: add worktree and no-mistakes workflow guidance to AGENTS.md @CodeAhmedJamil (#4399)
 
 ## 👨🏽‍💻 Contributors
@@ -9759,7 +9792,7 @@ date: "2026-07-05"
 
 ## What's New
 ## 🔤 General
-- docs: rendering-engine diligence — React Flow vs Cytoscape (+ POC) @ritzorama (#4283)
+- docs: rendering-engine diligence - React Flow vs Cytoscape (+ POC) @ritzorama (#4283)
 - docs: progressive-disclosure agent instructions + ecosystem-shared directives @leecalcote (#4282)
 
 ## 👨🏽‍💻 Contributors
@@ -10462,7 +10495,7 @@ date: "2026-04-29"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10485,7 +10518,7 @@ date: "2026-04-29"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10508,7 +10541,7 @@ date: "2026-04-29"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10531,7 +10564,7 @@ date: "2026-04-29"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10554,7 +10587,7 @@ date: "2026-04-26"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10577,7 +10610,7 @@ date: "2026-04-24"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10600,7 +10633,7 @@ date: "2026-04-22"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10623,7 +10656,7 @@ date: "2026-04-22"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10646,7 +10679,7 @@ date: "2026-04-17"
 
 ## 🧰 Maintenance
 
-- test(e2e): fix CI timeout failures — raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
+- test(e2e): fix CI timeout failures - raise timeout, halve workers, decouple XState wait @leecalcote (#4176)
 - Fix copy, paste, and duplicate hotkeys in Kanvas Designer @leecalcote (#4167)
 - CI: Block PR gate until remote E2E tests complete @leecalcote (#4175)
 
@@ -10979,7 +11012,7 @@ date: "2026-04-06"
 - fix duplicate element test @leecalcote (#4063)
 - fix: correct URL query string in deploy/undeploy endpoints @alexquincy (#4058)
 - chore: fix import order in designs.ts @leecalcote (#4055)
-- chore: add .claude/settings.local.json to .gitignore @alexquincy (#4056)
+- chore: add agent config to .gitignore @alexquincy (#4056)
 - additional package added @leecalcote (#4044)
 
 ## 🖌️ Designer
@@ -11064,7 +11097,7 @@ date: "2026-03-23"
 ## 🔤 General
 - new skill @marblom007 (#4033)
 - [meshmap] Apply PR #4036 review follow-ups for SwipeableViews and Relay artifacts @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent) (#4037)
-- chore: add Claude Code automations @leecalcote (#4024)
+- chore: add coding agent automations @leecalcote (#4024)
 - feat: add Kanvas watch mode and configuration hooks @miacycle (#4034)
 
 ## 🖌️ Designer
@@ -15410,7 +15443,7 @@ date: "2025-02-10"
 - fix: adjust AvatarGroup component styles for additional avatars @amitamrutiya (#3398)
 - add open as new option to merge modal @aabidsofi19 (#3394)
 - Fix some regression theme issue  @amitamrutiya (#3388)
-- Final Meshery-Extensions Migration to MUI v5 / Sistent – (3/3)  @amitamrutiya (#3385)
+- Final Meshery-Extensions Migration to MUI v5 / Sistent - (3/3)  @amitamrutiya (#3385)
 - [Chore]: Bump Sistent v0.14.151 @l5io (#3386)
 
 ## 🐛 Bug Fixes
@@ -15436,9 +15469,9 @@ date: "2025-02-07"
 
 - update design post endpoint @aabidsofi19 (#3384)
 - Add Terminal badge and make sessions collaborative @aabidsofi19 (#3382)
-- Upgrade Meshery-Extensions to MUI v5 / Sistent – (2/3)  @amitamrutiya (#3383)
+- Upgrade Meshery-Extensions to MUI v5 / Sistent - (2/3)  @amitamrutiya (#3383)
 - Remove unused visualizer dead code @amitamrutiya (#3381)
-- Upgrade Meshery-Extensions to MUI v5 / Sistent –  (1/3) @amitamrutiya (#3375)
+- Upgrade Meshery-Extensions to MUI v5 / Sistent -  (1/3) @amitamrutiya (#3375)
 - Bump @typescript-eslint/eslint-plugin from 8.12.0 to 8.23.0 in /meshmap @[dependabot[bot]](https://github.com/apps/dependabot) (#3379)
 - update mime types for iac @aabidsofi19 (#3377)
 - [Chore]: Bump Sistent v0.14.150 @l5io (#3376)
@@ -20549,7 +20582,7 @@ Subtitle: Same mind-melting infrastructure concepts, fewer headaches. Bring popc
 Subtitle: Video walkthroughs so good, you’ll forget you were ever confused.
 
 4. “Click ▶️ Before You Cry”
-Subtitle: When kubectl feels like a threat, let us walk you through it — literally.
+Subtitle: When kubectl feels like a threat, let us walk you through it - literally.
 
 5. “Streaming Sanity for Cloud Chaos”
 Subtitle: Kanvas, Meshery, and all the things you wish someone explained… in fewer than 10 minutes.
@@ -20563,7 +20596,7 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
    Subtitle: Watch how Layer5 tools help you automate, observe, and not get paged at 3 a.m.
 
 2. **"SLIs, SLOs, LOLs"**
-   Subtitle: Because a little clarity — and a lot of dashboards — goes a long way.
+   Subtitle: Because a little clarity - and a lot of dashboards - goes a long way.
 
 3. **"Infrastructure Doesn’t Sleep. But You Should."**
    Subtitle: Video playbooks to help you build resilience and hit your error budget targets.
@@ -20588,13 +20621,13 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
 ## For Multi-Cloud Wranglers
 
 1. **“Wrangle Clouds, Not Chaos”**
-   Subtitle: Visual workflows to help you tame clusters across AWS, GCP, Azure — or all three at once.
+   Subtitle: Visual workflows to help you tame clusters across AWS, GCP, Azure - or all three at once.
 
 2. **“One Mesh to Rule Them All”**
    Subtitle: Learn how to unify observability and policy across clouds without losing sleep (or context).
 
 3. **“Cloud-Agnostic, Engineer-Specific”**
-   Subtitle: Videos that make sense of multi-cloud reality — not just the marketing deck.
+   Subtitle: Videos that make sense of multi-cloud reality - not just the marketing deck.
 
 4. **“Kube Happens. Everywhere.”**
    Subtitle: Get the patterns and tools to scale your infrastructure without vendor lock-in headaches.
@@ -20604,7 +20637,7 @@ Subtitle: Because reading RFCs isn’t your idea of a good time either.
 ## For Solution Architects
 
 1. **“Bridge the Gaps. Beautifully.”**
-   Subtitle: Walk through real-world designs that marry velocity with reliability — in motion.
+   Subtitle: Walk through real-world designs that marry velocity with reliability - in motion.
 
 2. **“From Whiteboard to Workload”**
    Subtitle: See how Layer5 tools help you go from architecture diagrams to real deployments, fast.
@@ -20640,7 +20673,7 @@ description: Layer5 Cloud deployments are highly customizable.
     </div>
 
 
-You can change the logo, color scheme, domain name, and other aspects of the user interface to match your own identity and preferences. White-labeling enables you to offer a seamless and consistent experience to your customers, partners, or internal users who access your service mesh platform. White-labeling also helps you to differentiate your platform from other Layer5 Cloud users and competitors, and to enhance your brand recognition and loyalty.
+You can change the logo, color scheme, domain name, and other aspects of the user interface to match your own identity and preferences. White-labeling enables you to offer a seamless and consistent experience to your customers, partners, or internal users who access your cloud native infrastructure platform. White-labeling also helps you to differentiate your platform from other Layer5 Cloud users and competitors, and to enhance your brand recognition and loyalty.
 
 
 --------------------------------------------------------------------------------
@@ -24599,7 +24632,9 @@ Two things reset verification:
 
 The **Test connection** control in the **Delivery health** panel runs the connection test.
 
-Understand exactly what the test does. It opens a connection to your server, negotiates the encryption mode you chose, greets the server, presents your username and password, and hangs up. It proves that the server accepts the connection and the credentials, and nothing more. **It sends no message.** There is no recipient to choose, because none is used. On success the tab reports "The mail server accepted the connection. No test message was sent."
+Two controls in the **Delivery health** panel test the server. They answer different questions.
+
+**Test connection** opens a connection to your server, negotiates the encryption mode you chose, greets the server, presents your username and password, and hangs up. It proves that the server accepts the connection and the credentials, and nothing more. **It sends no message.** On success the tab reports "The mail server accepted the connection. No test message was sent."
 
 
 
@@ -24608,15 +24643,28 @@ Understand exactly what the test does. It opens a connection to your server, neg
 
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
-  <h4 class="alert-heading" style="color: #EBC017;">What a passing test does not prove</h4>
+  <h4 class="alert-heading" style="color: #EBC017;">What a passing connection test does not prove</h4>
   
-      Because the test hangs up before naming a sender or a recipient, it cannot detect a server that accepts your credentials but refuses to send as your from address. Google&rsquo;s Gmail SMTP server is the common case: in practice it accepts the login and then sends from the signed-in account&rsquo;s address instead. A passing test followed by mail arriving from the wrong address is that situation, and the fix is on the provider&rsquo;s side. See <a href="/pr-preview/pr-1210/cloud/guides/organizations/org-management/bring-your-own-mail-server/#google-workspace">Google Workspace</a>.
+      Because the connection test hangs up before naming a sender or a recipient, it cannot detect mail that arrives from a different address than the From Address you saved. If the saved From Address is wrong, correct it in the tab. If the From Address is already correct, the provider may be rewriting the sender - Google&rsquo;s Gmail SMTP server is the common case: in practice it accepts the login and then sends from the signed-in account&rsquo;s address instead. Use <strong>Send test email</strong>, below, to see a mismatch before you turn the server on. See <a href="/pr-preview/pr-1210/cloud/guides/organizations/org-management/bring-your-own-mail-server/#google-workspace">Google Workspace</a>.
   
 </div>
 
 
 
-A passing test is a prerequisite for turning the server on, and it stamps **Last success** in the **Delivery health** panel. A failing test names the stage that refused the connection; use [Troubleshooting](#troubleshooting) to act on it.
+**Send test email** delivers one clearly labelled message, "Test email from *your Organization* mail server", to the address in **Send test email to**. The message is sent through your saved configuration even before the server is turned on or the from domain is verified, and it names your from address and, if you set one, your reply-to address.
+
+Who you can send it to depends on whether the from domain is verified:
+
+-   **Until the from domain is verified**, the test can only go to your own account address. The field is read-only and the tab explains why.
+-   **After the from domain is verified**, you can enter any single address.
+
+When the server accepts the message, the tab shows the address it was accepted for, the **Message ID**, and the **Server reply** your mail server returned. Search your provider's mail logs for the Message ID or the Server reply to follow the message. Acceptance by the server does not guarantee the message reached the inbox, so check the mailbox as well.
+
+If the server refuses, the tab names the stage that refused: for example, a refused from address or a refused recipient. A refused recipient is reported but does not change the stored status of your server, because it says something about that address and not about the server. If the server stops answering after it may already have taken the message, the tab says the message may have been delivered. Check the mailbox before you send another.
+
+Test emails are limited to 5 per Organization, 10 per person, and 100 across all of Layer5 Cloud, each in ten minutes. Past a limit, the tab asks you to wait a few minutes. **Test connection** is not limited.
+
+A passing test of either kind is a prerequisite for turning the server on, and it stamps **Last success** in the **Delivery health** panel. A failing test names the stage that refused; use [Troubleshooting](#troubleshooting) to act on it.
 
 ## Turning the Server On
 
@@ -31331,6 +31379,309 @@ Who receives comment email is described in [Managing comment notifications](/pr-
 
 
 --------------------------------------------------------------------------------
+title: "v1.0.412"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.412/index.md
+date: "2026-12-03"
+--------------------------------------------------------------------------------
+
+* No changes
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+No contributors
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.411"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.411/index.md
+date: "2026-12-03"
+--------------------------------------------------------------------------------
+
+- feat(server): send a real test email through the organization SMTP relay @leecalcote (#6597)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@leecalcote
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.410"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.410/index.md
+date: "2026-12-02"
+--------------------------------------------------------------------------------
+
+- fix(handlers): send a real EHLO name instead of localhost on mail relays @yi-nuo426 (#6596)
+- ci-runners: switch blowhorn runners to the baked staging image @leecalcote (#6595)
+- ci-runners: add values for the blowhorn-staging-runners scale set @leecalcote (#6594)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@leecalcote and @yi-nuo426
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.409"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.409/index.md
+date: "2026-12-01"
+--------------------------------------------------------------------------------
+
+- feat(content-items): approval for AI app writes is a plan entitlement @alexquincy (#6593)
+- [ui] Edit User dialog: show and write roles for the current organization only @leecalcote (#6590)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@alexquincy, @leecalcote and @michaelvance092
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.408"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.408/index.md
+date: "2026-12-01"
+--------------------------------------------------------------------------------
+
+- feat(install): trust root Blowhorn MCP audiences @leecalcote (#6588)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hortison, @leecalcote and @marblom007
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.407"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.407/index.md
+date: "2026-12-01"
+--------------------------------------------------------------------------------
+
+- feat(events): apply the getEvents createdAt bounds in GetAllEvents (meshery/schemas#1397) @leecalcote (#6586)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.406"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.406/index.md
+date: "2026-12-01"
+--------------------------------------------------------------------------------
+
+- feat(profile): more social link types, and accept a handle or a URL @leecalcote (#6585)
+- fix(oauth): allow content:read and content:write on DCR clients @yi-nuo426 (#6571)
+- feat(ui): add Google Drive card to the Integrations page @yi-nuo426 (#6570)
+- fix: apply connection list filters to statusSummary @yi-nuo426 (#6572)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@fitzergerald, @leecalcote, @marblom007, @michaelvance092, @sarajkrishnasingh, @suttonskate and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.405"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.405/index.md
+date: "2026-11-30"
+--------------------------------------------------------------------------------
+
+- feat(server): add Google Drive-backed media assets for content items @hamza-mohd (#6568)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.404"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.404/index.md
+date: "2026-11-30"
+--------------------------------------------------------------------------------
+
+## What's Changed
+
+- Sign unbranded (canonical-host) mail with the built-in product name \Layer5\ for the From display name and footer copyright, instead of the Provider Organization's live or internal name (#6569).
+- Keep `OrganizationVars.Name` empty on the provider path so verification subjects stay \Verify your email address\.
+- Clear `Name` when the reader organization is the Provider Organization itself, so a live internal name cannot reach the subject.
+- Custom-domain tenant branding is unchanged and still uses the tenant organization's own name.
+- Docs: AGENTS.md, the organization SMTP configuration, and the email runbook now describe this built-in product-name contract.
+
+fix(email): sign provider-path mail with the built-in product name @yi-nuo426 (#6569)
+
+### Contributors
+
+Thank you to our contributors for making this release possible:
+@leecalcote and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.403"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.403/index.md
+date: "2026-11-30"
+--------------------------------------------------------------------------------
+
+- fix(signup): tenant-host sign-up, verification code in mail, self route statuses, connection edit timestamps @leecalcote (#6567)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.402"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.402/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- fix(gdrive): store a Drive connection only in an organization its owner belongs to @hamza-mohd (#6565)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.401"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.401/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- fix(server): skip non-private keys when minting a local Hydra JWT @hamza-mohd (#6564)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.400"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.400/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- fix(signup): roll back failed API sign-ups and allow token-only self-delete @hamza-mohd (#6563)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.399"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.399/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- feat(identity): add programmatic account sign-up REST API @hamza-mohd (#6562)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd, @leecalcote and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.398"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.398/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- feat(server): issue keychain-scoped and expiring API tokens @hamza-mohd (#6561)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.397"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.397/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- feat(mcp): expose content item write tools on hosted MCP @hamza-mohd (#6560)
+- feat(server): add approval requests for AI-created content items @hamza-mohd (#6559)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd and @leecalcote
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.396"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.396/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- fix(handlers): exempt staging sign-up from reCAPTCHA via canonical host @hamza-mohd (#6558)
+- feat(server): scope API tokens to keychains and add optional token expiry @yi-nuo426 (#6369)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd, @leecalcote and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.395"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.395/index.md
+date: "2026-11-29"
+--------------------------------------------------------------------------------
+
+- feat(server): derive Google Drive OAuth redirect URI from the served request host @hamza-mohd (#6556)
+- chore(deps): bump meshery/schemas to v1.3.132 @hamza-mohd (#6557)
+- fix(server): publish host-root issuer on canonical host (RFC 8414) @hamza-mohd (#6555)
+- chore(config): set Google Drive OAuth client id and redirect URL @hamza-mohd (#6554)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd, @leecalcote and @sarajkrishnasingh
+
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.394"
+url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.394/index.md
+date: "2026-11-28"
+--------------------------------------------------------------------------------
+
+- feat(server): add Google Drive connections with dedicated OAuth @leecalcote (#6547)
+- chore: bump meshery/schemas to v1.3.130 and pin negative ledger values @michaelvance092 (#6552)
+- docs(diagnostics): provision client keys without an expiry date @leecalcote (#6551)
+
+### 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@hamza-mohd, @leecalcote, @michaelvance092, @pontusringblom and @yi-nuo426
+
+
+
+--------------------------------------------------------------------------------
 title: "v1.0.393"
 url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.393/index.md
 date: "2026-11-25"
@@ -32631,7 +32982,7 @@ date: "2026-09-25"
 --------------------------------------------------------------------------------
 
 - fix(server): stop users from awarding themselves badges @leecalcote (#6124)
-- docs(ux): Canvas-first GitHub onboarding — Cloud follow-on pointer @leecalcote (#6115)
+- docs(ux): Canvas-first GitHub onboarding - Cloud follow-on pointer @leecalcote (#6115)
 - feat(ui): migrate dashboard to Sistent DashboardLayout and WidgetPicker @NSTKrishna (#5992)
 
 ### 👨🏽‍💻 Contributors
@@ -33478,7 +33829,7 @@ date: "2026-08-03"
 
 - fix(roles): let a Provider Admin list organization and team roles @jijillery (#5847)
 - [UI] Wire allure-playwright e2e reporter so the Layer5 Cloud QA report can repopulate @fitzergerald (#5846)
-- chore: track shared Claude Code hook registrations and harden the guards @jijillery (#5830)
+- chore: track shared coding agent hook registrations and harden the guards @jijillery (#5830)
 - chore(skills): fix iterate-pr feedback fetcher and bump vendored skill to 2.3.1 @jijillery (#5827)
 
 ## ⬆️ Dependencies
@@ -34291,7 +34642,7 @@ date: "2026-07-04"
 --------------------------------------------------------------------------------
 
 - swap staging-cloud name @miacycle (#5656)
-- [ci] Fix meshery-qa-planner skill symlink (breaks claude-review on all PRs) @leecalcote (#5655)
+- [ci] Fix meshery-qa-planner skill symlink (breaks the automated review workflow on all PRs) @leecalcote (#5655)
 - docs: progressive-disclosure refactor of AGENTS.md; align ecosystem engineering directives @leecalcote (#5644)
 - [docs] Add multi-email-per-account gap to fragmentation plan @leecalcote (#5642)
 
@@ -34312,11 +34663,11 @@ date: "2026-07-03"
 - [UI] Update Account Link Cards Layout @NSTKrishna (#5641)
 - Fix: Prevent role-fetching crashes from interfering with password resets @NSTKrishna (#5635)
 - refactor(filters): migrate off homegrown UniversalFilter onto Sistent @alexquincy (#5638)
-- Add claude GitHub actions 1783029322939 @ritzorama (#5639)
+- Add assistant GitHub actions 1783029322939 @ritzorama (#5639)
 - [Chore]: Update to Sistent v0.21.30 @l5io (#5633)
 - [UI] Fix stretched background layout on Account Profile link @NSTKrishna (#5636)
-- [UI] Migrate data-table filters to the shared @sistent/sistent UniversalFilter @claude (#5634)
-- [UI] Use the shared UniversalFilter for the catalog leaderboard @claude (#5632)
+- [UI] Migrate data-table filters to the shared @sistent/sistent UniversalFilter (#5634)
+- [UI] Use the shared UniversalFilter for the catalog leaderboard (#5632)
 
 ## ⬆️ Dependencies
 
@@ -34327,7 +34678,7 @@ date: "2026-07-03"
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@NSTKrishna, @alexquincy, @arjunmehta-git, @claude, @dependabot, @l5io, @leecalcote and @ritzorama
+@NSTKrishna, @alexquincy, @arjunmehta-git, @dependabot, @l5io, @leecalcote and @ritzorama
 
 
 
@@ -34339,7 +34690,7 @@ date: "2026-07-02"
 
 - fix(ui): resolve infinite scroll-reset loop on subscriptions page @rishiraj38 (#5630)
 - Fix Connections modal layout padding and scroll overlap @rishiraj38 (#5631)
-- [UI] Hide author data columns and add leaderboard filter @claude (#5626)
+- [UI] Hide author data columns and add leaderboard filter (#5626)
 - [server] Retire local connection/design/roles models onto @meshery/schemas (plan 3.1 resource group) @leecalcote (#5629)
 - [server/models] Retire local Team onto schemas team.Team (plan 3.1 org group) @leecalcote (#5628)
 - [Server/UI] Consume schemas v1.3.22 pagination envelopes; collapse totalCount dual-reads @leecalcote (#5625)
@@ -34347,7 +34698,7 @@ date: "2026-07-02"
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@claude, @leecalcote and @rishiraj38
+@leecalcote and @rishiraj38
 
 
 
@@ -34639,7 +34990,7 @@ date: "2026-06-24"
 --------------------------------------------------------------------------------
 
 - feat(academy): make At a Glance section content- and context-aware @leecalcote (#5570)
-- docs: refactor CLAUDE.md/AGENTS.md into a progressive-disclosure index @leecalcote (#5569)
+- docs: refactor both agent instruction files (including AGENTS.md) into a progressive-disclosure index @leecalcote (#5569)
 
 ### 👨🏽‍💻 Contributors
 
@@ -34655,7 +35006,7 @@ date: "2026-06-23"
 --------------------------------------------------------------------------------
 
 - [Chore]: Update to Sistent v0.21.23 @l5io (#5568)
-- refactor: adopt meshery/schemas#947 — schema-owned membership types + free-form roleNames @leecalcote (#5563)
+- refactor: adopt meshery/schemas#947 - schema-owned membership types + free-form roleNames @leecalcote (#5563)
 - docs(runbook): add \Cutting a Layer5 Cloud Release\ runbook @leecalcote (#5567)
 
 ### 👨🏽‍💻 Contributors
@@ -35005,7 +35356,7 @@ date: "2026-06-12"
 --------------------------------------------------------------------------------
 
 - fix(ui): show datatable columns by default + consolidate column visibility into a shared hook @leecalcote (#5473)
-- docs(authz): key-based authorization refactor — assessment & design @leecalcote (#5472)
+- docs(authz): key-based authorization refactor - assessment & design @leecalcote (#5472)
 - Complete entitlement functionality: feature seeding and features API @leecalcote (#5471)
 
 ### 👨🏽‍💻 Contributors
@@ -35149,8 +35500,8 @@ date: "2026-06-06"
 --------------------------------------------------------------------------------
 
 - feat(auth): org button colors, per-org legal/support links, and carousel toggle @leecalcote (#5434)
-- fix(ui): restore make ui-build — import InfoOutlinedIcon directly from sistent 0.21.19 @leecalcote (#5453)
-- fix(ui): restore InfoOutlinedIcon import — unbreak `make ui-build` on master @leecalcote (#5452)
+- fix(ui): restore make ui-build - import InfoOutlinedIcon directly from sistent 0.21.19 @leecalcote (#5453)
+- fix(ui): restore InfoOutlinedIcon import - unbreak `make ui-build` on master @leecalcote (#5452)
 - fix(server): restore `go test ./server/...` under the go 1.26.4 toolchain @leecalcote (#5451)
 - fix(ci): re-run schema-origin guard on label changes @leecalcote (#5450)
 - fix(catalog): stop catalog & my-designs filter sync from perpetually scrolling to top @leecalcote (#5449)
@@ -35159,7 +35510,7 @@ date: "2026-06-06"
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@CodeAhmedJamil, @claude, @fitzergerald, @leecalcote, @marblom007 and @miacycle
+@CodeAhmedJamil, @fitzergerald, @leecalcote, @marblom007 and @miacycle
 
 
 
@@ -35275,7 +35626,7 @@ date: "2026-06-02"
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@claude, @leecalcote and @ritzorama
+@leecalcote and @ritzorama
 
 
 
@@ -35836,7 +36187,7 @@ date: "2026-05-21"
 ### 👨🏽‍💻 Contributors
 
 Thank you to our contributors for making this release possible:
-@claude, @hortison, @l5io and @leecalcote
+@hortison, @l5io and @leecalcote
 
 
 
@@ -35847,14 +36198,14 @@ date: "2026-05-21"
 --------------------------------------------------------------------------------
 
 - fix(ui/academy): guard window access in AcademyProvider for SSR @hortison (#5345)
-- claude/fix test typescript errors @hortison (#5344)
-- claude/fix test typescript errors @hortison (#5343)
+- fix test typescript errors @hortison (#5344)
+- fix test typescript errors @hortison (#5343)
 - fix: pass empty object to useGetCatalogContentClassesQuery in catalog requests @hortison (#5341)
 - fix(security): close IDOR on /api/integrations/credentials @hortison (#5329)
 - fix: remove blue focus outline from MUI v9 modal dialogs @hortison (#5339)
 - fix(ui): bump @sistent/sistent to v0.21.13 (hydration fix) + wire Identity Providers nav entry @hortison (#5338)
 - [UI] Fix TypeScript build errors @hortison (#5340)
-- fix(ui): move Identity Providers admin page out of [orgId] dynamic segment — fixes 404 in production @hortison (#5335)
+- fix(ui): move Identity Providers admin page out of [orgId] dynamic segment - fixes 404 in production @hortison (#5335)
 - fix(ui): repair the six failing Jest suites surfaced in CI @hortison (#5323)
 - fix(ui/nav-menu): restore sistent NavigationNavbar (icon spacing + showOnWeb) @hortison (#5327)
 - fix(seed): correct 'enterpice' typo to 'enterprise' in test plan seed data @hortison (#5328)
@@ -35872,16 +36223,16 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.79/index.md
 date: "2026-05-20"
 --------------------------------------------------------------------------------
 
-- fix(auth): drop return_to=&lt;pagePath&gt; from /api/auth/flow/init — unblocks login spinner @hortison (#5326)
+- fix(auth): drop return_to=&lt;pagePath&gt; from /api/auth/flow/init - unblocks login spinner @hortison (#5326)
 - fix(dev): export HYDRA_ADMIN_PROXY_PORT under `make ui-server-local`; add host-gateway to kratos container @hortison (#5324)
-- docs+config: follow-up to PR #5319 — local-dev Hydra-admin proxy docs + Linux extra_hosts @hortison (#5320)
+- docs+config: follow-up to PR #5319 - local-dev Hydra-admin proxy docs + Linux extra_hosts @hortison (#5320)
 - feat(custom-domain-auth/W2-followup): Kratos identity upsert link + email-changed cases @hortison (#5317)
 - docs(custom-domain-auth/W8-followup): re-apply dropped README + provider-init + architecture + auth-flows appends + TP-003 60-row CDA expansion @hortison (#5316)
-- fix(dev): add oauth2_provider.url to development kratos.yml — unblocks local login @hortison (#5319)
+- fix(dev): add oauth2_provider.url to development kratos.yml - unblocks local login @hortison (#5319)
 - fix: restore server build and Go tests @hortison (#5318)
 - fix(ui): remove duplicate spread in next.config.js experimental block @hortison (#5314)
 - chore(ui): remove deprecated inflight transitive dependency @hortison (#5315)
-- feat(custom-domain-auth): R2 — per-org BYOC OIDC, Hydra fronting, Kratos return-URL guard, IdP admin UI @hortison (#5310)
+- feat(custom-domain-auth): R2 - per-org BYOC OIDC, Hydra fronting, Kratos return-URL guard, IdP admin UI @hortison (#5310)
 - feat(custom-domain-auth/W2): Cloud-native OIDC handlers + state HMAC + fallback chain @hortison (#5309)
 - docs(custom-domain-auth/W8): customer-facing setup, runbooks, and existing-doc extensions @hortison (#5300)
 - feat(custom-domain-auth/W6): IdP admin panel + provider-aware sign-in button + branding @hortison (#5308)
@@ -36227,7 +36578,7 @@ date: "2026-05-06"
 --------------------------------------------------------------------------------
 
 - fix(auth): proxy Kratos through cloud server; never browser→Kratos direct @leecalcote (#5224)
-- fix(jsonb): notification_preferences Phase C — drop legacy fallback @arjunmehta-git (#5225)
+- fix(jsonb): notification_preferences Phase C - drop legacy fallback @arjunmehta-git (#5225)
 
 ### 👨🏽‍💻 Contributors
 
@@ -36264,13 +36615,13 @@ date: "2026-05-06"
 - feat(hydra): rotate JWKs with overlap; flag drifted CNPG DSN @jamieplu (#5075)
 - fix(build): thread KRATOS_BROWSER_URL through the Docker build pipeline @leecalcote (#5218)
 - fix(test): make TestHandleRegister_WithFlowIDServesReactPage hermetic @arjunmehta-git (#5217)
-- fix(jsonb): notification_preferences Phase B — backfill migration @arjunmehta-git (#5216)
+- fix(jsonb): notification_preferences Phase B - backfill migration @arjunmehta-git (#5216)
 - [Chore]: Update to Sistent v0.21.4 @l5io (#5213)
-- fix: complete RJSF form schema migration — remove last eslint-disable blocks (closes #866) @leecalcote (#5215)
+- fix: complete RJSF form schema migration - remove last eslint-disable blocks (closes #866) @leecalcote (#5215)
 - fix: migrate RJSF form schema imports from @sistent/sistent to @meshery/schemas @leecalcote (#5214)
 - feat(auth): migrate Kratos auth pages from Go HTML templates to React/Next.js @leecalcote (#5208)
 - fix(jsonb): retire dual-read fallbacks for connections + catalog_data + github metadata (Phase C) @leecalcote (#5211)
-- fix(jsonb): notification_preferences Phase A — canonical writer + dual-read @leecalcote (#5212)
+- fix(jsonb): notification_preferences Phase A - canonical writer + dual-read @leecalcote (#5212)
 - fix(teams): flip teams.metadata.member_addition to canonical camelCase @leecalcote (#5200)
 - fix(subscriptions): canonical planId query param + drop dead UI args @leecalcote (#5209)
 - fix(github-webhook): register signature-verified handler on /api/integrations/github/webhook @ritzorama (#5187)
@@ -36569,7 +36920,7 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.39/index.md
 date: "2026-04-29"
 --------------------------------------------------------------------------------
 
-- fix(handlers,dao): second-wave ORDER BY audit — 8 latent defects (audit follow-up to v1.0.37) @leecalcote (#5148)
+- fix(handlers,dao): second-wave ORDER BY audit - 8 latent defects (audit follow-up to v1.0.37) @leecalcote (#5148)
 
 ### 👨🏽‍💻 Contributors
 
@@ -36632,7 +36983,7 @@ date: "2026-04-29"
 - fix(wire-format): flip Role-resource JSON tags to canonical camelCase @leecalcote (#5127)
 - fix(wire-format): flip Event-resource JSON tags to canonical camelCase @leecalcote (#5126)
 - fix(wire-format): use camelCase sort order strings throughout UI @leecalcote (#5122)
-- chore(claude): GitHub MCP server + environment & cross-repo guidance in AGENTS.md @leecalcote (#5125)
+- chore(assistant): GitHub MCP server + environment & cross-repo guidance in AGENTS.md @leecalcote (#5125)
 
 ### 👨🏽‍💻 Contributors
 
@@ -36726,11 +37077,11 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.30/index.md
 date: "2026-04-25"
 --------------------------------------------------------------------------------
 
-- fix(user-profile): public profile page showed \Invalid Date\ for Joined/Last Active — `v1beta2.User` emits camelCase `createdAt`/`lastLoginTime` but UI read snake_case `created_at`/`last_login_time`; fix across `user-details.js` @jamieplu (#5115)
-- fix(user-profile): name, avatar, and GitHub link on public profile broken by same cause — `firstName`/`lastName`/`avatarUrl`/`userId` now read correctly from `v1beta2.User` response @jamieplu (#5115)
-- fix(catalog): catalog card author avatar blank — `useGetUserProfileByIdQuery` result accessed as `avatar_url`; corrected to `avatarUrl` @jamieplu (#5115)
-- fix(navbar): navbar avatar image missing — `useGetUserQuery` result now read as `avatarUrl` @jamieplu (#5115)
-- fix(active-users): active user avatars and list keys broken — `userId`/`avatarUrl` aligned to `v1beta2.User` wire format @jamieplu (#5115)
+- fix(user-profile): public profile page showed \Invalid Date\ for Joined/Last Active - `v1beta2.User` emits camelCase `createdAt`/`lastLoginTime` but UI read snake_case `created_at`/`last_login_time`; fix across `user-details.js` @jamieplu (#5115)
+- fix(user-profile): name, avatar, and GitHub link on public profile broken by same cause - `firstName`/`lastName`/`avatarUrl`/`userId` now read correctly from `v1beta2.User` response @jamieplu (#5115)
+- fix(catalog): catalog card author avatar blank - `useGetUserProfileByIdQuery` result accessed as `avatar_url`; corrected to `avatarUrl` @jamieplu (#5115)
+- fix(navbar): navbar avatar image missing - `useGetUserQuery` result now read as `avatarUrl` @jamieplu (#5115)
+- fix(active-users): active user avatars and list keys broken - `userId`/`avatarUrl` aligned to `v1beta2.User` wire format @jamieplu (#5115)
 - fix(user-management): view-user modal read `user_id`/`avatar_url` from `useGetUserProfileByIdQuery` response; corrected to `userId`/`avatarUrl` @jamieplu (#5115)
 - fix(account/profile): account profile page read `avatar_url`/`user_id` from `useGetUserQuery` response and displayed blank username field; corrected to `avatarUrl`/`userId` @jamieplu (#5115)
 - fix(user-profile): skip predicate on `useGetUserProfileByIdQuery` used `profile?.userId` but query arg is `profile?.id`; email-signup users (no `userId`) had their profile detail fetch incorrectly skipped @jamieplu (#5115)
@@ -36749,7 +37100,7 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.29/index.md
 date: "2026-04-25"
 --------------------------------------------------------------------------------
 
-- fix(catalog): individual pattern detail pages returning 404/undefined — all `useGetPatternQuery` call sites passed `{ id: cardId }` but `@meshery/schemas` v1.2.2 renamed the path param to `designId`; fix across catalog, designs, leaderboard details, and requests content-info @jamieplu (#5114)
+- fix(catalog): individual pattern detail pages returning 404/undefined - all `useGetPatternQuery` call sites passed `{ id: cardId }` but `@meshery/schemas` v1.2.2 renamed the path param to `designId`; fix across catalog, designs, leaderboard details, and requests content-info @jamieplu (#5114)
 - fix(catalog): `deletePattern` mutation arg renamed from `id` to `designId` per v1.2.2; update hook and Jest interaction tests @jamieplu (#5114)
 - fix(catalog): `clonePattern` / `cloneFilter` mutation args renamed from `id` to `designId` / `filterId` @jamieplu (#5114)
 - fix(badges): `deleteBadgeById` mutation arg renamed from `id` to `badgeId` per v1.2.2 @jamieplu (#5114)
@@ -36767,8 +37118,8 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.28/index.md
 date: "2026-04-25"
 --------------------------------------------------------------------------------
 
-- fix(catalog): crash on /catalog page — sistent v0.20.0 uses camelCase \`updatedAt\`/\`createdAt\` but wire tags were still snake_case; flip JSON tags in MesheryPattern, MesheryFilter, MesheryView @jamieplu (#5113)
-- fix(badges): badge images missing on user profiles — all badge UI components read snake_case \`image_url\` but \`Badge\` struct emits camelCase \`imageUrl\`; fix across badges-tab, badge-management-modal, general/badges, dashboard/badges @jamieplu (#5113)
+- fix(catalog): crash on /catalog page - sistent v0.20.0 uses camelCase \`updatedAt\`/\`createdAt\` but wire tags were still snake_case; flip JSON tags in MesheryPattern, MesheryFilter, MesheryView @jamieplu (#5113)
+- fix(badges): badge images missing on user profiles - all badge UI components read snake_case \`image_url\` but \`Badge\` struct emits camelCase \`imageUrl\`; fix across badges-tab, badge-management-modal, general/badges, dashboard/badges @jamieplu (#5113)
 - fix(auth): suppress false-positive ERROR logs from \`GetUser\`/\`getTwitterAndLinkedinUserData\` for \`sql.ErrNoRows\` (expected \user not found\ path during \`UpsertUser\`) @jamieplu (#5113)
 - fix(catalog): align sort option values to camelCase so MUI DataTable sort arrows match renamed columns; add \`visibility\` to \`GetViews\` order allowlist and fix pre-existing SQL injection vector in views DAO @jamieplu (#5113)
 
@@ -36816,7 +37167,7 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.25/index.md
 date: "2026-04-25"
 --------------------------------------------------------------------------------
 
-- fix(db): add 5 count columns to meshery_patterns (production hotfix — canonical contract alignment) @miacycle (#5108)
+- fix(db): add 5 count columns to meshery_patterns (production hotfix - canonical contract alignment) @miacycle (#5108)
 - fix(db): add 9 canonical-conformance columns + retire DAO projection workarounds + tests @miacycle (#5107)
 - fix(handlers): marshal-before-write at every WriteHeader→Encode site @jamieplu (#5105)
 - chore(ui): revert useGetAvailableBadgesQuery({}) workaround @jamieplu (#5104)
@@ -36883,7 +37234,7 @@ date: "2026-04-24"
 --------------------------------------------------------------------------------
 
 - [Chore]: Update to Sistent v0.20.0 @l5io (#5096)
-- fix: Phase 2.K cascade — flip deferred 10 wire keys (server + UI) @miacycle (#5095)
+- fix: Phase 2.K cascade - flip deferred 10 wire keys (server + UI) @miacycle (#5095)
 - refactor: use schema UUID aliases @jamieplu (#5078)
 - [Chore]: Update to Sistent v0.19.1 @l5io (#5093)
 - chore(ui): bump @sistent/sistent to v0.19.0 (Phase 2.K) @miacycle (#5094)
@@ -36899,7 +37250,7 @@ date: "2026-04-24"
 - chore(deps): bump @meshery/schemas to ^1.1.0 @leecalcote (#5084)
 - docs(agents): identifier-naming mandate (Phase 4.C) @leecalcote (#5083)
 - docs(agents): adopt identifier-naming MANDATORY boilerplate @leecalcote (#5082)
-- fix: align identifier naming — QueryParamOrganizationID, mapping-model json:ID, UI case-flips @leecalcote (#5081)
+- fix: align identifier naming - QueryParamOrganizationID, mapping-model json:ID, UI case-flips @leecalcote (#5081)
 - [server/dao] Harden auth/identity DAOs; fix UpdateIdentityPublicMetadata missing WHERE @jamieplu (#5079)
 
 ### 👨🏽‍💻 Contributors
@@ -36982,7 +37333,7 @@ url: /pr-preview/pr-1210/cloud/reference/releases/v1.0.16/index.md
 date: "2026-04-21"
 --------------------------------------------------------------------------------
 
-- [server] Fix profile design stats — accept camelCase query params from meshery/schemas @jamieplu (#5054)
+- [server] Fix profile design stats - accept camelCase query params from meshery/schemas @jamieplu (#5054)
 - [server] Eliminate logrus; route all logging through MeshKit @jamieplu (#5053)
 - fix(logs): cut production debug flood and polling access-log spam @alexquincy (#5048)
 
@@ -37631,7 +37982,7 @@ date: "2026-01-14"
 
 - bugfix: User account 'country' and 'region' values being overwritten on sign-in @leecalcote (#4774)
 - [Chore]: Update to Sistent v0.15.22 @l5io (#4773)
-- Remove support for Service Mesh Interface (SMI) @ritzorama (#4772)
+- Remove support for SMI @ritzorama (#4772)
 
 ### 👨🏽‍💻 Contributors
 
@@ -49055,7 +49406,7 @@ date: "2024-10-18"
 
 ## ☁️ Api Specifications
 
-- Refactor service mesh performance tags in schema.yml @leecalcote (#2850)
+- Refactor mesh-networking performance tags in schema.yml @leecalcote (#2850)
 -  Complete rtk migration @sudhanshutech (#2791)
 
 ## 🐛 Bug Fixes
@@ -49472,7 +49823,7 @@ date: "2024-08-28"
 ## What's New
 **General**
 - Update Token handlers with API standards @singh1203 (#2705)
-- [chore] Rename service mesh keys to cloud native infrastructure  @dragon-slayer875 (#2595)
+- [chore] Rename mesh-networking keys to cloud native infrastructure  @dragon-slayer875 (#2595)
 - Migrate connection APIs to follow API standards @Yashsharma1911 (#2711)
 - sistent bump @captain-Akshay (#2743)
 - learning-path theme colors @captain-Akshay (#2742)
