@@ -168581,6 +168581,59 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 
 
 
+### Tables
+
+Wrap a Markdown table in the `docs-table` shortcode to give it a bordered box that scrolls
+sideways when the table is too wide, and an optional caption:
+
+
+<div class="docs-table-wrap docs-table--striped" role="region" aria-label="Supported providers" tabindex="0">
+<table><caption>Supported providers</caption>
+  <thead>
+      <tr>
+          <th>Provider</th>
+          <th>Sign-in</th>
+          <th>Status</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>GitHub</td>
+          <td>OAuth</td>
+          <td>GA</td>
+      </tr>
+      <tr>
+          <td>Google</td>
+          <td>OAuth</td>
+          <td>GA</td>
+      </tr>
+      <tr>
+          <td>GitLab</td>
+          <td>OAuth</td>
+          <td>Beta</td>
+      </tr>
+  </tbody>
+</table>
+
+</div>
+
+```markdown
+{{< docs-table caption="Supported providers" striped="false" compact="true" >}}
+| Provider | Sign-in | Status |
+|----------|---------|--------|
+| GitHub   | OAuth   | GA     |
+{{< /docs-table >}}
+```
+
+- `caption` is optional. It becomes the table's caption and labels the scrollable region for screen readers.
+  The region is focusable only when it has a caption, so give any table wide enough to scroll a
+  caption; without one, keyboard users cannot scroll it.
+- `striped` defaults to `true`; pass `false` to drop the row shading.
+- `compact` defaults to `false`; pass `true` for tighter cells.
+
+Keep the table rows flush left inside the shortcode. Rows indented four spaces render as a
+code block, and the build prints a `docs-table ... contains no Markdown table` warning.
+
 ## Another Heading
 
 Add some sections here to see how the ToC looks like. Bacon ipsum dolor sit amet t-bone doner shank drumstick, pork belly porchetta chuck sausage brisket ham hock rump pig. Chuck kielbasa leberkas, pork bresaola ham hock filet mignon cow shoulder short ribs biltong.
@@ -168610,31 +168663,31 @@ This is the final element on the page and there should be no margin below this.
 
 
 
-<ul class="nav nav-tabs" id="tabs-6" role="tablist">
+<ul class="nav nav-tabs" id="tabs-7" role="tablist">
   <li class="nav-item">
       <button class="nav-link active"
-          id="tabs-06-00-tab" data-bs-toggle="tab" data-bs-target="#tabs-06-00" role="tab"
-          data-td-tp-persist="tab 0" aria-controls="tabs-06-00" aria-selected="true">
+          id="tabs-07-00-tab" data-bs-toggle="tab" data-bs-target="#tabs-07-00" role="tab"
+          data-td-tp-persist="tab 0" aria-controls="tabs-07-00" aria-selected="true">
         Tab 0
       </button>
     </li><li class="nav-item">
       <button class="nav-link"
-          id="tabs-06-01-tab" data-bs-toggle="tab" data-bs-target="#tabs-06-01" role="tab"
-          data-td-tp-persist="tab 1" aria-controls="tabs-06-01" aria-selected="false">
+          id="tabs-07-01-tab" data-bs-toggle="tab" data-bs-target="#tabs-07-01" role="tab"
+          data-td-tp-persist="tab 1" aria-controls="tabs-07-01" aria-selected="false">
         Tab 1
       </button>
     </li>
 </ul>
 
-<div class="tab-content" id="tabs-6-content">
+<div class="tab-content" id="tabs-7-content">
     <div class="tab-body tab-pane fade show active"
-        id="tabs-06-00" role="tabpanel" aria-labelled-by="tabs-06-00-tab" tabindex="6">
+        id="tabs-07-00" role="tabpanel" aria-labelled-by="tabs-07-00-tab" tabindex="7">
         
 This is the content inside Example Tab 1.
 
     </div>
     <div class="tab-body tab-pane fade"
-        id="tabs-06-01" role="tabpanel" aria-labelled-by="tabs-06-01-tab" tabindex="6">
+        id="tabs-07-01" role="tabpanel" aria-labelled-by="tabs-07-01-tab" tabindex="7">
         
 This is the content inside Example Tab 2.
 
