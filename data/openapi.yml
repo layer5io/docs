@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.139
+  version: v1.3.140
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -124,6 +124,10 @@ tags:
     description: Operations related to plans
   - name: Subscription_Payment Processors
     description: Operations related to payment processors
+  - name: TenantEmailMessage_tenantEmailMessages
+    description: Operations related to sending tenant email and reading the record of a send.
+  - name: TenantEmailTemplate_tenantEmailTemplates
+    description: Operations related to the email templates of an organization.
   - name: token_tokens
     description: Operations related to user tokens and sessions
   - name: Workspace_workspaces
@@ -31414,6 +31418,21 @@ paths:
                           db: keychain_scoped
                           json: keychainScoped,omitempty
                         x-order: 13
+                      organizationId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        readOnly: true
+                        x-go-name: OrganizationID
+                        x-oapi-codegen-extra-tags:
+                          db: organization_id
+                          json: organizationId,omitempty
+                        x-order: 14
         '202':
           description: The account is still being provisioned. Repeat the request after `Retry-After` seconds.
           headers:
@@ -99153,6 +99172,3393 @@ paths:
             text/plain:
               schema:
                 type: string
+  /api/orgs/{orgId}/email/messages:
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailMessage_tenantEmailMessages
+      summary: Send a tenant email template to one recipient
+      operationId: sendTenantEmailMessage
+      description: |
+        Renders the organization's live template `templateSlug` with
+        `variables` and delivers it to `to`. The body is a command, not an
+        entity, so it is `TenantEmailSendRequest` and not a `*Payload`: it
+        carries no server-generated field.
+        Requires the sending worker's credential (see the description of this
+        API). The request body must be `application/json` (415) and at most
+        64 KiB (413).
+        What the server checks, in order, each refusal naming the rule and
+        never the recipient address or a variable value: the credential
+        (403); the body (400); an `idempotencyKey` already used within 24
+        hours (a replay, 200); the verified from-domain (412); the template
+        exists in the organization (404); the recipient is one bare address of
+        at most 254 octets (400); the variables (below) (400); the rendered
+        subject (below) (400); the rendered message is safe (500, never
+        expected); the recipient address-level suppression (a `suppressed`
+        result, nothing sent); the limits (429).
+        Recipient normalization: the address is trimmed of surrounding
+        whitespace, and the whole address is compared case-insensitively
+        (lowercased) for the per-recipient limits, the keyed recipient hash
+        and the replay. Delivery uses the trimmed address as given.
+        Subject: the subject is rendered as plain text. A rendered subject
+        over 998 bytes, or holding a CR, an LF or another control character,
+        is a request error: 400, naming the subject and never its value. It
+        is not a 500, which stays for unexpected failures.
+        Variables: each name must be one the template declares, every
+        required variable must be present and non-empty, and no value may be
+        longer than its declared `maxLength`. A value in a variable the
+        subject uses may not contain a control character. A URL variable (a
+        name that, lowercased, ends in `url`) must be an `https` URL with no
+        userinfo, no IP-literal host, port 443 or none, and a host equal to or
+        a subdomain of the registrable domain of the organization's verified
+        from-domain, and it must occupy the whole attribute value of the
+        template. A variable that follows a static `https://host/` prefix
+        inside an attribute is not a URL variable: its value may not contain
+        `://`, may not start with `//`, and may not contain whitespace or a
+        control character. Any other variable whose value contains `://` is
+        refused, so a text variable cannot inject a link. That rule refuses
+        scheme-qualified URLs only: a mail client may still auto-link a bare
+        host in a text variable (`example.com/download`), a residual risk the
+        contract accepts because such text is legitimate. An empty value for
+        an optional URL variable skips every URL check, and a send whose
+        `unsubscribeUrl` is empty emits no `List-Unsubscribe` header.
+        Result: the answer is `201` for a new message, including one that
+        ended `failed` or `suppressed`, because a delivery refusal is an
+        outcome and not a request error, and a record exists either way so
+        the worker can read it with `getTenantEmailMessage`. A replay of an
+        earlier send answers `200` with `status` `deduplicated`. A send whose
+        delivery outcome the server cannot know (the relay took the message
+        and went silent) answers `201` with `status` `unknown`; see
+        Idempotency. `messageId` is the platform's record ID on every 200 and
+        201: the `emailMessageId` of `getTenantEmailMessage`.
+        `suppressed` means the recipient address is on the provider's
+        address-level suppression list (a hard bounce, a complaint, a cleaned
+        address or a manual entry); a provider-level marketing unsubscribe
+        does not suppress tenant mail. It counts toward the organization's
+        quota and nothing else, and it discloses that the address is
+        suppressed.
+        Idempotency: any repeat of an `idempotencyKey` within 24 hours whose
+        first record is not `failed` answers `200` with `status`
+        `deduplicated` and the original record, whatever the repeat's body
+        (`templateSlug`, `to` or `variables` may differ) and whatever the
+        original outcome was (`originalStatus`: `sent`, `suppressed`,
+        `unknown` or `sending`). Nothing is sent. A first send still in
+        flight, or stuck `sending`, replays within 24 hours as `200`
+        `deduplicated` with `originalStatus` `sending` while the record is
+        under 5 minutes old, and `unknown` after that. The message is never
+        sent again automatically. There is no 409 or
+        422 on this route. A message that ended `failed` releases its key, so
+        a retry is processed as new. An `unknown` message holds its key and
+        counts toward the recipient limits, so a retry never mails twice.
+        After 24 hours the key is free. A replay survives an edit or deletion
+        of the template since the first send.
+        List-Unsubscribe: when `variables` carries a non-empty
+        `unsubscribeUrl`, the message carries `List-Unsubscribe: <that url>`. It also carries
+        `List-Unsubscribe-Post: List-Unsubscribe=One-Click` only when the
+        template's `listUnsubscribePost` is true.
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: 'The command that sends a template. It is not an entity: it carries no server-generated field.'
+              additionalProperties: false
+              required:
+                - templateSlug
+                - to
+                - idempotencyKey
+              properties:
+                templateSlug:
+                  type: string
+                  description: Slug of one of the organization's live templates.
+                  minLength: 1
+                  maxLength: 64
+                  pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                to:
+                  type: string
+                  format: email
+                  description: 'The one recipient: a single bare address (no display name) of at most 254 octets.'
+                  maxLength: 254
+                variables:
+                  type: object
+                  description: >-
+                    Values for the template's variables, by name. Each value is at most 2048 characters and no longer
+                    than the variable's declared `maxLength`. Omitted means no variables.
+                  maxProperties: 50
+                  additionalProperties:
+                    type: string
+                    maxLength: 2048
+                  default: {}
+                idempotencyKey:
+                  type: string
+                  description: >-
+                    Caller-chosen key that makes a retry safe. Printable ASCII with no space, 1 to 255 characters.
+                    Unique per organization for 24 hours. A realistic key is `<slug>:<rowId>:<RFC3339 timestamp>`, which
+                    can run past 200 characters.
+                  pattern: ^[\x21-\x7E]{1,255}$
+                  minLength: 1
+                  maxLength: 255
+      responses:
+        '200':
+          description: >-
+            A replay of an earlier send with the same idempotency key. Nothing was sent. `status` is `deduplicated` and
+            `originalStatus` is the first record's status.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The result of a send. Holds no recipient and no variable value. `serverReply` is present only when the
+                  effective status is `sent`.
+                additionalProperties: false
+                required:
+                  - messageId
+                  - status
+                  - createdAt
+                properties:
+                  messageId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: MessageID
+                    x-order: 1
+                  status:
+                    x-go-name: Status
+                    x-order: 2
+                    type: string
+                    description: >-
+                      Outcome of a send. `sent`: the relay accepted the message. `suppressed`: the recipient address is
+                      on the provider's address-level suppression list and nothing was sent. `failed`: delivery was
+                      refused (see `failureReason`). `unknown`: the relay took the message and went silent, so whether
+                      it was delivered is not known; the key stays held and a retry is deduplicated, so it is never
+                      mailed twice. `deduplicated`: a repeat of an earlier send's `idempotencyKey` within 24 hours;
+                      `originalStatus` carries that send's status.
+                    enum:
+                      - sent
+                      - suppressed
+                      - failed
+                      - unknown
+                      - deduplicated
+                    x-enum-varnames:
+                      - TenantEmailSendStatusSent
+                      - TenantEmailSendStatusSuppressed
+                      - TenantEmailSendStatusFailed
+                      - TenantEmailSendStatusUnknown
+                      - TenantEmailSendStatusDeduplicated
+                  originalStatus:
+                    type: string
+                    description: >-
+                      The status of the original record. Present if and only if `status` is `deduplicated`. A `sending`
+                      record older than 5 minutes reads as `unknown`.
+                    enum:
+                      - sent
+                      - suppressed
+                      - unknown
+                      - sending
+                    x-order: 3
+                  route:
+                    x-go-name: Route
+                    x-order: 4
+                    type: string
+                    description: The path a message took. See `TenantEmailMessage.route`.
+                    enum:
+                      - organization
+                      - provider
+                      - provider_fallback
+                    x-enum-varnames:
+                      - TenantEmailRouteOrganization
+                      - TenantEmailRouteProvider
+                      - TenantEmailRouteProviderFallback
+                  failureReason:
+                    x-go-name: FailureReason
+                    description: Present only when `status` is `failed`.
+                    x-order: 5
+                    type: string
+                    enum:
+                      - connect_refused
+                      - connect_timeout
+                      - tls_failed
+                      - starttls_unsupported
+                      - auth_rejected
+                      - auth_mechanism_unsupported
+                      - relay_rejected_sender
+                      - relay_rejected_recipient
+                      - delivery_failed
+                      - credential_unreadable
+                      - blocked_target
+                      - relay_required
+                      - dropped
+                    x-enum-varnames:
+                      - TenantEmailFailureReasonConnectRefused
+                      - TenantEmailFailureReasonConnectTimeout
+                      - TenantEmailFailureReasonTlsFailed
+                      - TenantEmailFailureReasonStarttlsUnsupported
+                      - TenantEmailFailureReasonAuthRejected
+                      - TenantEmailFailureReasonAuthMechanismUnsupported
+                      - TenantEmailFailureReasonRelayRejectedSender
+                      - TenantEmailFailureReasonRelayRejectedRecipient
+                      - TenantEmailFailureReasonDeliveryFailed
+                      - TenantEmailFailureReasonCredentialUnreadable
+                      - TenantEmailFailureReasonBlockedTarget
+                      - TenantEmailFailureReasonRelayRequired
+                      - TenantEmailFailureReasonDropped
+                  smtpMessageId:
+                    type: string
+                    description: The RFC 5322 Message-ID header value, without angle brackets. Present once delivery was attempted.
+                    maxLength: 255
+                    x-go-name: SMTPMessageID
+                    x-order: 6
+                  serverReply:
+                    type: string
+                    description: >-
+                      The relay's final reply, sanitized: anything matching `local@domain` is replaced by `[redacted]`,
+                      control and non-ASCII characters are dropped, and the result is truncated to 200 characters. At
+                      most 200 printable ASCII characters (0x20-0x7E). It never holds message content. Present only when
+                      the effective status is `sent`.
+                    maxLength: 200
+                    pattern: ^[\x20-\x7E]*$
+                    x-order: 7
+                  createdAt:
+                    description: Time the original message was recorded.
+                    x-order: 8
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+        '201':
+          description: >-
+            A new message was recorded and its delivery attempted. `status` is `sent`, `suppressed`, `failed` or
+            `unknown`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The result of a send. Holds no recipient and no variable value. `serverReply` is present only when the
+                  effective status is `sent`.
+                additionalProperties: false
+                required:
+                  - messageId
+                  - status
+                  - createdAt
+                properties:
+                  messageId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: MessageID
+                    x-order: 1
+                  status:
+                    x-go-name: Status
+                    x-order: 2
+                    type: string
+                    description: >-
+                      Outcome of a send. `sent`: the relay accepted the message. `suppressed`: the recipient address is
+                      on the provider's address-level suppression list and nothing was sent. `failed`: delivery was
+                      refused (see `failureReason`). `unknown`: the relay took the message and went silent, so whether
+                      it was delivered is not known; the key stays held and a retry is deduplicated, so it is never
+                      mailed twice. `deduplicated`: a repeat of an earlier send's `idempotencyKey` within 24 hours;
+                      `originalStatus` carries that send's status.
+                    enum:
+                      - sent
+                      - suppressed
+                      - failed
+                      - unknown
+                      - deduplicated
+                    x-enum-varnames:
+                      - TenantEmailSendStatusSent
+                      - TenantEmailSendStatusSuppressed
+                      - TenantEmailSendStatusFailed
+                      - TenantEmailSendStatusUnknown
+                      - TenantEmailSendStatusDeduplicated
+                  originalStatus:
+                    type: string
+                    description: >-
+                      The status of the original record. Present if and only if `status` is `deduplicated`. A `sending`
+                      record older than 5 minutes reads as `unknown`.
+                    enum:
+                      - sent
+                      - suppressed
+                      - unknown
+                      - sending
+                    x-order: 3
+                  route:
+                    x-go-name: Route
+                    x-order: 4
+                    type: string
+                    description: The path a message took. See `TenantEmailMessage.route`.
+                    enum:
+                      - organization
+                      - provider
+                      - provider_fallback
+                    x-enum-varnames:
+                      - TenantEmailRouteOrganization
+                      - TenantEmailRouteProvider
+                      - TenantEmailRouteProviderFallback
+                  failureReason:
+                    x-go-name: FailureReason
+                    description: Present only when `status` is `failed`.
+                    x-order: 5
+                    type: string
+                    enum:
+                      - connect_refused
+                      - connect_timeout
+                      - tls_failed
+                      - starttls_unsupported
+                      - auth_rejected
+                      - auth_mechanism_unsupported
+                      - relay_rejected_sender
+                      - relay_rejected_recipient
+                      - delivery_failed
+                      - credential_unreadable
+                      - blocked_target
+                      - relay_required
+                      - dropped
+                    x-enum-varnames:
+                      - TenantEmailFailureReasonConnectRefused
+                      - TenantEmailFailureReasonConnectTimeout
+                      - TenantEmailFailureReasonTlsFailed
+                      - TenantEmailFailureReasonStarttlsUnsupported
+                      - TenantEmailFailureReasonAuthRejected
+                      - TenantEmailFailureReasonAuthMechanismUnsupported
+                      - TenantEmailFailureReasonRelayRejectedSender
+                      - TenantEmailFailureReasonRelayRejectedRecipient
+                      - TenantEmailFailureReasonDeliveryFailed
+                      - TenantEmailFailureReasonCredentialUnreadable
+                      - TenantEmailFailureReasonBlockedTarget
+                      - TenantEmailFailureReasonRelayRequired
+                      - TenantEmailFailureReasonDropped
+                  smtpMessageId:
+                    type: string
+                    description: The RFC 5322 Message-ID header value, without angle brackets. Present once delivery was attempted.
+                    maxLength: 255
+                    x-go-name: SMTPMessageID
+                    x-order: 6
+                  serverReply:
+                    type: string
+                    description: >-
+                      The relay's final reply, sanitized: anything matching `local@domain` is replaced by `[redacted]`,
+                      control and non-ASCII characters are dropped, and the result is truncated to 200 characters. At
+                      most 200 printable ASCII characters (0x20-0x7E). It never holds message content. Present only when
+                      the effective status is `sent`.
+                    maxLength: 200
+                    pattern: ^[\x20-\x7E]*$
+                    x-order: 7
+                  createdAt:
+                    description: Time the original message was recorded.
+                    x-order: 8
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '412':
+          description: >-
+            Precondition failed - the organization has no verified from-domain on its mail-relay configuration. Nothing
+            is recorded or sent.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '413':
+          description: Payload too large - the request body exceeds 64 KiB.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '415':
+          description: Unsupported media type - the request is not `application/json`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '429':
+          description: >-
+            Too many requests - a send limit applied. The error names the limit that applied: `org_minute` (the
+            organization's sends in a minute), `org_day` (the organization's sends in 24 hours), `global_day` (the
+            deployment-wide daily ceiling), `recipient_10m` (the recipient address in the organization, 10 minutes) or
+            `recipient_day` (the recipient address in the organization, 24 hours), and never the address. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '503':
+          description: Service unavailable - the token's standing or scope could not be read, so the credential cannot be verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+  /api/orgs/{orgId}/email/messages/{emailMessageId}:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailMessage_tenantEmailMessages
+      summary: Get the record of a tenant email message
+      operationId: getTenantEmailMessage
+      description: |
+        Returns the record of one send in the organization. Requires the Send
+        Tenant Transactional Email key in the organization, which the sending
+        worker and the organization's administrators hold. The record holds
+        no recipient, variable value, subject or body.
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: emailMessageId
+          in: path
+          description: Tenant email message ID, as returned by `sendTenantEmailMessage`.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      responses:
+        '200':
+          description: Tenant email message
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Tenant Email Message Schema
+                description: |
+                  Server-returned tenant email message: the record of one send of a tenant
+                  email template to one recipient. It is the read model of a send: a worker
+                  that received a result can read the same message later with
+                  `getTenantEmailMessage`.
+                  The record holds no recipient address, no variable value, no subject, no
+                  body and no idempotency key. It names the template by the `templateSlug`
+                  the message was sent with, and that snapshot survives deletion of the
+                  template. Records are kept for 30 days and then removed by the server.
+                  A message is created `sending` while the server renders and delivers it,
+                  and ends `sent` (the relay accepted it), `failed` (it did not, and
+                  `failureReason` says why), `suppressed` (the recipient address is on the
+                  provider's address-level suppression list, so nothing was sent) or
+                  `unknown` (the relay took the message and went silent, so whether it was
+                  delivered is not known). A `sending` record older than 5 minutes reads as
+                  `unknown`. An `unknown` message is never sent again automatically, holds
+                  its idempotency key for the 24 hours of the key's life and counts toward
+                  the recipient limits. A `failed` message releases its key.
+                  Unlike the organization mail-relay test (`OrganizationSmtpTestResult`),
+                  which returns the relay's reply once and never stores it, a tenant message
+                  stores the sanitized reply as `serverReply`. It carries the relay's queue
+                  identifier, which is the only handle an organization has to find the
+                  message in its relay's logs. It is readable only by the organization's
+                  administrators and its sending worker, and is bounded to 200 printable
+                  ASCII characters.
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - organizationId
+                  - templateSlug
+                  - status
+                  - createdAt
+                  - updatedAt
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-oapi-codegen-extra-tags:
+                      db: id
+                    x-order: 1
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                    x-order: 2
+                  templateSlug:
+                    type: string
+                    description: >-
+                      The slug of the template the message was sent with, as a snapshot. It survives deletion of the
+                      template.
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                    x-oapi-codegen-extra-tags:
+                      db: template_slug
+                    x-order: 3
+                  status:
+                    x-go-name: Status
+                    x-oapi-codegen-extra-tags:
+                      db: status
+                    x-order: 4
+                    type: string
+                    description: >-
+                      State of a recorded message. `sending` while the server renders and delivers it, then `sent`,
+                      `suppressed`, `failed` or `unknown` (the relay took the message and went silent, so whether it was
+                      delivered is not known). A `sending` record older than 5 minutes reads as `unknown`.
+                    enum:
+                      - sending
+                      - sent
+                      - suppressed
+                      - failed
+                      - unknown
+                    x-enum-varnames:
+                      - TenantEmailMessageStatusSending
+                      - TenantEmailMessageStatusSent
+                      - TenantEmailMessageStatusSuppressed
+                      - TenantEmailMessageStatusFailed
+                      - TenantEmailMessageStatusUnknown
+                  route:
+                    x-go-name: Route
+                    description: >-
+                      The path the message took, present once delivery was attempted: `organization` (the organization's
+                      own mail relay), `provider` (the provider's relay, because the organization has none enabled) or
+                      `provider_fallback` (the organization's relay failed and the provider's relay carried the
+                      message).
+                    x-oapi-codegen-extra-tags:
+                      db: route
+                      json: route,omitempty
+                    x-order: 5
+                    type: string
+                    enum:
+                      - organization
+                      - provider
+                      - provider_fallback
+                    x-enum-varnames:
+                      - TenantEmailRouteOrganization
+                      - TenantEmailRouteProvider
+                      - TenantEmailRouteProviderFallback
+                  failureReason:
+                    x-go-name: FailureReason
+                    description: Why delivery failed. Present only when `status` is `failed`.
+                    x-oapi-codegen-extra-tags:
+                      db: failure_reason
+                      json: failureReason,omitempty
+                    x-order: 6
+                    type: string
+                    enum:
+                      - connect_refused
+                      - connect_timeout
+                      - tls_failed
+                      - starttls_unsupported
+                      - auth_rejected
+                      - auth_mechanism_unsupported
+                      - relay_rejected_sender
+                      - relay_rejected_recipient
+                      - delivery_failed
+                      - credential_unreadable
+                      - blocked_target
+                      - relay_required
+                      - dropped
+                    x-enum-varnames:
+                      - TenantEmailFailureReasonConnectRefused
+                      - TenantEmailFailureReasonConnectTimeout
+                      - TenantEmailFailureReasonTlsFailed
+                      - TenantEmailFailureReasonStarttlsUnsupported
+                      - TenantEmailFailureReasonAuthRejected
+                      - TenantEmailFailureReasonAuthMechanismUnsupported
+                      - TenantEmailFailureReasonRelayRejectedSender
+                      - TenantEmailFailureReasonRelayRejectedRecipient
+                      - TenantEmailFailureReasonDeliveryFailed
+                      - TenantEmailFailureReasonCredentialUnreadable
+                      - TenantEmailFailureReasonBlockedTarget
+                      - TenantEmailFailureReasonRelayRequired
+                      - TenantEmailFailureReasonDropped
+                  smtpMessageId:
+                    type: string
+                    description: >-
+                      The RFC 5322 Message-ID header value the message was sent with, without angle brackets. Present
+                      once delivery was attempted. Not the record ID, which is `id`.
+                    maxLength: 255
+                    x-go-name: SMTPMessageID
+                    x-oapi-codegen-extra-tags:
+                      db: smtp_message_id
+                      json: smtpMessageId,omitempty
+                    x-order: 7
+                  serverReply:
+                    type: string
+                    description: >-
+                      The relay's final reply, sanitized: anything matching `local@domain` is replaced by `[redacted]`,
+                      control and non-ASCII characters are dropped, and the result is truncated to 200 characters. At
+                      most 200 printable ASCII characters (0x20-0x7E). It never holds message content. Present only when
+                      `status` is `sent`.
+                    maxLength: 200
+                    pattern: ^[\x20-\x7E]*$
+                    x-oapi-codegen-extra-tags:
+                      db: server_reply
+                      json: serverReply,omitempty
+                    x-order: 8
+                  sentAt:
+                    type: string
+                    format: date-time
+                    description: Time the relay accepted the message. Present only when `status` is `sent`.
+                    x-oapi-codegen-extra-tags:
+                      db: sent_at
+                      json: sentAt,omitempty
+                    x-order: 9
+                  createdAt:
+                    description: Time the send was accepted and the record created.
+                    x-oapi-codegen-extra-tags:
+                      db: created_at
+                    x-order: 10
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  updatedAt:
+                    description: Time of the last change to the record.
+                    x-oapi-codegen-extra-tags:
+                      db: updated_at
+                    x-order: 11
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  deletedAt:
+                    type: string
+                    format: date-time
+                    description: >-
+                      Declared for the dual-schema rule and never set. Records are removed after 30 days, not
+                      soft-deleted.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: deleted_at
+                      json: deletedAt,omitempty
+                    x-order: 12
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '503':
+          description: Service unavailable - the token's standing or scope could not be read, so the credential cannot be verified.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+  /api/orgs/{orgId}/email/templates:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailTemplate_tenantEmailTemplates
+      summary: List the email templates of an organization
+      operationId: getTenantEmailTemplates
+      description: |
+        Returns a page of the organization's live email templates, ordered by
+        `slug`. Each template carries its full bodies, which can reach 200 KB,
+        so a page holds at most 25 templates (`pageSize` default 10).
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: page
+          in: query
+          description: Get responses by page
+          schema:
+            type: integer
+            minimum: 0
+        - name: pageSize
+          in: query
+          description: Number of templates per page. Default 10, at most 25.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 25
+            default: 10
+      responses:
+        '200':
+          description: Tenant email template page
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Paginated collection of tenant email templates.
+                additionalProperties: false
+                required:
+                  - page
+                  - pageSize
+                  - totalCount
+                  - templates
+                properties:
+                  page:
+                    type: integer
+                    description: Current page number of the result set.
+                    minimum: 0
+                  pageSize:
+                    type: integer
+                    description: Number of items per page.
+                    minimum: 1
+                  totalCount:
+                    type: integer
+                    description: Total number of items available.
+                    minimum: 0
+                  templates:
+                    type: array
+                    items:
+                      x-go-type: TenantEmailTemplate
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Tenant Email Template Schema
+                      description: |
+                        Server-returned tenant email template: one named message an organization
+                        registered so that its own systems can send it, through the organization's
+                        mail relay, with only the variable values changing from send to send. The
+                        organization owns the whole message (subject, HTML, optional text part);
+                        the platform only renders and delivers it. An organization addresses a
+                        template by its `slug`, which is unique among the organization's live
+                        templates.
+                        Templates are written with `upsertTenantEmailTemplate` and are never
+                        sent as written: a send names a template and supplies `variables`
+                        (`TenantEmailSendRequest`), and the server renders the stored template
+                        with them.
+                        Rendering uses a deliberately small Mustache subset. A tag is
+                        `{{name}}`, `{{#name}}` or `{{/name}}`, with optional spaces inside the
+                        braces and `name` matching `^[A-Za-z][A-Za-z0-9_]{0,63}$`. Every other
+                        Mustache construct (`{{{x}}}`, `{{&x}}`, `{{>x}}`, `{{^x}}`, `{{!x}}`,
+                        `{{=x}}`, dotted names, an unclosed `{{`, a stray `}}`, a mismatched or
+                        unclosed section, sections nested deeper than 4) is refused at write time
+                        with the construct, line and column named. `{{name}}` is replaced by the
+                        variable's value, HTML-escaped in `htmlBody`, inserted as-is in `textBody`
+                        and in `subject`. A section `{{#name}}...{{/name}}` renders its inner part
+                        only when the variable's value is non-empty; an absent optional variable
+                        is empty. A section open or close tag that stands alone on its line (only
+                        spaces or tabs around it) is a standalone tag: the whole line, including
+                        its line ending, is removed from the output. A `{{name}}` variable tag
+                        never makes a line standalone. Every placeholder in `subject`, `htmlBody`
+                        and `textBody` must be declared in `variables`.
+                        The `subject` is itself a template (it may be exactly `{{subject}}`) and
+                        is rendered as plain text, without HTML escaping. A rendered subject that
+                        contains a carriage return, a line feed or any other control character is
+                        refused, and a rendered subject is at most 998 bytes.
+                        `htmlBody` is checked at write time and again after rendering: it is
+                        refused, never silently altered, when it contains an active or form
+                        element, an event-handler attribute, a script URL or a placeholder in a
+                        position where a value could change the markup. Realistic email HTML is
+                        accepted: a full document with a doctype, head, meta, title and style,
+                        table layout, inline `style` attributes, HTML comments including Microsoft
+                        Office conditional comments (`<!--[if mso]>...<![endif]-->`), `img`, and
+                        `<a href="{{someUrl}}">` with a placeholder inside a quoted attribute value.
+                        In a URL attribute a placeholder is either a URL variable occupying the
+                        whole attribute value, or a value that follows a static `https://host/`
+                        prefix and is not a URL variable (no `://`, no leading `//`, no whitespace
+                        or control character; see `docs/tenant-email-contract.md`).
+                        The full rule set is in `docs/tenant-email-contract.md`.
+                        A `confirmation` template must declare a required `confirmUrl` variable
+                        and carry a `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody`
+                        when one is present). A `{{#confirmUrl}}` section tag alone does not count. A
+                        `transactional` template has no such rule, and no rule restricts it to
+                        previously verified recipients.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                        - organizationId
+                        - slug
+                        - category
+                        - subject
+                        - htmlBody
+                        - variables
+                        - listUnsubscribePost
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-oapi-codegen-extra-tags:
+                            db: id
+                          x-order: 1
+                        organizationId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 2
+                        slug:
+                          type: string
+                          description: >
+                            The template's name within the organization, taken from the `templateSlug` of the request
+                            path. Lowercase letters, digits and hyphens, starting and ending with a letter or digit.
+                            Unique among the organization's live templates, and fixed for the life of the template.
+                          minLength: 1
+                          maxLength: 64
+                          pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                          x-oapi-codegen-extra-tags:
+                            db: slug
+                          x-order: 3
+                        category:
+                          x-go-name: Category
+                          x-oapi-codegen-extra-tags:
+                            db: category
+                          x-order: 4
+                          type: string
+                          description: >-
+                            What the template is for. `confirmation` must declare a required `confirmUrl` variable and
+                            carry a `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody` when present); a
+                            `{{#confirmUrl}}` section tag alone does not count. `transactional` has no such rule and no
+                            rule restricting it to previously verified recipients. The per-recipient caps, the
+                            idempotency rule and every other send check apply to both alike.
+                          enum:
+                            - confirmation
+                            - transactional
+                          x-enum-varnames:
+                            - TenantEmailTemplateCategoryConfirmation
+                            - TenantEmailTemplateCategoryTransactional
+                        subject:
+                          type: string
+                          description: >
+                            Subject line, as a plain-text template. May be exactly `{{subject}}`. Rendered without HTML
+                            escaping; a rendered subject containing a control character (CR and LF included) is refused
+                            at send time.
+                          minLength: 1
+                          maxLength: 255
+                          x-oapi-codegen-extra-tags:
+                            db: subject
+                          x-order: 5
+                        htmlBody:
+                          type: string
+                          description: >-
+                            HTML part, as a template. Checked as the description of this schema states, at write time
+                            and again after rendering.
+                          minLength: 1
+                          maxLength: 102400
+                          x-oapi-codegen-extra-tags:
+                            db: html_body
+                          x-order: 6
+                        textBody:
+                          type: string
+                          description: Optional plain-text part, as a template. Sent as the alternative to `htmlBody` when present.
+                          maxLength: 102400
+                          x-oapi-codegen-extra-tags:
+                            db: text_body
+                            json: textBody,omitempty
+                          x-order: 7
+                        variables:
+                          description: >
+                            The variables the template may use. Each placeholder in `subject`, `htmlBody` and `textBody`
+                            names one of them, and a send may supply only these. Names are unique within the list.
+                          x-oapi-codegen-extra-tags:
+                            db: variables
+                          x-order: 8
+                          type: array
+                          maxItems: 50
+                          items:
+                            type: object
+                            description: One variable a template declares.
+                            additionalProperties: false
+                            required:
+                              - name
+                              - maxLength
+                            properties:
+                              name:
+                                type: string
+                                description: >-
+                                  Variable name, matched case-sensitively by placeholders. A name that, lowercased, ends
+                                  in `url` (`confirmUrl`, `unsubscribeUrl`) is a URL variable: its value must be an
+                                  `https` URL whose host belongs to the organization's verified from-domain.
+                                pattern: ^[A-Za-z][A-Za-z0-9_]{0,63}$
+                                maxLength: 64
+                              required:
+                                type: boolean
+                                default: false
+                                description: >-
+                                  True when a send must supply a non-empty value. A required variable that is absent or
+                                  empty is refused with 400.
+                              maxLength:
+                                type: integer
+                                description: Longest accepted value, counted in characters (runes).
+                                minimum: 1
+                                maximum: 2048
+                          x-go-type: TenantEmailTemplateVariables
+                        listUnsubscribePost:
+                          type: boolean
+                          default: false
+                          description: >
+                            Opt-in to the one-click unsubscribe signal. When a send supplies an `unsubscribeUrl`, the
+                            message always carries `List-Unsubscribe: <url>`. Only when this is true does it also carry
+                            `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, which promises that a POST to that URL
+                            unsubscribes the recipient. Default false.
+                          x-oapi-codegen-extra-tags:
+                            db: list_unsubscribe_post
+                          x-order: 9
+                        createdAt:
+                          description: Server-generated creation time.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 10
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Server-generated time of the last write.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 11
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        deletedAt:
+                          type: string
+                          format: date-time
+                          description: >-
+                            Set when the template is deleted. A deleted template is never returned and its slug may be
+                            registered again.
+                          nullable: true
+                          x-go-type: core.NullTime
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          x-oapi-codegen-extra-tags:
+                            db: deleted_at
+                            json: deletedAt,omitempty
+                          x-order: 12
+                    description: Templates included on this page of results.
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+  /api/orgs/{orgId}/email/templates/{templateSlug}:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailTemplate_tenantEmailTemplates
+      summary: Get an email template
+      operationId: getTenantEmailTemplate
+      description: Returns the organization's live template with this `slug`.
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: templateSlug
+          in: path
+          description: The template's slug within the organization.
+          required: true
+          schema:
+            type: string
+            description: 'Template slug: lowercase letters, digits and hyphens, starting and ending with a letter or digit.'
+            minLength: 1
+            maxLength: 64
+            pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+      responses:
+        '200':
+          description: Tenant email template
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Tenant Email Template Schema
+                description: |
+                  Server-returned tenant email template: one named message an organization
+                  registered so that its own systems can send it, through the organization's
+                  mail relay, with only the variable values changing from send to send. The
+                  organization owns the whole message (subject, HTML, optional text part);
+                  the platform only renders and delivers it. An organization addresses a
+                  template by its `slug`, which is unique among the organization's live
+                  templates.
+                  Templates are written with `upsertTenantEmailTemplate` and are never
+                  sent as written: a send names a template and supplies `variables`
+                  (`TenantEmailSendRequest`), and the server renders the stored template
+                  with them.
+                  Rendering uses a deliberately small Mustache subset. A tag is
+                  `{{name}}`, `{{#name}}` or `{{/name}}`, with optional spaces inside the
+                  braces and `name` matching `^[A-Za-z][A-Za-z0-9_]{0,63}$`. Every other
+                  Mustache construct (`{{{x}}}`, `{{&x}}`, `{{>x}}`, `{{^x}}`, `{{!x}}`,
+                  `{{=x}}`, dotted names, an unclosed `{{`, a stray `}}`, a mismatched or
+                  unclosed section, sections nested deeper than 4) is refused at write time
+                  with the construct, line and column named. `{{name}}` is replaced by the
+                  variable's value, HTML-escaped in `htmlBody`, inserted as-is in `textBody`
+                  and in `subject`. A section `{{#name}}...{{/name}}` renders its inner part
+                  only when the variable's value is non-empty; an absent optional variable
+                  is empty. A section open or close tag that stands alone on its line (only
+                  spaces or tabs around it) is a standalone tag: the whole line, including
+                  its line ending, is removed from the output. A `{{name}}` variable tag
+                  never makes a line standalone. Every placeholder in `subject`, `htmlBody`
+                  and `textBody` must be declared in `variables`.
+                  The `subject` is itself a template (it may be exactly `{{subject}}`) and
+                  is rendered as plain text, without HTML escaping. A rendered subject that
+                  contains a carriage return, a line feed or any other control character is
+                  refused, and a rendered subject is at most 998 bytes.
+                  `htmlBody` is checked at write time and again after rendering: it is
+                  refused, never silently altered, when it contains an active or form
+                  element, an event-handler attribute, a script URL or a placeholder in a
+                  position where a value could change the markup. Realistic email HTML is
+                  accepted: a full document with a doctype, head, meta, title and style,
+                  table layout, inline `style` attributes, HTML comments including Microsoft
+                  Office conditional comments (`<!--[if mso]>...<![endif]-->`), `img`, and
+                  `<a href="{{someUrl}}">` with a placeholder inside a quoted attribute value.
+                  In a URL attribute a placeholder is either a URL variable occupying the
+                  whole attribute value, or a value that follows a static `https://host/`
+                  prefix and is not a URL variable (no `://`, no leading `//`, no whitespace
+                  or control character; see `docs/tenant-email-contract.md`).
+                  The full rule set is in `docs/tenant-email-contract.md`.
+                  A `confirmation` template must declare a required `confirmUrl` variable
+                  and carry a `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody`
+                  when one is present). A `{{#confirmUrl}}` section tag alone does not count. A
+                  `transactional` template has no such rule, and no rule restricts it to
+                  previously verified recipients.
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - organizationId
+                  - slug
+                  - category
+                  - subject
+                  - htmlBody
+                  - variables
+                  - listUnsubscribePost
+                  - createdAt
+                  - updatedAt
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-oapi-codegen-extra-tags:
+                      db: id
+                    x-order: 1
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                    x-order: 2
+                  slug:
+                    type: string
+                    description: >
+                      The template's name within the organization, taken from the `templateSlug` of the request path.
+                      Lowercase letters, digits and hyphens, starting and ending with a letter or digit. Unique among
+                      the organization's live templates, and fixed for the life of the template.
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                    x-oapi-codegen-extra-tags:
+                      db: slug
+                    x-order: 3
+                  category:
+                    x-go-name: Category
+                    x-oapi-codegen-extra-tags:
+                      db: category
+                    x-order: 4
+                    type: string
+                    description: >-
+                      What the template is for. `confirmation` must declare a required `confirmUrl` variable and carry a
+                      `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody` when present); a `{{#confirmUrl}}`
+                      section tag alone does not count. `transactional` has no such rule and no rule restricting it to
+                      previously verified recipients. The per-recipient caps, the idempotency rule and every other send
+                      check apply to both alike.
+                    enum:
+                      - confirmation
+                      - transactional
+                    x-enum-varnames:
+                      - TenantEmailTemplateCategoryConfirmation
+                      - TenantEmailTemplateCategoryTransactional
+                  subject:
+                    type: string
+                    description: >
+                      Subject line, as a plain-text template. May be exactly `{{subject}}`. Rendered without HTML
+                      escaping; a rendered subject containing a control character (CR and LF included) is refused at
+                      send time.
+                    minLength: 1
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: subject
+                    x-order: 5
+                  htmlBody:
+                    type: string
+                    description: >-
+                      HTML part, as a template. Checked as the description of this schema states, at write time and
+                      again after rendering.
+                    minLength: 1
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: html_body
+                    x-order: 6
+                  textBody:
+                    type: string
+                    description: Optional plain-text part, as a template. Sent as the alternative to `htmlBody` when present.
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: text_body
+                      json: textBody,omitempty
+                    x-order: 7
+                  variables:
+                    description: >
+                      The variables the template may use. Each placeholder in `subject`, `htmlBody` and `textBody` names
+                      one of them, and a send may supply only these. Names are unique within the list.
+                    x-oapi-codegen-extra-tags:
+                      db: variables
+                    x-order: 8
+                    type: array
+                    maxItems: 50
+                    items:
+                      type: object
+                      description: One variable a template declares.
+                      additionalProperties: false
+                      required:
+                        - name
+                        - maxLength
+                      properties:
+                        name:
+                          type: string
+                          description: >-
+                            Variable name, matched case-sensitively by placeholders. A name that, lowercased, ends in
+                            `url` (`confirmUrl`, `unsubscribeUrl`) is a URL variable: its value must be an `https` URL
+                            whose host belongs to the organization's verified from-domain.
+                          pattern: ^[A-Za-z][A-Za-z0-9_]{0,63}$
+                          maxLength: 64
+                        required:
+                          type: boolean
+                          default: false
+                          description: >-
+                            True when a send must supply a non-empty value. A required variable that is absent or empty
+                            is refused with 400.
+                        maxLength:
+                          type: integer
+                          description: Longest accepted value, counted in characters (runes).
+                          minimum: 1
+                          maximum: 2048
+                    x-go-type: TenantEmailTemplateVariables
+                  listUnsubscribePost:
+                    type: boolean
+                    default: false
+                    description: >
+                      Opt-in to the one-click unsubscribe signal. When a send supplies an `unsubscribeUrl`, the message
+                      always carries `List-Unsubscribe: <url>`. Only when this is true does it also carry
+                      `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, which promises that a POST to that URL
+                      unsubscribes the recipient. Default false.
+                    x-oapi-codegen-extra-tags:
+                      db: list_unsubscribe_post
+                    x-order: 9
+                  createdAt:
+                    description: Server-generated creation time.
+                    x-oapi-codegen-extra-tags:
+                      db: created_at
+                    x-order: 10
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  updatedAt:
+                    description: Server-generated time of the last write.
+                    x-oapi-codegen-extra-tags:
+                      db: updated_at
+                    x-order: 11
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  deletedAt:
+                    type: string
+                    format: date-time
+                    description: >-
+                      Set when the template is deleted. A deleted template is never returned and its slug may be
+                      registered again.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: deleted_at
+                      json: deletedAt,omitempty
+                    x-order: 12
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+    put:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailTemplate_tenantEmailTemplates
+      summary: Create or replace an email template
+      operationId: upsertTenantEmailTemplate
+      description: |
+        Registers the template under `templateSlug`, or replaces the live
+        template that has this slug. The slug in the path is the only
+        authority for the slug: the body does not carry one. A replace keeps
+        the template's `id` and `createdAt`.
+        The body is validated as a whole before anything is stored, and a
+        refusal stores nothing: the payload must satisfy
+        `TenantEmailTemplatePayload`; every template tag must be one of the
+        Mustache subset's three forms and balanced; every placeholder must be
+        declared in `variables` and no name may be declared twice; the HTML
+        must pass the checks stated on `TenantEmailTemplate`; a `confirmation`
+        template must declare a required `confirmUrl` and carry a `{{confirmUrl}}` variable tag in each body. Each
+        refusal is a 400 that names the rule and the location (line and
+        column, element or attribute, variable name) and never echoes content.
+        An organization may hold at most 200 live templates; registering a
+        new slug past that is refused with 409. The request body is capped at
+        256 KiB (413) and must be `application/json` (415).
+        Template writes are audited as an organization event naming the actor
+        and the slug, never the content.
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: templateSlug
+          in: path
+          description: The template's slug within the organization.
+          required: true
+          schema:
+            type: string
+            description: 'Template slug: lowercase letters, digits and hyphens, starting and ending with a letter or digit.'
+            minLength: 1
+            maxLength: 64
+            pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: >-
+                Payload for `upsertTenantEmailTemplate`. Contains only client-settable fields. The `slug` is the
+                `templateSlug` of the path, and the `id`, `organizationId` and timestamps are server-owned and not
+                accepted.
+              additionalProperties: false
+              required:
+                - category
+                - subject
+                - htmlBody
+                - variables
+              properties:
+                category:
+                  type: string
+                  description: >-
+                    What the template is for. `confirmation` must declare a required `confirmUrl` variable and carry a
+                    `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody` when present); a `{{#confirmUrl}}`
+                    section tag alone does not count. `transactional` has no such rule and no rule restricting it to
+                    previously verified recipients. The per-recipient caps, the idempotency rule and every other send
+                    check apply to both alike.
+                  enum:
+                    - confirmation
+                    - transactional
+                  x-go-name: TenantEmailTemplateCategory
+                  x-enum-varnames:
+                    - TenantEmailTemplateCategoryConfirmation
+                    - TenantEmailTemplateCategoryTransactional
+                subject:
+                  type: string
+                  description: Subject line, as a plain-text template (see `TenantEmailTemplate`).
+                  minLength: 1
+                  maxLength: 255
+                htmlBody:
+                  type: string
+                  description: HTML part, as a template (see `TenantEmailTemplate`).
+                  minLength: 1
+                  maxLength: 102400
+                textBody:
+                  type: string
+                  description: Optional plain-text part, as a template.
+                  maxLength: 102400
+                variables:
+                  type: array
+                  description: >-
+                    The variables a template declares. May be empty for a template with no placeholders. Stored in one
+                    JSON column; the generated Go type has hand-written `Scan` and `Value` methods.
+                  maxItems: 50
+                  items:
+                    type: object
+                    description: One variable a template declares.
+                    additionalProperties: false
+                    required:
+                      - name
+                      - maxLength
+                    properties:
+                      name:
+                        type: string
+                        description: >-
+                          Variable name, matched case-sensitively by placeholders. A name that, lowercased, ends in
+                          `url` (`confirmUrl`, `unsubscribeUrl`) is a URL variable: its value must be an `https` URL
+                          whose host belongs to the organization's verified from-domain.
+                        pattern: ^[A-Za-z][A-Za-z0-9_]{0,63}$
+                        maxLength: 64
+                      required:
+                        type: boolean
+                        default: false
+                        description: >-
+                          True when a send must supply a non-empty value. A required variable that is absent or empty is
+                          refused with 400.
+                      maxLength:
+                        type: integer
+                        description: Longest accepted value, counted in characters (runes).
+                        minimum: 1
+                        maximum: 2048
+                  x-go-type: TenantEmailTemplateVariables
+                listUnsubscribePost:
+                  type: boolean
+                  default: false
+                  description: >-
+                    Opt-in to `List-Unsubscribe-Post: List-Unsubscribe=One-Click` on a send that supplies an
+                    `unsubscribeUrl`. Omitted means false.
+      responses:
+        '200':
+          description: The existing template was replaced
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Tenant Email Template Schema
+                description: |
+                  Server-returned tenant email template: one named message an organization
+                  registered so that its own systems can send it, through the organization's
+                  mail relay, with only the variable values changing from send to send. The
+                  organization owns the whole message (subject, HTML, optional text part);
+                  the platform only renders and delivers it. An organization addresses a
+                  template by its `slug`, which is unique among the organization's live
+                  templates.
+                  Templates are written with `upsertTenantEmailTemplate` and are never
+                  sent as written: a send names a template and supplies `variables`
+                  (`TenantEmailSendRequest`), and the server renders the stored template
+                  with them.
+                  Rendering uses a deliberately small Mustache subset. A tag is
+                  `{{name}}`, `{{#name}}` or `{{/name}}`, with optional spaces inside the
+                  braces and `name` matching `^[A-Za-z][A-Za-z0-9_]{0,63}$`. Every other
+                  Mustache construct (`{{{x}}}`, `{{&x}}`, `{{>x}}`, `{{^x}}`, `{{!x}}`,
+                  `{{=x}}`, dotted names, an unclosed `{{`, a stray `}}`, a mismatched or
+                  unclosed section, sections nested deeper than 4) is refused at write time
+                  with the construct, line and column named. `{{name}}` is replaced by the
+                  variable's value, HTML-escaped in `htmlBody`, inserted as-is in `textBody`
+                  and in `subject`. A section `{{#name}}...{{/name}}` renders its inner part
+                  only when the variable's value is non-empty; an absent optional variable
+                  is empty. A section open or close tag that stands alone on its line (only
+                  spaces or tabs around it) is a standalone tag: the whole line, including
+                  its line ending, is removed from the output. A `{{name}}` variable tag
+                  never makes a line standalone. Every placeholder in `subject`, `htmlBody`
+                  and `textBody` must be declared in `variables`.
+                  The `subject` is itself a template (it may be exactly `{{subject}}`) and
+                  is rendered as plain text, without HTML escaping. A rendered subject that
+                  contains a carriage return, a line feed or any other control character is
+                  refused, and a rendered subject is at most 998 bytes.
+                  `htmlBody` is checked at write time and again after rendering: it is
+                  refused, never silently altered, when it contains an active or form
+                  element, an event-handler attribute, a script URL or a placeholder in a
+                  position where a value could change the markup. Realistic email HTML is
+                  accepted: a full document with a doctype, head, meta, title and style,
+                  table layout, inline `style` attributes, HTML comments including Microsoft
+                  Office conditional comments (`<!--[if mso]>...<![endif]-->`), `img`, and
+                  `<a href="{{someUrl}}">` with a placeholder inside a quoted attribute value.
+                  In a URL attribute a placeholder is either a URL variable occupying the
+                  whole attribute value, or a value that follows a static `https://host/`
+                  prefix and is not a URL variable (no `://`, no leading `//`, no whitespace
+                  or control character; see `docs/tenant-email-contract.md`).
+                  The full rule set is in `docs/tenant-email-contract.md`.
+                  A `confirmation` template must declare a required `confirmUrl` variable
+                  and carry a `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody`
+                  when one is present). A `{{#confirmUrl}}` section tag alone does not count. A
+                  `transactional` template has no such rule, and no rule restricts it to
+                  previously verified recipients.
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - organizationId
+                  - slug
+                  - category
+                  - subject
+                  - htmlBody
+                  - variables
+                  - listUnsubscribePost
+                  - createdAt
+                  - updatedAt
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-oapi-codegen-extra-tags:
+                      db: id
+                    x-order: 1
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                    x-order: 2
+                  slug:
+                    type: string
+                    description: >
+                      The template's name within the organization, taken from the `templateSlug` of the request path.
+                      Lowercase letters, digits and hyphens, starting and ending with a letter or digit. Unique among
+                      the organization's live templates, and fixed for the life of the template.
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                    x-oapi-codegen-extra-tags:
+                      db: slug
+                    x-order: 3
+                  category:
+                    x-go-name: Category
+                    x-oapi-codegen-extra-tags:
+                      db: category
+                    x-order: 4
+                    type: string
+                    description: >-
+                      What the template is for. `confirmation` must declare a required `confirmUrl` variable and carry a
+                      `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody` when present); a `{{#confirmUrl}}`
+                      section tag alone does not count. `transactional` has no such rule and no rule restricting it to
+                      previously verified recipients. The per-recipient caps, the idempotency rule and every other send
+                      check apply to both alike.
+                    enum:
+                      - confirmation
+                      - transactional
+                    x-enum-varnames:
+                      - TenantEmailTemplateCategoryConfirmation
+                      - TenantEmailTemplateCategoryTransactional
+                  subject:
+                    type: string
+                    description: >
+                      Subject line, as a plain-text template. May be exactly `{{subject}}`. Rendered without HTML
+                      escaping; a rendered subject containing a control character (CR and LF included) is refused at
+                      send time.
+                    minLength: 1
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: subject
+                    x-order: 5
+                  htmlBody:
+                    type: string
+                    description: >-
+                      HTML part, as a template. Checked as the description of this schema states, at write time and
+                      again after rendering.
+                    minLength: 1
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: html_body
+                    x-order: 6
+                  textBody:
+                    type: string
+                    description: Optional plain-text part, as a template. Sent as the alternative to `htmlBody` when present.
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: text_body
+                      json: textBody,omitempty
+                    x-order: 7
+                  variables:
+                    description: >
+                      The variables the template may use. Each placeholder in `subject`, `htmlBody` and `textBody` names
+                      one of them, and a send may supply only these. Names are unique within the list.
+                    x-oapi-codegen-extra-tags:
+                      db: variables
+                    x-order: 8
+                    type: array
+                    maxItems: 50
+                    items:
+                      type: object
+                      description: One variable a template declares.
+                      additionalProperties: false
+                      required:
+                        - name
+                        - maxLength
+                      properties:
+                        name:
+                          type: string
+                          description: >-
+                            Variable name, matched case-sensitively by placeholders. A name that, lowercased, ends in
+                            `url` (`confirmUrl`, `unsubscribeUrl`) is a URL variable: its value must be an `https` URL
+                            whose host belongs to the organization's verified from-domain.
+                          pattern: ^[A-Za-z][A-Za-z0-9_]{0,63}$
+                          maxLength: 64
+                        required:
+                          type: boolean
+                          default: false
+                          description: >-
+                            True when a send must supply a non-empty value. A required variable that is absent or empty
+                            is refused with 400.
+                        maxLength:
+                          type: integer
+                          description: Longest accepted value, counted in characters (runes).
+                          minimum: 1
+                          maximum: 2048
+                    x-go-type: TenantEmailTemplateVariables
+                  listUnsubscribePost:
+                    type: boolean
+                    default: false
+                    description: >
+                      Opt-in to the one-click unsubscribe signal. When a send supplies an `unsubscribeUrl`, the message
+                      always carries `List-Unsubscribe: <url>`. Only when this is true does it also carry
+                      `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, which promises that a POST to that URL
+                      unsubscribes the recipient. Default false.
+                    x-oapi-codegen-extra-tags:
+                      db: list_unsubscribe_post
+                    x-order: 9
+                  createdAt:
+                    description: Server-generated creation time.
+                    x-oapi-codegen-extra-tags:
+                      db: created_at
+                    x-order: 10
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  updatedAt:
+                    description: Server-generated time of the last write.
+                    x-oapi-codegen-extra-tags:
+                      db: updated_at
+                    x-order: 11
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  deletedAt:
+                    type: string
+                    format: date-time
+                    description: >-
+                      Set when the template is deleted. A deleted template is never returned and its slug may be
+                      registered again.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: deleted_at
+                      json: deletedAt,omitempty
+                    x-order: 12
+        '201':
+          description: The template was created
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Tenant Email Template Schema
+                description: |
+                  Server-returned tenant email template: one named message an organization
+                  registered so that its own systems can send it, through the organization's
+                  mail relay, with only the variable values changing from send to send. The
+                  organization owns the whole message (subject, HTML, optional text part);
+                  the platform only renders and delivers it. An organization addresses a
+                  template by its `slug`, which is unique among the organization's live
+                  templates.
+                  Templates are written with `upsertTenantEmailTemplate` and are never
+                  sent as written: a send names a template and supplies `variables`
+                  (`TenantEmailSendRequest`), and the server renders the stored template
+                  with them.
+                  Rendering uses a deliberately small Mustache subset. A tag is
+                  `{{name}}`, `{{#name}}` or `{{/name}}`, with optional spaces inside the
+                  braces and `name` matching `^[A-Za-z][A-Za-z0-9_]{0,63}$`. Every other
+                  Mustache construct (`{{{x}}}`, `{{&x}}`, `{{>x}}`, `{{^x}}`, `{{!x}}`,
+                  `{{=x}}`, dotted names, an unclosed `{{`, a stray `}}`, a mismatched or
+                  unclosed section, sections nested deeper than 4) is refused at write time
+                  with the construct, line and column named. `{{name}}` is replaced by the
+                  variable's value, HTML-escaped in `htmlBody`, inserted as-is in `textBody`
+                  and in `subject`. A section `{{#name}}...{{/name}}` renders its inner part
+                  only when the variable's value is non-empty; an absent optional variable
+                  is empty. A section open or close tag that stands alone on its line (only
+                  spaces or tabs around it) is a standalone tag: the whole line, including
+                  its line ending, is removed from the output. A `{{name}}` variable tag
+                  never makes a line standalone. Every placeholder in `subject`, `htmlBody`
+                  and `textBody` must be declared in `variables`.
+                  The `subject` is itself a template (it may be exactly `{{subject}}`) and
+                  is rendered as plain text, without HTML escaping. A rendered subject that
+                  contains a carriage return, a line feed or any other control character is
+                  refused, and a rendered subject is at most 998 bytes.
+                  `htmlBody` is checked at write time and again after rendering: it is
+                  refused, never silently altered, when it contains an active or form
+                  element, an event-handler attribute, a script URL or a placeholder in a
+                  position where a value could change the markup. Realistic email HTML is
+                  accepted: a full document with a doctype, head, meta, title and style,
+                  table layout, inline `style` attributes, HTML comments including Microsoft
+                  Office conditional comments (`<!--[if mso]>...<![endif]-->`), `img`, and
+                  `<a href="{{someUrl}}">` with a placeholder inside a quoted attribute value.
+                  In a URL attribute a placeholder is either a URL variable occupying the
+                  whole attribute value, or a value that follows a static `https://host/`
+                  prefix and is not a URL variable (no `://`, no leading `//`, no whitespace
+                  or control character; see `docs/tenant-email-contract.md`).
+                  The full rule set is in `docs/tenant-email-contract.md`.
+                  A `confirmation` template must declare a required `confirmUrl` variable
+                  and carry a `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody`
+                  when one is present). A `{{#confirmUrl}}` section tag alone does not count. A
+                  `transactional` template has no such rule, and no rule restricts it to
+                  previously verified recipients.
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - organizationId
+                  - slug
+                  - category
+                  - subject
+                  - htmlBody
+                  - variables
+                  - listUnsubscribePost
+                  - createdAt
+                  - updatedAt
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-oapi-codegen-extra-tags:
+                      db: id
+                    x-order: 1
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                    x-order: 2
+                  slug:
+                    type: string
+                    description: >
+                      The template's name within the organization, taken from the `templateSlug` of the request path.
+                      Lowercase letters, digits and hyphens, starting and ending with a letter or digit. Unique among
+                      the organization's live templates, and fixed for the life of the template.
+                    minLength: 1
+                    maxLength: 64
+                    pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+                    x-oapi-codegen-extra-tags:
+                      db: slug
+                    x-order: 3
+                  category:
+                    x-go-name: Category
+                    x-oapi-codegen-extra-tags:
+                      db: category
+                    x-order: 4
+                    type: string
+                    description: >-
+                      What the template is for. `confirmation` must declare a required `confirmUrl` variable and carry a
+                      `{{confirmUrl}}` variable tag in `htmlBody` (and in `textBody` when present); a `{{#confirmUrl}}`
+                      section tag alone does not count. `transactional` has no such rule and no rule restricting it to
+                      previously verified recipients. The per-recipient caps, the idempotency rule and every other send
+                      check apply to both alike.
+                    enum:
+                      - confirmation
+                      - transactional
+                    x-enum-varnames:
+                      - TenantEmailTemplateCategoryConfirmation
+                      - TenantEmailTemplateCategoryTransactional
+                  subject:
+                    type: string
+                    description: >
+                      Subject line, as a plain-text template. May be exactly `{{subject}}`. Rendered without HTML
+                      escaping; a rendered subject containing a control character (CR and LF included) is refused at
+                      send time.
+                    minLength: 1
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: subject
+                    x-order: 5
+                  htmlBody:
+                    type: string
+                    description: >-
+                      HTML part, as a template. Checked as the description of this schema states, at write time and
+                      again after rendering.
+                    minLength: 1
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: html_body
+                    x-order: 6
+                  textBody:
+                    type: string
+                    description: Optional plain-text part, as a template. Sent as the alternative to `htmlBody` when present.
+                    maxLength: 102400
+                    x-oapi-codegen-extra-tags:
+                      db: text_body
+                      json: textBody,omitempty
+                    x-order: 7
+                  variables:
+                    description: >
+                      The variables the template may use. Each placeholder in `subject`, `htmlBody` and `textBody` names
+                      one of them, and a send may supply only these. Names are unique within the list.
+                    x-oapi-codegen-extra-tags:
+                      db: variables
+                    x-order: 8
+                    type: array
+                    maxItems: 50
+                    items:
+                      type: object
+                      description: One variable a template declares.
+                      additionalProperties: false
+                      required:
+                        - name
+                        - maxLength
+                      properties:
+                        name:
+                          type: string
+                          description: >-
+                            Variable name, matched case-sensitively by placeholders. A name that, lowercased, ends in
+                            `url` (`confirmUrl`, `unsubscribeUrl`) is a URL variable: its value must be an `https` URL
+                            whose host belongs to the organization's verified from-domain.
+                          pattern: ^[A-Za-z][A-Za-z0-9_]{0,63}$
+                          maxLength: 64
+                        required:
+                          type: boolean
+                          default: false
+                          description: >-
+                            True when a send must supply a non-empty value. A required variable that is absent or empty
+                            is refused with 400.
+                        maxLength:
+                          type: integer
+                          description: Longest accepted value, counted in characters (runes).
+                          minimum: 1
+                          maximum: 2048
+                    x-go-type: TenantEmailTemplateVariables
+                  listUnsubscribePost:
+                    type: boolean
+                    default: false
+                    description: >
+                      Opt-in to the one-click unsubscribe signal. When a send supplies an `unsubscribeUrl`, the message
+                      always carries `List-Unsubscribe: <url>`. Only when this is true does it also carry
+                      `List-Unsubscribe-Post: List-Unsubscribe=One-Click`, which promises that a POST to that URL
+                      unsubscribes the recipient. Default false.
+                    x-oapi-codegen-extra-tags:
+                      db: list_unsubscribe_post
+                    x-order: 9
+                  createdAt:
+                    description: Server-generated creation time.
+                    x-oapi-codegen-extra-tags:
+                      db: created_at
+                    x-order: 10
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  updatedAt:
+                    description: Server-generated time of the last write.
+                    x-oapi-codegen-extra-tags:
+                      db: updated_at
+                    x-order: 11
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  deletedAt:
+                    type: string
+                    format: date-time
+                    description: >-
+                      Set when the template is deleted. A deleted template is never returned and its slug may be
+                      registered again.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: deleted_at
+                      json: deletedAt,omitempty
+                    x-order: 12
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '409':
+          description: >-
+            Conflict - the organization already holds the maximum of 200 live templates and the slug is new. Nothing is
+            stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '413':
+          description: Payload too large - the request body exceeds 256 KiB.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '415':
+          description: Unsupported media type - the request is not `application/json`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+    delete:
+      x-internal:
+        - cloud
+      tags:
+        - TenantEmailTemplate_tenantEmailTemplates
+      summary: Delete an email template
+      operationId: deleteTenantEmailTemplate
+      description: |
+        Deletes the organization's live template with this slug. Messages
+        already recorded keep the slug they were sent with. The slug may be
+        registered again afterwards.
+      parameters:
+        - name: orgId
+          in: path
+          description: >-
+            Organization ID. Must be a concrete organization UUID; `all`, the zero UUID and a malformed value are
+            refused with 400.
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: templateSlug
+          in: path
+          description: The template's slug within the organization.
+          required: true
+          schema:
+            type: string
+            description: 'Template slug: lowercase letters, digits and hyphens, starting and ending with a letter or digit.'
+            minLength: 1
+            maxLength: 64
+            pattern: ^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$
+      responses:
+        '204':
+          description: The template was deleted
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '401':
+          description: Expired JWT token used or insufficient privilege
+          content:
+            text/plain:
+              schema:
+                type: string
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '404':
+          description: Result not found
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError403`, `MeshkitError404`,
+                  `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502` responses for an
+                  operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
   /api/identity/tokens:
     get:
       x-internal:
@@ -99396,6 +102802,21 @@ paths:
                             db: keychain_scoped
                             json: keychainScoped,omitempty
                           x-order: 13
+                        organizationId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          readOnly: true
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                            json: organizationId,omitempty
+                          x-order: 14
                     x-order: 1
                     description: Tokens returned on the current page.
                   totalCount:
@@ -99441,12 +102862,14 @@ paths:
       operationId: generateToken
       description: >-
         Generates a token for the authenticated user. `name` and `purpose` are query parameters, as before. The optional
-        body (`TokenCreatePayload`) limits the token: `keychainIds` restricts it to the keys of those keychains, and
-        `expiresAt` ends its life. Omit the body, or both fields, for an unrestricted token that never expires. An
-        unknown keychain ID, an explicit empty `keychainIds`, an `expiresAt` in the past, or a keychain the caller
-        cannot see is refused with 400. A request authenticated with a keychain-scoped token (`keychainScoped` true, or
-        a non-empty `keychainIds`) answers 403 and mints nothing, whatever the body. A session or unrestricted token is
-        unchanged. See docs/token-scoping-contract.md.
+        body (`TokenCreatePayload`) limits the token: `keychainIds` restricts it to the keys of those keychains,
+        `expiresAt` ends its life, and `organizationId` binds a keychain-scoped token to one organization. Omit the
+        body, or all fields, for an unrestricted token that never expires. An unknown keychain ID, an explicit empty
+        `keychainIds`, an `expiresAt` in the past, a keychain the caller cannot see, an unknown body field, or an
+        `organizationId` without `keychainIds`, for an organization that is not live, or whose named keychains' keys the
+        caller does not hold in it, is refused with 400. A request authenticated with a keychain-scoped token
+        (`keychainScoped` true, or a non-empty `keychainIds`) answers 403 and mints nothing, whatever the body. A
+        session or unrestricted token is unchanged. See docs/token-scoping-contract.md.
       parameters:
         - name: name
           in: query
@@ -99473,8 +102896,10 @@ paths:
               additionalProperties: false
               description: >-
                 Client-settable limits for a token created with generateToken. Every field is optional; an empty body
-                creates an unrestricted token that never expires. The token's name and purpose are query parameters of
-                the operation, and its id, owner and timestamps are server-generated.
+                creates an unrestricted token that never expires. The body is decoded strictly: an unknown field is
+                refused with 400, so a field the server does not know is never silently dropped into an unbound token.
+                The token's name and purpose are query parameters of the operation, and its id, owner and timestamps are
+                server-generated.
               properties:
                 keychainIds:
                   type: array
@@ -99503,6 +102928,17 @@ paths:
                   nullable: true
                   description: Time after which the token is no longer accepted. Absent or null means it never expires.
                   x-order: 2
+                organizationId:
+                  type: string
+                  format: uuid
+                  description: >-
+                    A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                    definition is used across different schemas.
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
+                  x-go-name: OrganizationID
+                  x-order: 3
       responses:
         '201':
           description: Token generated
@@ -99693,6 +103129,21 @@ paths:
                             db: keychain_scoped
                             json: keychainScoped,omitempty
                           x-order: 13
+                        organizationId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          readOnly: true
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                            json: organizationId,omitempty
+                          x-order: 14
                     x-order: 1
                     description: Tokens returned on the current page.
                   totalCount:
@@ -99953,6 +103404,21 @@ paths:
                             db: keychain_scoped
                             json: keychainScoped,omitempty
                           x-order: 13
+                        organizationId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          readOnly: true
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                            json: organizationId,omitempty
+                          x-order: 14
                     x-order: 1
                     description: Tokens returned on the current page.
                   totalCount:
@@ -100197,6 +103663,21 @@ paths:
                       db: keychain_scoped
                       json: keychainScoped,omitempty
                     x-order: 13
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    readOnly: true
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                      json: organizationId,omitempty
+                    x-order: 14
         '401':
           description: Expired JWT token used or insufficient privilege
           content:
@@ -100438,6 +103919,21 @@ paths:
                             db: keychain_scoped
                             json: keychainScoped,omitempty
                           x-order: 13
+                        organizationId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          readOnly: true
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                            json: organizationId,omitempty
+                          x-order: 14
                     x-order: 1
                     description: Tokens returned on the current page.
                   totalCount:
@@ -100821,6 +104317,21 @@ paths:
                       db: keychain_scoped
                       json: keychainScoped,omitempty
                     x-order: 13
+                  organizationId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    readOnly: true
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                      json: organizationId,omitempty
+                    x-order: 14
         '400':
           description: Invalid request body or request param
           content:
