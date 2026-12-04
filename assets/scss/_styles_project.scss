@@ -390,6 +390,11 @@ a:not([href]):not([class]):hover {
         text-decoration: none;
         background-color: rgba($primary, 0.15);
       }
+
+      &[aria-current="location"] {
+        color: $primary;
+        font-weight: 600;
+      }
     }
   }
 }
