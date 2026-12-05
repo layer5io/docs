@@ -8,9 +8,6 @@
       {{ partial "reading-time.html" . -}}
     {{ end -}}
   </header>
-  {{ with .Params.plan }}
-    {{ partial "plan-info.html" (dict "plan" .) }}
-  {{ end }}
   {{ .Content }}
   {{ partial "rest-apis/viewer.html" . }}
   {{ if (.Site.Config.Services.Disqus.Shortname) -}}
