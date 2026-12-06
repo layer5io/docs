@@ -33,36 +33,18 @@ Use this to create an account for a person who has not registered. You supply a 
 
 Layer5 Cloud creates the account with the email address already verified and sends an **Account Setup** email. The link is valid for 720 hours (30 days) and opens a page where the person sets a password. The account's status is Pending until they sign in.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Creating a user does not add them to an organization</h4>
-  
-      The create form offers organization and role fields, but the account is created without them. The new user belongs to no organization and holds no roles until you add them. After creating the account, add the user to the organization and assign roles.
-  
+  The create form offers organization and role fields, but the account is created without them. The new user belongs to no organization and holds no roles until you add them. After creating the account, add the user to the organization and assign roles.
 </div>
-
 
 
 If the setup email cannot be sent, the request fails with `Failed to send "Account Setup" email`. The address must be a valid email.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permission Required for User Creation</h4>
-  
-      Create User is held by Organization Admin and Provider Admin by default. Team Admins do not create user accounts. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
-  
+  Create User is held by Organization Admin and Provider Admin by default. Team Admins do not create user accounts. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
-
 
 
 ## Add / Remove Existing User
@@ -185,19 +167,10 @@ Removal does **not** affect:
 * Designs, environments, and other resources they created, which remain in the organization.
 * The audit trail, which records who removed whom.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Shared teams lose the member everywhere</h4>
-  
-      A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. Add them back to that team afterward.
-  
+  A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. Add them back to that team afterward.
 </div>
-
 
 
 | Situation | Result |
@@ -211,34 +184,16 @@ Removal does **not** affect:
 
 Removal is not reversible from the Users tab. To restore someone's access, add them to the organization again and reassign their organization roles and team memberships. Neither returns on its own.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Team Access Is Not Itemized in the Confirmation</h4>
-  
-      The confirmation shown after a removal reports only that the member was removed from the organization. It does not list the team memberships that ended with it. Review the member&rsquo;s teams before removing them if you need a record of what their removal revoked.
-  
+  The confirmation shown after a removal reports only that the member was removed from the organization. It does not list the team memberships that ended with it. Review the member&rsquo;s teams before removing them if you need a record of what their removal revoked.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Organization Owners Cannot Be Removed</h4>
-  
-      An attempt to remove the organization&rsquo;s owner is rejected with <code>Organization owner cannot be removed</code>. Ownership cannot be transferred. The owner stays a member for the life of the organization. Promote another member to Organization Admin if you need a second administrator. See <a href="/cloud/concepts/identity-and-security/roles/organization-roles/">Organization Roles</a>.
-  
+  An attempt to remove the organization&rsquo;s owner is rejected with <code>Organization owner cannot be removed</code>. Ownership cannot be transferred. The owner stays a member for the life of the organization. Promote another member to Organization Admin if you need a second administrator. See <a href="/cloud/concepts/identity-and-security/roles/organization-roles/">Organization Roles</a>.
 </div>
-
 
 
 ## Invite User via Email
@@ -253,19 +208,10 @@ The direct invite on the Users page brings in one person who has no account. It 
 * **Roles:** Applied right after the email is sent. A role you may not grant is skipped with an `unauthorized to assign` message.
 * **Existing account:** Refused with `User with email '<email>' already exists`. Add that person as an existing user instead.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions for Role Assignment</h4>
-  
-      An Organization Admin can assign organization roles to members. Provider roles can only be assigned by Provider Admins, and a request that lists a provider role inside an organization or team row is refused for every caller, a Provider Admin included. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
-  
+  An Organization Admin can assign organization roles to members. Provider roles can only be assigned by Provider Admins, and a request that lists a provider role inside an organization or team row is refused for every caller, a Provider Admin included. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
-
 
 
 ## Edit a profile
@@ -294,19 +240,10 @@ To make someone an administrator, give them Organization Admin. To take administ
 
 Deleting an account removes a person from Layer5 Cloud entirely, in every organization. It is a Provider Admin capability. Organization Admins remove members from their own organization instead. They cannot delete accounts.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Account deletion from an organization's Users page does nothing</h4>
-  
-      The Users page shows the delete action to holders of Delete User, but a request issued from a single organization&rsquo;s page reports success without deleting anything. Deletion takes effect only when a Provider Admin runs it with the all-organizations scope. Use removal to end someone&rsquo;s access to your organization.
-  
+  The Users page shows the delete action to holders of Delete User, but a request issued from a single organization&rsquo;s page reports success without deleting anything. Deletion takes effect only when a Provider Admin runs it with the all-organizations scope. Use removal to end someone&rsquo;s access to your organization.
 </div>
-
 
 
 When the account owns organizations or teams, each passes to its longest-standing Organization Admin (Team Admin for a team), or else its longest-standing member, and one with nobody else in it is deleted. An organization that is the parent of another live organization is not deleted this way. Account deletion is refused, rarely, when the account holds credentials designated to an organization it does not own that has no live owner or Organization Admin to receive them. Promote another administrator or release the credentials first. See [Account Deletion](/cloud/concepts/identity-and-security/users/#account-deletion).

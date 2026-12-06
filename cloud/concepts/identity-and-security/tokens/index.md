@@ -15,19 +15,10 @@ A token is not scoped to an organization. One token reaches every organization y
 
 Layer5 Cloud does not record permissions inside the token. It evaluates your roles at the moment of each call, in the organization of that request. There are no token scopes. You cannot limit a token to read-only access, to one organization, or to a subset of your permissions. To give automation narrower authority, give it a token from an account whose roles are narrower.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">API Tokens are User-Scoped, Not Organization-Scoped</h4>
-  
-      Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. This means a single API token provides access to all organizations you are a member of, similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work. For users who belong to multiple organizations, see <a href="/cloud/reference/api-reference/#specifying-organization-context">Specifying Organization Context</a> in the REST API documentation to learn how to control which organization your API requests operate on.
-  
+  Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. This means a single API token provides access to all organizations you are a member of, similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work. For users who belong to multiple organizations, see <a href="/cloud/reference/api-reference/#specifying-organization-context">Specifying Organization Context</a> in the REST API documentation to learn how to control which organization your API requests operate on.
 </div>
-
 
 
 ## Access tokens
@@ -94,54 +85,22 @@ A confirmation notification reports the deleted token by name. The deletion appe
 
 You can delete only your own tokens. The server does not let another user, including a Provider Admin, delete a token for its owner. The owner of a leaked token must revoke it.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Deleting a token in the interface requires the <strong>Delete Token</strong> key, which Organization Admin and Provider Admin hold by default. Without it the trash can icon is disabled. See <a href="/cloud/concepts/identity-and-security/keys/">Keys</a>.
-  
+  Deleting a token in the interface requires the <strong>Delete Token</strong> key, which Organization Admin and Provider Admin hold by default. Without it the trash can icon is disabled. See <a href="/cloud/concepts/identity-and-security/keys/">Keys</a>.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sessions Are Deleted the Same Way</h4>
-  
-      Your browser sign-ins are represented by their own tokens and are listed on the <a href="https://cloud.layer5.io/security/sessions">Sessions</a> page rather than here. There the same action is presented as <strong>Logout</strong> instead of Delete, and it ends that session. See <a href="/cloud/concepts/identity-and-security/sessions/">Sessions</a>.
-  
+  Your browser sign-ins are represented by their own tokens and are listed on the <a href="https://cloud.layer5.io/security/sessions">Sessions</a> page rather than here. There the same action is presented as <strong>Logout</strong> instead of Delete, and it ends that session. See <a href="/cloud/concepts/identity-and-security/sessions/">Sessions</a>.
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Permissions are enforced by the interface</h4>
-  
-      The interface requires Create Token, Delete Token, and Download Token. The Layer5 Cloud server accepts requests to create and delete your own tokens without checking those keys. The restriction is current behavior, not a security boundary. See <a href="/cloud/reference/#permission-keys">security permission keys</a>.
-  
+  The interface requires Create Token, Delete Token, and Download Token. The Layer5 Cloud server accepts requests to create and delete your own tokens without checking those keys. The restriction is current behavior, not a security boundary. See <a href="/cloud/reference/#permission-keys">security permission keys</a>.
 </div>
-
 
 
 ## Get the token value
@@ -201,19 +160,10 @@ Every token action applies only to your own tokens. You cannot list, download, o
 
 Roles that hold the keys come from the default keychains: View Tokens sits in User View, Delete Token in Security Management, and Create Token and Download Token in Security Management and User Edit.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Current behavior: token create and delete requests are not checked against the keys</h4>
-  
-      The Layer5 Cloud server allows any signed-in user to create and delete their own tokens through the API. It does not check the Create Token or Delete Token keys on those requests. Withholding those keys hides the controls in the interface. It does not prevent a user from minting a token. Approving a desktop app or CLI sign-in is different: the server requires Create Token in at least one organization you belong to. The organization you have selected, or the one a custom domain belongs to, does not matter, so a member of a child organization can approve a sign-in on its parent&rsquo;s custom domain.
-  
+  The Layer5 Cloud server allows any signed-in user to create and delete their own tokens through the API. It does not check the Create Token or Delete Token keys on those requests. Withholding those keys hides the controls in the interface. It does not prevent a user from minting a token. Approving a desktop app or CLI sign-in is different: the server requires Create Token in at least one organization you belong to. The organization you have selected, or the one a custom domain belongs to, does not matter, so a member of a child organization can approve a sign-in on its parent&rsquo;s custom domain.
 </div>
-
 
 
 A Provider Admin can mint a token on behalf of another account. That token appears in the account holder's token list, and the account holder can revoke it.

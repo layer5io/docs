@@ -27,18 +27,9 @@ Rex opens `api-platform-aws` in Kanvas Designer and traces the connection paths 
 
 Jordan sees the notification and comes back to the canvas. They hash it out in the comment thread, land on the ALB approach, and Jordan draws a new connection representing the internal Application Load Balancer sitting between Lambda and the cluster's service mesh entry point. The design updates in place — no version-named duplicates, no stale exported images — and Rex can reload and see the revised architecture immediately.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Meet the team</h4>
-  
-      Meet Jordan, Rex, and the rest of the Orbital Labs team in <a href="">Meet Five and the Cast</a>.
-  
+  Meet Jordan, Rex, and the rest of the Orbital Labs team in <a href="">Meet Five and the Cast</a>.
 </div>
-
 
 

@@ -23,40 +23,20 @@ Kanvas enforces a component cap set by the organization's plan, checked whenever
 
 #### Maximum Number of Annotation-only Components (non-semantically meaningful components)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">What is a Non-Semantic Component?</h4>
-  
-      A non-semantic component is a component that does not represent a meaningful entity in your design. For example, a textbox, a shape, a line, or a comment are all examples of non-semantic components. These components are used for annotation purposes only and do not have a direct relationship to the underlying infrastructure or application that you are modeling.
-  
+  A non-semantic component is a component that does not represent a meaningful entity in your design. For example, a textbox, a shape, a line, or a comment are all examples of non-semantic components. These components are used for annotation purposes only and do not have a direct relationship to the underlying infrastructure or application that you are modeling.
 </div>
-
-
 
 
 Kanvas does not enforce a separate cap on annotation-only components such as text boxes, shapes, lines, and comments. They still add to what the canvas draws and to what each save sends.
 
 #### Maximum Number of Orchestrated Components (semantically meaningful components)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">What is a Semantic Component?</h4>
-  
-      A semantic component is a component that represents a meaningful entity in your design. For example, a server, a database, or a network switch are all examples of semantic components. These components have a direct relationship to the underlying infrastructure or application that you are modeling.
-  
+  A semantic component is a component that represents a meaningful entity in your design. For example, a server, a database, or a network switch are all examples of semantic components. These components have a direct relationship to the underlying infrastructure or application that you are modeling.
 </div>
-
-
 
 
 ### Maximum Number of Relationships
@@ -108,19 +88,10 @@ In the same way, as you toggle the evaluation of different types of relationship
 
 Using the Layers panel you control the level of sophistication or simplicity of the rendering of components and relationships in your designs. You can both simplify your design layout by removing unnecessary elements and improve performance simultaneously. Alternatively, you can increase the level of detail in your design by enabling additional layers and relationships, while controlling the balance between detail and performance.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Keep It Lightweight</h4>
-  
-      Hide layers you don&rsquo;t need at the moment to keep your workspace lightweight and responsive.
-  
+  Hide layers you don&rsquo;t need at the moment to keep your workspace lightweight and responsive.
 </div>
-
 
 
 ### Optimize use of Images in your Design
@@ -136,19 +107,10 @@ To optimize performance, consider the following:
 
 As your designs grow in complexity, certain design patterns can impact how smoothly Kanvas responds. Understanding these factors helps you create designs that remain fast and responsive.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Related performance controls</h4>
-  
-      This page covers the design patterns and tuning levers that affect Kanvas performance. For the per-mode rendering ladder (Full, Medium, Wireframe, View-Only) and automatic fidelity management, see <a href="/kanvas/advanced/render-modes/">Render Modes</a>. For the drag-to-edge viewport pan and its per-render-mode size thresholds, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a>.
-  
+  This page covers the design patterns and tuning levers that affect Kanvas performance. For the per-mode rendering ladder (Full, Medium, Wireframe, View-Only) and automatic fidelity management, see <a href="/kanvas/advanced/render-modes/">Render Modes</a>. For the drag-to-edge viewport pan and its per-render-mode size thresholds, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a>.
 </div>
-
 
 
 ### Working with Grouped Components
@@ -161,19 +123,10 @@ When you create groups of components (placing multiple components inside a paren
 - Moving or resizing groups shows delayed response
 - Screen updates appear slower during interactions
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Large Groups</h4>
-  
-      Groups containing 100 or more components may experience noticeable lag during drag operations. Consider breaking large groups into smaller, logical subgroups for better performance. If dragging across a design that extends past your viewport feels slow, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a> for the per-render-mode thresholds that gate the drag-to-edge pan.
-  
+  Groups containing 100 or more components may experience noticeable lag during drag operations. Consider breaking large groups into smaller, logical subgroups for better performance. If dragging across a design that extends past your viewport feels slow, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a> for the per-render-mode thresholds that gate the drag-to-edge pan.
 </div>
-
 
 
 ### How Kanvas Optimizes Your Design
@@ -194,24 +147,10 @@ The table below shows typical performance improvements you'll experience:
 | Moving grouped components | Choppy interactions | Fluid movement | Significantly better |
 | Overall responsiveness | Delayed reactions | Immediate feedback | Much more responsive |
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Automatic Optimization</h4>
-  
-      These optimizations work automatically. You don&rsquo;t need to configure anything to benefit from better performance.
-  
+  These optimizations work automatically. You don&rsquo;t need to configure anything to benefit from better performance.
 </div>
-
 
 
 ## Managing Design Complexity
@@ -231,25 +170,16 @@ Your design experience includes several interactive capabilities that all work t
 
 When you're working with many components simultaneously, these features all activate together, which can sometimes slow down interactions like dragging.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Performance Tip</h4>
-  
-      <p>If dragging feels slow, try these strategies:</p>
+  <p>If dragging feels slow, try these strategies:</p>
 <ul>
 <li>Hide unnecessary layers temporarily using the Layers panel</li>
 <li>Break your design into smaller, focused sections</li>
 <li>Work on one area of your design at a time</li>
 <li>Zoom in to focus on specific components</li>
 </ul>
-  
 </div>
-
 
 
 ### Practical Tips for Better Performance
@@ -281,24 +211,10 @@ Think of your design like a document. When you edit a single paragraph, you woul
 - Consistent performance throughout your work session
 - Better experience when multiple people collaborate on the same design
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Smart Performance</h4>
-  
-      Kanvas is designed to only update what needs updating, keeping your design responsive without requiring any configuration from you.
-  
+  Kanvas is designed to only update what needs updating, keeping your design responsive without requiring any configuration from you.
 </div>
-
 
 
 ### Smooth Interactions During Continuous Operations
@@ -336,19 +252,10 @@ Kanvas automatically adjusts the level of detail based on how far you're zoomed 
 - Reveals complete component properties
 - Best for detailed configuration work
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Use Zoom Strategically</h4>
-  
-      Take advantage of zoom levels: zoom out to get an overview and rearrange major sections, then zoom in when you need to configure specific components in detail.
-  
+  Take advantage of zoom levels: zoom out to get an overview and rearrange major sections, then zoom in when you need to configure specific components in detail.
 </div>
-
 
 
 **Performance Benefits:**
@@ -363,19 +270,10 @@ Kanvas sets reasonable minimum and maximum zoom levels to ensure everything rema
 - Badges and indicators maintain appropriate sizes
 - The design looks good on all devices (desktop, tablet, mobile)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Zoom Boundaries</h4>
-  
-      If you try to zoom beyond the minimum or maximum limits, Kanvas won&rsquo;t zoom further. These limits are in place to maintain usability and performance.
-  
+  If you try to zoom beyond the minimum or maximum limits, Kanvas won&rsquo;t zoom further. These limits are in place to maintain usability and performance.
 </div>
-
 
 
 ## Testing Your Design's Performance
@@ -406,19 +304,10 @@ Try these scenarios to understand how your design performs:
    - Do nested relationships display correctly?
    - Is the design still manageable?
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Testing Approach</h4>
-  
-      Start simple and add complexity gradually. This helps you identify exactly when performance starts to degrade, making it easier to adjust your design approach.
-  
+  Start simple and add complexity gradually. This helps you identify exactly when performance starts to degrade, making it easier to adjust your design approach.
 </div>
-
 
 
 ### Simple Performance Checks
@@ -449,19 +338,10 @@ For more detailed performance analysis, you can use your browser's built-in deve
 3. **Record an Interaction**: Click the record button, perform an action (like dragging), then stop recording
 4. **Review Results**: Look for long operations or frame drops that indicate performance issues
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Browser Differences</h4>
-  
-      Performance can vary between browsers. If your design feels slow, try testing in Chrome, Firefox, or Safari to see if performance differs.
-  
+  Performance can vary between browsers. If your design feels slow, try testing in Chrome, Firefox, or Safari to see if performance differs.
 </div>
-
 
 
 ## Future Improvements
@@ -475,24 +355,10 @@ We're continuously working to make Kanvas even faster and more responsive. Futur
 
 These improvements will happen automatically through Kanvas updates—you won't need to change your designs or workflows to benefit from them.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Continuous Improvement</h4>
-  
-      Performance optimization is an ongoing priority. As Kanvas evolves, your existing designs will automatically benefit from new performance enhancements.
-  
+  Performance optimization is an ongoing priority. As Kanvas evolves, your existing designs will automatically benefit from new performance enhancements.
 </div>
-
 
 
 ## Render Modes and URL Overrides

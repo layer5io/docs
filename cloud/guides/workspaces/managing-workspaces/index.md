@@ -8,19 +8,10 @@ This guide walks you through the practical steps of managing your Workspaces. He
 
 If you're new to the concept of Workspaces, we recommend starting with the [Workspaces Overview](/cloud/concepts/spaces/workspaces/) to understand what a Workspace is and how it relates to key components like Environments, Designs, and Teams.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Note on Permissions</h4>
-  
-      Every action described in this guide is governed by roles and permissions. To see a detailed breakdown of what your assigned role allows you to do, please refer to the <a href="/cloud/reference/default-permissions/">Default Permissions</a> documentation.
-  
+  Every action described in this guide is governed by roles and permissions. To see a detailed breakdown of what your assigned role allows you to do, please refer to the <a href="/cloud/reference/default-permissions/">Default Permissions</a> documentation.
 </div>
-
 
 
 ### View Workspaces
@@ -40,38 +31,20 @@ To customize the information displayed, click the **View Columns** icon and sele
 
 ![Table view of workspaces showing list-based format with sorting options](images/table-view.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Consistent Actions Across Views</h4>
-  
-      Both the grid and table views provide the same set of management capabilities. You can choose the layout that best fits your needs without losing any functionality.
-  
+  Both the grid and table views provide the same set of management capabilities. You can choose the layout that best fits your needs without losing any functionality.
 </div>
-
 
 
 ### Create a Workspace
 
 Creating a new workspace allows you to manage resources, and define team access.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Creating a workspace requires the <strong>Create Workspace</strong> key in the organization that will own it. Organization Admin and Workspace Admin hold it by default. A custom role can hold it too. See <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
-  
+  Creating a workspace requires the <strong>Create Workspace</strong> key in the organization that will own it. Organization Admin and Workspace Admin hold it by default. A custom role can hold it too. See <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
 </div>
-
 
 
 To create a workspace:
@@ -108,37 +81,18 @@ You can delete a single workspace or multiple workspaces at once.
 
 ![Animation showing workspace deletion process](images/delete-workspace.gif)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Deletion Restrictions</h4>
-  
-      An organization must keep at least one workspace. Layer5 Cloud refuses to delete the last one with <code>cannot delete workspace: at least one workspace must exist for the organization</code>. The refusal arrives as HTTP 500. The check holds under concurrent requests, so two simultaneous deletes cannot empty an organization. Create the replacement workspace first, then delete the other.
-  
+  An organization must keep at least one workspace. Layer5 Cloud refuses to delete the last one with <code>cannot delete workspace: at least one workspace must exist for the organization</code>. The refusal arrives as HTTP 500. The check holds under concurrent requests, so two simultaneous deletes cannot empty an organization. Create the replacement workspace first, then delete the other.
 </div>
-
 
 
 #### Workspace Deletion Behavior
 
-
-
-
-
-
-
-
 <div class="alert alert-danger" role="alert">
-<h4 class="alert-heading">What Happens When a Workspace is Deleted?</h4>
-
-    Deleting a workspace ends every team, environment, design, and view assignment it holds. It does not delete those resources. Designs and views remain, with no workspace, until you assign them to another one.
-
+  <h4 class="alert-heading">What Happens When a Workspace is Deleted?</h4>
+  Deleting a workspace ends every team, environment, design, and view assignment it holds. It does not delete those resources. Designs and views remain, with no workspace, until you assign them to another one.
 </div>
-
 
 
 When a Workspace is deleted:
@@ -172,19 +126,10 @@ Inside the assignment Dialog, you will see two lists: **Available Teams** on the
       - **<<** Unassigns all assigned teams.
 3. Click **Save** to apply your changes.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team and Workspace Relationships</h4>
-  
-      You can assign multiple teams to a single workspace, and a single team can also be a member of multiple workspaces. This provides flexible access control across your projects. For more restrictions, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
-  
+  You can assign multiple teams to a single workspace, and a single team can also be a member of multiple workspaces. This provides flexible access control across your projects. For more restrictions, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
 </div>
-
 
 
 ### Link Environments to a Workspace
@@ -197,34 +142,16 @@ The process of linking environments is almost the same as assigning teams.
 
 Opening the **Environments** tile is also how you see which Environments a Workspace currently draws on: the dialog's assigned list is that Workspace's Environments.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Many-to-Many Relationship</h4>
-  
-      An Environment can be linked to multiple Workspaces, and a Workspace can have multiple Environments. This allows you to share common environments across different projects.
-  
+  An Environment can be linked to multiple Workspaces, and a Workspace can have multiple Environments. This allows you to share common environments across different projects.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Managing the Environments Themselves</h4>
-  
-      Creating an Environment, editing it, and choosing which Connections belong to it are done on the Environments page rather than here. See <a href="/cloud/guides/workspaces/managing-environments/">Managing Environments</a>.
-  
+  Creating an Environment, editing it, and choosing which Connections belong to it are done on the Environments page rather than here. See <a href="/cloud/guides/workspaces/managing-environments/">Managing Environments</a>.
 </div>
-
 
 
 ### Move Designs and Views Between Workspaces
@@ -242,19 +169,10 @@ The permission is checked in the destination workspace's organization only. Laye
 
 ![Animation showing design and view assignment process](images/assign-designs-views.gif)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Exclusive Ownership</h4>
-  
-      A Design or View can only exist in one Workspace at a time. Moving it to a new Workspace will automatically remove it from its original location. For more detailed information, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
-  
+  A Design or View can only exist in one Workspace at a time. Moving it to a new Workspace will automatically remove it from its original location. For more detailed information, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
 </div>
-
 
 
 ### View Recent Activity
@@ -269,19 +187,10 @@ The activity log captures a variety of events, including:
 
 Every entry carries the email address of the person who acted. Failed attempts are recorded as error events. Reading the log requires the View Workspace permission. The log is paged and searchable.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Putting It All Together: A Hands-on Guide</h4>
-  
-      To see how managing a Workspace fits into a complete, end-to-end workflow, follow the <a href="https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery?chapter=using-workspaces-effectively">Using Workspaces Effectively</a> learning path.
-  
+  To see how managing a Workspace fits into a complete, end-to-end workflow, follow the <a href="https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery?chapter=using-workspaces-effectively">Using Workspaces Effectively</a> learning path.
 </div>
-
 
 
 ### Common Workspace Usage Patterns

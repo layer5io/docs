@@ -17,11 +17,8 @@
 &lt;li&gt;
 &lt;p&gt;If you&amp;rsquo;re not yet ready for a review, add &amp;ldquo;WIP&amp;rdquo; to the PR name to indicate it&amp;rsquo;s a work in progress.&lt;/p&gt;</description></item><item><title>Contributing to Video Gallery</title><link>/contributing/contributing-to-video-gallary/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/contributing/contributing-to-video-gallary/</guid><description>&lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Note&lt;/h4&gt;
- 
  In Hugo, a section is a directory containing an &lt;code&gt;_index.md&lt;/code&gt; file.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="overview" class="heading-link"&gt;
@@ -66,19 +63,10 @@
 &lt;p&gt;Set the chart values. They are written into the server ConfigMap as environment variables. There is no &lt;code&gt;.env&lt;/code&gt; file to edit in a Helm install.&lt;/p&gt;</description></item><item><title>Managing Workspaces</title><link>/cloud/guides/workspaces/managing-workspaces/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/workspaces/managing-workspaces/</guid><description>&lt;p&gt;This guide walks you through the practical steps of managing your Workspaces. Here, you&amp;rsquo;ll learn how to create, edit, and delete Workspaces, as well as how to manage access by assigning teams and resources like Environments, Designs, and Views to them.&lt;/p&gt;
 &lt;p&gt;If you&amp;rsquo;re new to the concept of Workspaces, we recommend starting with the &lt;a href="/cloud/concepts/spaces/workspaces/"&gt;Workspaces Overview&lt;/a&gt; to understand what a Workspace is and how it relates to key components like Environments, Designs, and Teams.&lt;/p&gt;</description></item><item><title>Meshery Server Registration</title><link>/cloud/concepts/meshery-server-registration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/meshery-server-registration/</guid><description>&lt;p&gt;Layer5 Cloud is a &lt;a href="https://docs.meshery.io/extensibility/providers"&gt;Meshery remote provider&lt;/a&gt;. When a Meshery Server uses Layer5 Cloud, hosted or self-hosted, the server registers itself with Cloud on behalf of the signed-in user. Registration is what makes that Meshery Server known to Cloud: it appears as a &lt;code&gt;meshery&lt;/code&gt; connection owned by that user. This page explains what the server sends, how Cloud tells a new server from one it already knows, what survives re-registration, and what each failure means.&lt;/p&gt;</description></item><item><title>Metrics</title><link>/cloud/concepts/catalog/metrics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/catalog/metrics/</guid><description>&lt;p&gt;Metrics provide valuable insights into how users engage with the designs, allowing us to understand usage patterns, identify trends, and make data-driven decisions to improve the user experience.&lt;/p&gt;
 &lt;p&gt;The design catalog can be accessed from the &lt;em&gt;Layer5 Cloud&lt;/em&gt; catalog page at &lt;a href="https://cloud.layer5.io/catalog"&gt;Layer5 Cloud Catalog&lt;/a&gt;.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Design Capabilities&lt;/h4&gt;
- 
  Designs can be imported, exported, versioned, forked, merged, snapshotted, published, shared, embedded, templatized, and more. Learn more about &lt;a href="/kanvas/getting-started/"&gt;Designs&lt;/a&gt;
- 
 &lt;/div&gt;
-
 
 &lt;p&gt;You can view the metrics of a Design in two ways:&lt;/p&gt;</description></item><item><title>Performance Limits and Tuning</title><link>/kanvas/advanced/performance/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/advanced/performance/</guid><description>&lt;p&gt;Kanvas is designed to handle a wide range of infrastructure and application configurations. However, there are some performance limits that you should be aware of when working with Kanvas. This guide will help you understand these limits and provide tips for tuning your environment for optimal performance.&lt;/p&gt;
 
@@ -245,19 +233,10 @@
  class="md-image-responsive" /&gt;
 &lt;/div&gt;
 &lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Understanding Metrics&lt;/h4&gt;
- 
  Metrics are quantifiable measures used to track and assess the status, progress, and performance of various activities and user interactions with Designs. Learn more about &lt;a href="/cloud/concepts/catalog/metrics/"&gt;Metrics&lt;/a&gt;
- 
 &lt;/div&gt;
-
 
 
 &lt;h3 id="how-to-access-the-leaderboard" class="heading-link"&gt;
@@ -290,19 +269,10 @@
 &lt;li&gt;Where new resources are created when you add them&lt;/li&gt;
 &lt;li&gt;What permissions and access levels apply to your actions&lt;/li&gt;
 &lt;/ul&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Organization-Scoped Experience&lt;/h4&gt;
- 
  An organization session scopes the UI, meaning all queries and resources displayed are only from the selected organization. Any new designs, environments, or other resources you create are automatically placed in the currently selected organization.
- 
 &lt;/div&gt;
-
 
 &lt;p&gt;An organization can also have child organizations. Your active organization is always the one you have selected, and you can switch only into organizations you are a member of, so see &lt;a href="../child-organizations/"&gt;Child Organizations&lt;/a&gt; for how a parent administrator relates to a child.&lt;/p&gt;</description></item><item><title>Networking</title><link>/cloud/guides/self-hosted/planning/peer-to-peer-communication/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/self-hosted/planning/peer-to-peer-communication/</guid><description>&lt;h2 id="considerations-of-peer-to-peer-communication" class="heading-link"&gt;
  Considerations of Peer-to-Peer Communication
@@ -405,19 +375,10 @@ Think of Designer mode as your blueprint studio. Just like architects use specif
 &lt;p&gt;Open the shapes tool in the dock to browse the shape libraries and drag a shape onto the canvas. See &lt;a href="/kanvas/designer/canvas-objects/#adding-shapes"&gt;Adding shapes&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Auto-pan on Drag</title><link>/kanvas/advanced/autopan/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/advanced/autopan/</guid><description>&lt;p&gt;&lt;strong&gt;Auto-pan on Drag&lt;/strong&gt; (autopan, for short) is the behavior where Kanvas scrolls the canvas for you when you drag a component close to — or past — the visible edge. Instead of having to stop, let go, scroll the canvas, grab the component again, and continue, you keep dragging and the canvas glides along with you.&lt;/p&gt;
 &lt;p&gt;Autopan is the difference between &lt;strong&gt;&amp;ldquo;move this component to another part of the design&amp;rdquo;&lt;/strong&gt; being one continuous gesture vs. four separate ones. It is off by default. You turn it on as a personal setting in the &lt;strong&gt;Options&lt;/strong&gt; panel. The setting is stored in your Kanvas preferences on the server and follows you across browsers. It is not stored in the design and is not shared with collaborators.&lt;/p&gt;</description></item><item><title>Bring Your Own Mail Server</title><link>/cloud/guides/organizations/org-management/bring-your-own-mail-server/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/organizations/org-management/bring-your-own-mail-server/</guid><description>&lt;p&gt;By default, every email Layer5 Cloud sends to the members of your Organization leaves through Layer5&amp;rsquo;s shared mail server and arrives from a Layer5 address. The body of the message already carries your branding. The address it arrives from does not.&lt;/p&gt;
 &lt;p&gt;The &lt;strong&gt;Email&lt;/strong&gt; tab of Edit Organization changes that. Your Organization registers its own SMTP server and its own from address, and once you have proven control of the sending domain and turned the server on, application mail such as invitations and notifications leaves through your server from your domain. Nothing about the message points to a shared provider.&lt;/p&gt;</description></item><item><title>Child Organizations</title><link>/cloud/guides/organizations/org-management/child-organizations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/organizations/org-management/child-organizations/</guid><description>&lt;p&gt;A &lt;strong&gt;child organization&lt;/strong&gt; is an organization created inside another organization, called its &lt;strong&gt;parent&lt;/strong&gt;. A child is otherwise an ordinary organization: it has its own members, teams, workspaces, invitations, domain, and credentials. The parent relationship adds one thing, which is that administrators of the parent can manage the child&amp;rsquo;s settings and membership from the parent.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Permissions Required&lt;/h4&gt;
- 
  Creating a child organization requires the &lt;strong&gt;Create Organization&lt;/strong&gt; permission in the parent. Seeing the list of a parent&amp;rsquo;s children requires &lt;strong&gt;View Organizations&lt;/strong&gt; in the parent. Editing, deleting, or adding members to a child from the parent requires the Organization Administrator or Owner role in the parent. To understand the specific roles needed for each action, please refer to the &lt;a href="https://docs.layer5.io/cloud/reference/default-permissions/"&gt;Default Permissions reference&lt;/a&gt;.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="how-organizations-nest" class="heading-link"&gt;
@@ -609,19 +570,10 @@ tutorial first or
  &lt;/picture&gt;
 &lt;/div&gt;
 &lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;A Tale of Two Modes&lt;/h4&gt;
- 
  A badge&amp;rsquo;s meaning changes completely depending on your current mode. In &lt;strong&gt;Designer&lt;/strong&gt;, badges help you build a valid blueprint. In &lt;strong&gt;Operator&lt;/strong&gt;, they switch to providing real-time operational data from your live instances.
- 
 &lt;/div&gt;
-
 
 
 &lt;h3 id="what-each-corner-means" class="heading-link"&gt;
@@ -629,19 +581,10 @@ tutorial first or
  &lt;a href="#what-each-corner-means" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h3&gt;
 &lt;p&gt;While the specific badges change depending on your mode, they all follow a consistent placement philosophy. Badges are organized into four quadrants around a component, with each corner reserved for a specific type of information.&lt;/p&gt;</description></item><item><title>Managing Profiles</title><link>/cloud/guides/workspaces/managing-profiles/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/workspaces/managing-profiles/</guid><description>&lt;p&gt;This guide shows how to manage &lt;a href="/cloud/concepts/spaces/profiles/"&gt;profiles&lt;/a&gt; through the Layer5 Cloud API. Profiles have no page in the Layer5 Cloud UI yet. For the base URL and authentication, see the &lt;a href="/cloud/reference/api-reference/"&gt;Cloud API&lt;/a&gt;. All paths below sit under &lt;code&gt;/api&lt;/code&gt;.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;A Note on Permissions&lt;/h4&gt;
- 
  Each action needs the permission named beside it. A profile you cannot see, one that was deleted, and one that belongs to another organization all answer the same 404. See &lt;a href="/cloud/reference/default-permissions/#profile-permissions"&gt;Default Permissions&lt;/a&gt;.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="list-profiles" class="heading-link"&gt;
@@ -862,131 +805,35 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 
 ### Alerts
 
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
-
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Success&lt;/h4&gt;
- 
  This is an alert.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Note&lt;/h4&gt;
- 
  This is an alert with a title.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Note&lt;/h4&gt;
- 
  This is an alert with a title and &lt;strong&gt;Markdown&lt;/strong&gt;.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
 
 &lt;div class="alert alert-success" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Success&lt;/h4&gt;
- 
  This is a successful alert.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
 
 &lt;div class="alert alert-warning" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Warning&lt;/h4&gt;
- 
  This is a warning.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-warning" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Warning&lt;/h4&gt;
- 
  This is a warning with a title.
- 
 &lt;/div&gt;
-
 
 
 
@@ -1272,19 +1119,10 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
  id="tabs-00-01" role="tabpanel" aria-labelled-by="tabs-00-01-tab" tabindex="0"&gt;
  &lt;p&gt;Pencil lines do not connect individual components, but offer annotating capability, allowing you to take notes and draw annotations to enhance your designs. A stroke can start, run and end over a component, so you can circle or underline anything on the canvas; while the Pencil is active, pressing on a component draws instead of moving it.&lt;/p&gt;</description></item><item><title>User Invitations</title><link>/cloud/concepts/identity-and-security/users/user-invitations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/user-invitations/</guid><description>&lt;p&gt;The &lt;a href="https://cloud.layer5.io/identity/invitations"&gt;invitation system&lt;/a&gt; gives you precise control over how members join your organization, allowing you to streamline onboarding and enhance security.&lt;/p&gt;
 &lt;p&gt;You can create highly customized invitations for any scenario, from onboarding specific individuals to launching large-scale community challenges. Each invitation can be configured with expiration dates, usage quotas, and pre-assigned roles, ensuring new members get the right access from the moment they join.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Required permission&lt;/h4&gt;
- 
  From Layer5 Cloud v1.0.293, creating, editing, and deleting invitations requires the &lt;strong&gt;Manage Invitations&lt;/strong&gt; permission within your organization. That one permission also covers choosing the roles and teams an invitation grants, so anyone who can write an invitation, Academy Admins included, can specify its roles. Contact your organization administrator if you need access.
- 
 &lt;/div&gt;
-
 
 
 &lt;h3 id="default-organization-state" class="heading-link"&gt;
@@ -1447,19 +1285,10 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;/h2&gt;
 &lt;p&gt;The server does not publish application metrics. Use the ingress and the cluster:&lt;/p&gt;</description></item><item><title>Publishing to Catalog</title><link>/kanvas/tutorials/publishing-to-catalog/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tutorials/publishing-to-catalog/</guid><description>&lt;p&gt;Publishing a design submits it to the &lt;a href="https://cloud.layer5.io/catalog"&gt;Layer5 Cloud Catalog&lt;/a&gt; so others can discover, view, and clone it. In Kanvas Designer, the primary publish action lives in &lt;strong&gt;Details&lt;/strong&gt;, not in the Share modal.&lt;/p&gt;
 &lt;p&gt;Share controls &lt;strong&gt;who can open and edit&lt;/strong&gt; your working design (&lt;strong&gt;Private / Public&lt;/strong&gt;, invites, &lt;strong&gt;Copy Link&lt;/strong&gt;). Publish moves a design through the &lt;strong&gt;catalog publication&lt;/strong&gt; lifecycle (pending review → published). For the full state machine, roles, and FAQs, see &lt;a href="/kanvas/designer/publishing-designs/"&gt;Publishing Designs&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Recognizing User and Contributor Milestones</title><link>/cloud/guides/tutorials/assigning-user-badges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/tutorials/assigning-user-badges/</guid><description>&lt;p&gt;Layer5 badges are one of the many ways that we recognize the efforts of our contributors and uplift our users. Layer5 badges represent milestones that you achieve both in using and in contributing to Layer5-supported open source projects. As a contributor, this is how you demonstrate your ownership, dedication, skills and loyalty to Layer5. As a user, this is how you demonstrate your prowess.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Info&lt;/h4&gt;
- 
  See all Achievement and all Project badges in the &lt;a href="https://badges.layer5.io"&gt;Badge Gallery&lt;/a&gt;.
- 
 &lt;/div&gt;
-
 
 &lt;!-- 
 Pending Leaderboard completion
@@ -1591,19 +1420,10 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Challenge: Focus on Doing, Not Reading&lt;/h4&gt;
- 
  Choose a Challenge when the point is for the learner to build, break, or fix something real. If most of your material is explanation, it belongs in a &lt;a href="/cloud/academy/creating-content/creating-your-learning-path/"&gt;Learning Path&lt;/a&gt; instead.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="how-to-create-your-challenge" class="heading-link"&gt;
@@ -1654,19 +1474,10 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
 &lt;li&gt;A design you own or can edit (clone a sample design if you are starting fresh)&lt;/li&gt;
 &lt;li&gt;Optional: a teammate&amp;rsquo;s Layer5 Cloud username or email to invite&lt;/li&gt;
 &lt;/ul&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Designer vs Operator Share&lt;/h4&gt;
- 
  This tutorial covers &lt;strong&gt;Designer&lt;/strong&gt; designs. Designer Share works for anonymous sessions on hosted Kanvas. Operator view Share can fail when no Kubernetes context / view is loaded — do not assume the same share UX in Operator.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="step-1-open-your-design-in-designer" class="heading-link"&gt;
@@ -1700,47 +1511,20 @@ The Instance Details tab is accessible when you select a specific Kubernetes res
  &lt;a href="#the-multi-repository-model" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;The &lt;a href="https://cloud.layer5.io/academy"&gt;Layer5 Academy platform&lt;/a&gt; is built on a &amp;ldquo;separation of concerns&amp;rdquo; architecture. Instead of a single monolithic repository, we use a multi-repository model where content, style, and build configurations are managed independently. This approach keeps the system modular, simplifies maintenance, and allows teams to work on different parts of the platform concurrently.&lt;/p&gt;</description></item><item><title>Sharing Designs</title><link>/kanvas/designer/sharing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/sharing/</guid><description>&lt;p&gt;In Kanvas, you can share a design with specific people and set its visibility. A grant is for one person and has no access level: there is no view-only or comment-only option. A person who can open a private design through a grant can edit it, comment on it, clone it, and download it, and can change its visibility between private and public.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Sharing requires an account&lt;/h4&gt;
- 
  Anonymous visitors to &lt;a href="https://kanvas.new"&gt;kanvas.new&lt;/a&gt; can create and edit designs without signing in, but sharing a design requires a signed-in account. Choosing &lt;strong&gt;Share&lt;/strong&gt; as an anonymous visitor prompts you to sign in; once you do, share as described below.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Sharing Views&lt;/h4&gt;
- 
  You can share and control access to &lt;a href="/kanvas/operator/views/"&gt;Views&lt;/a&gt; in the same fashion as you do for Designs.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-custom" style="border-color: #EBC017;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #EBC017;"&gt;Verify People with Access after sharing&lt;/h4&gt;
- 
  In some earlier cases, the Share modal could report success while the grant or revoke was not applied. If you shared a design or view and collaborators still cannot open it—or someone you removed still has access—open &lt;strong&gt;Share&lt;/strong&gt; on that resource and re-check the &lt;strong&gt;People with Access&lt;/strong&gt; list. Re-add anyone who is missing, remove anyone who should not retain access, and confirm that collaborators can open the resource. Always treat &lt;strong&gt;People with Access&lt;/strong&gt; as the source of truth after every share.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="understanding-visibility-levels" class="heading-link"&gt;
@@ -1748,19 +1532,10 @@ The Instance Details tab is accessible when you select a specific Kubernetes res
  &lt;a href="#understanding-visibility-levels" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
 &lt;p&gt;Designs have visibility statuses that defines who can access your designs. These options offer different levels of exposure for content within your workspaces:&lt;/p&gt;</description></item><item><title>Views in Operator</title><link>/kanvas/operator/views/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/operator/views/</guid><description>&lt;p&gt;The Views tab is located on the right side of the screen just beside the Details tab in Kanvas Operator. It lists every view you can reach in the current workspace - the ones you created and the ones teammates have made public - so that you can move between saved perspectives of your clusters without rebuilding the filters each time. Think of views for Operator mode as you would designs for Designer mode.&lt;/p&gt;</description></item><item><title>Account Consolidation</title><link>/cloud/concepts/identity-and-security/users/account-consolidation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/account-consolidation/</guid><description>&lt;p&gt;Account consolidation merges every duplicate Layer5 Cloud account that belongs to one person into a single canonical account. The canonical account takes ownership of the duplicates&amp;rsquo; designs, connections, memberships, roles, and other data, keeps their email addresses so old sign-ins still land in the right place, and retires the duplicates.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Operator-only&lt;/h4&gt;
- 
  Consolidation is a command-line tool, &lt;code&gt;consolidate-users&lt;/code&gt;, that a deployment operator runs with direct database access. It is not an API, not a UI feature, and not automatic. Customers of the Layer5-hosted service cannot trigger it and have no control over it. Operators of a self-hosted Layer5 Cloud run it themselves.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="what-changed" class="heading-link"&gt;
@@ -1809,24 +1584,10 @@ creating learning paths, challenges, and certifications by collecting all necess
 &lt;li&gt;Create Your Content: The wizard will guide you through &lt;strong&gt;5 essential steps&lt;/strong&gt; to create your content template&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Since it&amp;rsquo;s straightforward, let&amp;rsquo;s walk through a practical example to demonstrate the process.&lt;/p&gt;</description></item><item><title>Working with Tags</title><link>/kanvas/designer/tagsets/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/tagsets/</guid><description>&lt;p&gt;You can group components using tags. Tags are key-value pairs that help you organize and categorize components within your design. Tags can be used to visually group components. Designer has no filter that shows only components with a given tag. Operator mode filters live resources by namespace, kind, model, label, and free-text search. Palette search matches model and component names, not labels.&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Related Concept&lt;/h4&gt;
- 
  Kubernetes resources are capable of being assigned Label and Annotation key/value pairs. When pairs of Labels or Annotations match, a relationship is formed and visualized as shown below.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="grouping-components-with-tags" class="heading-link"&gt;
@@ -31068,11 +30829,8 @@ Thank you to our contributors for making this release possible:
 
 &lt;p&gt;You can change the logo, color scheme, domain name, and other aspects of the user interface to match your own identity and preferences. White-labeling enables you to offer a seamless and consistent experience to your customers, partners, or internal users who access your cloud native infrastructure platform. White-labeling also helps you to differentiate your platform from other Layer5 Cloud users and competitors, and to enhance your brand recognition and loyalty.&lt;/p&gt;</description></item><item><title>Default Permissions</title><link>/cloud/reference/default-permissions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/reference/default-permissions/</guid><description>&lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Customizable Permissions&lt;/h4&gt;
- 
  Only a Provider Admin can create or change &lt;a href="/cloud/concepts/identity-and-security/keychains/"&gt;keychains&lt;/a&gt; and &lt;a href="/cloud/concepts/identity-and-security/roles/"&gt;roles&lt;/a&gt;. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&amp;rsquo;s Provider Admins can. Changing the keychains of a role changes that role for every organization that uses it.
- 
 &lt;/div&gt;
-
 
 &lt;p&gt;&lt;strong&gt;Legend:&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -148581,19 +148339,10 @@ Learn how to use Kubernetes CronJobs to schedule and automate periodic backups o
  &lt;a href="#designer-shortcuts" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h3&gt;
 &lt;p&gt;As a designer in Kanvas, you can take advantage of various keyboard shortcuts to streamline your design process. These shortcuts are designed to help you perform common actions quickly and efficiently.&lt;/p&gt;</description></item><item><title>Kubernetes Request Flow – A Visual Guide</title><link>/kanvas/tutorials/kubernetes/kubernetes-request-flow/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tutorials/kubernetes/kubernetes-request-flow/</guid><description>&lt;p&gt;In this tutorial, we will explore the exact journey a request takes inside a Kubernetes cluster — from the moment a user hits &amp;ldquo;Enter&amp;rdquo; in their browser, to the moment a response is sent back. We will understand the fundamental data path of a request — from the user to the container, using a &lt;strong&gt;diagram built in Kanvas&lt;/strong&gt;.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Note&lt;/h4&gt;
- 
  This tutorial is completely visual and beginner-friendly. No YAML or CLI is required.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="prerequisites" class="heading-link"&gt;
@@ -148700,11 +148449,8 @@ To pin a model to the dock in Layer5 Kanvas, click the pin icon next to the mode
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Search Results</title><link>/search/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/search/</guid><description/></item><item><title>Troubleshooting Kanvas</title><link>/kanvas/reference/troubleshooting/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/reference/troubleshooting/</guid><description>&lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Asking for help from within Kanvas&lt;/h4&gt;
- 
  Kanvas&amp;rsquo;s &lt;strong&gt;Get Help&lt;/strong&gt; action opens the Help and Support form. It requires a remote provider and a resolved signed-in identity - see &lt;a href="/kanvas/reference/help-and-support/"&gt;Help and Support&lt;/a&gt; if the form does not open or a submission is rejected.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="meshery-extension" class="heading-link"&gt;

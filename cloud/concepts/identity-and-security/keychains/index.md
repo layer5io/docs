@@ -18,29 +18,15 @@ Keys, keychains, and roles are records of the whole Layer5 Cloud deployment, not
 
 For instance, the system-shipped `Team Management` keychain groups the keys for managing teams and team membership, including `View Team`, `View Teams`, `Add User to Team`, `Invite User to Team`, `Remove User from Team`, `Create Team`, `Delete Team`, `Edit Team`, `Assign Roles to Team members`, and `Remove Roles from Team members`. You can perform those operations when your user account holds a role that includes `Team Management` in the organization the request runs in. `View All Teams` is part of Organization Management, not Team Management.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Note</h4>
-  
-      <ol>
+  <ol>
 <li>The same keychain can be assigned to multiple roles.</li>
 <li>One or more keychains can be assigned to a role.</li>
 <li>Keychains are deployment-wide. They are not assigned inside one organization. The organization context decides which roles, and therefore which keychains, apply.</li>
 </ol>
 
-  
 </div>
-
 
 
 ### Keychains Types
@@ -76,48 +62,20 @@ You are recorded as the keychain's owner. A custom keychain appears only in its 
 
 A keychain does nothing until a role includes it. Creating and editing roles is a Provider Admin action. On hosted Layer5 Cloud, an organization cannot complete this path alone. On a self-hosted deployment, your Provider Admins can. Keychains are not organization-scoped. A role that includes your keychain grants its keys to every user who holds that role, in every organization.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Note</h4>
-  
-      If you do not hold View Keychains in the selected organization, the Keychains tab shows a permission error. Every default user role holds View Keychains through User View. Create Keychain stays disabled until you use a Provider Admin account.
-  
+  If you do not hold View Keychains in the selected organization, the Keychains tab shows a permission error. Every default user role holds View Keychains through User View. Create Keychain stays disabled until you use a Provider Admin account.
 </div>
-
 
 
 #### View Keychains
 
 Review keychains by navigating to the [Keychains](https://cloud.layer5.io/security/keychains) page. Anyone holding View Keychains can open the tab. The list shows system-owned keychains and the viewer's own.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Note</h4>
-  
-      If you do not hold View Keychains for your selected organization, you will see a disabled Keychains tab. Switch to an organization where your role includes View Keychains, or ask an Organization Admin to check your role.
-  
+  If you do not hold View Keychains for your selected organization, you will see a disabled Keychains tab. Switch to an organization where your role includes View Keychains, or ask an Organization Admin to check your role.
 </div>
-
 
 
 #### Assign Keychains
@@ -130,29 +88,15 @@ Including a keychain in a role, or removing it, is a Provider Admin action. The 
 
 Test with a user who holds the role. Sign in as that user in a specific organization and confirm the controls the keys govern are enabled.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Permission Assignment at Teams, Organization and Provider Levels</h4>
-  
-      <ol>
+  <ol>
 <li>Team Admin can assign roles to users in a team. Team Admin cannot create, edit, or assign keychains.</li>
 <li>Organization Admin can assign roles to users in an organization. Organization Admin cannot create, edit, or assign keychains.</li>
 <li>Only Provider Admin can create, edit, or delete a keychain, add or remove its keys, or include it in a role. The server checks that role across the whole deployment.</li>
 </ol>
 
-  
 </div>
-
 
 
 ### Keychains Lifecycle
@@ -165,26 +109,12 @@ Layer5 Cloud ships with 30 default keychains. The system account owns them. Only
 
 Authorization is evaluated on every request, so users gain or lose access on their next action, without signing in again.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Best Practice</h4>
-  
-      <p>Default roles carry the default keychains, and every new user receives a default role. A change to a default keychain therefore changes permissions for users across the deployment, regardless of organization. Leave default keychains as shipped unless that is the intended outcome.</p>
+  <p>Default roles carry the default keychains, and every new user receives a default role. A change to a default keychain therefore changes permissions for users across the deployment, regardless of organization. Leave default keychains as shipped unless that is the intended outcome.</p>
 <p>On a self-hosted deployment, to grant a different combination of keys, a Provider Admin creates a new keychain and includes it in a new role, and then the role is assigned to the users who need it. Keychains and roles are shared by every organization, so per-organization differences come from which roles a user holds in that organization.</p>
 
-  
 </div>
-
 
 
 ### Who can change a keychain
@@ -203,24 +133,10 @@ Layer5 Cloud enforces keychain operations in two places. The interface enables o
 
 When the server refuses a change to a keychain, it answers HTTP 403 with a JSON error. A caller who lacks the route's key receives code `meshery_cloud-1108`. A caller who holds the key without being a Provider Admin for the whole deployment receives code `meshery_cloud-3336`, "Only a Provider Admin can change roles, keychains or permission keys".
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Note</h4>
-  
-      Create Keychain, Edit Keychain, Delete Keychain, and Assign Keychains to Roles belong to the Provider Management keychain, so by default only Provider Admins see these controls enabled. Everyone else can still view keychains.
-  
+  Create Keychain, Edit Keychain, Delete Keychain, and Assign Keychains to Roles belong to the Provider Management keychain, so by default only Provider Admins see these controls enabled. Everyone else can still view keychains.
 </div>
-
 
 
 ### Change the keys in a keychain

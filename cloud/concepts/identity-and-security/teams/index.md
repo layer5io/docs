@@ -46,19 +46,10 @@ The following teams illustrate how organizations use teams to segment access and
 </div>
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      An Org Admin may also hold Team Admin. Maya Chen holds both roles at Orbital Labs. Holding Organization Admin alone does not let someone add or remove members of a team they do not own and do not administer. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a> for how role assignments stack.
-  
+  An Org Admin may also hold Team Admin. Maya Chen holds both roles at Orbital Labs. Holding Organization Admin alone does not let someone add or remove members of a team they do not own and do not administer. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a> for how role assignments stack.
 </div>
-
 
 
 ## Add a Team
@@ -75,34 +66,16 @@ Creating a team requires the Create Team permission. Organization Admin, Team Ad
 
 >Learn more about the [organizational structure](/cloud/concepts/identity-and-security/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Ownership</h4>
-  
-      The user who created the team is its owner. Ownership is recorded once at creation and cannot be transferred. The owner cannot leave the team. Deleting the team is the only way for an owner to exit.
-  
+  The user who created the team is its owner. Ownership is recorded once at creation and cannot be transferred. The owner cannot leave the team. Deleting the team is the only way for an owner to exit.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Removing a Member from the Organization</h4>
-  
-      Removing a member from an organization also ends their membership in that organization&rsquo;s teams, and the permissions those team memberships granted. A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
-  
+  Removing a member from an organization also ends their membership in that organization&rsquo;s teams, and the permissions those team memberships granted. A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
 </div>
-
 
 
 ## Delete a Team
@@ -116,19 +89,10 @@ Before you delete, do these so no access remains:
 1. Remove every member from the team.
 2. Unassign the team from each workspace it has access to.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Deletion</h4>
-  
-      Deleting a team removes the team record. It does not delete user accounts or associated resources, and it does not by itself remove members&rsquo; team roles or workspace assignments. Do the steps above first.
-  
+  Deleting a team removes the team record. It does not delete user accounts or associated resources, and it does not by itself remove members&rsquo; team roles or workspace assignments. Do the steps above first.
 </div>
-
 
 
 ### Example

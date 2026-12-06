@@ -55,20 +55,11 @@ Layer5 Cloud Academy
 └── Certification                              → 🎯 Exam
        └── [exam.md]
 ```
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Naming Flexibility</h4>
-  
-      You are free to use any naming convention, as long as it&rsquo;s consistent and clearly distinguishes assessment levels.<br>
+  You are free to use any naming convention, as long as it&rsquo;s consistent and clearly distinguishes assessment levels.<br>
 For example, filenames like <code>test-for-course.md</code> and <code>test-for-module.md</code> are perfectly acceptable.
-  
 </div>
-
 
 
 ### 2. Assessment Quantity Per Level
@@ -91,19 +82,10 @@ Take **Learning Path** as an example:
 - Pass all Module quizzes → Unlock Course test
 - Pass all Course tests → Unlock Learning Path exam
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Passing the Final Assessment Marks that Level as Completed</h4>
-  
-      Passing the final assessment of a section marks that section completed. Passing a course test that is not final does not complete the course. Passing the final assessment of a learning path, challenge, or certification sets the registration to Completed, awards the badge when one is set, and issues a certificate when the content defines one.
-  
+  Passing the final assessment of a section marks that section completed. Passing a course test that is not final does not complete the course. Passing the final assessment of a learning path, challenge, or certification sets the registration to Completed, awards the badge when one is set, and issues a certificate when the content defines one.
 </div>
-
 
 
 **Making assessments optional:**
@@ -145,19 +127,10 @@ questions:
 ---
 ```
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Frontmatter naming convention</h4>
-  
-      Quiz frontmatter uses <strong>camelCase</strong> (<code>passPercentage</code>, <code>isOptional</code>, <code>isCorrect</code>, <code>correctAnswer</code>, <code>timeLimit</code>, <code>maxAttempts</code>, <code>numberOfQuestions</code>). Older snake_case keys (e.g., <code>pass_percentage</code>, <code>is_optional</code>) are still accepted by the Hugo theme for backward compatibility but are deprecated; new content should be authored in camelCase. There is no <code>caseSensitive</code> field. Short answers are always compared without regard to letter case.
-  
+  Quiz frontmatter uses <strong>camelCase</strong> (<code>passPercentage</code>, <code>isOptional</code>, <code>isCorrect</code>, <code>correctAnswer</code>, <code>timeLimit</code>, <code>maxAttempts</code>, <code>numberOfQuestions</code>). Older snake_case keys (e.g., <code>pass_percentage</code>, <code>is_optional</code>) are still accepted by the Hugo theme for backward compatibility but are deprecated; new content should be authored in camelCase. There is no <code>caseSensitive</code> field. Short answers are always compared without regard to letter case.
 </div>
-
 
 
 ### Assessment Frontmatter Fields
@@ -184,19 +157,10 @@ questions:
 | | `instructions` | -  | Custom instruction for each question                                                                      |
 | | `options` | - | An array of answer options.                                                                               |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Quick heads up</h4>
-  
-      Remember: <code>type: &quot;test&quot;</code> are fixed values that cannot be modified. The system needs these exact words to work properly.
-  
+  Remember: <code>type: &quot;test&quot;</code> are fixed values that cannot be modified. The system needs these exact words to work properly.
 </div>
-
  
 
 ## Supported Assessment Types
@@ -335,19 +299,10 @@ A exam is considered final if:
 - It is the **last exam** (ordered by `File.Path`) among sibling exams, and no other exam is explicitly marked as final. 
 - If any sibling exam is marked as `final: true`, no other exam will be considered final — even if it’s last.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Why Not Use `weight` to Determine the Final Exam</h4>
-  
-      To ensure the final exam is always clear and uniquely identified, we don&rsquo;t use the <code>weight</code> field, which can be ambiguous (e.g., missing or duplicated across files). Instead, we rely on the file path order as a more stable and reliable standard.
-  
+  To ensure the final exam is always clear and uniquely identified, we don&rsquo;t use the <code>weight</code> field, which can be ambiguous (e.g., missing or duplicated across files). Instead, we rely on the file path order as a more stable and reliable standard.
 </div>
-
 
 
 ## About Instructions

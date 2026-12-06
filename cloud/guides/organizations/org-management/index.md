@@ -8,19 +8,10 @@ This guide covers creating new organizations, editing their details, inviting me
 
 ![Organization Overview](images/org_overview.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Operations described on this page for managing your Organization typically require Organization Administrator or similar administrative roles. To understand the specific roles needed for each action, please refer to the <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions reference</a>.
-  
+  Operations described on this page for managing your Organization typically require Organization Administrator or similar administrative roles. To understand the specific roles needed for each action, please refer to the <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions reference</a>.
 </div>
-
 
 
 ## Creating an Organization
@@ -40,19 +31,10 @@ An Organization provides a way to structure your teams, users, and resource acce
 
 What creation does: you become the owner, you and any users you picked are added as members, and Layer5 Cloud creates a default workspace named **My Workspace**, owned by you. Ownership cannot be transferred. A new organization does not carry a domain. A Provider Admin assigns one afterward. Creating a child inside a parent also makes the creator a member and an Organization Admin of the child.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Unable to Create More Organizations?</h4>
-  
-      If the &ldquo;Add Organization&rdquo; button is disabled, your role lacks <strong>Create Organization</strong>. Organization Admin and Provider Admin hold it by default.
-  
+  If the &ldquo;Add Organization&rdquo; button is disabled, your role lacks <strong>Create Organization</strong>. Organization Admin and Provider Admin hold it by default.
 </div>
-
 
 
 ## Child Organizations
@@ -88,19 +70,10 @@ By default, your Organization uses Layer5's shared OAuth applications. To overri
 
 Every removal asks you to confirm and explains the consequences before it proceeds.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Who can configure this</h4>
-  
-      Organization Administrators and Owners can add, rotate, and remove their Organization&rsquo;s identity providers themselves. Provider Administrators can additionally manage the Identity Providers configuration (and the configuration of other aspects) of <strong>any</strong> Organization - whether or not they are members of it.
-  
+  Organization Administrators and Owners can add, rotate, and remove their Organization&rsquo;s identity providers themselves. Provider Administrators can additionally manage the Identity Providers configuration (and the configuration of other aspects) of <strong>any</strong> Organization - whether or not they are members of it.
 </div>
-
 
 
 Switching identity providers does not affect existing user accounts or login history. Users who signed in through a provider you later remove may need to re-authenticate.
@@ -113,19 +86,10 @@ Setting it up has three steps: register the server and its credentials, prove co
 
 The full walkthrough, including a worked example for Google Workspace, Microsoft 365, Amazon SES, SendGrid and Postmark, and a troubleshooting table for every failure the tab reports, is in [Bring Your Own Mail Server](bring-your-own-mail-server/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Who can configure this</h4>
-  
-      Organization Administrators and Owners can configure, test, turn on, turn off, and remove their Organization&rsquo;s mail server, under the same gate as the Identity Providers tab.
-  
+  Organization Administrators and Owners can configure, test, turn on, turn off, and remove their Organization&rsquo;s mail server, under the same gate as the Identity Providers tab.
 </div>
-
 
 
 ## Using the Open Organization Invitation Link
@@ -139,19 +103,10 @@ To invite multiple users to your organization at once, or to allow open sign-ups
 
 ![Obtain Organization Invite Link](images/org_open_invite.gif)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Inviting users to specific teams</h4>
-  
-      Layer5 Cloud has no team invite link. To place people into teams, list the teams on an organization invitation. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/users/user-invitations/">User Invitations</a>.
-  
+  Layer5 Cloud has no team invite link. To place people into teams, list the teams on an organization invitation. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/users/user-invitations/">User Invitations</a>.
 </div>
-
 
 
 ### How it Works
@@ -170,19 +125,10 @@ The organization record publishes the open invitation's id, and the id is also i
 
 Deleting an organization retires it and every membership in it. The operation has no undo. The organization's owner, a Provider Admin, or an Organization Admin or owner of the live parent can delete it. An Organization Admin who is not the owner cannot.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Deletion is Permanent and Unrecoverable</h4>
-  
-      Once an Organization is deleted, <strong>this action cannot be undone</strong>. There is no restore operation.
-  
+  Once an Organization is deleted, <strong>this action cannot be undone</strong>. There is no restore operation.
 </div>
-
 
 
 ### Consequences of Deletion

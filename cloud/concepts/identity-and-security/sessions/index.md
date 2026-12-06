@@ -47,19 +47,10 @@ Changing your password does not end your other sessions. Layer5 Cloud has no sig
 
 The deleted session cannot be restored. Whoever used it must sign in again.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Who can use Logout</h4>
-  
-      The Logout action on the Sessions tab requires the Delete Token key, which only Organization Admins and Provider Admins hold by default. Users, Team Admins, and Workspace Admins see Logout disabled, even though their roles hold the Logout from a Session key. Layer5 Cloud lets each user log out only their own sessions. No role can end another user&rsquo;s session from this tab. The server deletes only your own tokens. Delete Token is enforced by the interface for this control. The server does not test the Delete Token key on the delete request.
-  
+  The Logout action on the Sessions tab requires the Delete Token key, which only Organization Admins and Provider Admins hold by default. Users, Team Admins, and Workspace Admins see Logout disabled, even though their roles hold the Logout from a Session key. Layer5 Cloud lets each user log out only their own sessions. No role can end another user&rsquo;s session from this tab. The server deletes only your own tokens. Delete Token is enforced by the interface for this control. The server does not test the Delete Token key on the delete request.
 </div>
-
 
 
 See [Sessions](https://cloud.layer5.io/security/sessions) in Layer5 Cloud.

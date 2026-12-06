@@ -23,19 +23,10 @@ For deeper reference, see [Sharing Designs](/kanvas/designer/sharing/) and [Revi
 - A design you own or can edit (clone a sample design if you are starting fresh)
 - Optional: a teammate's Layer5 Cloud username or email to invite
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Designer vs Operator Share</h4>
-  
-      This tutorial covers <strong>Designer</strong> designs. Designer Share works for anonymous sessions on hosted Kanvas. Operator view Share can fail when no Kubernetes context / view is loaded — do not assume the same share UX in Operator.
-  
+  This tutorial covers <strong>Designer</strong> designs. Designer Share works for anonymous sessions on hosted Kanvas. Operator view Share can fail when no Kubernetes context / view is loaded — do not assume the same share UX in Operator.
 </div>
-
 
 
 ## Step 1: Open your design in Designer
@@ -65,19 +56,10 @@ In the Share modal you should see:
   <figcaption>Designer Share: Add Users, People with Access, Private/Public, and Copy Link</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">People with Access is the source of truth</h4>
-  
-      After every grant or revoke, re-open <strong>Share</strong> and confirm the <strong>People with Access</strong> list. Treat that list as authoritative — do not rely on a toast alone. See <a href="/kanvas/designer/sharing/">Sharing Designs</a>.
-  
+  After every grant or revoke, re-open <strong>Share</strong> and confirm the <strong>People with Access</strong> list. Treat that list as authoritative — do not rely on a toast alone. See <a href="/kanvas/designer/sharing/">Sharing Designs</a>.
 </div>
-
 
 
 ## Step 3: Set visibility (Private vs Public)
@@ -134,20 +116,10 @@ Kanvas includes real-time collaboration in the product (presence / awareness cur
 - You may see collaborator avatars or presence indicators in the designer chrome
 - Live peer cursors can appear on the canvas while others edit
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Live multiplayer cursors</h4>
-  
-      Peer cursors require other signed-in collaborators on the same design. An anonymous solo session will not show multiplayer cursors. Do not treat marketing multi-cursor imagery as a guarantee of what you will see in every session.
-  
+  Peer cursors require other signed-in collaborators on the same design. An anonymous solo session will not show multiplayer cursors. Do not treat marketing multi-cursor imagery as a guarantee of what you will see in every session.
 </div>
-
-
 
 
 <!-- SCREENSHOT: Two signed-in users on the same design showing peer cursors / collaborator avatars. Not confirmed in anonymous audit browse — capture when available; do not invent. -->

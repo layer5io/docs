@@ -18,23 +18,14 @@ These components represent actual infrastructure resources that Kanvas can under
 
 These components are orchestratable because Kanvas can create, configure, and manage their lifecycle during deployment.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Visual Distinction Rule</h4>
-  
-      <p>To help users quickly distinguish between component types, Kanvas follows a clear visual design rule:</p>
+  <p>To help users quickly distinguish between component types, Kanvas follows a clear visual design rule:</p>
 <ul>
 <li>Semantic (Configurable) Components: Have a background to represent their status as &ldquo;real&rdquo; infrastructure resources</li>
 <li>Non-semantic (Annotation) Components: Have transparent backgrounds, as they are purely visual aids</li>
 </ul>
-  
 </div>
-
 
 
 ### Non-semantic Components (Annotation-Only)
@@ -46,19 +37,10 @@ These components are visual and organizational elements that help document and o
 
 Kanvas ignores these components during deployment as they are purely visual/organizational elements.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Visual Customization</h4>
-  
-      All components, whether semantic or non-semantic, support rich visual customization. For example, you can change a Kubernetes Pod&rsquo;s color from blue to green, modify its shape, or replace its background logo - it&rsquo;s all configurable!
-  
+  All components, whether semantic or non-semantic, support rich visual customization. For example, you can change a Kubernetes Pod&rsquo;s color from blue to green, modify its shape, or replace its background logo - it&rsquo;s all configurable!
 </div>
-
 
 
 ## Semantic Components
@@ -69,24 +51,15 @@ These components represent real infrastructure that Kanvas can manage. They can 
 
 Kanvas provides a rich ecosystem of semantic components through various integrations. While Kubernetes is a commonly used example, all integration models (like KEDA, Istio, AWS, etc.) provide components with the same orchestratable capabilities. To help you navigate this ecosystem, Kanvas organizes these components in a clear hierarchy:
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Integration Hierarchy</h4>
-  
-      <p>Kanvas organizes integrated components in a clear hierarchy:</p>
+  <p>Kanvas organizes integrated components in a clear hierarchy:</p>
 <ol>
 <li><strong>Categories:</strong> High-level groups (e.g., &ldquo;Cloud Native Network&rdquo;, &ldquo;Database&rdquo;)</li>
 <li><strong>Integration Models:</strong> Specific technologies (e.g., &ldquo;AWS App Mesh&rdquo;, &ldquo;Prometheus&rdquo;, &ldquo;Kubernetes&rdquo;)</li>
 <li><strong>Semantic Components:</strong> Functional building blocks that can be deployed and managed</li>
 </ol>
-  
 </div>
-
 
 
 ### Kubernetes Components Example
@@ -110,19 +83,10 @@ The blue background is framed by different outer shapes that help identify the c
 - **Hexagons:** Used for foundational workload controllers like `StatefulSet`
 - **Unique Polygons:** Used for specialized resources like `Endpoints`, `PriorityClass`, or `ValidatingWebhookConfiguration`
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Exploring All Integrations</h4>
-  
-      This guide covers the visual style of components. For a complete catalog of all technologies that Kanvas integrates, visit the <a href="https://docs.meshery.io/extensions/integrations">integrations directory</a>.
-  
+  This guide covers the visual style of components. For a complete catalog of all technologies that Kanvas integrates, visit the <a href="https://docs.meshery.io/extensions/integrations">integrations directory</a>.
 </div>
-
 
 
 ## Non-semantic Components
@@ -143,19 +107,10 @@ Arrows are annotation-only components for showing direction or creating simple v
 
 ![Static arrow shapes palette in Kanvas](images/arrows.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Looking for Dynamic Connections?</h4>
-  
-      The arrows shown here are static visual aids. To represent actual, functional relationships between semantic components (like network traffic or dependencies), you should use the Edge system instead. <a href="https://docs.meshery.io/extensions/edges-shape-guide">Learn more</a>
-  
+  The arrows shown here are static visual aids. To represent actual, functional relationships between semantic components (like network traffic or dependencies), you should use the Edge system instead. <a href="https://docs.meshery.io/extensions/edges-shape-guide">Learn more</a>
 </div>
-
 
 
 ### Flowchart Shapes
@@ -186,19 +141,10 @@ A single semantic component will be visually represented differently depending o
 
 ![Deployment component in a cluster resource overview](images/deployment-dashboard.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learn More About Interpreting Designs</h4>
-  
-      To learn how to interpret and understand designs in practice, including how components work together in a design, visit our comprehensive guide in the <a href="https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery?chapter=interpreting-meshery-designs">Layer5 Academy</a>.
-  
+  To learn how to interpret and understand designs in practice, including how components work together in a design, visit our comprehensive guide in the <a href="https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery?chapter=interpreting-meshery-designs">Layer5 Academy</a>.
 </div>
-
 
 
 ## Limits and deployed identity

@@ -15,19 +15,10 @@ Full is already the mode a link uses when it has no `render` parameter. A link s
 
 TagSets can still be hidden when the mode is not Full, when the TagSets layer is off, or when the design draws more than 30 of them. In that last case Kanvas skips the rest and shows "Skipped rendering of N matchlabels relationships due to limit of 30". See [Render Modes](/kanvas/advanced/render-modes/) and [Performance Limits and Tuning](/kanvas/advanced/performance/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Advanced Usage Note</h4>
-  
-      This is an advanced feature primarily intended for power users, debugging scenarios, or system-level integrations. You will not need to manually adjust this parameter for everyday design work.
-  
+  This is an advanced feature primarily intended for power users, debugging scenarios, or system-level integrations. You will not need to manually adjust this parameter for everyday design work.
 </div>
-
 
 
 ## Why Use Full Render Mode?

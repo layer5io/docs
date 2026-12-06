@@ -50,18 +50,9 @@ Two nearby actions are frequently mistaken for deletion. Neither destroys the de
 
 Removing a design from a workspace is labelled **Delete** in the workspace's design table, and its confirmation dialog says "from workspace *name*". That phrase is the thing to check: if the dialog names a workspace, you are unassigning; if it does not, you are deleting the design outright.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Deletion is permanent</h4>
-  
-      There is no recovery path for a deleted design. If you may want the design later, <a href="/kanvas/designer/export-designs/">export it</a> as a <strong>Design (YAML)</strong> or <strong>Design (OCI image)</strong> file before deleting - both formats are lossless and can be imported back into Kanvas.
-  
+  There is no recovery path for a deleted design. If you may want the design later, <a href="/kanvas/designer/export-designs/">export it</a> as a <strong>Design (YAML)</strong> or <strong>Design (OCI image)</strong> file before deleting - both formats are lossless and can be imported back into Kanvas.
 </div>
-
 
 

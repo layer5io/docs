@@ -131,28 +131,14 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 
 Layer5 Cloud has no Organization Billing Manager role. Organization-scoped roles are Organization Admin, User, Workspace Admin, Workspace Manager, Academy Admin, and Academy Learner. See the pages for [workspace roles](/cloud/concepts/identity-and-security/roles/workspace-roles/), the [user role](/cloud/concepts/identity-and-security/roles/user-role/), and [academy roles](/cloud/concepts/identity-and-security/roles/academy-roles/).
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Organization owners as entitlements</h4>
-  
-      <p>Owners are not roles. They are a fixed attribute of the organization.</p>
+  <p>Owners are not roles. They are a fixed attribute of the organization.</p>
 <p>The creator of an organization is its owner. Ownership cannot be transferred, and the owner cannot be removed. The owner can delete the organization. An Organization Admin who is not the owner cannot. A Provider Admin, or an Organization Admin or owner of the live parent, can also delete it.</p>
 <p>The owner keeps administrator access through ownership even if the Organization Admin role is removed from them. Other members do not.</p>
 <p>For more information, see <a href="/cloud/concepts/identity-and-security/organizations/">Organizations</a>.</p>
 
-  
 </div>
-
 
 
 ## Workspace Roles
@@ -279,28 +265,14 @@ There is no Workspace Owner role, and creating a workspace does not grant a role
 
 Layer5 Cloud has no Team Manager role. Team Admin is the only team-scoped role.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Owners as entitlements, not roles</h4>
-  
-      <p>Team owner is not a role. The user who created the team is its owner. Ownership cannot be transferred, and the owner cannot leave the team.</p>
+  <p>Team owner is not a role. The user who created the team is its owner. Ownership cannot be transferred, and the owner cannot leave the team.</p>
 <p>Owner alone cannot delete the team, and Team Admin alone cannot delete it. Delete requires an Organization Admin or the organization owner, a Provider Admin, or the person who is both owner and Team Admin of the team.</p>
 <p>Team Admin permissions apply across the organization the team is mapped into, not only inside the team.</p>
 <p>For more information, see <a href="/cloud/concepts/identity-and-security/teams/">Teams</a>.</p>
 
-  
 </div>
-
 
 
 ## Example: The Orbital Labs Role Hierarchy
@@ -353,19 +325,10 @@ The following illustrates how Provider Admin, Org Admin, and Team Admin roles st
 </div>
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Role assignments are scoped. Dr. Aiko&rsquo;s Provider Admin role passes every check in every tenant. Maya&rsquo;s Org Admin role applies only within Orbital Labs. Zara&rsquo;s Team Admin role adds its keys across every organization the Infrastructure team is mapped into, not only inside that team.
-  
+  Role assignments are scoped. Dr. Aiko&rsquo;s Provider Admin role passes every check in every tenant. Maya&rsquo;s Org Admin role applies only within Orbital Labs. Zara&rsquo;s Team Admin role adds its keys across every organization the Infrastructure team is mapped into, not only inside that team.
 </div>
-
 
 
 ## Other built-in roles

@@ -47,35 +47,16 @@ You can switch modes through the **render-mode switcher** in the Options panel (
 
 **Cost:** lowest. Same paint budget as Wireframe plus the interaction layer is disabled entirely.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      In View Only mode, users cannot interact with the canvas at all. Switch to another mode to resume editing.
-  
+  In View Only mode, users cannot interact with the canvas at all. Switch to another mode to resume editing.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Render mode vs. Operator mode</h4>
-  
-      Don&rsquo;t confuse render mode with <strong>Operator mode</strong>. Operator mode is a separate top-level mode of Kanvas (alongside Designer mode) that visualizes <strong>live infrastructure</strong> rather than authored designs. Render mode is orthogonal — it works the same way inside Designer and Operator.
-  
+  Don&rsquo;t confuse render mode with <strong>Operator mode</strong>. Operator mode is a separate top-level mode of Kanvas (alongside Designer mode) that visualizes <strong>live infrastructure</strong> rather than authored designs. Render mode is orthogonal — it works the same way inside Designer and Operator.
 </div>
-
-
 
 
 ## Switching render modes
@@ -167,20 +148,10 @@ Two thresholds on each metric govern the decision:
 
 The downshift is fast because a laggy canvas is an immediate problem; the upshift is deliberately slow because you don't want to bounce back into Full the moment things calm down, only to downshift again three seconds later.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Note</h4>
-  
-      Adaptive mode is event-driven — it only samples performance when you interact with the canvas (pan, zoom, edit). There is zero overhead when the canvas is idle.
-  
+  Adaptive mode is event-driven — it only samples performance when you interact with the canvas (pan, zoom, edit). There is zero overhead when the canvas is idle.
 </div>
-
-
 
 
 ### The mode ladder

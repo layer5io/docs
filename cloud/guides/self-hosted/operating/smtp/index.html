@@ -9,7 +9,7 @@ and <strong>the server refuses to start when it fails that screen</strong>. If <
 points at an in-cluster relay, at a non-submission port such as mailpit on
 <code>1025</code>, or at a plaintext MTA, this deployment stops sending mail on upgrade
 and says so at startup. See
-<a href=/#constraints-on-the-shared-mail-server>Constraints on the shared mail server</a>.</div><h2 id=debug-log-levels class=heading-link>Debug Log Levels
+<a href=/cloud/guides/self-hosted/operating/smtp/#constraints-on-the-shared-mail-server>Constraints on the shared mail server</a>.</div><h2 id=debug-log-levels class=heading-link>Debug Log Levels
 <a href=#debug-log-levels class=heading-anchor aria-label="Permalink to this heading">🔗</a></h2><p>To enable email debugging, set <code>env.loglevel</code> in your Helm values to <code>5</code> (debug) or <code>6</code> (trace) and upgrade. The chart default is <code>4</code> (info). Return it to <code>4</code> when you finish, because debug logs record more detail.</p><div class=highlight><pre tabindex=0 style=color:#8a8a8a;background-color:#1c1c1c;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#0087ff>env</span>:
 </span></span><span style=display:flex><span>  <span style=color:#0087ff>loglevel</span>: <span style=color:#00afaf>5</span>
 </span></span></code></pre></div><h2 id=testing-email-configuration class=heading-link>Testing Email Configuration

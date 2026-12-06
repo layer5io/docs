@@ -72,19 +72,10 @@ Two consequences follow:
 - **Re-registering never renames a server.** A request that omits `name`, and would otherwise get a random name, cannot replace the name the connection already has.
 - **Re-registering never resets status.** A Meshery Server you disconnected or ignored stays disconnected or ignored when it registers again.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Status changes through connection lifecycle actions</h4>
-  
-      Connection status changes through the dedicated connection lifecycle actions, such as connect, disconnect, ignore, and delete, not through registration. Registration carries the stored status forward, so a restarting server cannot undo a status you set.
-  
+  Connection status changes through the dedicated connection lifecycle actions, such as connect, disconnect, ignore, and delete, not through registration. Registration carries the stored status forward, so a restarting server cannot undo a status you set.
 </div>
-
 
 
 ## Validation and Error Cases

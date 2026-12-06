@@ -6,19 +6,10 @@
 
 This guide shows how to manage [profiles](/cloud/concepts/spaces/profiles/) through the Layer5 Cloud API. Profiles have no page in the Layer5 Cloud UI yet. For the base URL and authentication, see the [Cloud API](/cloud/reference/api-reference/). All paths below sit under `/api`.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Note on Permissions</h4>
-  
-      Each action needs the permission named beside it. A profile you cannot see, one that was deleted, and one that belongs to another organization all answer the same 404. See <a href="/cloud/reference/default-permissions/#profile-permissions">Default Permissions</a>.
-  
+  Each action needs the permission named beside it. A profile you cannot see, one that was deleted, and one that belongs to another organization all answer the same 404. See <a href="/cloud/reference/default-permissions/#profile-permissions">Default Permissions</a>.
 </div>
-
 
 
 ## List profiles

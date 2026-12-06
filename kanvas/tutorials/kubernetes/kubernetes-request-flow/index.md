@@ -7,19 +7,10 @@
 
 In this tutorial, we will explore the exact journey a request takes inside a Kubernetes cluster — from the moment a user hits "Enter" in their browser, to the moment a response is sent back. We will understand the fundamental data path of a request — from the user to the container, using a **diagram built in Kanvas**.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
-  
-      This tutorial is completely visual and beginner-friendly. No YAML or CLI is required.
-  
+  This tutorial is completely visual and beginner-friendly. No YAML or CLI is required.
 </div>
-
 
 
 ## Prerequisites
@@ -52,19 +43,10 @@ Start by opening the prebuilt design from here:
 
 [![Diagram of a Kubernetes request flowing from a user through a Service, Deployment, and Pod to two containers](../../images/kubernetes-request-flow/k8s-request-flow.png)](https://kanvas.new/extension/meshmap?mode=design&design=629b6039-ebb3-4bd8-9b1b-19184fade225)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
-  
-      Click the image above to open the interactive design in Kanvas.
-  
+  Click the image above to open the interactive design in Kanvas.
 </div>
-
 
 
 Once inside Kanvas, we will see a complete layout of how a request flows through the Kubernetes architecture. We are going to understand what's happening in this architecture.
@@ -133,19 +115,10 @@ If we want to recreate this flow from scratch, we can drag and drop the same com
 
 [![Diagram of a Kubernetes request flowing from a user through a Service, Deployment, and Pod to two containers](../../images/kubernetes-request-flow/k8s-request-flow.png)](../../images/kubernetes-request-flow/k8s-request-flow.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
-  
-      You can design this yourself using the components in Kanvas.
-  
+  You can design this yourself using the components in Kanvas.
 </div>
-
 
 
 ## Conclusion

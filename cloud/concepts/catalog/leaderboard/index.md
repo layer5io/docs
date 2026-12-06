@@ -9,19 +9,10 @@ Leaderboard provides a clear and engaging way to view and compare the performanc
 
 ![Leaderboard page overview](images/leaderboard-page.gif)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Understanding Metrics</h4>
-  
-      Metrics are quantifiable measures used to track and assess the status, progress, and performance of various activities and user interactions with Designs. Learn more about <a href="/cloud/concepts/catalog/metrics/">Metrics</a>
-  
+  Metrics are quantifiable measures used to track and assess the status, progress, and performance of various activities and user interactions with Designs. Learn more about <a href="/cloud/concepts/catalog/metrics/">Metrics</a>
 </div>
-
 
 
 ### How to Access the Leaderboard

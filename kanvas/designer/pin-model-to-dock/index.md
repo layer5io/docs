@@ -33,19 +33,10 @@ After you pin a model, it appears as an icon in the dock at the bottom of the De
 
 Clicking a pinned model in the dock gives you quick access to all its components. You can use these components in your design by either clicking to add them or dragging them onto the canvas for easy placement and configuration.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
-  
-      Only models can be pinned to the dock. Individual components within a model cannot be pinned directly.
-  
+  Only models can be pinned to the dock. Individual components within a model cannot be pinned directly.
 </div>
-
 
 
 ![How to use pinned model's components](images/use-pinned-models-components.png)
@@ -70,19 +61,10 @@ You can remove a model from the dock in two ways:
 ![Unpin using close button](images/unpin-model-2.png)
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Good to Know</h4>
-  
-      You can pin as many models as your workflow needs and swap them out anytime as your project evolves.
-  
+  You can pin as many models as your workflow needs and swap them out anytime as your project evolves.
 </div>
-
 
 
 ## Using a pinned model

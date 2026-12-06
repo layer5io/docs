@@ -237,24 +237,10 @@ Resolution is **per field, not all-or-nothing**. Each of the five fields is reso
 
 Because the fallback is per field, filling in one field never blanks the others. An organization that publishes only its own support inbox keeps the Provider Organization's forum, Slack, privacy policy, and terms of service alongside that inbox. A field left blank - or containing only whitespace - counts as unset and does not shadow the value it would otherwise fall back to.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Self-hosted deployments: configure the Provider Organization</h4>
-  
-      On a self-hosted deployment, the second tier of this fallback is <em>your</em> Provider Organization, not Layer5. Setting the five link fields on your Provider Organization gives every organization in your deployment a sensible branded default, so a member organization that has not filled in its own contact details still never surfaces Layer5&rsquo;s support channels to your users. See <a href="/#configuring-a-subdomain">Configuring a subdomain</a> for how to reach your Provider Organization.
-  
+  On a self-hosted deployment, the second tier of this fallback is <em>your</em> Provider Organization, not Layer5. Setting the five link fields on your Provider Organization gives every organization in your deployment a sensible branded default, so a member organization that has not filled in its own contact details still never surfaces Layer5&rsquo;s support channels to your users. See <a href="/cloud/guides/self-hosted/white-labeling/#configuring-a-subdomain">Configuring a subdomain</a> for how to reach your Provider Organization.
 </div>
-
 
 
 ### Value formats
@@ -357,41 +343,18 @@ Layer5 Cloud supports customizing dashboard layouts on a per organization basis.
 </div>
 
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Widget Limitations</h4>
-  
-      Each of the prebuilt widgets can be added to a dashboard only once. If you find that a particular widget that you would like to have is not available, <a href="https://layer5.io/company/contact">please let us know</a>.
-  
+  Each of the prebuilt widgets can be added to a dashboard only once. If you find that a particular widget that you would like to have is not available, <a href="https://layer5.io/company/contact">please let us know</a>.
 </div>
-
 
 
 ## Custom Domain Name and Login Screen
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Not sure whether you want a subdomain of the platform or your own separate custom domain  -  and whether you&rsquo;ll need your own identity provider? The <a href="/cloud/guides/organizations/configuration-scenarios/">Organization Configuration Scenarios</a> guide names each combination (Hosted, Branded, White-Label) and explains when to choose one over the next.
-  
+  Not sure whether you want a subdomain of the platform or your own separate custom domain  -  and whether you&rsquo;ll need your own identity provider? The <a href="/cloud/guides/organizations/configuration-scenarios/">Organization Configuration Scenarios</a> guide names each combination (Hosted, Branded, White-Label) and explains when to choose one over the next.
 </div>
-
 
 
 Layer5 Cloud supports customizing the login screen based on custom domain name. Redirect your users to your own domain name. For example, if your domain name is `mycompany.com`, you can redirect users to `meshery.mycompany.com`.
@@ -408,24 +371,10 @@ A subdomain is the part of a URL before the root domain. You can configure your 
 
 Subdomains are configured with a CNAME record through your DNS provider.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-warning" role="alert">
   <h4 class="alert-heading">Changing Custom Domain May Break Academy Integration</h4>
-  
-      Changing your custom domain name after configuring an external Academy can break the content integration. If you change your domain, you <strong>must</strong> also update the organizational folder name (<code>/content/learning-paths/&lt;your-org-name&gt;</code>) in your Academy content repository to match.
-  
+  Changing your custom domain name after configuring an external Academy can break the content integration. If you change your domain, you <strong>must</strong> also update the organizational folder name (<code>/content/learning-paths/&lt;your-org-name&gt;</code>) in your Academy content repository to match.
 </div>
-
 
 
 ### Configuring a subdomain
@@ -439,46 +388,18 @@ To set up a hostname such as `hub.example.org`:
 
 If you cannot edit the organization, verify that you are a [Provider Administrator](/cloud/concepts/identity-and-security/roles/).
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Internationalized Domain Names</h4>
-  
-      If your custom domain is an internationalized domain name, you must enter the Punycode encoded version.
-  
+  If your custom domain is an internationalized domain name, you must enter the Punycode encoded version.
 </div>
-
 
 
 Create one CNAME per hostname. Point it at your deployment's hostname. On the hosted service that hostname is `cloud.layer5.io`. Do not rely on a wildcard record.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-warning" role="alert">
   <h4 class="alert-heading">Risks of Using Wildcard DNS Records</h4>
-  
-      Warning: We strongly recommend that you do not use wildcard DNS records, such as <code>*.example.com</code>. These records put you at an immediate risk of domain takeovers, even if you verify the domain. For example, if you verify example.com this prevents someone from using <code>a.example.com</code>, but they could still take over <code>b.a.example.com</code> (which is covered by the wildcard DNS record).
-  
+  Warning: We strongly recommend that you do not use wildcard DNS records, such as <code>*.example.com</code>. These records put you at an immediate risk of domain takeovers, even if you verify the domain. For example, if you verify example.com this prevents someone from using <code>a.example.com</code>, but they could still take over <code>b.a.example.com</code> (which is covered by the wildcard DNS record).
 </div>
-
 
 
 #### Domain Format Requirements
@@ -516,24 +437,10 @@ Optionally, to enforce HTTPS encryption for your site, select Enforce HTTPS. It 
 
 - **Different base domain (fully-custom).** If the custom domain sits on a different base domain  -  for example you CNAME `meshery.yourcompany.com` to the hosted `cloud.layer5.io`, where `yourcompany.com` and `layer5.io` are different base domains  -  Google and GitHub sign-in still work out of the box, again using the deployment's default identity providers. You only need to bring your own identity provider credentials (BYOC) if you want your own brand on the consent screen, your own OAuth rate limits and audit trail, corporate single sign-on, or a distinct authentication boundary  -  never merely to enable social sign-in.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Social sign-in works without bringing your own identity providers</h4>
-  
-      On any custom domain, the Google and GitHub buttons are <strong>shown</strong> and fully functional alongside email-and-password sign-in, using the deployment&rsquo;s default identity providers  -  no per-organization configuration is required. Bringing your own identity providers (BYOC) remains optional and changes <em>whose</em> OAuth apps and consent screen are used, not <em>whether</em> social sign-in is available. See <a href="/cloud/guides/self-hosted/planning/identity-services/">Identity Services</a> for what BYOC is and when you might want it.
-  
+  On any custom domain, the Google and GitHub buttons are <strong>shown</strong> and fully functional alongside email-and-password sign-in, using the deployment&rsquo;s default identity providers  -  no per-organization configuration is required. Bringing your own identity providers (BYOC) remains optional and changes <em>whose</em> OAuth apps and consent screen are used, not <em>whether</em> social sign-in is available. See <a href="/cloud/guides/self-hosted/planning/identity-services/">Identity Services</a> for what BYOC is and when you might want it.
 </div>
-
 
 
 The same base domain / different base domain split above still marks an **authentication boundary**. Organizations that share an identity provider (the canonical host and custom domains that use the shared, central provider) sit within the same authentication boundary, while an organization that brings its own (BYOC) provider is a distinct authentication boundary: **same identity provider source means the same security boundary**, regardless of how the host is named. See [Identity Services → The identity provider is the security boundary](/cloud/guides/self-hosted/planning/identity-services/#the-identity-provider-is-the-security-boundary) and [Identity and Security → Security Boundaries](/cloud/concepts/identity-and-security/#security-boundaries).

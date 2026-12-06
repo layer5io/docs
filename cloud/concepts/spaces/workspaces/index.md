@@ -39,19 +39,10 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 - One or more environments can be assigned to a workspace.
 - Same environment can be assigned to multiple workspaces.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Assigning Environments to Workspaces</h4>
-  
-      Assign any number of Environments to one or more Workspaces. See <a href="/cloud/concepts/spaces/environments/">Environments</a> section for more information.
-  
+  Assign any number of Environments to one or more Workspaces. See <a href="/cloud/concepts/spaces/environments/">Environments</a> section for more information.
 </div>
-
 
 
 ### Profiles
@@ -68,19 +59,10 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 - When you list the designs you can add to a workspace, the list shows only designs you own that are not already in it.
 - Moving a design requires the Assign Designs to Workspaces permission in the destination workspace's organization. Layer5 Cloud does not also require access to the workspace the design leaves.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Design Ownership in Workspaces</h4>
-  
-      Designs belong to only one Workspace at any given time. Ownership does not change when a design moves. See <a href="https://docs.meshery.io/concepts/designs">Designs</a> section for more information.
-  
+  Designs belong to only one Workspace at any given time. Ownership does not change when a design moves. See <a href="https://docs.meshery.io/concepts/designs">Designs</a> section for more information.
 </div>
-
 
 
 ### Teams
@@ -89,19 +71,10 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 - One or more teams can be assigned to a workspace.
 - Same team can be assigned to multiple workspaces.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Access Control in Workspaces</h4>
-  
-      Team assignment grants read-only access to the connections in the workspace&rsquo;s environments. It does not grant access to designs, and it does not decide who can see the workspace. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a>.
-  
+  Team assignment grants read-only access to the connections in the workspace&rsquo;s environments. It does not grant access to designs, and it does not decide who can see the workspace. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a>.
 </div>
-
 
 
 ### Connections
@@ -110,19 +83,10 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 - Connections can be assigned to one or more environments.
 - Same connection can be assigned to multiple environments.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learn More About Connections</h4>
-  
-      See <a href="https://docs.meshery.io/concepts/logical/connections">Connections</a> section for more information.
-  
+  See <a href="https://docs.meshery.io/concepts/logical/connections">Connections</a> section for more information.
 </div>
-
 
 
 ## Best Practices
@@ -135,19 +99,10 @@ To make the most of Workspaces, here are some best practices:
 
 Workspaces enhance collaboration within your teams, providing a structured environment for sharing and managing resources. By following best practices and understanding the core components of Workspaces, you can maximize the benefits of this feature.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Looking for Practical Workspace Management?</h4>
-  
-      For a step-by-step guide on how to create, edit, and manage your workspaces, see the <a href="/cloud/guides/workspaces/managing-workspaces/">Managing Workspaces</a> documentation.
-  
+  For a step-by-step guide on how to create, edit, and manage your workspaces, see the <a href="/cloud/guides/workspaces/managing-workspaces/">Managing Workspaces</a> documentation.
 </div>
-
 
 
 ## Example: Orbital Labs Workspace Setup
@@ -176,19 +131,10 @@ Five creates the `orbital-staging` workspace to give the Development team a shar
 2. Add the **Infrastructure** team so its members can read the connections in the workspace's environments
 3. Add the **Development** team so its members can read those same connections
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Why both teams?</h4>
-  
-      Assigning a team grants read-only connection access, not design access. Infrastructure and Development can both read the staging connections. Development still cannot read production connections, because it is not assigned to <code>orbital-production</code>. To let Rex or Jordan open a private design, share that design with them.
-  
+  Assigning a team grants read-only connection access, not design access. Infrastructure and Development can both read the staging connections. Development still cannot read production connections, because it is not assigned to <code>orbital-production</code>. To let Rex or Jordan open a private design, share that design with them.
 </div>
-
 
 
 ## Organization-wide visibility

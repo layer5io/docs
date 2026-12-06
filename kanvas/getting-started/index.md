@@ -3,19 +3,10 @@
 > Learn how to create, import, and share cloud native infrastructure designs in Kanvas — from your first design to deployable architecture.
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Follow Along with Jordan and Five</h4>
-  
-      Throughout the Kanvas docs, you&rsquo;ll follow <strong>Jordan Reyes</strong> — a developer and designer at Orbital Labs — as she creates, shares, and iterates on infrastructure designs. <strong>Five</strong> reviews her work and occasionally discovers that a design works better in practice than it does in theory. Their starting point is the <code>microservices-baseline</code> design in the <code>orbital-dev</code> workspace. <a href="">Meet the full cast →</a>
-  
+  Throughout the Kanvas docs, you&rsquo;ll follow <strong>Jordan Reyes</strong> — a developer and designer at Orbital Labs — as she creates, shares, and iterates on infrastructure designs. <strong>Five</strong> reviews her work and occasionally discovers that a design works better in practice than it does in theory. Their starting point is the <code>microservices-baseline</code> design in the <code>orbital-dev</code> workspace. <a href="">Meet the full cast →</a>
 </div>
-
 
 
 ## Sign in

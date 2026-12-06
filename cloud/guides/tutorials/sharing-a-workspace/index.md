@@ -49,25 +49,16 @@ Keep the design **Private** and add each person in **Share**. Copy Link is a poi
 
 #### Publish the design
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">When a design is Published</h4>
-  
-      <ul>
+  <ul>
 <li>Publishing lists the design in the catalog. Anyone can read it, and any signed-in user with Clone Design can clone it.</li>
 <li>Published is not the same as Public. A public design is readable by anyone with the link and is not listed in the catalog.</li>
 <li>A design saved for the first time is public. Designs imported from GitHub start private.</li>
 <li>Unpublishing returns the design to private, not public.</li>
 </ul>
 
-  
 </div>
-
 
 
 - If many people need to open a design without a catalog entry, share it with each person, or set it to public.
@@ -84,18 +75,9 @@ Deleting a design you own removes it. There is no trash. Collaborators cannot de
 
 A public design can be opened by anyone with the link, including someone who is not signed in. A private design cannot. If someone you did not add can open a private design, check **People with Access**: another person who holds Share Design may have added them.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      See <a href="">Meet Five and the Cast</a> for the full Orbital Labs workspace and character reference. The same sharing steps are summarized on <a href="/cloud/guides/workspaces/managing-workspaces/#faq">Managing Workspaces</a>.
-  
+  See <a href="">Meet Five and the Cast</a> for the full Orbital Labs workspace and character reference. The same sharing steps are summarized on <a href="/cloud/guides/workspaces/managing-workspaces/#faq">Managing Workspaces</a>.
 </div>
-
 
 

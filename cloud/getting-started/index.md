@@ -45,19 +45,10 @@ Deploying that design to a cluster is a Meshery Server operation. Layer5 Cloud s
 
 If you run into issues during setup, join the [Layer5 Slack community](http://slack.layer5.io). The [support](/cloud/getting-started/support/) page lists email, the community forum, the in-product support form, and what each plan includes.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Follow Along with Five</h4>
-  
-      Throughout these docs you&rsquo;ll follow Five, a Platform Engineer at Orbital Labs, and his colleagues as they set up organizations, configure workspaces, deploy designs, and navigate the occasional Friday-afternoon incident. <a href="">Meet Five and the full cast</a>
-  
+  Throughout these docs you&rsquo;ll follow Five, a Platform Engineer at Orbital Labs, and his colleagues as they set up organizations, configure workspaces, deploy designs, and navigate the occasional Friday-afternoon incident. <a href="">Meet Five and the full cast</a>
 </div>
-
 
 
 ## Set up your organization

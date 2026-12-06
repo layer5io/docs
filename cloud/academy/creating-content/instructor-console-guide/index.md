@@ -11,19 +11,10 @@ The [Academy Instructor Console](https://cloud.layer5.io/academy/instructors-con
 
 Opening the console requires the **View Academy Metrics** permission in the selected organization. Without it, the console shows a missing-permission message that names the permission. Academy Admin, Organization Admin, and Provider Admin hold the permission by default. Academy Learner holds content access only and cannot open the console. User, Team Admin, Workspace Admin, and Billing Manager cannot open it either, unless an operator has added the permission to the role. Provider Admin can view the combined all-organizations scope. In that scope the console skips the not-configured check and aggregates across organizations. Role assignments are seeded defaults and an operator can change them. See [Roles and Permissions](/cloud/reference/default-permissions/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Enterprise Feature</h4>
-  
-      The Instructor Console and custom academy features are available exclusively for organizations on an Enterprise plan. <a href="https://layer5.io/pricing">Learn more</a>
-  
+  The Instructor Console and custom academy features are available exclusively for organizations on an Enterprise plan. <a href="https://layer5.io/pricing">Learn more</a>
 </div>
-
 
 
 ![Academy Admin Role](./images/academy-admin.svg)
@@ -50,19 +41,10 @@ The same flow is documented step by step, with the invitation it creates, in [Us
 
 3. **Copy Template**: Finally, the Creation Tool presents you with a **"Generated Front Matter & Setup Guide"**. You'll copy this YAML configuration and place it at the top of the corresponding `_index.md` file in your content repository.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Console Creation Tool vs. Full Guides</h4>
-  
-      Think of the console&rsquo;s creation tool as a &lsquo;quick start&rsquo; generator. It generates the necessary configuration boilerplate, but the detailed work of writing, structuring files, and publishing your content is done in your Git repository. For that, you&rsquo;ll need to follow our <a href="/cloud/academy/creating-content/">comprehensive guides</a>.
-  
+  Think of the console&rsquo;s creation tool as a &lsquo;quick start&rsquo; generator. It generates the necessary configuration boilerplate, but the detailed work of writing, structuring files, and publishing your content is done in your Git repository. For that, you&rsquo;ll need to follow our <a href="/cloud/academy/creating-content/">comprehensive guides</a>.
 </div>
-
 
 
 ## Understanding the Dashboard
@@ -92,37 +74,19 @@ A rate card with nothing to divide renders as `-`, not `0%`. "Nobody has attempt
 - Monitor Total Learners growth - steady increases indicate growing academy reach
 - Analyze Quiz Pass Rate - a low rate suggests challenging material or unclear content, a very high rate may indicate assessments that are too easy. The attempt count in the card's subtitle distinguishes a low rate over many attempts (a real difficulty signal) from one over a handful (not yet meaningful).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">What Defines an 'Active Learner'?</h4>
-  
-      <p>The <strong>Active Learners</strong> metric is a key indicator for engagement and billing. It counts <em>learners</em>, not registrations, and it is scoped to the current calendar month.</p>
+  <p>The <strong>Active Learners</strong> metric is a key indicator for engagement and billing. It counts <em>learners</em>, not registrations, and it is scoped to the current calendar month.</p>
 <p>A learner counts as active this month if, against academy content that is still live, they either created or touched a registration during the month, or submitted a quiz attempt during the month. A learner who does both counts once. A learner who enrolled months ago and takes a quiz this month is active this month, even though their registration row has not changed.</p>
 <p>Because it counts distinct people over a monthly window rather than counting registrations, it is not directly comparable to the registration totals beside it, and it resets each month rather than accumulating. A learner who finished a curriculum long ago still counts as active in any month they take a quiz.</p>
 
-  
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">'Registrations' vs. 'Registrations Here'</h4>
-  
-      The <strong>Curricula</strong> tab has its own registrations card, named <strong>Registrations Here</strong>, which deliberately counts something narrower: only registrations against the published curricula listed on that tab. It is normally a smaller number than the Overview&rsquo;s <strong>Registrations</strong> card, which counts every registration in the organization including those against draft or retired content. That gap is expected, not a discrepancy - the card carries a tooltip explaining the difference.
-  
+  The <strong>Curricula</strong> tab has its own registrations card, named <strong>Registrations Here</strong>, which deliberately counts something narrower: only registrations against the published curricula listed on that tab. It is normally a smaller number than the Overview&rsquo;s <strong>Registrations</strong> card, which counts every registration in the organization including those against draft or retired content. That gap is expected, not a discrepancy - the card carries a tooltip explaining the difference.
 </div>
-
 
 
 ### Content Details
@@ -138,21 +102,12 @@ This widget provides a quick inventory of your academy's content:
 - Monitor content version updates - when version numbers don't change, check if your GitHub releases and Layer5 Cloud deployments are complete
 - Track content distribution - if one content type dominates, consider diversifying your academy offerings
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Content Versioning and Release Process</h4>
-  
-      <p>If you&rsquo;ve recently published new content but don&rsquo;t see the version number updated here, it is likely due to the platform&rsquo;s two-stage release process. Your updates become fully live only after both your content repository&rsquo;s GitHub Release is created and the subsequent Layer5 Cloud release is deployed.</p>
+  <p>If you&rsquo;ve recently published new content but don&rsquo;t see the version number updated here, it is likely due to the platform&rsquo;s two-stage release process. Your updates become fully live only after both your content repository&rsquo;s GitHub Release is created and the subsequent Layer5 Cloud release is deployed.</p>
 <p>For a complete walkthrough of this workflow, see the <a href="/cloud/academy/creating-content/creating-your-learning-path/#6-publishing-your-content">Publishing Your Content Guide</a>.</p>
 
-  
 </div>
-
 
 
 ### Learner Registration
@@ -249,19 +204,10 @@ The **Test Metrics** list provides a detailed performance breakdown for each ind
 
 The percentage (e.g., `33%`) shows the overall pass rate for that specific test.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Identifying Problem Areas</h4>
-  
-      Use this list to quickly identify which specific assessments are causing the most trouble for your learners. A low pass rate on a particular assessment might indicate that the source material needs clarification or that the questions themselves are unclear.
-  
+  Use this list to quickly identify which specific assessments are causing the most trouble for your learners. A low pass rate on a particular assessment might indicate that the source material needs clarification or that the questions themselves are unclear.
 </div>
-
 
 
 **Strategic Uses**

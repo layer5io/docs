@@ -29,19 +29,10 @@ Instead of using a restrictive web UI, you manage all your learning content with
 
 The entire experience is powered by **[Hugo](https://gohugo.io/)**, a powerful static site engine, but we've abstracted away the complexity. You and your team only need to write in simple Markdown.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">No Web Development Skills Needed</h4>
-  
-      You don&rsquo;t need to be a web developer to create beautiful and effective learning content. The provided theme handles all the layouts, styling, and complex components, letting you focus solely on the quality of your material.
-  
+  You don&rsquo;t need to be a web developer to create beautiful and effective learning content. The provided theme handles all the layouts, styling, and complex components, letting you focus solely on the quality of your material.
 </div>
-
 
 
 ### Organizing Your Learning Paths
@@ -55,19 +46,10 @@ For example, a **Learning Path** named **"Mastering Kubernetes"** might contain:
       * **Module 1: "Workload Fundamentals"**, containing a **Page** on the "Anatomy of a Pod" and a hands-on **Lab** for "Scaling Deployments".
       * **Module 2: "Networking Principles"**, containing a **Page** that covers "Services and Ingress" and a **Tests** on networking concepts.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Content Isolation</h4>
-  
-      To ensure security and isolation, all of your content files must be placed within a directory named for your organization UUID. You&rsquo;ll learn the specifics of how to do this in our <a href="/cloud/academy/creating-content/creating-your-learning-path/">hands-on tutorial</a>.
-  
+  To ensure security and isolation, all of your content files must be placed within a directory named for your organization UUID. You&rsquo;ll learn the specifics of how to do this in our <a href="/cloud/academy/creating-content/creating-your-learning-path/">hands-on tutorial</a>.
 </div>
-
 
 
 ### Advanced Content Features
@@ -212,19 +194,10 @@ This is a styled callout with custom CSS.
 
 ##### Advanced Hugo Features
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Email Customization</h4>
-  
-      The Layer5 Academy platform supports all Hugo shortcode features. For more advanced functionality, see the <a href="https://gohugo.io/content-management/shortcodes/">Hugo documentation</a>.
-  
+  The Layer5 Academy platform supports all Hugo shortcode features. For more advanced functionality, see the <a href="https://gohugo.io/content-management/shortcodes/">Hugo documentation</a>.
 </div>
-
 
 
 ### Branded Email Communications
@@ -257,19 +230,10 @@ Here is a real-world example of the email:
 When users click the badge, they will go to the details in the Academy:
 ![Example of Badge](./images/example_badge.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Email Customization</h4>
-  
-      The messages use your organization&rsquo;s logo, colors, and contact links from <a href="https://cloud.layer5.io/identity/organizations">Layer5 Cloud Organization Settings</a>. They are not a custom template you upload. If those settings cannot be read when the email is sent, the email still goes out with default branding. A failure to send the certificate email is logged and does not undo the completion or the certificate.
-  
+  The messages use your organization&rsquo;s logo, colors, and contact links from <a href="https://cloud.layer5.io/identity/organizations">Layer5 Cloud Organization Settings</a>. They are not a custom template you upload. If those settings cannot be read when the email is sent, the email still goes out with default branding. A failure to send the certificate email is logged and does not undo the completion or the certificate.
 </div>
-
 
 
 | | Badge email | Certificate email |

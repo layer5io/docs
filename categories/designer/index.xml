@@ -32,11 +32,8 @@
 &lt;/h2&gt;
 &lt;p&gt;Full is already the mode a link uses when it has no &lt;code&gt;render&lt;/code&gt; parameter. A link such as &lt;code&gt;https://kanvas.new/extension/meshmap?mode=design&amp;amp;design=xxxx&lt;/code&gt; opens in Full.&lt;/p&gt;</description></item><item><title>Getting Started with Designs</title><link>/kanvas/getting-started/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/getting-started/</guid><description>&lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Follow Along with Jordan and Five&lt;/h4&gt;
- 
  Throughout the Kanvas docs, you&amp;rsquo;ll follow &lt;strong&gt;Jordan Reyes&lt;/strong&gt; — a developer and designer at Orbital Labs — as she creates, shares, and iterates on infrastructure designs. &lt;strong&gt;Five&lt;/strong&gt; reviews her work and occasionally discovers that a design works better in practice than it does in theory. Their starting point is the &lt;code&gt;microservices-baseline&lt;/code&gt; design in the &lt;code&gt;orbital-dev&lt;/code&gt; workspace. &lt;a href=""&gt;Meet the full cast →&lt;/a&gt;
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="sign-in" class="heading-link"&gt;
@@ -204,19 +201,10 @@ Think of Designer mode as your blueprint studio. Just like architects use specif
  &lt;/picture&gt;
 &lt;/div&gt;
 &lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;A Tale of Two Modes&lt;/h4&gt;
- 
  A badge&amp;rsquo;s meaning changes completely depending on your current mode. In &lt;strong&gt;Designer&lt;/strong&gt;, badges help you build a valid blueprint. In &lt;strong&gt;Operator&lt;/strong&gt;, they switch to providing real-time operational data from your live instances.
- 
 &lt;/div&gt;
-
 
 
 &lt;h3 id="what-each-corner-means" class="heading-link"&gt;
@@ -437,131 +425,35 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 
 ### Alerts
 
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
-
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Success&lt;/h4&gt;
- 
  This is an alert.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Note&lt;/h4&gt;
- 
  This is an alert with a title.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Note&lt;/h4&gt;
- 
  This is an alert with a title and &lt;strong&gt;Markdown&lt;/strong&gt;.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
 
 &lt;div class="alert alert-success" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Success&lt;/h4&gt;
- 
  This is a successful alert.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
 
 &lt;div class="alert alert-warning" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Warning&lt;/h4&gt;
- 
  This is a warning.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-warning" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Warning&lt;/h4&gt;
- 
  This is a warning with a title.
- 
 &lt;/div&gt;
-
 
 
 
@@ -1016,19 +908,10 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;li&gt;A design you own or can edit (clone a sample design if you are starting fresh)&lt;/li&gt;
 &lt;li&gt;Optional: a teammate&amp;rsquo;s Layer5 Cloud username or email to invite&lt;/li&gt;
 &lt;/ul&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Designer vs Operator Share&lt;/h4&gt;
- 
  This tutorial covers &lt;strong&gt;Designer&lt;/strong&gt; designs. Designer Share works for anonymous sessions on hosted Kanvas. Operator view Share can fail when no Kubernetes context / view is loaded — do not assume the same share UX in Operator.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="step-1-open-your-design-in-designer" class="heading-link"&gt;
@@ -1041,47 +924,20 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;li&gt;Confirm the design name and autosave indicator appear in the top bar.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;You are ready to share when the canvas has loaded and the top-bar &lt;strong&gt;Share&lt;/strong&gt; control is available.&lt;/p&gt;</description></item><item><title>Sharing Designs</title><link>/kanvas/designer/sharing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/sharing/</guid><description>&lt;p&gt;In Kanvas, you can share a design with specific people and set its visibility. A grant is for one person and has no access level: there is no view-only or comment-only option. A person who can open a private design through a grant can edit it, comment on it, clone it, and download it, and can change its visibility between private and public.&lt;/p&gt;
-
-
-
-
-
-
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Sharing requires an account&lt;/h4&gt;
- 
  Anonymous visitors to &lt;a href="https://kanvas.new"&gt;kanvas.new&lt;/a&gt; can create and edit designs without signing in, but sharing a design requires a signed-in account. Choosing &lt;strong&gt;Share&lt;/strong&gt; as an anonymous visitor prompts you to sign in; once you do, share as described below.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Sharing Views&lt;/h4&gt;
- 
  You can share and control access to &lt;a href="/kanvas/operator/views/"&gt;Views&lt;/a&gt; in the same fashion as you do for Designs.
- 
 &lt;/div&gt;
-
-
-
-
-
-
-
 
 &lt;div class="alert alert-custom" style="border-color: #EBC017;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #EBC017;"&gt;Verify People with Access after sharing&lt;/h4&gt;
- 
  In some earlier cases, the Share modal could report success while the grant or revoke was not applied. If you shared a design or view and collaborators still cannot open it—or someone you removed still has access—open &lt;strong&gt;Share&lt;/strong&gt; on that resource and re-check the &lt;strong&gt;People with Access&lt;/strong&gt; list. Re-add anyone who is missing, remove anyone who should not retain access, and confirm that collaborators can open the resource. Always treat &lt;strong&gt;People with Access&lt;/strong&gt; as the source of truth after every share.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="understanding-visibility-levels" class="heading-link"&gt;
@@ -1104,24 +960,10 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Access Embed Option&lt;/strong&gt;: Within the &lt;a href="https://kanvas.new/"&gt;Kanvas Designer&lt;/a&gt;, select the design you wish to embed. Click on the export icon in the menu for the selected design. The export modal will appear, click on the &amp;ldquo;Embed&amp;rdquo; option.&lt;/p&gt;</description></item><item><title>Working with Tags</title><link>/kanvas/designer/tagsets/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/tagsets/</guid><description>&lt;p&gt;You can group components using tags. Tags are key-value pairs that help you organize and categorize components within your design. Tags can be used to visually group components. Designer has no filter that shows only components with a given tag. Operator mode filters live resources by namespace, kind, model, label, and free-text search. Palette search matches model and component names, not labels.&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
 &lt;div class="alert alert-primary" role="alert"&gt;
  &lt;h4 class="alert-heading"&gt;Related Concept&lt;/h4&gt;
- 
  Kubernetes resources are capable of being assigned Label and Annotation key/value pairs. When pairs of Labels or Annotations match, a relationship is formed and visualized as shown below.
- 
 &lt;/div&gt;
-
 
 
 &lt;h2 id="grouping-components-with-tags" class="heading-link"&gt;

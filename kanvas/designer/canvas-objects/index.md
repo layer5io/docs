@@ -140,21 +140,12 @@ Lock state is stored on the object and saved with the design, so it survives a r
 visible to your collaborators. It is the cheapest way to protect a finished layout from an
 accidental nudge during a review.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Tip: Lock the frame, not the contents</h4>
-  
-      Locking a section fixes the section itself; the objects inside it stay free to move. Lock a section
+  Locking a section fixes the section itself; the objects inside it stay free to move. Lock a section
 once your regions are settled and you can rearrange components inside them without ever knocking a
 boundary out of alignment.
-  
 </div>
-
 
 
 ### Deleting {#deleting}
@@ -201,21 +192,12 @@ have selected.
 Sections deliberately carry no body text: a section is a frame, and its identity is the label along
 its top edge. If you want prose inside a region, put a textbox in it.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note: styling never changes configuration</h4>
-  
-      Restyling an object changes only how it is drawn. It does not touch a component&rsquo;s configuration and
+  Restyling an object changes only how it is drawn. It does not touch a component&rsquo;s configuration and
 it does not change what gets deployed. To edit a component&rsquo;s configuration, use the configuration
 panel - see <a href="https://docs.layer5.io/kanvas/getting-started/working-with-components/">Working with Components</a>.
-  
 </div>
-
 
 
 ## Resetting styles {#resetting-styles}
@@ -246,21 +228,12 @@ The new dimensions are stored on the object and saved with the design. Empty sec
 are resized exactly the same way - grow a textbox to fit a longer caption, or a section before you
 start filling it.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note: containers do not show resize handles</h4>
-  
-      The handles appear on objects that do not contain other objects. Once a section - or any shape - has
+  The handles appear on objects that do not contain other objects. Once a section - or any shape - has
 objects nested inside it, Kanvas treats it as a container and stops offering the handles; size it
 before you fill it, or move the contents out, resize, and move them back.
-  
 </div>
-
 
 
 ## Permission reference {#permission-reference}

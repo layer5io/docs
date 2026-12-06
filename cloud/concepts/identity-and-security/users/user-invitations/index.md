@@ -9,19 +9,10 @@ The [invitation system](https://cloud.layer5.io/identity/invitations) gives you 
 
 You can create highly customized invitations for any scenario, from onboarding specific individuals to launching large-scale community challenges. Each invitation can be configured with expiration dates, usage quotas, and pre-assigned roles, ensuring new members get the right access from the moment they join.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Required permission</h4>
-  
-      From Layer5 Cloud v1.0.293, creating, editing, and deleting invitations requires the <strong>Manage Invitations</strong> permission within your organization. That one permission also covers choosing the roles and teams an invitation grants, so anyone who can write an invitation, Academy Admins included, can specify its roles. Contact your organization administrator if you need access.
-  
+  From Layer5 Cloud v1.0.293, creating, editing, and deleting invitations requires the <strong>Manage Invitations</strong> permission within your organization. That one permission also covers choosing the roles and teams an invitation grants, so anyone who can write an invitation, Academy Admins included, can specify its roles. Contact your organization administrator if you need access.
 </div>
-
 
 
 ### Default organization state
@@ -30,36 +21,18 @@ By default, organizations are **closed**: there is no open registration. A user 
 
 When no default invitation is set, new users who arrive at your organization's registration page are registered as platform users but are **not** automatically added to your organization. They will have no organization membership and no roles until an administrator adds them or they accept an invitation link.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Two ways to designate the open signup invitation</h4>
-  
-      <p>An organization&rsquo;s open signup invitation can be set in two places: the invitation picker in <strong>Edit Organization</strong>, or the <code>isDefault</code> setting on the invitation itself.</p>
+  <p>An organization&rsquo;s open signup invitation can be set in two places: the invitation picker in <strong>Edit Organization</strong>, or the <code>isDefault</code> setting on the invitation itself.</p>
 <p>The <strong>Edit Organization</strong> selection takes precedence. The <code>isDefault</code> marker is used when no selection has been made there, or when the invitation that selection points at no longer exists.</p>
 
-  
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Roles are not assigned automatically</h4>
-  
-      When a user joins an organization via invitation, they receive only the roles explicitly listed on that invitation. If the invitation has no roles configured, the user joins with no role. Use the <code>roles</code> field on each invitation to ensure new members receive the correct initial permissions.
-  
+  When a user joins an organization via invitation, they receive only the roles explicitly listed on that invitation. If the invitation has no roles configured, the user joins with no role. Use the <code>roles</code> field on each invitation to ensure new members receive the correct initial permissions.
 </div>
-
 
 
 ### Key capabilities
@@ -72,19 +45,10 @@ Tailor each invitation to your specific needs with three flexible modes:
 - **Domain-wide invitation**: Onboard an entire organization at once by allowing any email from a specific domain (e.g., `@layer5.io`).
 - **Public invitation**: Leave the email field blank to create an open link for public events (e.g., Academy Challenge invitations).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Use domain wildcards carefully</h4>
-  
-      Patterns like <code>@company.com</code> allow anyone with that domain. Verify ownership and pair with roles and teams that grant only necessary access.
-  
+  Patterns like <code>@company.com</code> allow anyone with that domain. Verify ownership and pair with roles and teams that grant only necessary access.
 </div>
-
 
 
 #### Control the invitation lifecycle
@@ -92,19 +56,10 @@ Manage access with settings that put you in control:
 - **Expiration date**: Set a specific date and time after which the invitation link can no longer be used to join. This prevents new signups but does not affect members who have already accepted the invitation.
 - **Usage quota**: Limit the number of times an invitation can be used. The invitations table shows current acceptance count alongside the limit (e.g., `2 / 5`).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Blank means unlimited</h4>
-  
-      If <code>expiresAt</code> is not set, the invitation never expires. If <code>quota</code> is not set, the invitation has unlimited uses.
-  
+  If <code>expiresAt</code> is not set, the invitation never expires. If <code>quota</code> is not set, the invitation has unlimited uses.
 </div>
-
 
 
 #### Manage invitations dynamically
@@ -116,19 +71,10 @@ To create a new invitation, navigate to the [Invitations page](https://cloud.lay
 
 <img src="./images/create-invitation.png" alt="Create Invitation Dialog" style="width:30%; height:auto;" />
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Email notifications</h4>
-  
-      After an invitation is created, a notification email is sent only to addresses listed in the <code>emails</code> field that are exact email addresses. Domain-wide patterns (e.g., <code>@layer5.io</code>) and public invitations (empty <code>emails</code> field) do not trigger individual notification emails. Share the invitation link directly in those cases. The email is sent at creation only. Editing an invitation does not send it again, and there is no resend. A failed send does not fail the creation. Sending stops at the first failure, so addresses after it are not emailed. The subject reads <code>&lt;Inviter name&gt; has invited you to &lt;Organization name&gt; Organization</code>. The body names the organization and the teams you pre-assigned, and carries an Accept Invitation button. It does not list roles. The sender is your organization&rsquo;s mail configuration when set, otherwise the deployment default. See <a href="/cloud/guides/organizations/org-management/bring-your-own-mail-server/">Bring Your Own Mail Server</a>. Address matching is exact and case-sensitive: <code>User@Example.com</code> does not match <code>user@example.com</code>.
-  
+  After an invitation is created, a notification email is sent only to addresses listed in the <code>emails</code> field that are exact email addresses. Domain-wide patterns (e.g., <code>@layer5.io</code>) and public invitations (empty <code>emails</code> field) do not trigger individual notification emails. Share the invitation link directly in those cases. The email is sent at creation only. Editing an invitation does not send it again, and there is no resend. A failed send does not fail the creation. Sending stops at the first failure, so addresses after it are not emailed. The subject reads <code>&lt;Inviter name&gt; has invited you to &lt;Organization name&gt; Organization</code>. The body names the organization and the teams you pre-assigned, and carries an Accept Invitation button. It does not list roles. The sender is your organization&rsquo;s mail configuration when set, otherwise the deployment default. See <a href="/cloud/guides/organizations/org-management/bring-your-own-mail-server/">Bring Your Own Mail Server</a>. Address matching is exact and case-sensitive: <code>User@Example.com</code> does not match <code>user@example.com</code>.
 </div>
-
 
 
 <img src="./images/invitation-email.png" alt="Invitation Email" style="width:50%; height:auto;" />
@@ -238,16 +184,9 @@ It is applied only to people who are not already members, which has two conseque
 - **Roles and teams are never re-applied to an existing member.** If you remove a role or a team from someone who joined this way, signing in again does not restore it.
 - **Each person is counted once.** Repeated sign-ins by the same person do not increase the invitation's acceptance count or add them to the organization a second time.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">When open signup adds nobody</h4>
-  
-      <p>A person can sign in successfully and still not join your organization. The open signup invitation is applied only when all of the following hold:</p>
+  <p>A person can sign in successfully and still not join your organization. The open signup invitation is applied only when all of the following hold:</p>
 <ul>
 <li>Its status is <code>enabled</code>.</li>
 <li>Its expiration date has not passed.</li>
@@ -257,28 +196,17 @@ It is applied only to people who are not already members, which has two conseque
 </ul>
 <p>When one of them does not hold, someone who is not already a member signs in as a platform user with no membership and no roles in your organization, and no error is shown to them. Existing members are unaffected: they keep the membership, roles, and teams they already have. Check these four properties first when people who sign in at your organization&rsquo;s address are not appearing under <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.</p>
 
-  
 </div>
-
 
 
 ### Use cases and examples
 
 The invitation system offers flexible configurations to fit a variety of use cases.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How invitation links handle unauthenticated users</h4>
-  
-      When a user who is not logged in clicks an invitation link, the system saves the invitation ID in a short-lived 30-minute cookie and redirects them to the organization&rsquo;s registration page. After a successful login or signup, the system reads the cookie and automatically completes the invitation acceptance with the outcome the invitation&rsquo;s <code>acceptanceOutcome</code> selects: membership in the organization with the configured roles and teams, or a new child organization.
-  
+  When a user who is not logged in clicks an invitation link, the system saves the invitation ID in a short-lived 30-minute cookie and redirects them to the organization&rsquo;s registration page. After a successful login or signup, the system reads the cookie and automatically completes the invitation acceptance with the outcome the invitation&rsquo;s <code>acceptanceOutcome</code> selects: membership in the organization with the configured roles and teams, or a new child organization.
 </div>
-
 
 
 #### Scenario 1: Inviting a single team member
@@ -307,19 +235,10 @@ The invitation system offers flexible configurations to fit a variety of use cas
   - Quota: Set to the maximum number of participants (e.g., `100`).
   - Roles: Assign Academy Learner if that is the access they should have.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learners and billing</h4>
-  
-      Invitations are not limited by plan, and a seat count does not block someone from accepting. A member whose only role is Academy Learner is excluded from the billable user count. See <a href="/cloud/concepts/identity-and-security/users/user-management/#billing-and-seats">User Management</a>.
-  
+  Invitations are not limited by plan, and a seat count does not block someone from accepting. A member whose only role is Academy Learner is excluded from the billable user count. See <a href="/cloud/concepts/identity-and-security/users/user-management/#billing-and-seats">User Management</a>.
 </div>
-
 
 
 #### Scenario 4: Granting temporary partner access
@@ -331,34 +250,16 @@ The invitation system offers flexible configurations to fit a variety of use cas
   - Expiration date: Set to the project's end date to prevent new signups after the project concludes.
   - Description: Add a note for internal reference, such as "Temporary access for Project X contractors".
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Expiration does not remove existing members</h4>
-  
-      Setting an expiration date prevents new users from using the invitation link after that date. It does not automatically remove partners who have already joined. When the project ends, manually remove those users from the organization or team.
-  
+  Setting an expiration date prevents new users from using the invitation link after that date. It does not automatically remove partners who have already joined. When the project ends, manually remove those users from the organization or team.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Public invitations</h4>
-  
-      Public links can be forwarded broadly. Always set an expiration date and a quota to limit unintended signups.
-  
+  Public links can be forwarded broadly. Always set an expiration date and a quota to limit unintended signups.
 </div>
-
 
 
 ## Review Access Requests

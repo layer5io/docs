@@ -4,19 +4,10 @@
 > Learn to Troubleshoot the Kanvas
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Asking for help from within Kanvas</h4>
-  
-      Kanvas&rsquo;s <strong>Get Help</strong> action opens the Help and Support form. It requires a remote provider and a resolved signed-in identity - see <a href="/kanvas/reference/help-and-support/">Help and Support</a> if the form does not open or a submission is rejected.
-  
+  Kanvas&rsquo;s <strong>Get Help</strong> action opens the Help and Support form. It requires a remote provider and a resolved signed-in identity - see <a href="/kanvas/reference/help-and-support/">Help and Support</a> if the form does not open or a submission is rejected.
 </div>
-
 
 
 ## Meshery Extension

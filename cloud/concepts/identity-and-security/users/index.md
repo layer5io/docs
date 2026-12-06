@@ -50,55 +50,28 @@ A user account carries a profile: first and last name, email address, avatar, ta
 
 Layer5 Cloud enforces no limit on the number of users, seats, or organizations when people are created, added, or invited. Seats are a billing concept: a subscription's billable user count is derived from the organization's active members, and the count adjusts the subscription quantity without blocking anyone from joining. Members whose only role is Academy Learner are excluded from that count. A member added with no role is not counted. The count never falls below the plan's minimum.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      For plan names, see <a href="https://layer5.io/pricing">Layer5 subscription plans</a>.
-  
+  For plan names, see <a href="https://layer5.io/pricing">Layer5 subscription plans</a>.
 </div>
-
 
 
 Teams allow you to organize users into groups and assign access to workspaces, or to assign roles with associated keychains and keys. A person added to an organization or a team without a role is a member who holds no role. Membership and roles are separate.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Team Admin assigns the Team Admin role inside that team. It does not create user accounts. Organization Admin and Provider Admin hold Create User by default. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
-  
+  Team Admin assigns the Team Admin role inside that team. It does not create user accounts. Organization Admin and Provider Admin hold Create User by default. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
-
 
 
 Organizations may have any number of teams, and teams may have any number of users. User accounts are owned by the person, not by an organization.
 
 Users of one organization may be granted access to resources (for example workspaces and designs) of another organization through a resource-access mapping. Roles and permissions are organization-scoped: the permissions a user has in one organization do not apply in another.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Creating user accounts requires Create User, which Organization Admin and Provider Admin hold by default. Team Admins manage membership of their own team. They do not create user accounts. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
-  
+  Creating user accounts requires Create User, which Organization Admin and Provider Admin hold by default. Team Admins manage membership of their own team. They do not create user accounts. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
 </div>
-
 
 
 ## Social Links

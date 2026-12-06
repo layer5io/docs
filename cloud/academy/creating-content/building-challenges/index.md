@@ -16,19 +16,10 @@ In [Layer5 Academy](https://cloud.layer5.io/academy/), a **Challenge** is a hand
 | Main Content | Lessons, informational pages, labs, and progressive assessments. | A set of instructions for a practical task and a validation mechanism. | A series of exams, potentially with a brief study guide. |
 | Outcome | Acquired knowledge and skills. | A score and rank status. | An optional, paid official certificate and a verifiable badge. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Challenge: Focus on Doing, Not Reading</h4>
-  
-      Choose a Challenge when the point is for the learner to build, break, or fix something real. If most of your material is explanation, it belongs in a <a href="/cloud/academy/creating-content/creating-your-learning-path/">Learning Path</a> instead.
-  
+  Choose a Challenge when the point is for the learner to build, break, or fix something real. If most of your material is explanation, it belongs in a <a href="/cloud/academy/creating-content/creating-your-learning-path/">Learning Path</a> instead.
 </div>
-
 
 
 ## How to Create Your Challenge
@@ -37,19 +28,10 @@ Challenges are authored the same way as every other Academy content type: as Mar
 
 ### Find Your Organization UUID and Challenge ID
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Important: Replace UUIDs</h4>
-  
-      Throughout this guide you will see <code>&lt;your-organization-uuid&gt;</code> and <code>&lt;your-challenge-uuid&gt;</code> placeholders. Replace all of them with your actual UUIDs from the <a href="https://cloud.layer5.io/academy/instructors-console">Instructor Console</a>.
-  
+  Throughout this guide you will see <code>&lt;your-organization-uuid&gt;</code> and <code>&lt;your-challenge-uuid&gt;</code> placeholders. Replace all of them with your actual UUIDs from the <a href="https://cloud.layer5.io/academy/instructors-console">Instructor Console</a>.
 </div>
-
 
 
 Each challenge is tied to a specific organization and identified by a UUID, which is how the Academy scopes your content to your organization and tracks learner progress against it.
@@ -94,19 +76,10 @@ content/challenges/<your-organization-uuid>
         └── _index.md               <-- The assessment that closes the challenge
 ```
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sections Are Yours to Name</h4>
-  
-      <code>description</code>, <code>getting-started</code> and <code>faq</code> are a convention, not a fixed structure - the folder hierarchy you create is what the Academy renders as the challenge&rsquo;s navigation. Use the sections your scenario actually needs.
-  
+  <code>description</code>, <code>getting-started</code> and <code>faq</code> are a convention, not a fixed structure - the folder hierarchy you create is what the Academy renders as the challenge&rsquo;s navigation. Use the sections your scenario actually needs.
 </div>
-
 
 
 ### 2. Define the Challenge with Front Matter
@@ -157,19 +130,10 @@ additional_attributes:
 | `prerequisite_knowledge` | - | What a learner needs before starting, rendered as a list with optional links. |
 | `additional_attributes` | - | Free-form title/value/description rows, used for things like retake policy and scoring. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Where `type` Comes From</h4>
-  
-      You do not set <code>type: &quot;challenge&quot;</code> on every file. The <code>content/challenges/_index.md</code> at the top of the section declares it once and cascades it to everything beneath, so each challenge inherits the right type - and therefore the right template - automatically.
-  
+  You do not set <code>type: &quot;challenge&quot;</code> on every file. The <code>content/challenges/_index.md</code> at the top of the section declares it once and cascades it to everything beneath, so each challenge inherits the right type - and therefore the right template - automatically.
 </div>
-
 
 
 ### 3. Write the Scenario
@@ -186,19 +150,10 @@ Write the steps so that success is unambiguous. A challenge is scored, so a lear
 
 Most challenges close with an exam that validates the learner's work. Exams in a challenge follow the same unified Academy assessment standard as every other content type.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How to Create and Configure Exams</h4>
-  
-      For question types, scoring, passing percentages, question pools and retry settings, see the <a href="/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.
-  
+  For question types, scoring, passing percentages, question pools and retry settings, see the <a href="/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.
 </div>
-
 
 
 ### 5. Publish
@@ -216,19 +171,10 @@ Once a challenge is live, the [Instructor Console](https://cloud.layer5.io/acade
 
 A full tour of each widget, and what to do about what it tells you, is in the [Academy Instructor Console Guide](/cloud/academy/creating-content/instructor-console-guide/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Enterprise Feature</h4>
-  
-      The Instructor Console and custom academy features are available exclusively for organizations on an Enterprise plan. <a href="https://layer5.io/pricing">Learn more</a>
-  
+  The Instructor Console and custom academy features are available exclusively for organizations on an Enterprise plan. <a href="https://layer5.io/pricing">Learn more</a>
 </div>
-
 
 
 ## Learner Outcomes: Badges

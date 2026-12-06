@@ -19,19 +19,10 @@ At the top of the page, you can find the **Top Performers** section. This provid
 - To see the complete rankings, click the **Open Leaderboard** button.
 - You can toggle the visibility of this section using the **Hide Performers** / **Show Performers** button.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learn More About Leaderboard</h4>
-  
-      To learn more about Leaderboard, see the <a href="/cloud/concepts/catalog/leaderboard/">Leaderboard documentation</a>.
-  
+  To learn more about Leaderboard, see the <a href="/cloud/concepts/catalog/leaderboard/">Leaderboard documentation</a>.
 </div>
-
 
 
 ### Grid View
@@ -47,19 +38,10 @@ Each card provides key information at a glance:
 
 <img src="images/card-view.png" alt="Card View" style="width: 40%" />
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Understanding Design Metrics</h4>
-  
-      To better understand what these Metrics represent, you can learn more about <a href="/cloud/concepts/catalog/metrics/">design metrics</a>.
-  
+  To better understand what these Metrics represent, you can learn more about <a href="/cloud/concepts/catalog/metrics/">design metrics</a>.
 </div>
-
 
 
 ### Table View
@@ -142,19 +124,10 @@ The **Download** button allows you to save the design as a `Design (YAML)` file.
 
 > For more advanced use cases, Meshery also supports exporting designs into other formats. To learn more, see the guide on [Exporting Designs](/kanvas/designer/export-designs/).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Metadata Not Included in Download</h4>
-  
-      Design downloads include only the core YAML definition, excluding associated catalog metadata such as descriptions, technology, or class.
-  
+  Design downloads include only the core YAML definition, excluding associated catalog metadata such as descriptions, technology, or class.
 </div>
-
 
 
 ### Edit
@@ -170,42 +143,24 @@ You can modify the following fields:
 - **Description:** Update the main purpose and intended uses of the design.
 - **Caveats and Considerations:** Revise any special stipulations or known behaviors.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Immutable Properties</h4>
-  
-      <p>Some properties of a published design are immutable and cannot be changed:</p>
+  <p>Some properties of a published design are immutable and cannot be changed:</p>
 <ul>
 <li><strong>Name:</strong> The original name of the published design cannot be modified.</li>
 <li><strong>Visibility:</strong> You cannot change a published design&rsquo;s visibility directly. To remove it from the catalog, you must <strong>Unpublish</strong> it instead.</li>
 </ul>
-  
 </div>
-
 
 
 ### Unpublish
 
 If you no longer want a design to be published in the catalog, you can use the **Unpublish** button. This action removes the design from the catalog but does **not delete** it. The design returns to **private**, not public. You can unpublish a design if you created it or if you hold Approve Catalog Request. The action also needs the Unpublish Design permission. Without either, Cloud answers `unauthorized to unpublish to catalog`.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Editing/Unpublish published designs requires specific user roles and permissions. Learn more: <a href="/cloud/reference/default-permissions/">Default Permissions documentation</a>.
-  
+  Editing/Unpublish published designs requires specific user roles and permissions. Learn more: <a href="/cloud/reference/default-permissions/">Default Permissions documentation</a>.
 </div>
-
 
 
 ### Delete

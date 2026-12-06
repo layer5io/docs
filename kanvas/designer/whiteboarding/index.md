@@ -13,24 +13,10 @@
 
 The whiteboarding feature introduces versatile, freestyle drawing capabilities within Kanvas. Whiteboarding is enabled by default for all users and augments your ability to diagram with a suite of predefined shapes, and pen and pencil annotation, allowing you full freedom of expression of your engineering diagrams.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Looking for a specific operation?</h4>
-  
-      This page introduces whiteboarding and the drawing tools. For the per-object operations - adding, copying, cloning, locking, deleting, styling, resetting styles and resizing shapes, sections and textboxes - see <a href="/kanvas/designer/canvas-objects/">Working with Canvas Objects</a>.
-  
+  This page introduces whiteboarding and the drawing tools. For the per-object operations - adding, copying, cloning, locking, deleting, styling, resetting styles and resizing shapes, sections and textboxes - see <a href="/kanvas/designer/canvas-objects/">Working with Canvas Objects</a>.
 </div>
-
 
 
 ## Key Functionality

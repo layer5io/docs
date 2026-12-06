@@ -80,24 +80,10 @@
 </div>
 
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Learners and billing</h4>
-  
-      There is no seat cap that blocks someone from receiving Academy Learner. A member whose only role is Academy Learner is excluded from the organization&rsquo;s billable user count. The count still never falls below the plan&rsquo;s minimum, and it does not stop anyone from joining.
-  
+  There is no seat cap that blocks someone from receiving Academy Learner. A member whose only role is Academy Learner is excluded from the organization&rsquo;s billable user count. The count still never falls below the plan&rsquo;s minimum, and it does not stop anyone from joining.
 </div>
-
 
 
 <div class="td-card-group card-group p-0 mb-4">

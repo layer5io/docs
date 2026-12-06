@@ -13,25 +13,16 @@ This guide explains how to diagnose email sending issues in Layer5 Cloud deploym
 
 Email issues in Layer5 Cloud can occur due to various reasons including SMTP configuration problems, template errors, recipient validation issues, or network connectivity problems. This guide provides comprehensive debugging tools and techniques.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Read this before upgrading to v1.0.253 or later</h4>
-  
-      The shared mail server your deployment configures with <code>SMTP_HOST</code> and
+  The shared mail server your deployment configures with <code>SMTP_HOST</code> and
 <code>SMTP_PORT</code> is now screened the same way an Organization&rsquo;s own mail server is,
 and <strong>the server refuses to start when it fails that screen</strong>. If <code>SMTP_HOST</code>
 points at an in-cluster relay, at a non-submission port such as mailpit on
 <code>1025</code>, or at a plaintext MTA, this deployment stops sending mail on upgrade
 and says so at startup. See
-<a href="/#constraints-on-the-shared-mail-server">Constraints on the shared mail server</a>.
-  
+<a href="/cloud/guides/self-hosted/operating/smtp/#constraints-on-the-shared-mail-server">Constraints on the shared mail server</a>.
 </div>
-
 
 
 ## Debug Log Levels
@@ -232,39 +223,23 @@ The startup check **does not authenticate and sends no message**. A rotated
 password is not a reason a deployment will not start, and an authentication
 failure is not one of the verdicts this check acts on.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">The configuration test endpoint does not dial</h4>
-  
-      <code>GET /api/system/email/test</code> now applies everything above that can be decided
+  <code>GET /api/system/email/test</code> now applies everything above that can be decided
 without a connection - the presence of all four keys, the port allowlist, the
 shape of the host, and the two parse rules. It still opens no connection, so
 whether the relay offers STARTTLS is the startup check&rsquo;s answer to give, not
 this endpoint&rsquo;s.
-  
 </div>
-
 
 
 ## Debug Log Examples
 
 When `env.loglevel` is `5`, you'll see detailed debug logs for email operations.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">The transport is no longer described in the send logs</h4>
-  
-      The lines that echoed the relay host, port and SMTP username before every send
+  The lines that echoed the relay host, port and SMTP username before every send
 were removed in <strong>v1.0.253</strong>.
 The transport is now chosen in one place for both senders, so it is reported
 once at startup instead of being restated by every message - and <code>SMTP_USERNAME</code>
@@ -272,9 +247,7 @@ is an email address, which does not belong in a line emitted per send. If you
 are grepping for <code>SMTP Configuration Debug</code>, <code>Attempting SMTP send</code>,
 <code>Email construction completed</code>, <code>SMTP send failed - detailed error info</code>, or
 any of the <code>Flow email</code> lines that named a host, they no longer exist.
-  
 </div>
-
 
 
 ### 1. The Shared Mail Server, at Startup {#1-smtp-configuration-validation}

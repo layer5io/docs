@@ -11,19 +11,10 @@ The **Email** tab of Edit Organization changes that. Your Organization registers
 
 This guide walks an Organization Administrator through configuring it, proving the domain, testing the connection, and reading the delivery health it reports afterwards. It then gives a worked example for each provider the tab offers a preset for: [Google Workspace](#google-workspace), [Microsoft 365](#microsoft-365), [Amazon SES](#amazon-ses), [SendGrid](#sendgrid), [Postmark](#postmark), and [any other provider](#any-other-provider).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Who can configure this</h4>
-  
-      Organization Administrators and Owners can configure, test, turn on, turn off, and remove their Organization&rsquo;s mail server. The same gate applies to the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a>.
-  
+  Organization Administrators and Owners can configure, test, turn on, turn off, and remove their Organization&rsquo;s mail server. The same gate applies to the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a>.
 </div>
-
 
 
 ## What You Will Need
@@ -95,19 +86,10 @@ The **From-domain verification** panel names the domain taken from your from add
 
 Publish a TXT record with exactly that name and value in the DNS zone for your domain, then run **Re-check now**.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">DNS propagation is not instant</h4>
-  
-      The panel says so itself: &ldquo;Publish this TXT record, then re-check. DNS changes can take a while to propagate.&rdquo; A re-check made moments after you publish the record commonly reports that no record was found. That is not a defect. Wait for your DNS provider&rsquo;s stated propagation time and re-check again.
-  
+  The panel says so itself: &ldquo;Publish this TXT record, then re-check. DNS changes can take a while to propagate.&rdquo; A re-check made moments after you publish the record commonly reports that no record was found. That is not a defect. Wait for your DNS provider&rsquo;s stated propagation time and re-check again.
 </div>
-
 
 
 The check reports one of three failures, and each asks for a different action:
@@ -125,19 +107,10 @@ Two things reset verification:
 -   Changing the **From Address** to an address on a different domain. The panel then shows a new record name and a newly minted record value for the new domain.
 -   A re-check that completes and finds the record gone or changed. The proof is withdrawn, and the chip returns to **Not verified** until a re-check finds the record again.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">A personal @gmail.com address cannot be verified</h4>
-  
-      Domain verification requires publishing a record under the from address&rsquo;s domain. Nobody can publish a DNS record under <code>gmail.com</code>, so a personal Gmail address can never complete this step. A custom domain hosted on Google Workspace is fine, because you control its DNS.
-  
+  Domain verification requires publishing a record under the from address&rsquo;s domain. Nobody can publish a DNS record under <code>gmail.com</code>, so a personal Gmail address can never complete this step. A custom domain hosted on Google Workspace is fine, because you control its DNS.
 </div>
-
 
 
 ## Testing the Connection
@@ -148,19 +121,10 @@ Two controls in the **Delivery health** panel test the server. They answer diffe
 
 **Test connection** opens a connection to your server, negotiates the encryption mode you chose, greets the server, presents your username and password, and hangs up. It proves that the server accepts the connection and the credentials, and nothing more. **It sends no message.** On success the tab reports "The mail server accepted the connection. No test message was sent."
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">What a passing connection test does not prove</h4>
-  
-      Because the connection test hangs up before naming a sender or a recipient, it cannot detect mail that arrives from a different address than the From Address you saved. If the saved From Address is wrong, correct it in the tab. If the From Address is already correct, the provider may be rewriting the sender - Google&rsquo;s Gmail SMTP server is the common case: in practice it accepts the login and then sends from the signed-in account&rsquo;s address instead. Use <strong>Send test email</strong>, below, to see a mismatch before you turn the server on. See <a href="/cloud/guides/organizations/org-management/bring-your-own-mail-server/#google-workspace">Google Workspace</a>.
-  
+  Because the connection test hangs up before naming a sender or a recipient, it cannot detect mail that arrives from a different address than the From Address you saved. If the saved From Address is wrong, correct it in the tab. If the From Address is already correct, the provider may be rewriting the sender - Google&rsquo;s Gmail SMTP server is the common case: in practice it accepts the login and then sends from the signed-in account&rsquo;s address instead. Use <strong>Send test email</strong>, below, to see a mismatch before you turn the server on. See <a href="/cloud/guides/organizations/org-management/bring-your-own-mail-server/#google-workspace">Google Workspace</a>.
 </div>
-
 
 
 **Send test email** delivers one clearly labelled message, "Test email from *your Organization* mail server", to the address in **Send test email to**. The message is sent through your saved configuration even before the server is turned on or the from domain is verified, and it names your from address and, if you set one, your reply-to address.
@@ -197,19 +161,10 @@ The status chip beside the heading reports one of four states. It is derived fro
 | **Failing** | The server is on and the last connection test or delivery through it failed. The **Last failure** line names the reason, and what happened to that message depends on your fallback setting. Your server is still used for the next message. |
 | **Not yet proven** | The server is on and nothing has succeeded through it yet. Mail for this Organization is leaving through it. You are unlikely to see this: turning a server on requires a passed test, and every settings save turns it back off. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Failing does not take your server out of service</h4>
-  
-      There is no circuit that stops using a server after repeated failures. <strong>Failing</strong> describes the last attempt and nothing more; the next message is sent through your server just the same. If it keeps failing, fix the cause named on the <strong>Last failure</strong> line - the status will not recover on its own, and it will not deteriorate into your server being skipped either.
-  
+  There is no circuit that stops using a server after repeated failures. <strong>Failing</strong> describes the last attempt and nothing more; the next message is sent through your server just the same. If it keeps failing, fix the cause named on the <strong>Last failure</strong> line - the status will not recover on its own, and it will not deteriorate into your server being skipped either.
 </div>
-
 
 
 The **Delivery health** panel also shows the **Server** host and port, the **From** address, the time of the **Last success**, and the count of **Consecutive failures**. That count means delivery failures since the last success: a failed connection test does not advance it, and neither does a rejection of one recipient's address, which says nothing about the server. When the last attempt failed, a **Last failure** line gives the time and the classified reason, using the same reasons as [Troubleshooting](#troubleshooting).
@@ -257,19 +212,10 @@ The **Stop using your own mail server** panel's **Remove mail server** button de
 
 Google supports two ways for an application to send through your Workspace domain. Both work with Layer5 Cloud, and both need an app password rather than the account's sign-in password.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">An ordinary account password does not work</h4>
-  
-      Google Workspace <a href="https://knowledge.workspace.google.com/admin/apps/control-access-to-less-secure-apps">no longer supports less secure apps</a> that sign in with a username and password, and the setting to allow them has been removed from the Admin console. An application sending over SMTP must present an <a href="https://support.google.com/accounts/answer/185833">app password</a>, which requires 2-Step Verification to be turned on for that account. A sign-in password pasted into the <strong>Password</strong> field produces &ldquo;The server rejected the username and password.&rdquo; on test. That is Google refusing the credential, not a fault in Layer5 Cloud.
-  
+  Google Workspace <a href="https://knowledge.workspace.google.com/admin/apps/control-access-to-less-secure-apps">no longer supports less secure apps</a> that sign in with a username and password, and the setting to allow them has been removed from the Admin console. An application sending over SMTP must present an <a href="https://support.google.com/accounts/answer/185833">app password</a>, which requires 2-Step Verification to be turned on for that account. A sign-in password pasted into the <strong>Password</strong> field produces &ldquo;The server rejected the username and password.&rdquo; on test. That is Google refusing the credential, not a fault in Layer5 Cloud.
 </div>
-
 
 
 ### App passwords, and Google's "you must use OAuth"
@@ -353,19 +299,10 @@ Four things decide whether this works, and each of them produces a specific fail
 
 Microsoft's stated limits for this path are 10,000 recipients per day and 30 messages per minute.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Basic authentication for client submission is being retired</h4>
-  
-      Microsoft has <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835">published a deprecation timeline</a> for basic authentication on client SMTP submission: behavior is unchanged through December 2026, after which it is disabled by default for existing tenants - administrators can still re-enable it - and not available by default to tenants created after that point, with a final removal date to be announced in the second half of 2027. Because Layer5 Cloud authenticates with a username and password, a tenant that reaches that cut-off without the setting re-enabled will start failing with &ldquo;The server rejected the username and password.&rdquo; Plan a move to a provider on this page that authenticates with a token, or keep the setting enabled while Microsoft still allows it.
-  
+  Microsoft has <a href="https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835">published a deprecation timeline</a> for basic authentication on client SMTP submission: behavior is unchanged through December 2026, after which it is disabled by default for existing tenants - administrators can still re-enable it - and not available by default to tenants created after that point, with a final removal date to be announced in the second half of 2027. Because Layer5 Cloud authenticates with a username and password, a tenant that reaches that cut-off without the setting re-enabled will start failing with &ldquo;The server rejected the username and password.&rdquo; Plan a move to a provider on this page that authenticates with a token, or keep the setting enabled while Microsoft still allows it.
 </div>
-
 
 
 Microsoft's two alternatives to client submission do not substitute cleanly here, and it is worth knowing why before you try them:
@@ -406,19 +343,10 @@ The **SendGrid** preset fills its SMTP relay, where the credential is an API key
 | Password | your SendGrid API key |
 | From Address | an address on an authenticated domain, or a verified single sender |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">The username is the word apikey</h4>
-  
-      The <strong>Username</strong> field takes the literal string <code>apikey</code> - seven characters, the same for every account. It is not your email address, not your SendGrid login and not the API key itself. The API key goes in the <strong>Password</strong> field. Entering the key in both fields, or your email address as the username, produces &ldquo;The server rejected the username and password.&rdquo; The preset shows this caveat beneath the picker for the same reason.
-  
+  The <strong>Username</strong> field takes the literal string <code>apikey</code> - seven characters, the same for every account. It is not your email address, not your SendGrid login and not the API key itself. The API key goes in the <strong>Password</strong> field. Entering the key in both fields, or your email address as the username, produces &ldquo;The server rejected the username and password.&rdquo; The preset shows this caveat beneath the picker for the same reason.
 </div>
-
 
 
 -   **Create the key with Mail Send permission**, and copy it when it is shown: SendGrid displays an API key once and cannot show it again. See [Integrating with the SMTP API](https://www.twilio.com/docs/sendgrid/for-developers/sending-email/integrating-with-the-smtp-api).
@@ -483,19 +411,10 @@ A failed test shows a one-line result beneath the **Test connection** button, an
 | A passing test, but mail arrives from the wrong address | Nothing recorded | The server accepted your credentials but sends as the authenticated account instead of your from address. Typical of `smtp.gmail.com`. | See [Google Workspace, Path B](#path-b-the-gmail-smtp-server). |
 | **Failing** with fallback off | Any of the above | Members did not receive the message that failed. | Fix the cause named on the **Last failure** line. Consider turning fallback on until it is fixed. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Why the reasons are classifications</h4>
-  
-      The mail server&rsquo;s own reply text is never shown on the Email tab or returned by the API, only these fixed reasons. Repeating a remote server&rsquo;s reply would turn the test into a way of probing what Layer5&rsquo;s network can reach. The full detail is written to Layer5 Cloud&rsquo;s server log.
-  
+  The mail server&rsquo;s own reply text is never shown on the Email tab or returned by the API, only these fixed reasons. Repeating a remote server&rsquo;s reply would turn the test into a way of probing what Layer5&rsquo;s network can reach. The full detail is written to Layer5 Cloud&rsquo;s server log.
 </div>
-
 
 
 ## Related

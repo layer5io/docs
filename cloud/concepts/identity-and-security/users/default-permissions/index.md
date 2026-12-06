@@ -16,18 +16,9 @@ Read that matrix for the User role. These points are easy to get wrong from olde
 
 A check mark with an asterisk on the matrix means the role holds the permission only on resources the user owns.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Customizable Permissions</h4>
-  
-      Only a Provider Admin can create or change <a href="/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can.
-  
+  Only a Provider Admin can create or change <a href="/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can.
 </div>
-
 
 

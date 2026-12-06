@@ -6,49 +6,22 @@
 
 In Kanvas, you can share a design with specific people and set its visibility. A grant is for one person and has no access level: there is no view-only or comment-only option. A person who can open a private design through a grant can edit it, comment on it, clone it, and download it, and can change its visibility between private and public.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sharing requires an account</h4>
-  
-      Anonymous visitors to <a href="https://kanvas.new">kanvas.new</a> can create and edit designs without signing in, but sharing a design requires a signed-in account. Choosing <strong>Share</strong> as an anonymous visitor prompts you to sign in; once you do, share as described below.
-  
+  Anonymous visitors to <a href="https://kanvas.new">kanvas.new</a> can create and edit designs without signing in, but sharing a design requires a signed-in account. Choosing <strong>Share</strong> as an anonymous visitor prompts you to sign in; once you do, share as described below.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sharing Views</h4>
-  
-      You can share and control access to <a href="/kanvas/operator/views/">Views</a> in the same fashion as you do for Designs.
-  
+  You can share and control access to <a href="/kanvas/operator/views/">Views</a> in the same fashion as you do for Designs.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Verify People with Access after sharing</h4>
-  
-      In some earlier cases, the Share modal could report success while the grant or revoke was not applied. If you shared a design or view and collaborators still cannot open it—or someone you removed still has access—open <strong>Share</strong> on that resource and re-check the <strong>People with Access</strong> list. Re-add anyone who is missing, remove anyone who should not retain access, and confirm that collaborators can open the resource. Always treat <strong>People with Access</strong> as the source of truth after every share.
-  
+  In some earlier cases, the Share modal could report success while the grant or revoke was not applied. If you shared a design or view and collaborators still cannot open it—or someone you removed still has access—open <strong>Share</strong> on that resource and re-check the <strong>People with Access</strong> list. Re-add anyone who is missing, remove anyone who should not retain access, and confirm that collaborators can open the resource. Always treat <strong>People with Access</strong> as the source of truth after every share.
 </div>
-
 
 
 ## Understanding visibility levels
@@ -59,19 +32,10 @@ Designs have visibility statuses that defines who can access your designs. These
 
 - **Public:**  Making a design "Public" makes it accessible to anyone with the link or the design id, including anonymous visitors. Any signed-in user can edit a public design. A newly saved design is public, whatever visibility the client requests. Make a design private before you put sensitive architecture in it. A design cannot change visibility while it is published. 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Why use public</h4>
-  
-      Public status is useful for sharing designs broadly, for example, as open-source templates, public demonstrations, or for soliciting feedback from a wider community. If your goal is to share broadly only within your organization, consider using a combination of private designs shared with specific organization-wide teams or workspaces.
-  
+  Public status is useful for sharing designs broadly, for example, as open-source templates, public demonstrations, or for soliciting feedback from a wider community. If your goal is to share broadly only within your organization, consider using a combination of private designs shared with specific organization-wide teams or workspaces.
 </div>
-
 
 
 - **Published:**  The published visibility setting is designed for sharing designs with a wider audience. Published designs become discoverable to other users and allow them to view, download, and clone the design. Users can find published designs through [Cloud Catalog](/cloud/concepts/catalog/) ([open catalog](https://cloud.layer5.io/catalog)).
@@ -118,19 +82,10 @@ When you share a design, or when a design is shared with you, what you can do wi
         -   Changing the design's overall visibility (e.g., from Private to Public).
         -   Deleting the design.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Limitation: Ownership Transfer</h4>
-  
-      transferring ownership of a design to another user is not currently supported in Kanvas.
-  
+  transferring ownership of a design to another user is not currently supported in Kanvas.
 </div>
-
 
 
 -   **Collaborator (Shared User/Team):**
@@ -156,24 +111,10 @@ As the Owner of a design, you can manage who has access to it at any time using 
 
 > For example, if Sarah is added as a Collaborator to a design, she can edit it. If the design is shared with the "Engineering Team" and Sarah is a member, she also gains the same Collaborator access to edit the design through her team membership.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Workspaces and teams do not open a private design</h4>
-  
-      Adding a design to a workspace, and assigning teams to that workspace, does not open a private design to those teams. Layer5 Cloud checks the owner, provider administrators, and the design&rsquo;s own grants. The Share dialog finds individual users only. Layer5 Cloud accepts a grant for a team through its API, but no access check honors it, so team members gain nothing from it. To give several people access, grant each person. Organization membership alone does not open a private design.
-  
+  Adding a design to a workspace, and assigning teams to that workspace, does not open a private design to those teams. Layer5 Cloud checks the owner, provider administrators, and the design&rsquo;s own grants. The Share dialog finds individual users only. Layer5 Cloud accepts a grant for a team through its API, but no access check honors it, so team members gain nothing from it. To give several people access, grant each person. Organization membership alone does not open a private design.
 </div>
-
 
 
 ## Sharing Your Design with a Link
@@ -188,19 +129,10 @@ You can easily share a direct link to your design:
 -   **For Private Designs:** If your design is Private, copying and sending the link acts as a convenient pointer. However, the recipient **must also be explicitly added as a Collaborator** in the "Share" modal to be able to open and access the design. The link alone does not grant them access if they haven't been given permission.
 -   **For Public Designs:** If your design's visibility is set to Public, anyone with the link can typically access it according to the permissions defined for Public designs (as discussed in "Understanding visibility levels" – for example, they might be able to view, comment, and edit).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Link Sharing vs. Permissions</h4>
-  
-      Using &ldquo;Copy Link&rdquo; is a quick way to direct people to your design, but remember that actual access is always controlled by the design&rsquo;s visibility status (Private/Public) and the explicit permissions you&rsquo;ve granted.
-  
+  Using &ldquo;Copy Link&rdquo; is a quick way to direct people to your design, but remember that actual access is always controlled by the design&rsquo;s visibility status (Private/Public) and the explicit permissions you&rsquo;ve granted.
 </div>
-
 
 
 ## Sharing with Multiple Users via Teams
@@ -230,20 +162,10 @@ Kanvas surfaces explicit notifications when a share or visibility action cannot 
 | You click **Share** while the design or view body is still loading, or after the body failed to load | A notification that **sharing is unavailable** | Wait until the resource finishes loading, then open Share again. If the body failed to load, refresh or reopen the resource and retry once it loads successfully. |
 | The Share modal cannot load the access list | A notification that the **access list failed to load**, instead of an empty collaborator list | Close and reopen Share, or refresh the page. Do not assume that an empty list means nobody has access—until the list loads, the owner row and existing grants may be hidden, which also blocks revoke actions. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">People with Access is authoritative</h4>
-  
-      After any grant or revoke, confirm the result in <strong>People with Access</strong> before you rely on the change. A success path updates that list; if the list did not load or the expected user is missing, treat the share as incomplete and retry.
-  
+  After any grant or revoke, confirm the result in <strong>People with Access</strong> before you rely on the change. A success path updates that list; if the list did not load or the expected user is missing, treat the share as incomplete and retry.
 </div>
-
-
 
 
 [^1]: This functionality is not fully implemented yet. Users might occasionally observe that even when a team is assigned to a workspace, members of that team may not be able to access private designs within that workspace without explicit individual or team-level sharing for the design itself.

@@ -37,19 +37,10 @@ This content repository doesn't build the final website itself. Instead, it uses
 
 2. **Publishing Notification**: If the check passes, it calls a reusable action from the `academy-build` repository. This action securely sends a request to the Layer5 Cloud API, using your configured `ACADEMY_ORG_ID` and `ACADEMY_TOKEN` secrets.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Publishing Trigger</h4>
-  
-      This request effectively says: &ldquo;A new version of content is ready for this organization. Please update it.&rdquo; This workflow does not build the final site; it only validates the content and notifies the build system.
-  
+  This request effectively says: &ldquo;A new version of content is ready for this organization. Please update it.&rdquo; This workflow does not build the final site; it only validates the content and notifies the build system.
 </div>
-
 
 
 ### [academy-build](https://github.com/layer5io/academy-build)
@@ -72,19 +63,10 @@ If the build fails, the previous version of your Academy stays live. The content
 
 Use this workflow for rapid local development and iteration. If you're only changing Markdown files and want a fast preview loop, run these commands within a content repository (such as `layer5-academy`):
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">layer5-academy as an Example</h4>
-  
-      We&rsquo;ll use <a href="https://github.com/layer5io/layer5-academy">layer5-academy</a> for these examples because it hosts all official Layer5 learning paths. It serves as a feature-complete reference, allowing you to see how a complex, real-world content repository is structured.
-  
+  We&rsquo;ll use <a href="https://github.com/layer5io/layer5-academy">layer5-academy</a> for these examples because it hosts all official Layer5 learning paths. It serves as a feature-complete reference, allowing you to see how a complex, real-world content repository is structured.
 </div>
-
 
 
 1. `go mod tidy`: Cleans up and verifies Go module dependencies.
@@ -135,21 +117,12 @@ All steps in this section should be performed from the root of your local `acade
 
 5. **Preview on Staging**: Your changes will be available on the [staging environment](https://staging-cloud.layer5.io/) within approximately 10 minutes.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Local vs. Cloud Discrepancies</h4>
-  
-      <p>The local preview (<code>make site</code>) is excellent for rapid development, but it is <strong>not</strong> a 100% accurate representation of the final product. The Cloud UI acts as a wrapper around the Academy content, which can introduce subtle differences. These are often caused by CSS class conflicts or variations in JavaScript execution within the larger application.</p>
+  <p>The local preview (<code>make site</code>) is excellent for rapid development, but it is <strong>not</strong> a 100% accurate representation of the final product. The Cloud UI acts as a wrapper around the Academy content, which can introduce subtle differences. These are often caused by CSS class conflicts or variations in JavaScript execution within the larger application.</p>
 <p><strong>Always verify your changes in the staging environment before considering them complete.</strong></p>
 
-  
 </div>
-
 
 
 ### When to Use a Holistic Build Test

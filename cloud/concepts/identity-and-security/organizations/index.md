@@ -73,34 +73,16 @@ Users of one organization may be granted access to resources (workspaces, design
 
 Cross-organization access works through **resource-access mappings**, a grant attached to an individual resource (such as a single design) that names the user it is shared with. These mappings deliberately cross the organization boundary: a user does *not* need to be a member of an organization to open a resource that has been shared with them there. For example, when Maya at Orbital Labs shares the `stellar-saas-platform` design with Marcus at Stellar Dynamics, Marcus can open that one design even though he is not a member of Orbital Labs. This is the mechanism that makes collaboration between organizations possible, and it is distinct from organization membership and from the organization-scoped roles described below. Sharing a single resource grants access to that resource only. It does not make the recipient a member of the organization, give them a role there, or reach any of the organization's other resources.
 
-
-
-
-
+<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+  <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
+  Organization membership alone does not decide what a user can see and do. For how the connected identity provider, organization-scoped roles, and resource-access mappings fit together, and what counts as a security boundary, see <a href="/cloud/concepts/identity-and-security/#security-boundaries">Identity and Security: Security Boundaries</a>.
+</div>
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Organization membership alone does not decide what a user can see and do. For how the connected identity provider, organization-scoped roles, and resource-access mappings fit together, and what counts as a security boundary, see <a href="/cloud/concepts/identity-and-security/#security-boundaries">Identity and Security: Security Boundaries</a>.
-  
+  See <a href="">Meet Five and the Cast</a> for the full narrative reference, including team structure and workspace inventory.
 </div>
-
-
-
-
-
-
-
-
-
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
-  <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      See <a href="">Meet Five and the Cast</a> for the full narrative reference, including team structure and workspace inventory.
-  
-</div>
-
 
 
 ## Child organizations

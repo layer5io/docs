@@ -49,19 +49,10 @@ Designs belong to at most one workspace at a time. To promote the design, move i
 2. Select `prod-deployment-v2` from the designs you own that are not already in that workspace.
 3. Move it into `orbital-production` and save.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Layer5 Cloud checks Assign Designs to Workspaces in the destination organization&rsquo;s workspace. Anyone who holds it can promote, so grant it only to the people who should decide what reaches production. The design disappears from <code>orbital-staging</code> because the move is not a copy.
-  
+  Layer5 Cloud checks Assign Designs to Workspaces in the destination organization&rsquo;s workspace. Anyone who holds it can promote, so grant it only to the people who should decide what reaches production. The design disappears from <code>orbital-staging</code> because the move is not a copy.
 </div>
-
 
 
 ### Step 3: Select the target environment

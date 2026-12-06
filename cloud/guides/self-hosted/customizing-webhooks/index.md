@@ -29,20 +29,10 @@ env:
 | `env.webhookSignupRequest` | A Provider Admin approves or denies a signup request | `signupData` and `newUser` |
 | `env.webhookKanvasEntitlement` | A new user registers, a user completes a first brokered social sign-in, or a role assignment gives a user Kanvas access | `signupData` and `newUser` |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">webhookHelpAndSupport also receives Kanvas support requests</h4>
-  
-      Support requests raised inside <a href="/kanvas/reference/help-and-support/">Kanvas</a> travel from the browser to Meshery Server, which forwards them to your Layer5 Cloud deployment, which fires the same webhook. Both sources deliver the same <code>memberFormOne</code> payload. Kanvas users must be connected to your deployment for Help and Support to work. Under Meshery&rsquo;s local provider the request is refused as not implemented.
-  
+  Support requests raised inside <a href="/kanvas/reference/help-and-support/">Kanvas</a> travel from the browser to Meshery Server, which forwards them to your Layer5 Cloud deployment, which fires the same webhook. Both sources deliver the same <code>memberFormOne</code> payload. Kanvas users must be connected to your deployment for Help and Support to work. Under Meshery&rsquo;s local provider the request is refused as not implemented.
 </div>
-
-
 
 
 Leave a webhook unset if you do not need it. Do not invent additional variable names. The server only calls these three.

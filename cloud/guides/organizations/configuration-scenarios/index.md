@@ -35,21 +35,12 @@ Before the scenarios, two roles an organization can play (illustrated with
   Dynamics**). A tenant is what you configure into one of the scenarios
   below. There can be any number of them.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      The scenarios below describe how to configure a <strong>Tenant Organization</strong>.
+  The scenarios below describe how to configure a <strong>Tenant Organization</strong>.
 The Provider Organization always signs in on the deployment&rsquo;s canonical
 host with the default identity providers.
-  
 </div>
-
 
 
 ## The two choices
@@ -180,25 +171,16 @@ A quick way to land on the right scenario:
    - On **your own domain**: No → **White-Label** (social sign-in works on the
      platform's apps). Yes → **White-Label + BYOC** (the full experience).
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      <strong>Rule of thumb.</strong> Social sign-in works out of the box in every scenario,
+  <strong>Rule of thumb.</strong> Social sign-in works out of the box in every scenario,
 including on your own domain on a <em>different</em> base domain from the deployment,
 using the platform&rsquo;s identity providers. Bringing your own identity provider
 is <strong>always optional</strong>, whatever your domain: choose it only when you want
 your own consent-screen branding, your own OAuth rate limits and audit trail,
 corporate single sign-on, or a distinct authentication boundary. The full
 breakdown is in <a href="/cloud/guides/self-hosted/planning/identity-services/#byoc-is-always-optional">Identity Services → BYOC is always optional</a>.
-  
 </div>
-
 
 
 ## These choices are independent of who can join

@@ -66,19 +66,10 @@ The Recognition step defines the badge or certificate awarded upon completion. Y
 
 After clicking "Continue" in Step 4, a success notification appears in the bottom-right corner confirming your template has been created successfully.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Navigation Between Steps</h4>
-  
-      You can navigate back to any previous step to make modifications. When you return to earlier steps and make changes, your entries in the subsequent steps will remain intact.
-  
+  You can navigate back to any previous step to make modifications. When you return to earlier steps and make changes, your entries in the subsequent steps will remain intact.
 </div>
-
 
 
 
@@ -101,40 +92,22 @@ Provide a brief summary of what learners will gain.
 <!-- Add your Academy content here -->
 ```
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Important Reference IDs</h4>
-  
-      <p>Make note of two key identifiers for your content files:</p>
+  <p>Make note of two key identifiers for your content files:</p>
 <ul>
 <li><strong>Content ID</strong>: Unique identifier for this specific content</li>
 <li><strong>Organization ID</strong>: Your organization&rsquo;s identifier (remains constant)</li>
 </ul>
-  
 </div>
-
 
 
 The `level` key in this output always reads `beginner`, whatever difficulty you picked on Content Details. Set it to `beginner`, `intermediate`, or `advanced` yourself. The creator also includes `tags` and `categories` when you entered them, and commented `competencies` and `prerequisite_knowledge` samples you can uncomment. `weight` is fixed at `1` until you change it.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Content ID Updates</h4>
-  
-      The creator writes the record when you advance from Recognition to Generate Template. You can go back and your entries stay, but advancing to the last step again creates another record with a new content ID and a new invitation. Use the ID on the final screen of your last run, and treat any earlier record as unused.
-  
+  The creator writes the record when you advance from Recognition to Generate Template. You can go back and your entries stay, but advancing to the last step again creates another record with a new content ID and a new invitation. Use the ID on the final screen of your last run, and treat any earlier record as unused.
 </div>
-
 
 
 ### Next Steps
@@ -183,19 +156,10 @@ The invitation form contains eight properties. Three are automatically generated
 2. **Description**: Identifies the organization and the curricula the invitation is for.
 3. **Roles**: Defaults to Academy Learner. [Academy roles](/cloud/concepts/identity-and-security/roles/academy-roles/) lists what that role can do. Empty quota means unlimited acceptances, and the invitation counts each person once.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Admin Role Invitations</h4>
-  
-      Academy admins can invite other instructors to become co-admins by changing the <strong>Roles</strong> property from &ldquo;Academy Learner&rdquo; to &ldquo;Academy Admin&rdquo; during invitation customization.
-  
+  Academy admins can invite other instructors to become co-admins by changing the <strong>Roles</strong> property from &ldquo;Academy Learner&rdquo; to &ldquo;Academy Admin&rdquo; during invitation customization.
 </div>
-
 
 
 **Customizable Properties:**
@@ -243,16 +207,9 @@ Specify which teams invited users will join:
 - **Team Selection**: Choose one existing team. The creator accepts a single team, and learners join that team when they enroll.
 - **No Teams Available**: If your organization has no teams, [create one](/cloud/concepts/identity-and-security/teams/) first.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Structure Changes</h4>
-  
-      <p><strong>During Organization Restructuring:</strong></p>
+  <p><strong>During Organization Restructuring:</strong></p>
 <ul>
 <li>If team structure changes after invitations are sent</li>
 <li>Some teams may be merged or deleted</li>
@@ -265,9 +222,7 @@ Specify which teams invited users will join:
 <li>Other teams continue accepting new members normally</li>
 </ul>
 
-  
 </div>
-
 
 
 ### 5. Status - Enabled/Disabled
@@ -277,19 +232,10 @@ Control invitation accessibility:
 - **Enabled**: Enrollment can accept the invitation.
 - **Disabled**: Enrollment fails. Learners who already enrolled are not removed.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Invitation Idempotency</h4>
-  
-      Acceptance is idempotent. A learner who accepts twice gains no duplicate membership or role, and the invitation counts them once.
-  
+  Acceptance is idempotent. A learner who accepts twice gains no duplicate membership or role, and the invitation counts them once.
 </div>
-
 
 
 When an enrollment hits a disabled, expired, full, or email-restricted invitation, the request fails with a server error. The registration is recorded before the invitation is evaluated, so the learner can appear in the Learners view without having joined the organization or the team. Fix the invitation, then have the learner enroll again.

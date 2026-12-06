@@ -8,19 +8,10 @@ Ever wondered what those little icons in the corners of your components are? Thi
 
 ![Example](images/example.png)
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Tale of Two Modes</h4>
-  
-      A badge&rsquo;s meaning changes completely depending on your current mode. In <strong>Designer</strong>, badges help you build a valid blueprint. In <strong>Operator</strong>, they switch to providing real-time operational data from your live instances.
-  
+  A badge&rsquo;s meaning changes completely depending on your current mode. In <strong>Designer</strong>, badges help you build a valid blueprint. In <strong>Operator</strong>, they switch to providing real-time operational data from your live instances.
 </div>
-
 
 
 ### What Each Corner Means

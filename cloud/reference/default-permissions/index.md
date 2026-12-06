@@ -5,19 +5,10 @@
 
 
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Customizable Permissions</h4>
-  
-      Only a Provider Admin can create or change <a href="/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can. Changing the keychains of a role changes that role for every organization that uses it.
-  
+  Only a Provider Admin can create or change <a href="/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can. Changing the keychains of a role changes that role for every organization that uses it.
 </div>
-
 
 
 **Legend:**

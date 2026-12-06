@@ -29,20 +29,10 @@ A design opened for the first time uses the Constrained layout. Once you drag co
   <figcaption>Layout control callout on a new design (anonymous capture, Sep 2026). Open the control near the bottom-left of the canvas to pick Grid, Constrained, Hierarchical, and related layouts.</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Layouts on large designs</h4>
-  
-      Re-running a layout across a very large design is the most expensive operation on the canvas. If a design is slow to arrange, see <a href="/kanvas/advanced/performance/">Performance Limits and Tuning</a>.
-  
+  Re-running a layout across a very large design is the most expensive operation on the canvas. If a design is slow to arrange, see <a href="/kanvas/advanced/performance/">Performance Limits and Tuning</a>.
 </div>
-
-
 
 
 ## Configure visible layers
@@ -67,20 +57,10 @@ The header of the panel expands or collapses every section at once.
 
 Because visibility travels with the design, the Layers panel is a way of presenting a design as much as a way of reading one - hide the noise before you hand a design to someone else and they will open it the way you left it.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Layers in Operator mode</h4>
-  
-      The Layers panel is present in Operator mode too, but it filters rather than hides: instead of design components it lists the Kubernetes resource kinds MeshSync has discovered - Cluster, Workloads, Configurations, Networking, Storage, Monitoring and Custom Resources - and choosing among them changes which resources are fetched and drawn. Those choices are what a saved <a href="/kanvas/operator/views/">view</a> records.
-  
+  The Layers panel is present in Operator mode too, but it filters rather than hides: instead of design components it lists the Kubernetes resource kinds MeshSync has discovered - Cluster, Workloads, Configurations, Networking, Storage, Monitoring and Custom Resources - and choosing among them changes which resources are fetched and drawn. Those choices are what a saved <a href="/kanvas/operator/views/">view</a> records.
 </div>
-
-
 
 
 ## Render mode

@@ -22,21 +22,12 @@ Share controls **who can open and edit** your working design (**Private / Public
 - A design you own in [Kanvas Designer](https://kanvas.new)
 - Permission to submit designs for catalog review in your organization
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Share is not Publish</h4>
-  
-      <strong>Share</strong> = Add Users, People with Access, Private/Public, Copy Link.<br>
+  <strong>Share</strong> = Add Users, People with Access, Private/Public, Copy Link.<br>
 <strong>Details → Publish to Catalog</strong> = submit the design to the public Catalog workflow.<br>
 Making a design <strong>Public</strong> does <strong>not</strong> publish it to the Catalog.
-  
 </div>
-
 
 
 ## Step 1: Open your design

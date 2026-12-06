@@ -116,25 +116,16 @@ This method supports:
 - **Manual Placement**: Paste the copied comment exactly where you need it.
 - **Bulk Operations**: Copy multiple selected comments at once using mouse drag.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Tip: Comment participants' access to designs</h4>
-  
-      <p>Copying a comment into another design does <strong>not</strong> change the target design’s sharing settings:</p>
+  <p>Copying a comment into another design does <strong>not</strong> change the target design’s sharing settings:</p>
 <ul>
 <li>Participants from the original thread may not have access</li>
 <li>Notifications may still be sent, but users might not be able to view or respond</li>
 </ul>
 <p>Learn more about <a href="/kanvas/designer/sharing/">sharing settings</a>.</p>
 
-  
 </div>
-
 
 
 #### How to Copy or Duplicate
@@ -152,19 +143,10 @@ This method supports:
   - <button class="kbc-button kbc-button-xs">Ctrl + C</button> / <button class="kbc-button kbc-button-xs">Ctrl + V</button>: Copy and paste
   - <button class="kbc-button kbc-button-xs">Ctrl + Z</button>: Undo the action
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Tip: Copy more than one item at-a-time</h4>
-  
-      Click and drag the left mouse button to select multiple comments and copy them together.
-  
+  Click and drag the left mouse button to select multiple comments and copy them together.
 </div>
-
 
 
 #### Naming Matters
@@ -192,19 +174,10 @@ This helps you focus on the most important parts of your design and improves cla
   <figcaption>Hide comments using the Layers panel</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Explore More Panel Features</h4>
-  
-      Want to improve the performance of your workspace? <a href="https://docs.layer5.io/kanvas/advanced/performance/#optimize-your-design-using-the-layers-panel">Learn more about using the Layers panel</a>.
-  
+  Want to improve the performance of your workspace? <a href="https://docs.layer5.io/kanvas/advanced/performance/#optimize-your-design-using-the-layers-panel">Learn more about using the Layers panel</a>.
 </div>
-
 
 
 ### Name Comments for Easy Access
@@ -216,20 +189,11 @@ If you plan to keep certain comments in your design for documentation, team refe
     <figcaption>Naming a comment in Designer</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Best Practice</h4>
-  
-      Give long-lived comments short, descriptive names like <code>&quot;Needs Load Balancer&quot;</code> or <code>&quot;Review DNS settings&quot;</code><br>
+  Give long-lived comments short, descriptive names like <code>&quot;Needs Load Balancer&quot;</code> or <code>&quot;Review DNS settings&quot;</code><br>
 so you can quickly find them in the Layers panel later on.
-  
 </div>
-
 
 
 ### Reopen a Resolved Comment
@@ -254,19 +218,10 @@ Each time that a new comment is made in a design, remark placed into existing co
 
 As the owner of a design, you will receive notification each time a comment is made in your design. Tag other users and have them receive notification of your comment by mentioning their username with the `@` symbol. All users participating in a comment will be notified as new remarks are added in a comment thread.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Collaborator Notifications</h4>
-  
-      Collaborators (users you have shared the design with) do not receive notifications for new comments unless they are explicitly tagged in that comment. To notify a collaborator, mention them with the <code>@</code> symbol in your comment.
-  
+  Collaborators (users you have shared the design with) do not receive notifications for new comments unless they are explicitly tagged in that comment. To notify a collaborator, mention them with the <code>@</code> symbol in your comment.
 </div>
-
 
 
 ### Enable Email Notifications
@@ -282,19 +237,10 @@ You can mute email notifications for a specific comment thread directly from the
   <figcaption>Example of comments in Designer</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Thread-level Muting Behavior</h4>
-  
-      Muting a comment thread applies only to participants in that thread. Design owners continue to receive notifications for all activity within their design regardless of thread-level muting.
-  
+  Muting a comment thread applies only to participants in that thread. Design owners continue to receive notifications for all activity within their design regardless of thread-level muting.
 </div>
-
 
 
 You can also manage all your comment notification settings centrally through the **Cloud -> Account -> [Preference](https://docs.layer5.io/cloud/concepts/identity-and-security/users/notification-preferences/)**.
@@ -304,19 +250,10 @@ You can also manage all your comment notification settings centrally through the
   <figcaption>Manage all comment notifications centrally in the Cloud</figcaption>
 </figure>
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Global Notification Preferences</h4>
-  
-      Notification preferences set in Cloud apply across all designs. Disabling notifications via preferences stops email notifications for both owners and collaborators.
-  
+  Notification preferences set in Cloud apply across all designs. Disabling notifications via preferences stops email notifications for both owners and collaborators.
 </div>
-
 
 
 #### What Muting Affects
@@ -329,43 +266,20 @@ You can also manage all your comment notification settings centrally through the
 - **Mentions in Other Designs:** You'll still be notified if someone mentions you in new or existing comment threads on other designs in your portfolio.
 - **New Comment Threads:** Muting applies only to the specific thread where it is activated. New threads on the same design follow standard notification behavior: design owners receive notifications for all comment activity, while other users receive notifications only if they are participants in the thread or are explicitly mentioned.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Muted Notifications Reminder</h4>
-  
-      <ul>
+  <ul>
 <li>While email alerts are muted, you can still access and view all comments on the design at any time.</li>
 <li>You&rsquo;ll never miss an important mention, as notifications for mentions outside the muted thread remain active.</li>
 </ul>
 
-  
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Missed Notifications</h4>
-  
-      Kanvas does not track the read or unread status of messages inside comment threads for each user. If a user is mentioned, but misses the notification, they might not become aware of the comment until they receive a new notification for another comment in that conversation.
-  
+  Kanvas does not track the read or unread status of messages inside comment threads for each user. If a user is mentioned, but misses the notification, they might not become aware of the comment until they receive a new notification for another comment in that conversation.
 </div>
-
 
 
 ## Best Practices for Effective Design Reviews

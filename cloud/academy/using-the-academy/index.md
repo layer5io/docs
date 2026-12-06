@@ -26,19 +26,10 @@ First you will see a collection of content cards. Each card gives you a quick ov
 
 Use the filters on the left - **Level**, **Content Type**, and, when browsing the full Layer5 Academy, **Organization** - to narrow the catalog to what you are looking for.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Browsing an Organization's Own Academy</h4>
-  
-      When you visit an organization&rsquo;s own Academy on its custom domain (for example, <code>exoscale.layer5.io</code>), the catalog is automatically scoped to that organization&rsquo;s content and the <strong>Organization</strong> filter is hidden, so you stay focused on that academy&rsquo;s offerings. To browse the full cross-organization catalog, visit the main Layer5 Academy at <a href="https://cloud.layer5.io/academy">cloud.layer5.io/academy</a>, where the <strong>Organization</strong> filter is available.
-  
+  When you visit an organization&rsquo;s own Academy on its custom domain (for example, <code>exoscale.layer5.io</code>), the catalog is automatically scoped to that organization&rsquo;s content and the <strong>Organization</strong> filter is hidden, so you stay focused on that academy&rsquo;s offerings. To browse the full cross-organization catalog, visit the main Layer5 Academy at <a href="https://cloud.layer5.io/academy">cloud.layer5.io/academy</a>, where the <strong>Organization</strong> filter is available.
 </div>
-
 
 
 ### Understanding Content Types
@@ -61,19 +52,10 @@ The **Content Type** filter is also how you browse one type exhaustively rather 
 
 Combine it with **Level** to narrow further - for example every beginner learning path - and, on the main [Layer5 Academy](https://cloud.layer5.io/academy) catalog, with **Organization** to see one organization's content only. Clearing the filters returns the full catalog.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">What You See Depends on Where You Are</h4>
-  
-      The main Layer5 Academy catalog spans organizations, so listing all learning paths there lists everyone&rsquo;s public learning paths. An organization&rsquo;s own Academy on its custom domain is scoped to that organization&rsquo;s content, so the same filter lists only theirs.
-  
+  The main Layer5 Academy catalog spans organizations, so listing all learning paths there lists everyone&rsquo;s public learning paths. An organization&rsquo;s own Academy on its custom domain is scoped to that organization&rsquo;s content, so the same filter lists only theirs.
 </div>
-
 
 
 ## Starting Your Learning Journey
@@ -106,19 +88,10 @@ We've designed it to be simple and intuitive. Think of it in three parts:
 
 3. **Discover More (Right Sidebar)**: Here, you can find tags and categories across all the content, helping you discover other relevant content in the Academy. You can click to see all related content.
    
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Discover More</h4>
-  
-      After finishing a course, check out the <strong>Tags</strong> and <strong>Categories</strong> on the right. They are a great way to discover other related topics that might interest you.
-  
+  After finishing a course, check out the <strong>Tags</strong> and <strong>Categories</strong> on the right. They are a great way to discover other related topics that might interest you.
 </div>
-
 
 
 ## Testing Your Knowledge
@@ -141,19 +114,10 @@ When you encounter an assessment, you'll see a clean interface with questions an
 
 **Answering**: Select your answer(s) by clicking the corresponding radio button (for single-choice) or checkbox (for multiple-choice). For short-answer questions, type your response directly into the text field.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Need a Refresher?</h4>
-  
-      If you&rsquo;re ever unsure about a concept, you can always use the Back button to revisit previous courses.
-  
+  If you&rsquo;re ever unsure about a concept, you can always use the Back button to revisit previous courses.
 </div>
-
 
 
 **Scoring Rules:**

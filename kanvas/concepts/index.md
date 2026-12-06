@@ -14,24 +14,10 @@ Designs are declarative, descriptive characterizations of how your Kubernetes in
 ### Controlling Access to Designs
 A newly saved design is public, whatever visibility the client requests. Make it private before you put sensitive architecture in it. Subscribers do not get a different default at creation time.
 
-
-
-
-
-
-
-
-
-
-
-
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Google Docs Analogy</h4>
-  
-      Google Docs are a useful analogy for understanding designs. In many ways a Meshery design is like a single Google Doc in that they are collaboratively authored, versioned, permissioned and can move from workspace to workspace. Workspaces, a shared collection of designs, can be likened to a Google Drive, a shared collection of files.
-  
+  Google Docs are a useful analogy for understanding designs. In many ways a Meshery design is like a single Google Doc in that they are collaboratively authored, versioned, permissioned and can move from workspace to workspace. Workspaces, a shared collection of designs, can be likened to a Google Drive, a shared collection of files.
 </div>
-
 
 
 

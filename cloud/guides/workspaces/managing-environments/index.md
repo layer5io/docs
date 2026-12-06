@@ -8,19 +8,10 @@ This guide walks you through the practical steps of managing your Environments. 
 
 If you are new to the concept of Environments, start with the [Environments Overview](/cloud/concepts/spaces/environments/) to understand what an Environment is and how it relates to Connections, Credentials, and Workspaces.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Note on Permissions</h4>
-  
-      Every action described in this guide is governed by roles and permissions. Buttons and icons for actions you are not authorized to perform are disabled rather than hidden, and the Environments page itself is only reachable with the <strong>View Environment</strong> key. For a breakdown of what your assigned role allows, see <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
-  
+  Every action described in this guide is governed by roles and permissions. Buttons and icons for actions you are not authorized to perform are disabled rather than hidden, and the Environments page itself is only reachable with the <strong>View Environment</strong> key. For a breakdown of what your assigned role allows, see <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
 </div>
-
 
 
 ## View Environments
@@ -53,19 +44,10 @@ The **Assigned Connections** tile on an Environment card is both a count and a c
 
 The heading of each list carries its total, so the dialog answers "what is in this Environment, and what could be?" in one place. Both lists load twenty-five Connections at a time and fetch the next page as you scroll.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Connections, Credentials, and Access</h4>
-  
-      Assigning a Connection to an Environment implicitly makes its Credentials available too. Who can then use them is governed by the Workspaces the Environment is linked to - see <a href="/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials">Access Control for Connections and Credentials</a>.
-  
+  Assigning a Connection to an Environment implicitly makes its Credentials available too. Who can then use them is governed by the Workspaces the Environment is linked to - see <a href="/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials">Access Control for Connections and Credentials</a>.
 </div>
-
 
 
 
@@ -75,53 +57,26 @@ The Environments page lists every Environment in the organization. To see only t
 
 See [Link Environments to a Workspace](/cloud/guides/workspaces/managing-workspaces/#link-environments-to-a-workspace) for the full procedure.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Many-to-Many Relationship</h4>
-  
-      An Environment can be linked to more than one Workspace, and a Workspace can have more than one Environment. An Environment that appears in no Workspace is still perfectly valid - it simply is not shared with any team yet.
-  
+  An Environment can be linked to more than one Workspace, and a Workspace can have more than one Environment. An Environment that appears in no Workspace is still perfectly valid - it simply is not shared with any team yet.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Managed Environments Cannot Be Linked to a Workspace</h4>
-  
-      <p>Linking an Environment that Layer5 Cloud provisioned for your organization - the Environment behind your own identity providers, for instance - to a Workspace is refused. Linking one grants every member of that Workspace&rsquo;s teams read access to the Environment&rsquo;s Connections and the Credentials behind them, and your organization&rsquo;s identity-provider credentials are not shared that way.</p>
+  <p>Linking an Environment that Layer5 Cloud provisioned for your organization - the Environment behind your own identity providers, for instance - to a Workspace is refused. Linking one grants every member of that Workspace&rsquo;s teams read access to the Environment&rsquo;s Connections and the Credentials behind them, and your organization&rsquo;s identity-provider credentials are not shared that way.</p>
 <p>Unlinking is not refused. If such an Environment was linked to a Workspace before this restriction existed, you can still remove it from that Workspace.</p>
 
-  
 </div>
-
 
 
 ## Create an Environment
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Creating an Environment requires the <strong>Create Environment</strong> key. Without it the <strong>Create</strong> button is disabled.
-  
+  Creating an Environment requires the <strong>Create Environment</strong> key. Without it the <strong>Create</strong> button is disabled.
 </div>
-
 
 
 1. On the [Environments page](https://cloud.layer5.io/spaces/environments), click **Create**.
@@ -142,19 +97,10 @@ You can change an Environment's name and description at any time. An update repl
 
 The owning **Organization** is fixed at creation and is therefore not offered for editing.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Editing Connection Membership</h4>
-  
-      The Edit dialog covers the Environment&rsquo;s own details only. Its Connection membership is edited from the <strong>Assigned Connections</strong> tile on the card, described next.
-  
+  The Edit dialog covers the Environment&rsquo;s own details only. Its Connection membership is edited from the <strong>Assigned Connections</strong> tile on the card, described next.
 </div>
-
 
 
 ## Assign Connections to an Environment
@@ -166,38 +112,20 @@ The owning **Organization** is fixed at creation and is therefore not offered fo
     - **>>** moves every available Connection across at once.
 4. Click **Save**.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Why Move All is Sometimes Unavailable</h4>
-  
-      The <strong>&raquo;</strong> and <strong>&laquo;</strong> buttons act on the whole list, so they stay disabled until every page of that list has been loaded. Scroll to the bottom of the list to load the rest, or move your selection across with <strong>&gt;</strong> and <strong>&lt;</strong> instead.
-  
+  The <strong>&raquo;</strong> and <strong>&laquo;</strong> buttons act on the whole list, so they stay disabled until every page of that list has been loaded. Scroll to the bottom of the list to load the rest, or move your selection across with <strong>&gt;</strong> and <strong>&lt;</strong> instead.
 </div>
-
 
 
 **Save** stays disabled until you have actually changed something, and one **Save** commits every addition and removal you made in the dialog together.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Some Environments Are Managed for You</h4>
-  
-      <p>A few Environments are provisioned for your organization by Layer5 Cloud rather than created by someone in it, and they hold organization-level configuration Layer5 Cloud itself relies on - the Environment behind your organization&rsquo;s own identity providers is one. Their Connections are managed from the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> of Edit Organization, so assigning or removing Connections here is refused.</p>
+  <p>A few Environments are provisioned for your organization by Layer5 Cloud rather than created by someone in it, and they hold organization-level configuration Layer5 Cloud itself relies on - the Environment behind your organization&rsquo;s own identity providers is one. Their Connections are managed from the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> of Edit Organization, so assigning or removing Connections here is refused.</p>
 <p>You can still open such an Environment, see what belongs to it, and change its name and description. Only Connection membership, deletion, and linking it to a Workspace are declined.</p>
 
-  
 </div>
-
 
 
 ## Remove Connections from an Environment
@@ -209,19 +137,10 @@ Removal is the same dialog in the other direction:
 3. Move them back with **<** (selected) or **<<** (all).
 4. Click **Save**.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Removal Does Not Delete the Connection</h4>
-  
-      Taking a Connection out of an Environment only ends its membership of that Environment. The Connection itself, and any Credentials it uses, continue to exist and remain assigned to any other Environments they belong to. See <a href="https://docs.meshery.io/concepts/logical/connections">lifecycle of connections</a> in the Meshery documentation for what does delete a Connection.
-  
+  Taking a Connection out of an Environment only ends its membership of that Environment. The Connection itself, and any Credentials it uses, continue to exist and remain assigned to any other Environments they belong to. See <a href="https://docs.meshery.io/concepts/logical/connections">lifecycle of connections</a> in the Meshery documentation for what does delete a Connection.
 </div>
-
 
 
 ## Delete an Environment
@@ -231,37 +150,18 @@ You can delete a single Environment or several at once.
 - **A single Environment:** flip its card and click the **trash can** icon, then confirm in the **Delete Environment?** prompt. Deletion is irreversible.
 - **Several Environments:** tick the bulk-select checkbox on the back face of each card you want to remove. A bar appears above the grid reporting how many are selected; click its delete icon and confirm.
 
-
-
-
-
-
-
-
 <div class="alert alert-danger" role="alert">
-<h4 class="alert-heading">What Happens When an Environment is Deleted?</h4>
-
-    Deleting an Environment does <strong>not</strong> delete the Connections inside it. Connections that also belong to other Environments continue to belong to those Environments. The Environment is detached from any Workspaces it was linked to, and the resources it made available to those Workspaces stop being available through it.
-
+  <h4 class="alert-heading">What Happens When an Environment is Deleted?</h4>
+  Deleting an Environment does <strong>not</strong> delete the Connections inside it. Connections that also belong to other Environments continue to belong to those Environments. The Environment is detached from any Workspaces it was linked to, and the resources it made available to those Workspaces stop being available through it.
 </div>
-
-
-
-
-
-
-
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Managed Environments Cannot Be Deleted Here</h4>
-  
-      <p>Deleting an Environment your organization did not create - one Layer5 Cloud provisioned to hold organization-level configuration, such as the Environment behind your own identity providers - is refused, whether you delete it singly or as part of a bulk selection. Use <strong>Delete All Identity Providers</strong> on the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> instead, and the Environment is taken away with the configuration it holds.</p>
+  <p>Deleting an Environment your organization did not create - one Layer5 Cloud provisioned to hold organization-level configuration, such as the Environment behind your own identity providers - is refused, whether you delete it singly or as part of a bulk selection. Use <strong>Delete All Identity Providers</strong> on the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> instead, and the Environment is taken away with the configuration it holds.</p>
 <p>This is why deletion is refused rather than the Environment simply being hidden: an Environment that still holds live configuration should not disappear from a grid where you can see everything else you own.</p>
 
-  
 </div>
-
 
 
 While an Environment is bulk-selected its card cannot be flipped and its individual edit and delete icons are suppressed, so the bulk toolbar is the only way to act on it. Clear the selection to get the per-card actions back.

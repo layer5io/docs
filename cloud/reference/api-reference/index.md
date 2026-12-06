@@ -34,21 +34,12 @@ curl <protocol>://<Layer5-cloud-hostname>/api/identity/users/profile \
 
 ## Specifying Organization Context
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">API Tokens are User-Scoped</h4>
-  
-      <p>Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. This means a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on.</p>
+  <p>Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. This means a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on.</p>
 <p>This is similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work, where a single token grants access to all repositories and organizations the user has access to.</p>
 
-  
 </div>
-
 
 
 A guarded request runs in one organization. Layer5 Cloud resolves the organization from these sources, in this order:
@@ -67,19 +58,10 @@ Header names are case-insensitive. The first source that holds a value wins.
 | The value is `all` | The request spans every organization, but only for callers who hold the View All Organizations permission (Provider Admin by default). For everyone else Layer5 Cloud ignores `all`. |
 | A Provider Admin names an organization they do not belong to | The request runs in that organization. |
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Check the header name</h4>
-  
-      Layer5 Cloud reads <code>X-Current-Orgid</code> only. A header with any other name, including <code>layer5-current-orgid</code>, has no effect, and the request silently falls back to your saved organization.
-  
+  Layer5 Cloud reads <code>X-Current-Orgid</code> only. A header with any other name, including <code>layer5-current-orgid</code>, has no effect, and the request silently falls back to your saved organization.
 </div>
-
 
 
 ### Using the X-Current-Orgid Header {#using-the-layer5-current-orgid-header}

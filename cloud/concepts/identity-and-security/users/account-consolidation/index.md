@@ -7,19 +7,10 @@
 
 Account consolidation merges every duplicate Layer5 Cloud account that belongs to one person into a single canonical account. The canonical account takes ownership of the duplicates' designs, connections, memberships, roles, and other data, keeps their email addresses so old sign-ins still land in the right place, and retires the duplicates.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Operator-only</h4>
-  
-      Consolidation is a command-line tool, <code>consolidate-users</code>, that a deployment operator runs with direct database access. It is not an API, not a UI feature, and not automatic. Customers of the Layer5-hosted service cannot trigger it and have no control over it. Operators of a self-hosted Layer5 Cloud run it themselves.
-  
+  Consolidation is a command-line tool, <code>consolidate-users</code>, that a deployment operator runs with direct database access. It is not an API, not a UI feature, and not automatic. Customers of the Layer5-hosted service cannot trigger it and have no control over it. Operators of a self-hosted Layer5 Cloud run it themselves.
 </div>
-
 
 
 ## What changed
@@ -50,19 +41,10 @@ If a connection name collides during the merge, the duplicate is renamed with a 
 
 People whose accounts are merged receive no notification.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Nothing for you to do</h4>
-  
-      Customers do not run consolidation. If you sign in with a different method and resources appear to be missing, <a href="/cloud/getting-started/support/">contact support</a> with the email addresses you have used to sign in.
-  
+  Customers do not run consolidation. If you sign in with a different method and resources appear to be missing, <a href="/cloud/getting-started/support/">contact support</a> with the email addresses you have used to sign in.
 </div>
-
 
 
 ## Signing in with multiple methods
@@ -94,19 +76,10 @@ Each email address maps to exactly one active account. If you deliberately want 
 
 The billable user count follows organization membership and counts distinct people, so a person who had several accounts in one organization counts once after the merge. The count is recalculated on its regular schedule and never falls below the plan's minimum number of users. There is nothing to adjust manually.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Minimum-seat plans</h4>
-  
-      Billable seats never drop below your plan&rsquo;s minimum. If your plan was already at its minimum-seat floor, consolidation has no effect on your seat count or billing.
-  
+  Billable seats never drop below your plan&rsquo;s minimum. If your plan was already at its minimum-seat floor, consolidation has no effect on your seat count or billing.
 </div>
-
 
 
 ## Why consolidation is required
@@ -154,18 +127,9 @@ Run the default mode first, then `--by-email`. Run each as a dry run before runn
 
 Each run prints whether it is a dry run or live, the number of clusters and ambiguities, then a plan per cluster or one merge line per cluster. On error, the tool prints `consolidate-users: <error>` and exits with status 1. Apart from a failed identity link, a merge-time error means that cluster's transaction rolled back and the run is safe to repeat. One refusal to know: "Canonical user has no live organization to re-home a non-empty workspace into" means a non-empty workspace needs a destination and the canonical account owns no live organization. "Failed to apply an organization consolidation decision" includes the case where an organization being deleted has a live child organization outside the delete set.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Related reading</h4>
-  
-      For how sign-in providers link to your account, see <a href="/cloud/concepts/identity-and-security/users/#account-linking">Account Linking</a>.
-  
+  For how sign-in providers link to your account, see <a href="/cloud/concepts/identity-and-security/users/#account-linking">Account Linking</a>.
 </div>
-
 
 

@@ -5,19 +5,10 @@
 
 Kanvas tutorials walk through real-world design scenarios using two fictional organizations — Orbital Labs, a cloud-native startup on the Team plan, and Stellar Dynamics, their enterprise client on the Enterprise plan — both managed under the Constellation Cloud provider. Each tutorial follows a cast of named characters as they build, share, and collaborate on infrastructure designs, so you can see how Kanvas permissions, workspaces, environments, and cross-org access work together in practice.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      Meet Five, Maya, Zara, Marcus, Dr. Aiko, and the full cast at <a href="">Meet Five and the Cast</a>.
-  
+  Meet Five, Maya, Zara, Marcus, Dr. Aiko, and the full cast at <a href="">Meet Five and the Cast</a>.
 </div>
-
 
 
 ## Collaboration and Catalog

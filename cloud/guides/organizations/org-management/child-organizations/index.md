@@ -7,19 +7,10 @@
 
 A **child organization** is an organization created inside another organization, called its **parent**. A child is otherwise an ordinary organization: it has its own members, teams, workspaces, invitations, domain, and credentials. The parent relationship adds one thing, which is that administrators of the parent can manage the child's settings and membership from the parent.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  
-      Creating a child organization requires the <strong>Create Organization</strong> permission in the parent. Seeing the list of a parent&rsquo;s children requires <strong>View Organizations</strong> in the parent. Editing, deleting, or adding members to a child from the parent requires the Organization Administrator or Owner role in the parent. To understand the specific roles needed for each action, please refer to the <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions reference</a>.
-  
+  Creating a child organization requires the <strong>Create Organization</strong> permission in the parent. Seeing the list of a parent&rsquo;s children requires <strong>View Organizations</strong> in the parent. Editing, deleting, or adding members to a child from the parent requires the Organization Administrator or Owner role in the parent. To understand the specific roles needed for each action, please refer to the <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions reference</a>.
 </div>
-
 
 
 ## How Organizations Nest
@@ -45,19 +36,10 @@ The parent is always the organization you have selected, so there is no parent f
 
 The **Child organizations** section on the Organizations page lists the direct children of the selected organization, showing each child's **name**, **description**, and **domain**. It appears for anyone holding **View Organizations** in the selected organization, and it does not appear when you have the provider organization or all organizations selected.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Seeing a Child Is Not Joining It</h4>
-  
-      Being able to see the list of children does not make you a member of any child. You do not see a child&rsquo;s members, invitations, or other settings from the list, and the child does not appear in your organization switcher unless you are a member of it.
-  
+  Being able to see the list of children does not make you a member of any child. You do not see a child&rsquo;s members, invitations, or other settings from the list, and the child does not appear in your organization switcher unless you are a member of it.
 </div>
-
 
 
 ## What a Parent Administrator Can Do

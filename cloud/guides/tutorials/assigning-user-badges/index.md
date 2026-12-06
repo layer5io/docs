@@ -8,19 +8,10 @@
 
 Layer5 badges are one of the many ways that we recognize the efforts of our contributors and uplift our users. Layer5 badges represent milestones that you achieve both in using and in contributing to Layer5-supported open source projects. As a contributor, this is how you demonstrate your ownership, dedication, skills and loyalty to Layer5. As a user, this is how you demonstrate your prowess.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      See all Achievement and all Project badges in the <a href="https://badges.layer5.io">Badge Gallery</a>.
-  
+  See all Achievement and all Project badges in the <a href="https://badges.layer5.io">Badge Gallery</a>.
 </div>
-
 
 
 <!-- 
@@ -35,19 +26,10 @@ These badges will be prominently displayed on your Layer5 community profile, vis
 
 Project Badges in the Layer5 community program are assigned by an admin when a user contributes to a particular project. The community handbook describes when Achievement Badges are awarded. Inside Layer5 Cloud, the only badge awarded automatically is the one tied to an Academy quiz. Layer5 Cloud awards no other badge automatically. Sharing or creating a design does not award an organization recognition.
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  
-      See the <strong>Recognition</strong> section of the <a href="https://layer5.io/community/handbook/recognition">Layer5 Community Handbook</a> for details of when and how each badge is awarded.
-  
+  See the <strong>Recognition</strong> section of the <a href="https://layer5.io/community/handbook/recognition">Layer5 Community Handbook</a> for details of when and how each badge is awarded.
 </div>
-
 
 
 

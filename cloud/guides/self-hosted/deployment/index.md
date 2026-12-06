@@ -62,19 +62,10 @@ helm install layer5-cloud layer5/layer5-cloud \
   --values values.yaml
 ```
 
-
-
-
-
-
-
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
-  
-      The server evaluates <code>INIT_CONFIG</code> on every start. If the provider organization already exists, initialization is skipped and later edits are ignored.
-  
+  The server evaluates <code>INIT_CONFIG</code> on every start. If the provider organization already exists, initialization is skipped and later edits are ignored.
 </div>
-
 
 
 ##### Configuration Schema
