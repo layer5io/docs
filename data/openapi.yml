@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.143
+  version: v1.3.144
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -49934,21 +49934,24 @@ paths:
         title: Add a content item to the queue
         scope: content:write
         description: >-
-          Adds one planned post to the organization's queue. Send `profile`, the id of one of the organization's
-          profiles, and `data`: `platform` (linkedin, x, reddit, hn, slack, bluesky, github or youtube), `message_text`,
-          and what the platform needs of `title`, `destination`, `encoded_post`, `image_url`, `video_url`,
-          `gdrive_link`, `amplify` and `comment_on`; `promote_on` (an RFC 3339 time) holds it until then. It posts only
-          when both gates are open: `data.approved` is true (marked ready; leave it out to keep a draft) and no hold is
-          open (`approved` is true). When the organization's plan has publish approval, the item lands held, with
-          `approved` false and a pending approval request that only a person decides in the app (no tool can approve or
-          deny); otherwise it lands with no hold, and a ready item posts at the next posting run. Never send
-          `date_promoted`, `promotion_link` or `extra["Approved by"]`: the posting client and people record them, and a
-          value from an AI app answers 400. Send `idempotencyKey` so a retry is safe: the same key with the same request
-          returns the first result and creates nothing again, and the same key with a different request answers 422. The
-          organization's AI apps may create 100 items per UTC day in all; past that the call answers 429 until midnight
-          UTC. An `approvalPolicy` of `required` or `not_required` answers 403 for an AI app, so omit it. An unknown
-          field, a value outside its type, a `profile` that names no profile of the organization or an `X-Current-Orgid`
-          that is not a UUID answers 400.
+          Adds one planned post to the organization's queue. Whether a person's approval follows depends on the
+          organization's plan, so show the person the exact content and get their yes before calling; in the result,
+          `approved` false means the item is held for a person's decision and `approvalRequired` says whether approval
+          applies to it. Send `profile`, the id of one of the organization's profiles, and `data`: `platform` (linkedin,
+          x, reddit, hn, slack, bluesky, github or youtube), `message_text`, and what the platform needs of `title`,
+          `destination`, `encoded_post`, `image_url`, `video_url`, `gdrive_link`, `amplify` and `comment_on`;
+          `promote_on` (an RFC 3339 time) holds it until then. It posts only when both gates are open: `data.approved`
+          is true (marked ready; leave it out to keep a draft) and no hold is open (`approved` is true). When the
+          organization's plan has publish approval, the item lands held, with `approved` false and a pending approval
+          request that only a person decides in the app (no tool can approve or deny); otherwise it lands with no hold,
+          and a ready item posts at the next posting run. Never send `date_promoted`, `promotion_link` or
+          `extra["Approved by"]`: the posting client and people record them, and a value from an AI app answers 400.
+          Send `idempotencyKey` so a retry is safe: the same key with the same request returns the first result and
+          creates nothing again, and the same key with a different request answers 422. The organization's AI apps may
+          create 100 items per UTC day in all; past that the call answers 429 until midnight UTC. An `approvalPolicy` of
+          `required` or `not_required` answers 403 for an AI app, so omit it. An unknown field, a value outside its
+          type, a `profile` that names no profile of the organization or an `X-Current-Orgid` that is not a UUID answers
+          400.
       parameters:
         - name: Idempotency-Key
           in: header
@@ -51815,22 +51818,25 @@ paths:
         title: Edit a content item
         scope: content:write
         description: >-
-          Replaces the fields it sends of the content item with the given ID. A sent `data` replaces the whole blob:
-          read the item first and send every key back, or use `updateContentItemFields` to change only some keys. `data`
-          takes the keys `insertContentItem` lists (`platform`, `message_text`, `title`, `destination`, `encoded_post`,
-          `promote_on`, `approved`, the media links, `amplify`, `comment_on`, `extra`). Send `expectedFingerprint` from
-          the latest read: a stale value answers 409 and changes nothing. A retry of a call that succeeded also answers
-          409, because the fingerprint changed, so it never applies twice: read the item again and check whether the
-          change is there. The item posts only when both gates are open: `data.approved` is true (marked ready) and no
-          hold is open (`approved` is true). Set `data.approved` to true to mark it ready, or to false to take it back
-          to a draft. A content edit checks the hold again: the item is held, with `approved` false and a new pending
-          approval request that only a person decides in the app (no tool can approve or deny), when a person set its
-          stored approval policy to `required`, or when it inherits and the organization's plan has publish approval.
-          Otherwise an approved item stays approved and no request opens. An edit never lifts a hold: a held item stays
-          held, with a fresh request for the new content. Send `date_promoted`, `promotion_link` and `extra["Approved
-          by"]` back exactly as read: an AI app that changes or drops one gets 400. An `approvalPolicy` that differs
-          from the stored one answers 403 for an AI app, so omit it or send the stored value. An unknown field, a value
-          outside its type or an `X-Current-Orgid` that is not a UUID answers 400.
+          Replaces the fields it sends of the content item with the given ID. Whether a person's approval follows
+          depends on the organization's plan, so show the person the exact content and get their yes before calling; in
+          the result, `approved` false means the item is held for a person's decision and `approvalRequired` says
+          whether approval applies to it. A sent `data` replaces the whole blob: read the item first and send every key
+          back, or use `updateContentItemFields` to change only some keys. `data` takes the keys `insertContentItem`
+          lists (`platform`, `message_text`, `title`, `destination`, `encoded_post`, `promote_on`, `approved`, the media
+          links, `amplify`, `comment_on`, `extra`). Send `expectedFingerprint` from the latest read: a stale value
+          answers 409 and changes nothing. A retry of a call that succeeded also answers 409, because the fingerprint
+          changed, so it never applies twice: read the item again and check whether the change is there. The item posts
+          only when both gates are open: `data.approved` is true (marked ready) and no hold is open (`approved` is
+          true). Set `data.approved` to true to mark it ready, or to false to take it back to a draft. A content edit
+          checks the hold again: the item is held, with `approved` false and a new pending approval request that only a
+          person decides in the app (no tool can approve or deny), when a person set its stored approval policy to
+          `required`, or when it inherits and the organization's plan has publish approval. Otherwise an approved item
+          stays approved and no request opens. An edit never lifts a hold: a held item stays held, with a fresh request
+          for the new content. Send `date_promoted`, `promotion_link` and `extra["Approved by"]` back exactly as read:
+          an AI app that changes or drops one gets 400. An `approvalPolicy` that differs from the stored one answers 403
+          for an AI app, so omit it or send the stored value. An unknown field, a value outside its type or an
+          `X-Current-Orgid` that is not a UUID answers 400.
       description: |
         Conditionally updates the content item. When
         `expectedFingerprint` is supplied and stale, the update is
@@ -53078,20 +53084,23 @@ paths:
         title: Change some fields of a content item
         scope: content:write
         description: >-
-          Changes some fields of the content item with the given ID and keeps the rest. Each `data` key you send
-          replaces that key and every other stored key is kept; inside `data.extra` the same holds one level down. A key
-          sent as null is removed (any key but `platform`). `profile`, `rowNumber`, `mediaAssetIds` and `approvalPolicy`
-          are replaced when sent and kept when omitted. Send `expectedFingerprint` from the latest read: a stale value
-          answers 409 and changes nothing. A retry of a call that succeeded also answers 409, because the fingerprint
-          changed, so it never applies twice: read the item again and check whether the change is there. To mark an item
-          ready send `data` with `approved` true; it posts only once no hold is open too (`approved` is true). The
-          result counts as an edit the way `updateContentItem` does: when a person set the item's approval policy to
-          `required`, or it inherits and the organization's plan has publish approval, a content edit holds it, with
-          `approved` false and a pending approval request that only a person decides in the app (no tool can approve or
-          deny). An edit never lifts a hold. `date_promoted`, `promotion_link` and `extra["Approved by"]` are recorded
-          by the posting client and people: an AI app that changes one gets 400. An `approvalPolicy` that differs from
-          the stored one answers 403 for an AI app, so omit it. An unknown field, a value outside its type or an
-          `X-Current-Orgid` that is not a UUID answers 400.
+          Changes some fields of the content item with the given ID and keeps the rest. Whether a person's approval
+          follows depends on the organization's plan, so show the person the exact content and get their yes before
+          calling; in the result, `approved` false means the item is held for a person's decision and `approvalRequired`
+          says whether approval applies to it. Each `data` key you send replaces that key and every other stored key is
+          kept; inside `data.extra` the same holds one level down. A key sent as null is removed (any key but
+          `platform`). `profile`, `rowNumber`, `mediaAssetIds` and `approvalPolicy` are replaced when sent and kept when
+          omitted. Send `expectedFingerprint` from the latest read: a stale value answers 409 and changes nothing. A
+          retry of a call that succeeded also answers 409, because the fingerprint changed, so it never applies twice:
+          read the item again and check whether the change is there. To mark an item ready send `data` with `approved`
+          true; it posts only once no hold is open too (`approved` is true). The result counts as an edit the way
+          `updateContentItem` does: when a person set the item's approval policy to `required`, or it inherits and the
+          organization's plan has publish approval, a content edit holds it, with `approved` false and a pending
+          approval request that only a person decides in the app (no tool can approve or deny). An edit never lifts a
+          hold. `date_promoted`, `promotion_link` and `extra["Approved by"]` are recorded by the posting client and
+          people: an AI app that changes one gets 400. An `approvalPolicy` that differs from the stored one answers 403
+          for an AI app, so omit it. An unknown field, a value outside its type or an `X-Current-Orgid` that is not a
+          UUID answers 400.
       description: |
         Conditionally merges the sent fields into the content item. It is
         `updateContentItem` with merge semantics, and every rule of that
@@ -64810,7 +64819,9 @@ paths:
                             `SuggestedRemediation` as lists); readers fall back to those keys when `code` is absent and
                             treat their flat lists as unpaired. Older Meshery Cloud rows may carry the legacy
                             `design_name` and `view_link` keys; readers should fall back to them when `designName` and
-                            `viewLink` are absent.
+                            `viewLink` are absent. `metadata.actors` is an optional list of EventActor entries naming
+                            the participants shown for the event; readers that find none fall back to `owner` (person)
+                            and `systemId` (system).
                           additionalProperties: true
                           nullable: true
                           x-go-type: core.Map
@@ -72704,6 +72715,8 @@ paths:
                             MeshKit's Go field names instead (`Code`, `Severity` as a number, `ShortDescription`,
                             `LongDescription`, `ProbableCause` and `SuggestedRemediation` as lists); readers fall back
                             to those keys when `code` is absent and treat their flat lists as unpaired.
+                            `metadata.actors` is an optional list of EventActor entries naming the participants shown
+                            for the event; readers that find none fall back to `owner` (person) and `systemId` (system).
                           additionalProperties: true
                           nullable: true
                           x-go-type: core.Map
@@ -73311,6 +73324,8 @@ paths:
                       `SuggestedRemediation` as lists); readers fall back to those keys when `code` is absent and treat
                       their flat lists as unpaired. Older Meshery Cloud rows may carry the legacy `design_name` and
                       `view_link` keys; readers should fall back to them when `designName` and `viewLink` are absent.
+                      `metadata.actors` is an optional list of EventActor entries naming the participants shown for the
+                      event; readers that find none fall back to `owner` (person) and `systemId` (system).
                     additionalProperties: true
                     nullable: true
                     x-go-type: core.Map
@@ -73675,6 +73690,8 @@ paths:
                       `SuggestedRemediation` as lists); readers fall back to those keys when `code` is absent and treat
                       their flat lists as unpaired. Older Meshery Cloud rows may carry the legacy `design_name` and
                       `view_link` keys; readers should fall back to them when `designName` and `viewLink` are absent.
+                      `metadata.actors` is an optional list of EventActor entries naming the participants shown for the
+                      event; readers that find none fall back to `owner` (person) and `systemId` (system).
                     additionalProperties: true
                     nullable: true
                     x-go-type: core.Map
@@ -74365,6 +74382,8 @@ paths:
                             MeshKit's Go field names instead (`Code`, `Severity` as a number, `ShortDescription`,
                             `LongDescription`, `ProbableCause` and `SuggestedRemediation` as lists); readers fall back
                             to those keys when `code` is absent and treat their flat lists as unpaired.
+                            `metadata.actors` is an optional list of EventActor entries naming the participants shown
+                            for the event; readers that find none fall back to `owner` (person) and `systemId` (system).
                           additionalProperties: true
                           nullable: true
                           x-go-type: core.Map
