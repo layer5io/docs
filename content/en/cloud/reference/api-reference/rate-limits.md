@@ -17,7 +17,7 @@ Limits apply per caller and per route family. There is no global limit.
 
 - Each route family has its own bucket for each caller. Using up one family never refuses a request in another family.
 - Routes outside the families in the [limits table](#limits-by-route-family) are not rate limited.
-- The families cover the routes the Blowhorn desktop app calls: claims, schedules, ledgers, content items, events, profiles, desktop connections, capabilities, and Blowhorn health.
+- The families cover the routes the desktop app calls: claims, schedules, ledgers, content items, events, profiles, desktop connections, and capabilities.
 
 ### Who counts as the caller
 
@@ -56,8 +56,9 @@ In the route column, `*` means the path and every path under it.
 | `events_manage` | `PUT` and `DELETE` on `/api/events*`: `DELETE /api/events`, `DELETE /api/events/{id}`, `PUT /api/events/status`, `PUT /api/events/{id}/status` | 5 per second | 100 |
 | `profiles` | `/api/profiles*`, `/api/workspaces/{workspaceId}/profiles*` | 5 per second | 100 |
 | `desktop_connections` | `POST /api/integrations/connections`, `POST /api/integrations/connections/{connectionId}/heartbeat`, `DELETE /api/integrations/connections/desktop/{installationId}` | 2 per second | 200 |
-| `capabilities` (counted by IP address) | `GET /capabilities` (deprecated), `GET /{meshery-version}/capabilities` | 10 per second | 200 |
-| `blowhorn_health` | `GET /api/blowhorn/health` | 1 per second | 30 |
+| `capabilities` (counted by IP address) | `GET /capabilities` (deprecated), `GET /{version}/capabilities` | 10 per second | 200 |
+
+The capabilities document's `contractVersion` and membership fields are described in [Cloud concepts]({{< ref "cloud/concepts/_index.md" >}}).
 
 Registering a connection uses the generic `POST /api/integrations/connections` route. Meshery Server connection registration therefore shares the `desktop_connections` bucket with the desktop app.
 
@@ -75,7 +76,6 @@ Registering a connection uses the generic `POST /api/integrations/connections` r
 | `profiles` | 20 seconds | 400 |
 | `desktop_connections` | 100 seconds | 320 |
 | `capabilities` | 20 seconds | 800 |
-| `blowhorn_health` | 30 seconds | 90 |
 
 ### How the limits are sized
 
