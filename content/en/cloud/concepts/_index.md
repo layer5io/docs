@@ -120,7 +120,11 @@ Every other source is refused with an error and no token is issued. That include
 
 ### What a Meshery Server gets from Cloud, by caller
 
-Meshery Server requests the capabilities document with `GET /<meshery-version>/capabilities`, optionally adding `os` and `playground` query parameters. The older unversioned `/capabilities` path is deprecated. The document Cloud returns depends on who is asking:
+Meshery Server and other clients request the capabilities document with `GET /{version}/capabilities`, optionally adding `os`, `playground`, and `client` query parameters. The older unversioned `/capabilities` path is deprecated.
+
+`GET /{version}/capabilities?client=<name>` returns `contractVersion` and, for an authenticated caller who named an organization, membership `{organizationId, bound}`. That is how a client confirms the provider contract and whether it is bound to the named organization. The signed-in user is `GET /api/identity/users/profile` (`getUser`).
+
+The feature set Cloud returns in the document depends on who is asking:
 
 | Caller | Capabilities returned |
 | :--- | :--- |
