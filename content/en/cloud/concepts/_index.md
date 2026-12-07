@@ -122,7 +122,7 @@ Every other source is refused with an error and no token is issued. That include
 
 Meshery Server and other clients request the capabilities document with `GET /{version}/capabilities`, optionally adding `os`, `playground`, and `client` query parameters. The older unversioned `/capabilities` path is deprecated.
 
-`GET /{version}/capabilities?client=<name>` returns `contractVersion` and, for an authenticated caller who named an organization, membership `{organizationId, bound}`. That is how a client confirms the provider contract and whether it is bound to the named organization. The signed-in user is `GET /api/identity/users/profile` (`getUser`).
+`GET /{version}/capabilities` returns `contractVersion`, the provider-document version in `major.minor` form. Clients refuse a major mismatch. The organization is named only by the `X-Current-Orgid` header; the selected organization and cookie are not consulted. For an authenticated caller who sent that header, the document also returns membership `{organizationId, bound}`. `bound: false` means the caller is authenticated but is not a live member of a live organization. If the caller sent `X-Current-Orgid` and the document has no `membership`, Cloud did not authenticate the caller: an expired, revoked, malformed, or keychain-scoped token is answered with `200` and no membership, not `401`. Call `GET /api/identity/users/profile` (`getUser`) for the authoritative `401` and the signed-in user. Adding `?client=<name>` adds `compatibility` for that client at the path version. It does not select an organization and does not by itself return membership.
 
 The feature set Cloud returns in the document depends on who is asking:
 

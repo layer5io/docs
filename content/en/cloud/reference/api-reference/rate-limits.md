@@ -58,7 +58,7 @@ In the route column, `*` means the path and every path under it.
 | `desktop_connections` | `POST /api/integrations/connections`, `POST /api/integrations/connections/{connectionId}/heartbeat`, `DELETE /api/integrations/connections/desktop/{installationId}` | 2 per second | 200 |
 | `capabilities` (counted by IP address) | `GET /capabilities` (deprecated), `GET /{version}/capabilities` | 10 per second | 200 |
 
-`GET /{version}/capabilities?client=<name>` returns `contractVersion` and, for an authenticated caller who named an organization, membership `{organizationId, bound}`. The signed-in user is `GET /api/identity/users/profile` (`getUser`).
+The capabilities document's `contractVersion` and membership fields are described in [Cloud concepts]({{< ref "cloud/concepts/_index.md" >}}).
 
 Registering a connection uses the generic `POST /api/integrations/connections` route. Meshery Server connection registration therefore shares the `desktop_connections` bucket with the desktop app.
 
