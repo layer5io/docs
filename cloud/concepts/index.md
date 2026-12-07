@@ -116,7 +116,11 @@ Every other source is refused with an error and no token is issued. That include
 
 ### What a Meshery Server gets from Cloud, by caller
 
-Meshery Server requests the capabilities document with `GET /<meshery-version>/capabilities`, optionally adding `os` and `playground` query parameters. The older unversioned `/capabilities` path is deprecated. The document Cloud returns depends on who is asking:
+Meshery Server and other clients request the capabilities document with `GET /{version}/capabilities`, optionally adding `os`, `playground`, and `client` query parameters. The older unversioned `/capabilities` path is deprecated.
+
+`GET /{version}/capabilities` returns `contractVersion`, the provider-document version in `major.minor` form. Clients refuse a major mismatch. The organization is named only by the `X-Current-Orgid` header; the selected organization and cookie are not consulted. For an authenticated caller who sent that header, the document also returns membership `{organizationId, bound}`. `bound: false` means the caller is authenticated but is not a live member of a live organization. If the caller sent `X-Current-Orgid` and the document has no `membership`, Cloud did not attach a signed-in user to the request. An expired, revoked, or malformed token is answered with `200` and no membership, not `401`; call `GET /api/identity/users/profile` (`getUser`) for the authoritative `401`. A keychain-scoped token is a live credential, but the capabilities handler does not use it to identify the caller, so membership is omitted; `getUser` refuses that token with `403`. Adding `?client=<name>` adds `compatibility` for that client at the path version. It does not select an organization and does not by itself return membership.
+
+The feature set Cloud returns in the document depends on who is asking:
 
 | Caller | Capabilities returned |
 | :--- | :--- |
