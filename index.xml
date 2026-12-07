@@ -1738,7 +1738,17 @@ to read the relationship indicator, and how to diagnose results that look wrong.
 &lt;/h2&gt;
 &lt;p&gt;A support request never leaves your browser for a third party. Kanvas submits the form to Meshery Server, which forwards it to your provider&amp;rsquo;s support intake:&lt;/p&gt;</description></item><item><title>Notification Preferences</title><link>/cloud/concepts/identity-and-security/users/notification-preferences/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/notification-preferences/</guid><description>&lt;p&gt;Layer5 Cloud sends email when something happens that involves you: you earn a badge, your role changes, someone comments on your design. Notification preferences decide which of those emails reach you. Preferences belong to your account, so they apply in every organization you belong to.&lt;/p&gt;
 &lt;p&gt;Email is the only channel. Layer5 Cloud has no per-event choice between email and another channel.&lt;/p&gt;
-&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.415</title><link>/cloud/reference/releases/v1.0.415/</link><pubDate>Mon, 07 Dec 2026 21:00:51 +0000</pubDate><guid>/cloud/reference/releases/v1.0.415/</guid><description>&lt;ul&gt;
+&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.416</title><link>/cloud/reference/releases/v1.0.416/</link><pubDate>Mon, 07 Dec 2026 23:16:18 +0000</pubDate><guid>/cloud/reference/releases/v1.0.416/</guid><description>&lt;ul&gt;
+&lt;li&gt;chore(deps): bump meshery/schemas to v1.3.143 and drop the retired health pins @yi-nuo426 (#6617)&lt;/li&gt;
+&lt;li&gt;feat(server): serve hosted MCP identity reads and mention aliases @leecalcote (#6610)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@leecalcote and @yi-nuo426&lt;/p&gt;</description></item><item><title>v1.0.415</title><link>/cloud/reference/releases/v1.0.415/</link><pubDate>Mon, 07 Dec 2026 21:00:51 +0000</pubDate><guid>/cloud/reference/releases/v1.0.415/</guid><description>&lt;ul&gt;
 &lt;li&gt;chore(server): remove retired tenant health route @yi-nuo426 (#6612)&lt;/li&gt;
 &lt;li&gt;test(oauth): hold the consent page&amp;rsquo;s content scope lines and prototype-named scopes @leecalcote (#6613)&lt;/li&gt;
 &lt;li&gt;feat(server): implement typed schedule contract, AI app writes and org pause/stop controls @leecalcote (#6611)&lt;/li&gt;
