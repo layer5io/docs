@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.144
+  version: v1.3.145
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -88402,8 +88402,16 @@ paths:
                   user may read it or decide it, and a challenge is single use: once accepted
                   or rejected it can no longer be read or decided. `client.verified` marks
                   trust and never blocks. For a dynamically registered client it is true only
-                  when every redirect URI matches one operator-listed known-client entry; for
-                  an operator-managed client it is true when the operator set the verified
+                  when every redirect URI exactly matches an https redirect URI of one entry of
+                  the canonical verified-client list (build/oauth-verified-clients.json), and
+                  `client.verifiedName` then carries that entry's name. A client that
+                  registers any loopback or custom-scheme redirect URI is not verified, even
+                  beside listed URIs, and a client with no redirect URI is not verified. A
+                  listed URI is the vendor's final server-side callback, never a relay page
+                  that forwards to a destination taken from request parameters, and the mark
+                  attests only that the code returns to that vendor's platform, not which
+                  connector or server on it uses the token. For an operator-managed client it
+                  is true when the operator set the verified
                   mark in the client's identity-provider metadata (admin-only; a client can
                   never set or clear it). It is never derived from a self-asserted name or
                   from the client ID. An unverified client is shown as such, and the user may
@@ -88508,11 +88516,16 @@ paths:
                         type: boolean
                         description: >-
                           Marks trust and never blocks. For a dynamically registered client it is true only when every
-                          redirect URI of the client matches one operator-listed known-client entry (that entry's https
-                          hosts or its app schemes). For an operator-managed client it is true when the operator set the
-                          verified mark in the client's identity-provider metadata, which only the admin API can write;
-                          a client can never set or clear it. It is never derived from a self-asserted name or from the
-                          client ID. A false value is shown as an unverified client, and the user may still allow it.
+                          redirect URI of the client exactly matches (byte-for-byte, with no normalisation, wildcard or
+                          prefix match) an https redirect URI of one entry of the canonical verified-client list
+                          (build/oauth-verified-clients.json). A client that registers any loopback or custom-scheme
+                          redirect URI is not verified, even beside listed URIs, and a client with no redirect URI is
+                          not verified. The mark attests only that the authorization code returns to that vendor's
+                          platform, not which connector or server on that platform uses the token. For an
+                          operator-managed client it is true when the operator set the verified mark in the client's
+                          identity-provider metadata, which only the admin API can write; a client can never set or
+                          clear it. It is never derived from a self-asserted name or from the client ID. A false value
+                          is shown as an unverified client, and the user may still allow it.
                         x-order: 5
                       logoUri:
                         type: string
@@ -88524,6 +88537,17 @@ paths:
                         maxLength: 2048
                         pattern: ^https://
                         x-order: 6
+                      verifiedName:
+                        type: string
+                        minLength: 1
+                        maxLength: 64
+                        description: >-
+                          The name of the verified-client list entry that every redirect URI of a dynamically registered
+                          client exactly matches. It names the vendor platform the code returns to, not a connector or
+                          server on it. Sent only when `verified` is true for that reason; never the client's
+                          self-asserted name. Omitted for every other client (an operator-managed client's `clientName`
+                          is already operator-set). The consent page shows it in place of `clientName`.
+                        x-order: 7
                   requestedScopes:
                     type: array
                     description: >-
