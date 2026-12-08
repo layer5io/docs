@@ -8,9 +8,6 @@
 			{{ partial "reading-time.html" . -}}
 		{{ end -}}
 	</header>
-	{{ with .Params.plan }}
-        {{ partial "plan-info.html" (dict "plan" .) }}
-    {{ end }}
 	{{- partial "feature-info.html" . -}}
 	{{ .Content }}
   {{ partial "video-section-index.html" . -}}

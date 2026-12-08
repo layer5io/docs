@@ -12,7 +12,6 @@
 @import "subscription.scss";
 @import "rest-api-reference.scss";
 @import "_video-landing_project.scss";
-@import "elements_project";
 @import "summary.scss";
 @import "_kanvas-corner-popup.scss";
 @import "_resizable.scss";
@@ -422,11 +421,6 @@ a:not([href]):not([class]):hover {
   color: #00b39f;
 }
 
-.matterheader {
-  font-size: 1.2rem;
-  color: $casper;
-}
-
 .matterinfo .plan-support {
   padding: .5rem;
   border: .5px solid $border-color;
@@ -443,10 +437,6 @@ a:not([href]):not([class]):hover {
   width: 20px;
   height: 20px;
   margin-right: 10px;
-}
-
-.plan-icon {
-  display: inline-block;
 }
 
 .tier {
@@ -540,10 +530,6 @@ a:not([href]):not([class]):hover {
   background-clip: text;
   -webkit-background-clip: text;
   animation: color-shift 8s linear infinite;
-
-  @media (max-width: 768px) {
-    font-size: 4rem;
-  }
 
   @media (max-width: 768px) {
     font-size: 3rem;
@@ -698,10 +684,6 @@ a:not([href]):not([class]):hover {
   a.dash-sign:visited {
     color: $white;
   }
-
-  a.dash-sign:hover {
-    color: #ebc017;
-  }
 }
 
 // Cards
@@ -714,16 +696,8 @@ a:not([href]):not([class]):hover {
   font-size: larger;
 }
 
-.card-header .bg-white {
-  background-color: $dark;
-}
-
 .bg-dark {
   background-color: $dark;
-}
-
-.sc-imWYAI.sc-fTFjTM.dCEJze.hRziAa {
-  color: red;
 }
 
 .td-content .highlight pre button.td-click-to-copy {
