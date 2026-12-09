@@ -30,6 +30,12 @@ When no default invitation is set, new users who arrive at your organization's r
 An organization's open signup invitation can be set in two places: the invitation picker in **Edit Organization**, or the `isDefault` setting on the invitation itself.
 
 The **Edit Organization** selection takes precedence. The `isDefault` marker is used when no selection has been made there, or when the invitation that selection points at no longer exists.
+
+The **Open Org Invitation** picker shows the organization's effective open invitation, whichever of the two places set it. An organization configured only through `isDefault` therefore does not open the picker empty.
+
+Turning off `isDefault` on the invitation that the **Edit Organization** selection also names clears that selection too, and so does deleting that invitation. Open signup then closes instead of continuing through the selection. Turning off `isDefault` on a different invitation leaves the selection alone, and so does turning `isDefault` on for one: if a selection is set, it still wins, even though the `isDefault` marker moved.
+
+For an organization configured through `isDefault` alone, clearing the picker in **Edit Organization** and saving closes nothing. The picker fills in again when the page reloads. To close open signup, edit the invitation and turn off `isDefault`, shown in the form as **Set as open signup invitation**.
 {{< /alert >}}
 
 {{< alert type="info" title="Roles are not assigned automatically" >}}
