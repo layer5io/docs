@@ -57,7 +57,7 @@ There are two primary ways to open the "Share" modal for a design:
 
 ![Ways to open Share modal](images/model-where.gif)
 
-Once the "Share" modal is open, search for the person and add them. The search covers every user on Layer5 Cloud your role may search, not only your organization. It returns ten matches at a time and nothing for an empty search. The people picker uses the View All Users permission. Without it the search is rejected and the dialog does not find anyone. The dialog finds individual users only. From the "Share" modal, you can also change the overall visibility status of the design (switching between Private and Public).
+Once the "Share" modal is open, search for the person and add them. The search covers every user on Layer5 Cloud your role may search, not only your organization. It returns ten matches at a time and nothing for an empty search. The people picker uses the View All Users permission. Without it the search is rejected. The same happens when your Layer5 Cloud session has expired. In both cases (HTTP 403 or 401) Kanvas raises an error notice saying that users could not be looked up, rather than showing an empty list, so an empty result with no notice means no one matched. If you see the notice, sign in again or ask an administrator for the permission. The dialog finds individual users only. From the "Share" modal, you can also change the overall visibility status of the design (switching between Private and Public).
 
 Share is hidden while the design is empty or published, and while it is still loading. Kanvas checks the Share Design permission before it offers Share. Under the local provider, sharing returns HTTP 501 Not Implemented.
 

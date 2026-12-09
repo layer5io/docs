@@ -66,6 +66,8 @@ You can order all items in the catalog alphabetically, by most or least recently
 
 Filter designs based on their owner, whether it's your entire Organization, specific Teams, or an individual Author.
 
+The Author picker searches people the same way the Share dialog and `@` mentions do, and it needs the View All Users permission. If the search is rejected because your session expired (HTTP 401) or you lack that permission (HTTP 403), Kanvas raises an error notice saying that users could not be looked up. Without a notice, an empty list means no one matched.
+
 ### Class
 
 The **Class** filter helps you find content based on its level of verification:
