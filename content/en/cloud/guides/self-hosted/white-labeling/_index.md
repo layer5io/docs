@@ -101,7 +101,7 @@ White-labeling extends past the browser: the footer shared by every transactiona
 
 That covers what the message says. The address it arrives from is a separate setting: by default every message leaves through Layer5's shared mail server, so a fully branded email still arrives from a Layer5 address. An organization can instead register its own mail server on the **Email** tab of Edit Organization. Once the sending domain is verified, a connection test has passed and the server is turned on, application mail such as invitations and notifications leaves through that server from the organization's own domain, subject to its fallback setting. See [Bring Your Own Mail Server]({{< ref "cloud/guides/organizations/org-management/bring-your-own-mail-server.md" >}}).
 
-The same five link fields drive both your sign-in pages and your email footers. Set them as an [Organization Administrator]({{< ref "cloud/concepts/identity-and-security/roles/organization-roles.md" >}}) on the [Organizations page](https://cloud.layer5.io/identity/organizations): click the pencil icon next to your organization name, then fill in the fields under **Login page links**.
+The same five link fields drive both your sign-in pages and your email footers. Your social profiles (LinkedIn, X and YouTube) add icons to the email footer only. Set all of them as an [Organization Administrator]({{< ref "cloud/concepts/identity-and-security/roles/organization-roles.md" >}}) on the [Organizations page](https://cloud.layer5.io/identity/organizations): click the pencil icon next to your organization name, then fill in the fields under **Login page links** and **Social profiles**.
 
 | Field | Where it appears in email |
 |---|---|
@@ -110,18 +110,22 @@ The same five link fields drive both your sign-in pages and your email footers. 
 | Slack URL | The "slack" contact link and the Slack icon |
 | Privacy Policy URL | The "privacy policy" link in the footer's legal line |
 | Terms of Service URL | The "terms of service" link in the footer's legal line |
+| LinkedIn, X and YouTube URLs | The matching social icon. Each must be an absolute `http` or `https` URL |
 
 ### How the footer is resolved {#how-each-field-is-resolved}
 
 Resolution is **all-or-nothing, not per field**. It depends on whether your organization has published any footer link of its own - a privacy policy, terms of service, a support contact (email, forum or Slack), or a social profile:
 
-1. **Your organization has published at least one link.** It is custom-branded, and its footer carries **its own links and nothing else**. A channel you have not filled in is omitted: no Provider Organization value and no Layer5 default stands in for it. Where the omission would empty a whole sentence, such as the legal line, the email drops that sentence instead of rendering one with no links.
-2. **Your organization has published nothing.** It reads as the provider's own tenant and gets the **Provider Organization's** published links, with the built-in provider defaults (`support@layer5.io`, `discuss.meshery.io`, `slack.layer5.io`, the Layer5 Cloud legal pages and the Layer5 YouTube channel) behind any field the Provider Organization has also left unset.
+1. **Your organization has published at least one link.** Its footer carries **its own links and nothing else**. A channel you have not filled in is omitted: no Provider Organization value and no Layer5 default stands in for it. Where the omission would empty a whole sentence, such as the legal line, the email drops that sentence instead of rendering one with no links.
+2. **Your organization has published nothing and has no custom domain.** It reads as the provider's own tenant and gets the **Provider Organization's** published links, with the built-in provider defaults (`support@layer5.io`, `discuss.meshery.io`, `slack.layer5.io`, the Layer5 Cloud legal pages and the Layer5 YouTube channel) behind any field the Provider Organization has also left unset.
+3. **Your organization has published nothing and has a custom domain** (v1.0.298 and later). The footer carries no contact, legal or social links. The provider's never stand in.
+
+A child organization without a custom domain of its own follows the nearest ancestor that has one (v1.0.298 and later). Its footer carries the child's own links when it has published any, and that ancestor's links otherwise. It never receives the provider's.
 
 Mixing two brands in one footer is worse than a shorter footer, and a support channel you have not adopted is not one your users can rely on. The result is that an organization that publishes only its own support inbox sends mail with that inbox and no forum, Slack, privacy policy, or terms of service link. Fill in every channel you want recipients to see, including the privacy policy and terms of service. A field left blank - or containing only whitespace - counts as unset.
 
 {{< alert title="Self-hosted deployments: configure the Provider Organization" color="info" >}}
-On a self-hosted deployment, the Provider Organization is *your* organization, not Layer5. Setting the five link fields on it gives every organization that has published no links of its own a branded footer, so such an organization never surfaces Layer5's support channels to your users. An organization that publishes even one link of its own no longer inherits the Provider Organization's other links, so set all the links a member organization should show on that organization too. See [Configuring a subdomain](#configuring-a-subdomain) for how to reach your Provider Organization.
+On a self-hosted deployment, the Provider Organization is *your* organization, not Layer5. Set its five link fields and its social profiles, including YouTube, so that the organizations that inherit from it never surface Layer5's channels to your users. An organization that publishes even one link of its own no longer inherits the Provider Organization's other links, so set all the links a member organization should show on that organization too. See [Configuring a subdomain](#configuring-a-subdomain) for how to reach your Provider Organization.
 {{< /alert >}}
 
 ### Value formats
@@ -132,7 +136,7 @@ Values are normalized before they are rendered into an email, so the link is alw
 - A **bare email address** such as `support@example.com` is turned into a `mailto:` link.
 - **Absolute** `http://`, `https://`, `mailto:`, and `tel:` values are used as given.
 
-As on the sign-in pages, values are sanitized server-side. `javascript:`, `data:`, and protocol-relative (`//host`) values are dropped, and the field is treated as unset: it is omitted from a custom-branded footer, and an organization whose every value is dropped counts as having published nothing.
+As on the sign-in pages, values are sanitized server-side. `javascript:`, `data:`, and protocol-relative (`//host`) values are dropped, and the field is treated as unset.
 
 ## Organization Dashboard Customization
 
