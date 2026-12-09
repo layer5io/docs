@@ -111,18 +111,17 @@ The same five link fields drive both your sign-in pages and your email footers. 
 | Privacy Policy URL | The "privacy policy" link in the footer's legal line |
 | Terms of Service URL | The "terms of service" link in the footer's legal line |
 
-### How each field is resolved
+### How the footer is resolved {#how-each-field-is-resolved}
 
-Resolution is **per field, not all-or-nothing**. Each of the five fields is resolved independently, in this order:
+Resolution is **all-or-nothing, not per field**. It depends on whether your organization has published any footer link of its own - a privacy policy, terms of service, a support contact (email, forum or Slack), or a social profile:
 
-1. **Your organization's value**, when you have set that field.
-2. Otherwise, the **Provider Organization's** value for that field - the contact details configured on the provider organization that owns the deployment.
-3. Otherwise, the Layer5 default baked into the email template (`support@layer5.io`, `discuss.meshery.io`, `slack.layer5.io`, and the Layer5 Cloud legal pages).
+1. **Your organization has published at least one link.** It is custom-branded, and its footer carries **its own links and nothing else**. A channel you have not filled in is omitted: no Provider Organization value and no Layer5 default stands in for it. Where the omission would empty a whole sentence, such as the legal line, the email drops that sentence instead of rendering one with no links.
+2. **Your organization has published nothing.** It reads as the provider's own tenant and gets the **Provider Organization's** published links, with the built-in provider defaults (`support@layer5.io`, `discuss.meshery.io`, `slack.layer5.io`, the Layer5 Cloud legal pages and the Layer5 YouTube channel) behind any field the Provider Organization has also left unset.
 
-Because the fallback is per field, filling in one field never blanks the others. An organization that publishes only its own support inbox keeps the Provider Organization's forum, Slack, privacy policy, and terms of service alongside that inbox. A field left blank - or containing only whitespace - counts as unset and does not shadow the value it would otherwise fall back to.
+Mixing two brands in one footer is worse than a shorter footer, and a support channel you have not adopted is not one your users can rely on. The result is that an organization that publishes only its own support inbox sends mail with that inbox and no forum, Slack, privacy policy, or terms of service link. Fill in every channel you want recipients to see, including the privacy policy and terms of service. A field left blank - or containing only whitespace - counts as unset.
 
 {{< alert title="Self-hosted deployments: configure the Provider Organization" color="info" >}}
-On a self-hosted deployment, the second tier of this fallback is *your* Provider Organization, not Layer5. Setting the five link fields on your Provider Organization gives every organization in your deployment a sensible branded default, so a member organization that has not filled in its own contact details still never surfaces Layer5's support channels to your users. See [Configuring a subdomain](#configuring-a-subdomain) for how to reach your Provider Organization.
+On a self-hosted deployment, the Provider Organization is *your* organization, not Layer5. Setting the five link fields on it gives every organization that has published no links of its own a branded footer, so such an organization never surfaces Layer5's support channels to your users. An organization that publishes even one link of its own no longer inherits the Provider Organization's other links, so set all the links a member organization should show on that organization too. See [Configuring a subdomain](#configuring-a-subdomain) for how to reach your Provider Organization.
 {{< /alert >}}
 
 ### Value formats
@@ -133,7 +132,7 @@ Values are normalized before they are rendered into an email, so the link is alw
 - A **bare email address** such as `support@example.com` is turned into a `mailto:` link.
 - **Absolute** `http://`, `https://`, `mailto:`, and `tel:` values are used as given.
 
-As on the sign-in pages, values are sanitized server-side. `javascript:`, `data:`, and protocol-relative (`//host`) values are dropped, and the field then falls back as though it were unset.
+As on the sign-in pages, values are sanitized server-side. `javascript:`, `data:`, and protocol-relative (`//host`) values are dropped, and the field is treated as unset: it is omitted from a custom-branded footer, and an organization whose every value is dropped counts as having published nothing.
 
 ## Organization Dashboard Customization
 
