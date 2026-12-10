@@ -101,7 +101,7 @@ A key is the atomic permission. A key allows one action, such as Create Team. Ev
 Two credentials carry a signed-in user:
 
 * **Sessions.** The credential issued at each sign-in, one per browser, device, or Meshery Server. A browser session lasts 24 hours by default, and activity does not extend it. It ends on expiry, on Logout from the Sessions tab, or on signing out.
-* **API tokens.** A credential for scripts, CI/CD pipelines, and Meshery clients. A token acts as your user account in every organization you belong to, with no scopes. It never expires and stays valid until you delete it. A token cannot be limited to one organization or to read-only access. To give automation narrower authority, issue the token from an account whose roles are narrower.
+* **API tokens.** A credential for scripts, CI/CD pipelines, and Meshery clients. A token acts as your user account in every organization you belong to, and stays valid until you delete it. A token created through the API can be limited to keychains, bound to one organization, and given an expiry. See [Limit a token]({{< ref "cloud/concepts/identity-and-security/tokens.md#limit-a-token" >}}).
 
 ### Need more detail?
 

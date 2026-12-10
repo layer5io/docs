@@ -37,7 +37,7 @@ curl <protocol>://<Layer5-cloud-hostname>/api/identity/users/profile \
 ## Specifying Organization Context
 
 {{< alert type="info" title="API Tokens are User-Scoped" >}}
-Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. This means a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on.
+Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. Unless a token is bound to one organization, a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on. To bind a token to one organization, see [Limit a token]({{< ref "cloud/concepts/identity-and-security/tokens.md#limit-a-token" >}}).
 
 This is similar to how [GitHub Personal Access Tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) work, where a single token grants access to all repositories and organizations the user has access to.
 {{< /alert >}}
