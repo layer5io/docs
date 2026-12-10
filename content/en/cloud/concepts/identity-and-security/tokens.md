@@ -76,7 +76,7 @@ curl -X POST \
         "organizationId": "<organization-id>",
         "expiresAt": "2027-07-01T00:00:00Z"
       }' \
-  "https://cloud.layer5.io/api/identity/tokens?name=content-reader&purpose=Read%20content"
+  "https://cloud.layer5.io/api/identity/tokens?name=content-reader"
 ```
 
 The `<token>` that creates it must itself have no keychains. `8108fb73-4fb2-4b57-87e7-6e18cb540b4b` is the Content View keychain.
