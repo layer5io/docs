@@ -14,5 +14,4 @@
  What tokens are
  &lt;a href="#what-tokens-are" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;An API token lets software act as you. Scripts, CI/CD pipelines, &lt;code&gt;mesheryctl&lt;/code&gt;, and other Meshery clients present it to Layer5 Cloud instead of signing in through a browser. Because a token carries your full authority and never expires, deciding how many tokens to create, who holds them, and when to delete them is a security decision.&lt;/p&gt;
-&lt;p&gt;A token is a credential bound to your user account. A client sends it as a bearer token in the &lt;code&gt;Authorization&lt;/code&gt; header of each request. The &lt;a href="/cloud/reference/api-reference/"&gt;Cloud API reference&lt;/a&gt; shows the exact form.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;An API token lets software act as you. Scripts, CI/CD pipelines, &lt;code&gt;mesheryctl&lt;/code&gt;, and other Meshery clients present it to Layer5 Cloud instead of signing in through a browser. Because a token carries your full authority unless you limit it, and stays valid until you delete it unless you give it an expiry, deciding how many tokens to create, who holds them, and when to delete them is a security decision.&lt;/p&gt;</description></item></channel></rss>

@@ -228,7 +228,7 @@
 
 - [Sessions](/cloud/concepts/identity-and-security/sessions/index.md): User sessions are created each time a user successfully authenticates.
 
-- [Tokens](/cloud/concepts/identity-and-security/tokens/index.md): API Tokens are used to authenticate to Layer5 Cloud's REST API. Generated on your user account's security tokens page. Tokens can be revoked at any time.
+- [Tokens](/cloud/concepts/identity-and-security/tokens/index.md): API Tokens are used to authenticate to Layer5 Cloud's REST API. Generated on your user account's security tokens page or through the API. Tokens can be limited to keychains, given an expiry, and revoked at any time.
 
 - [Public Event Feed](/cloud/reference/api-reference/public-event-feed/index.md):  The public event feed provides an unauthenticated, read-only view of events that users have chosen to share publicly. …
 - [Rate limits](/cloud/reference/api-reference/rate-limits/index.md): Which Layer5 Cloud API routes are rate limited, the limit for each route family, and how to handle HTTP 429.

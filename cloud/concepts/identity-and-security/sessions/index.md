@@ -59,7 +59,7 @@ See [Sessions](https://cloud.layer5.io/security/sessions) in Layer5 Cloud.
 
 1. End every session you do not recognize. A creation date you cannot account for means someone else signed in with your credentials.
 2. Change your password. Changing the password does not end other sessions, so complete step 1 first and check the list again afterward.
-3. Review your [API tokens](/cloud/concepts/identity-and-security/tokens/) and revoke any you did not create. Tokens never expire and are not sessions, so signing out does not revoke them.
+3. Review your [API tokens](/cloud/concepts/identity-and-security/tokens/) and revoke any you did not create. A token is not a session, so signing out does not revoke it, and a token without an expiry stays valid until you delete it.
 4. If you cannot sign in, ask an Organization Admin or Provider Admin to help recover the account.
 
 Layer5 Cloud has no "sign out everywhere" action. End each session from the list.
@@ -84,9 +84,9 @@ Sessions and API tokens both authenticate as you, and Layer5 Cloud revokes them 
 
 | | Session | API token |
 |---|---|---|
-| Created by | Signing in from a browser, device, or Meshery Server | Creating it on the Tokens tab with a name and purpose |
-| Lifetime | 24-hour access token, renewable by clients for up to about 41 days | No expiry |
-| Ended by | Expiry, Logout on the Sessions tab, or signing out | Deleting it on the Tokens tab |
+| Created by | Signing in from a browser, device, or Meshery Server | Creating it on the Tokens tab or through the API, with a name and purpose |
+| Lifetime | 24-hour access token, renewable by clients for up to about 41 days | No expiry, unless one was set when the token was created through the API |
+| Ended by | Expiry, Logout on the Sessions tab, or signing out | Deleting it on the Tokens tab, or its expiry if it has one |
 | Used for | Interactive use and connected Meshery Servers | Scripts and API clients sending a Bearer token |
 
 The Tokens tab never lists sessions, and the Sessions tab never lists API tokens.
