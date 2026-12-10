@@ -31,7 +31,7 @@ For instance, the system-shipped `Team Management` keychain groups the keys for 
 
 ### Keychains Types
 
-Layer5 Cloud ships 30 default keychains, each grouping the keys for one area. The system account owns them. Representative examples:
+Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419, each grouping the keys for one area. The system account owns them. Representative examples:
 
 | Keychain | What it groups |
 |---|---|
@@ -46,7 +46,7 @@ Layer5 Cloud ships 30 default keychains, each grouping the keys for one area. Th
 | Workspace Management | Managing workspaces of your organization |
 | Events Management | Event statistics, audit, and summaries |
 
-The remaining default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, and the Kanvas action sets (Designer Actions and Operator Actions). [Default Permissions](/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
+Other default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Twelve more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. A token limited to one of these keychains can use only the keys the keychain holds that its user also holds. [Default Permissions](/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
 
 Only a Provider Admin can change a default keychain, as with every other keychain. See [Who can change a keychain](#who-can-change-a-keychain).
 
@@ -101,7 +101,7 @@ Test with a user who holds the role. Sign in as that user in a specific organiza
 
 ### Keychains Lifecycle
 
-Layer5 Cloud ships with 30 default keychains. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
+Layer5 Cloud ships with 46 default keychains, as of Layer5 Cloud v1.0.419. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
 
 - **Deleting a keychain** removes its key mappings, so the keychain stops granting anything immediately, in every role that included it. Deleting is a soft delete.
 - **Removing a key from a keychain** stops that key flowing to every role that includes the keychain.
