@@ -16,9 +16,9 @@ For an unauthenticated endpoint that returns publicly shared events, see the [Pu
 
 ## Authenticating with the API
 
-In order to authenticate to Layer5 Cloud's REST API, you need to generate and use a [security token]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}). Visit your [user account's security tokens](https://cloud.layer5.io/security/tokens) and generate a long-lived token. Security tokens remain valid until you revoke them, and you can issue as many as you need.
+In order to authenticate to Layer5 Cloud's REST API, you need to generate and use a [security token]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}). Visit your [user account's security tokens](https://cloud.layer5.io/security/tokens) and generate a long-lived token. A token created there remains valid until you revoke it, and you can issue as many as you need. A token created through the API can also be given an expiry. See [Limit a token]({{< ref "cloud/concepts/identity-and-security/tokens.md#limit-a-token" >}}).
 
-A token belongs to your user account, not to an organization. One token reaches every organization you are a member of. What a token can do is the same as what you can do: every guarded endpoint checks that you hold the required permission in the organization the request runs in. See [Default Permissions]({{< ref "cloud/reference/default-permissions.md" >}}).
+A token belongs to your user account, not to an organization. Unless it is bound to one organization, one token reaches every organization you are a member of. Every guarded endpoint checks that you hold the required permission in the organization the request runs in. An unrestricted token can do what you can do there. A keychain-scoped token can do only the part of that its keychains allow. See [Default Permissions]({{< ref "cloud/reference/default-permissions.md" >}}).
 
 When a request has no `Authorization` header, Layer5 Cloud reads the browser session cookie instead. Scripts and integrations always send the header. A request with a missing or invalid credential receives HTTP 401. The body is JSON, `{"message": "user must be logged in to perform this operation"}`.
 
