@@ -78,7 +78,7 @@ curl -X POST \
   "https://cloud.layer5.io/api/identity/tokens?name=content-reader"
 ```
 
-The `<token>` that creates it must itself have no keychains. `8108fb73-4fb2-4b57-87e7-6e18cb540b4b` is the Content View keychain.
+The `<token>` that creates it must itself have no keychains. `8108fb73-4fb2-4b57-87e7-6e18cb540b4b` is the Content View keychain. Replace the `expiresAt` value with a time in the future: once that time has passed, Layer5 Cloud refuses the request with `400`.
 
 The answer is `201` with the new token in `tokens[0]`. It carries the token value in `accessToken`, and `keychainScoped`, `keychainIds`, `organizationId`, and `expiresAt` as Layer5 Cloud stored them. The token list and the download return the same fields. The Tokens tab does not show them.
 
