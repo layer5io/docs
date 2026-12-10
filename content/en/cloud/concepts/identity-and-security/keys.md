@@ -23,7 +23,7 @@ For instance, consider the system-shipped default key `Create Organization`, whi
 
 {{< /alert >}}
 
-A default installation ships more than 240 keys grouped into 30 default keychains. The system account owns every default key and keychain.
+A default installation ships more than 240 keys grouped into 46 default keychains, as of Layer5 Cloud v1.0.419. The system account owns every default key and keychain.
 
 ### Keys Types
 

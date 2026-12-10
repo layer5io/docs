@@ -71,7 +71,7 @@ Academy Admin holds the Academy management permissions, plus team management and
 
 ## Default keychains
 
-Layer5 Cloud ships 30 default keychains. Each groups the permissions for one area. Roles hold keychains, so granting a keychain to a role grants every permission in it. The system account owns the default keychains. Only a Provider Admin can change a keychain or assign one to a role, as of Layer5 Cloud v1.0.280.
+Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419. Each groups the permissions for one area. Roles hold keychains, so granting a keychain to a role grants every permission in it. The system account owns the default keychains. Only a Provider Admin can change a keychain or assign one to a role, as of Layer5 Cloud v1.0.280.
 
 | Keychain | What it groups |
 |---|---|
@@ -83,7 +83,7 @@ Layer5 Cloud ships 30 default keychains. Each groups the permissions for one are
 | Events Management | Event management: statistics, audit, and summaries. |
 | Security Management | Creating, downloading, and deleting API tokens, and managing credentials. Key and keychain management belongs to Provider Management. See [security permission keys]({{< ref "cloud/reference/_index.md#permission-keys" >}}). |
 
-Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, and the two Kanvas action sets (Designer Actions and Operator Actions). For keychain behavior, see [Keychains]({{< ref "cloud/concepts/identity-and-security/keychains.md" >}}).
+Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the two Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Twelve more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. A token limited to one of these keychains can use only the keys the keychain holds that its user also holds. For keychain behavior, see [Keychains]({{< ref "cloud/concepts/identity-and-security/keychains.md" >}}).
 
 ## Profile permissions
 
