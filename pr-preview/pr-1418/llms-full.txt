@@ -26934,7 +26934,7 @@ Test with a user who holds the role. Sign in as that user in a specific organiza
 
 ### Keychains Lifecycle
 
-Layer5 Cloud ships with 46 default keychains. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
+Layer5 Cloud ships with 46 default keychains, as of Layer5 Cloud v1.0.419. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
 
 - **Deleting a keychain** removes its key mappings, so the keychain stops granting anything immediately, in every role that included it. Deleting is a soft delete.
 - **Removing a key from a keychain** stops that key flowing to every role that includes the keychain.
