@@ -3744,10 +3744,12 @@ and the action&rsquo;s <code>args</code> are validated against the schedulable
 commands (<code>ScheduleAction</code> and the <code>x-args-schema</code> and <code>x-platforms</code>
 maps on it): an unknown action, an argument the action does not
 accept, a missing required argument, a platform the action does not
-run on, a missing <code>params.profile</code> (unless the action is <code>report</code>)
-and a profile list or <code>all</code> for an action that acts as one profile
-are each refused with 400, so a schedule the posting client would
-skip as invalid is never stored.
+run on, a missing <code>params.profile</code> (unless the action is <code>report</code>),
+a profile list or <code>all</code> for an action that acts as one profile, and
+<code>args.subreddit</code> or <code>args.window</code> unless <code>platform</code> is <code>reddit</code>, and
+<code>args.window</code> unless <code>args.sort</code> is <code>top</code> are each refused with 400,
+so a schedule the posting client would skip as invalid is never
+stored.
 Approval: when the organization&rsquo;s plan has publish approval, a write
 by an AI app (an OAuth client) that stores an ad-hoc engagement
 schedule (<code>ScheduleAction</code> <code>x-ad-hoc</code>) with <code>dryRun</code> false is refused
@@ -3799,7 +3801,12 @@ stored parameters as a whole, except <code>rowNumber</code>, which the server
 assigns on create and keeps on every update; a payload that carries
 <code>rowNumber</code> is refused with 400, as is any other key not listed here.
 <code>profile</code> is required unless the action is <code>report</code>, and the server
-checks <code>platform</code> and <code>args</code> against the action (<code>ScheduleAction</code>).</td></tr><tr><td><code>paused</code></td><td>boolean</td><td>No</td><td><code>true</code> pauses the schedule so it is never claimed; <code>false</code>
+checks <code>platform</code> and <code>args</code> against the action (<code>ScheduleAction</code>).
+<code>args.subreddit</code> and <code>args.window</code> are refused with 400 unless
+<code>platform</code> is <code>reddit</code>: the posting client refuses them on a Bluesky
+or GitHub leg before it searches, so a watch on those platforms would
+never run, and one on <code>all</code> (or with no platform) would read only
+Reddit and fail its other legs on every run.</td></tr><tr><td><code>paused</code></td><td>boolean</td><td>No</td><td><code>true</code> pauses the schedule so it is never claimed; <code>false</code>
 resumes it. Omit to leave the pause unchanged. The server records
 <code>pausedAt</code> and <code>pausedBy</code>.</td></tr><tr><td><code>pauseReason</code></td><td>string</td><td>No</td><td>Reason for pausing; stored only while <code>paused</code> is true and cleared on resume.</td></tr><tr><td><code>posture</code></td><td>string</td><td>No</td><td>Optional Posture this schedule runs under, resolved above
 the profile x platform resolution and below an explicit per-run
@@ -4013,7 +4020,12 @@ stored parameters as a whole, except <code>rowNumber</code>, which the server
 assigns on create and keeps on every update; a payload that carries
 <code>rowNumber</code> is refused with 400, as is any other key not listed here.
 <code>profile</code> is required unless the action is <code>report</code>, and the server
-checks <code>platform</code> and <code>args</code> against the action (<code>ScheduleAction</code>).</td></tr><tr><td><code>paused</code></td><td>boolean</td><td>No</td><td><code>true</code> pauses the schedule so it is never claimed; <code>false</code>
+checks <code>platform</code> and <code>args</code> against the action (<code>ScheduleAction</code>).
+<code>args.subreddit</code> and <code>args.window</code> are refused with 400 unless
+<code>platform</code> is <code>reddit</code>: the posting client refuses them on a Bluesky
+or GitHub leg before it searches, so a watch on those platforms would
+never run, and one on <code>all</code> (or with no platform) would read only
+Reddit and fail its other legs on every run.</td></tr><tr><td><code>paused</code></td><td>boolean</td><td>No</td><td><code>true</code> pauses the schedule so it is never claimed; <code>false</code>
 resumes it. Omit to leave the pause unchanged. The server records
 <code>pausedAt</code> and <code>pausedBy</code>.</td></tr><tr><td><code>pauseReason</code></td><td>string</td><td>No</td><td>Reason for pausing; stored only while <code>paused</code> is true and cleared on resume.</td></tr><tr><td><code>posture</code></td><td>string</td><td>No</td><td>Optional Posture this schedule runs under, resolved above
 the profile x platform resolution and below an explicit per-run
