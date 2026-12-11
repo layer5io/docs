@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.147
+  version: v1.3.148
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -109261,8 +109261,8 @@ paths:
                                 limit:
                                   type: integer
                                   description: >-
-                                    The most people or accounts one run acts on. For `follow`, 0 follows the target
-                                    alone.
+                                    The most people, accounts or results one run acts on. For `follow`, 0 follows the
+                                    target alone; for `watch`, it is the most results each platform reads, 1 to 100.
                                   minimum: 0
                                 olderThan:
                                   type: integer
@@ -109305,6 +109305,57 @@ paths:
                                 verbose:
                                   type: boolean
                                   description: Write a detailed run log.
+                                query:
+                                  type: string
+                                  description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                                  minLength: 1
+                                  maxLength: 2048
+                                subreddit:
+                                  type: string
+                                  description: >-
+                                    For `watch` with `platform` `reddit`, the one subreddit to search, named without the
+                                    `r/` prefix. A write that sets it with any other platform, or with none, is refused
+                                    with 400.
+                                  minLength: 1
+                                  maxLength: 255
+                                sort:
+                                  type: string
+                                  description: |
+                                    The order a `watch` ranks results in. The posting client reads `top`
+                                    or `latest` on every platform, and `latest` when it is left out; its
+                                    Reddit and GitHub searches refuse any other value.
+                                  enum:
+                                    - top
+                                    - latest
+                                  x-enum-varnames:
+                                    - ScheduleWatchSortTop
+                                    - ScheduleWatchSortLatest
+                                window:
+                                  type: string
+                                  description: |
+                                    The time window of a `watch` on `platform` `reddit` that sorts by
+                                    `top`. A write that sets it with any other platform, or without
+                                    `sort` `top`, is refused with 400.
+                                  enum:
+                                    - hour
+                                    - day
+                                    - week
+                                    - month
+                                    - year
+                                    - all
+                                  x-enum-varnames:
+                                    - ScheduleWatchWindowHour
+                                    - ScheduleWatchWindowDay
+                                    - ScheduleWatchWindowWeek
+                                    - ScheduleWatchWindowMonth
+                                    - ScheduleWatchWindowYear
+                                    - ScheduleWatchWindowAll
+                                redditConsent:
+                                  type: boolean
+                                  description: |
+                                    For `watch`, permission to read Reddit when the schedule runs.
+                                    Without it the posting client holds the Reddit leg and reads
+                                    nothing there; the other platforms run as usual.
                             heldMaxRetries:
                               type: integer
                               minimum: 0
@@ -110056,8 +110107,8 @@ paths:
         description: >-
           Creates a schedule: one action that a signed-in desktop app of the organization runs when it is due. Send
           `name`, `action` (`post`, `invite`, `connect`, `accept`, `withdraw`, `reconcile`, `follow`, `comment`,
-          `analytics` or `report`) and `params`: `profile` (required unless the action is `report`), `platform` (omit
-          for every platform the action supports) and `args`, the action's own options; a key the action does not
+          `analytics`, `report` or `watch`) and `params`: `profile` (required unless the action is `report`), `platform`
+          (omit for every platform the action supports) and `args`, the action's own options; a key the action does not
           accept, a platform it does not run on, or `params.rowNumber` answers 400 (the server assigns the row number).
           For a one-time run leave `recurrence` empty and set `runAt`; a `runAt` of now runs as soon as a desktop app of
           the organization picks it up, usually within about a minute, while one is online and the organization is not
@@ -110134,10 +110185,12 @@ paths:
         commands (`ScheduleAction` and the `x-args-schema` and `x-platforms`
         maps on it): an unknown action, an argument the action does not
         accept, a missing required argument, a platform the action does not
-        run on, a missing `params.profile` (unless the action is `report`)
-        and a profile list or `all` for an action that acts as one profile
-        are each refused with 400, so a schedule the posting client would
-        skip as invalid is never stored.
+        run on, a missing `params.profile` (unless the action is `report`),
+        a profile list or `all` for an action that acts as one profile, and
+        `args.subreddit` or `args.window` unless `platform` is `reddit`, and
+        `args.window` unless `args.sort` is `top` are each refused with 400,
+        so a schedule the posting client would skip as invalid is never
+        stored.
         Approval: when the organization's plan has publish approval, a write
         by an AI app (an OAuth client) that stores an ad-hoc engagement
         schedule (`ScheduleAction` `x-ad-hoc`) with `dryRun` false is refused
@@ -110232,6 +110285,7 @@ paths:
                     - comment
                     - analytics
                     - report
+                    - watch
                   x-enum-varnames:
                     - ScheduleActionPost
                     - ScheduleActionInvite
@@ -110243,6 +110297,7 @@ paths:
                     - ScheduleActionComment
                     - ScheduleActionAnalytics
                     - ScheduleActionReport
+                    - ScheduleActionWatch
                   x-enumDescriptions:
                     post: >-
                       Post the queue - every approved, due content item of the profile and platform - or, with
@@ -110256,6 +110311,9 @@ paths:
                     comment: Comment on a post - the queued comment item, or `args.message` on `args.target`.
                     analytics: Collect analytics for the profile.
                     report: Build the activity report.
+                    watch: >-
+                      Search for the keywords `args.query` as one profile and keep what each run finds; on a schedule it
+                      reads Reddit only with `args.redditConsent`.
                   x-args-schema:
                     post: ScheduleArgsPost
                     invite: ScheduleArgsInvite
@@ -110267,6 +110325,7 @@ paths:
                     comment: ScheduleArgsComment
                     analytics: ScheduleArgsAnalytics
                     report: ScheduleArgsReport
+                    watch: ScheduleArgsWatch
                   x-platforms:
                     post:
                       - all
@@ -110314,6 +110373,11 @@ paths:
                       - youtube
                     report:
                       - all
+                    watch:
+                      - all
+                      - bluesky
+                      - github
+                      - reddit
                   x-multi-profile:
                     - post
                     - invite
@@ -110366,6 +110430,25 @@ paths:
                     `rowNumber` is refused with 400, as is any other key not listed here.
                     `profile` is required unless the action is `report`, and the server
                     checks `platform` and `args` against the action (`ScheduleAction`).
+                    `args.subreddit` and `args.window` are refused with 400 unless
+                    `platform` is `reddit`: the posting client refuses them on a Bluesky
+                    or GitHub leg before it searches, so a watch on those platforms would
+                    never run, and one on `all` (or with no platform) would read only
+                    Reddit and fail its other legs on every run.
+                  not:
+                    required:
+                      - args
+                    properties:
+                      platform:
+                        not:
+                          enum:
+                            - reddit
+                      args:
+                        anyOf:
+                          - required:
+                              - subreddit
+                          - required:
+                              - window
                   properties:
                     profile:
                       type: string
@@ -110476,7 +110559,9 @@ paths:
                           maxLength: 255
                         limit:
                           type: integer
-                          description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                          description: >-
+                            The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                            alone; for `watch`, it is the most results each platform reads, 1 to 100.
                           minimum: 0
                         olderThan:
                           type: integer
@@ -110517,6 +110602,56 @@ paths:
                         verbose:
                           type: boolean
                           description: Write a detailed run log.
+                        query:
+                          type: string
+                          description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                          minLength: 1
+                          maxLength: 2048
+                        subreddit:
+                          type: string
+                          description: >-
+                            For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                            prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                          minLength: 1
+                          maxLength: 255
+                        sort:
+                          type: string
+                          description: |
+                            The order a `watch` ranks results in. The posting client reads `top`
+                            or `latest` on every platform, and `latest` when it is left out; its
+                            Reddit and GitHub searches refuse any other value.
+                          enum:
+                            - top
+                            - latest
+                          x-enum-varnames:
+                            - ScheduleWatchSortTop
+                            - ScheduleWatchSortLatest
+                        window:
+                          type: string
+                          description: |
+                            The time window of a `watch` on `platform` `reddit` that sorts by
+                            `top`. A write that sets it with any other platform, or without
+                            `sort` `top`, is refused with 400.
+                          enum:
+                            - hour
+                            - day
+                            - week
+                            - month
+                            - year
+                            - all
+                          x-enum-varnames:
+                            - ScheduleWatchWindowHour
+                            - ScheduleWatchWindowDay
+                            - ScheduleWatchWindowWeek
+                            - ScheduleWatchWindowMonth
+                            - ScheduleWatchWindowYear
+                            - ScheduleWatchWindowAll
+                        redditConsent:
+                          type: boolean
+                          description: |
+                            For `watch`, permission to read Reddit when the schedule runs.
+                            Without it the posting client holds the Reddit leg and reads
+                            nothing there; the other platforms run as usual.
                     heldMaxRetries:
                       type: integer
                       minimum: 0
@@ -110959,7 +111094,9 @@ paths:
                             maxLength: 255
                           limit:
                             type: integer
-                            description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                            description: >-
+                              The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                              alone; for `watch`, it is the most results each platform reads, 1 to 100.
                             minimum: 0
                           olderThan:
                             type: integer
@@ -111000,6 +111137,56 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          query:
+                            type: string
+                            description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                            minLength: 1
+                            maxLength: 2048
+                          subreddit:
+                            type: string
+                            description: >-
+                              For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                              prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                            minLength: 1
+                            maxLength: 255
+                          sort:
+                            type: string
+                            description: |
+                              The order a `watch` ranks results in. The posting client reads `top`
+                              or `latest` on every platform, and `latest` when it is left out; its
+                              Reddit and GitHub searches refuse any other value.
+                            enum:
+                              - top
+                              - latest
+                            x-enum-varnames:
+                              - ScheduleWatchSortTop
+                              - ScheduleWatchSortLatest
+                          window:
+                            type: string
+                            description: |
+                              The time window of a `watch` on `platform` `reddit` that sorts by
+                              `top`. A write that sets it with any other platform, or without
+                              `sort` `top`, is refused with 400.
+                            enum:
+                              - hour
+                              - day
+                              - week
+                              - month
+                              - year
+                              - all
+                            x-enum-varnames:
+                              - ScheduleWatchWindowHour
+                              - ScheduleWatchWindowDay
+                              - ScheduleWatchWindowWeek
+                              - ScheduleWatchWindowMonth
+                              - ScheduleWatchWindowYear
+                              - ScheduleWatchWindowAll
+                          redditConsent:
+                            type: boolean
+                            description: |
+                              For `watch`, permission to read Reddit when the schedule runs.
+                              Without it the posting client holds the Reddit leg and reads
+                              nothing there; the other platforms run as usual.
                       heldMaxRetries:
                         type: integer
                         minimum: 0
@@ -112106,7 +112293,9 @@ paths:
                             maxLength: 255
                           limit:
                             type: integer
-                            description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                            description: >-
+                              The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                              alone; for `watch`, it is the most results each platform reads, 1 to 100.
                             minimum: 0
                           olderThan:
                             type: integer
@@ -112147,6 +112336,56 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          query:
+                            type: string
+                            description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                            minLength: 1
+                            maxLength: 2048
+                          subreddit:
+                            type: string
+                            description: >-
+                              For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                              prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                            minLength: 1
+                            maxLength: 255
+                          sort:
+                            type: string
+                            description: |
+                              The order a `watch` ranks results in. The posting client reads `top`
+                              or `latest` on every platform, and `latest` when it is left out; its
+                              Reddit and GitHub searches refuse any other value.
+                            enum:
+                              - top
+                              - latest
+                            x-enum-varnames:
+                              - ScheduleWatchSortTop
+                              - ScheduleWatchSortLatest
+                          window:
+                            type: string
+                            description: |
+                              The time window of a `watch` on `platform` `reddit` that sorts by
+                              `top`. A write that sets it with any other platform, or without
+                              `sort` `top`, is refused with 400.
+                            enum:
+                              - hour
+                              - day
+                              - week
+                              - month
+                              - year
+                              - all
+                            x-enum-varnames:
+                              - ScheduleWatchWindowHour
+                              - ScheduleWatchWindowDay
+                              - ScheduleWatchWindowWeek
+                              - ScheduleWatchWindowMonth
+                              - ScheduleWatchWindowYear
+                              - ScheduleWatchWindowAll
+                          redditConsent:
+                            type: boolean
+                            description: |
+                              For `watch`, permission to read Reddit when the schedule runs.
+                              Without it the posting client holds the Reddit leg and reads
+                              nothing there; the other platforms run as usual.
                       heldMaxRetries:
                         type: integer
                         minimum: 0
@@ -113067,6 +113306,7 @@ paths:
                     - comment
                     - analytics
                     - report
+                    - watch
                   x-enum-varnames:
                     - ScheduleActionPost
                     - ScheduleActionInvite
@@ -113078,6 +113318,7 @@ paths:
                     - ScheduleActionComment
                     - ScheduleActionAnalytics
                     - ScheduleActionReport
+                    - ScheduleActionWatch
                   x-enumDescriptions:
                     post: >-
                       Post the queue - every approved, due content item of the profile and platform - or, with
@@ -113091,6 +113332,9 @@ paths:
                     comment: Comment on a post - the queued comment item, or `args.message` on `args.target`.
                     analytics: Collect analytics for the profile.
                     report: Build the activity report.
+                    watch: >-
+                      Search for the keywords `args.query` as one profile and keep what each run finds; on a schedule it
+                      reads Reddit only with `args.redditConsent`.
                   x-args-schema:
                     post: ScheduleArgsPost
                     invite: ScheduleArgsInvite
@@ -113102,6 +113346,7 @@ paths:
                     comment: ScheduleArgsComment
                     analytics: ScheduleArgsAnalytics
                     report: ScheduleArgsReport
+                    watch: ScheduleArgsWatch
                   x-platforms:
                     post:
                       - all
@@ -113149,6 +113394,11 @@ paths:
                       - youtube
                     report:
                       - all
+                    watch:
+                      - all
+                      - bluesky
+                      - github
+                      - reddit
                   x-multi-profile:
                     - post
                     - invite
@@ -113201,6 +113451,25 @@ paths:
                     `rowNumber` is refused with 400, as is any other key not listed here.
                     `profile` is required unless the action is `report`, and the server
                     checks `platform` and `args` against the action (`ScheduleAction`).
+                    `args.subreddit` and `args.window` are refused with 400 unless
+                    `platform` is `reddit`: the posting client refuses them on a Bluesky
+                    or GitHub leg before it searches, so a watch on those platforms would
+                    never run, and one on `all` (or with no platform) would read only
+                    Reddit and fail its other legs on every run.
+                  not:
+                    required:
+                      - args
+                    properties:
+                      platform:
+                        not:
+                          enum:
+                            - reddit
+                      args:
+                        anyOf:
+                          - required:
+                              - subreddit
+                          - required:
+                              - window
                   properties:
                     profile:
                       type: string
@@ -113311,7 +113580,9 @@ paths:
                           maxLength: 255
                         limit:
                           type: integer
-                          description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                          description: >-
+                            The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                            alone; for `watch`, it is the most results each platform reads, 1 to 100.
                           minimum: 0
                         olderThan:
                           type: integer
@@ -113352,6 +113623,56 @@ paths:
                         verbose:
                           type: boolean
                           description: Write a detailed run log.
+                        query:
+                          type: string
+                          description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                          minLength: 1
+                          maxLength: 2048
+                        subreddit:
+                          type: string
+                          description: >-
+                            For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                            prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                          minLength: 1
+                          maxLength: 255
+                        sort:
+                          type: string
+                          description: |
+                            The order a `watch` ranks results in. The posting client reads `top`
+                            or `latest` on every platform, and `latest` when it is left out; its
+                            Reddit and GitHub searches refuse any other value.
+                          enum:
+                            - top
+                            - latest
+                          x-enum-varnames:
+                            - ScheduleWatchSortTop
+                            - ScheduleWatchSortLatest
+                        window:
+                          type: string
+                          description: |
+                            The time window of a `watch` on `platform` `reddit` that sorts by
+                            `top`. A write that sets it with any other platform, or without
+                            `sort` `top`, is refused with 400.
+                          enum:
+                            - hour
+                            - day
+                            - week
+                            - month
+                            - year
+                            - all
+                          x-enum-varnames:
+                            - ScheduleWatchWindowHour
+                            - ScheduleWatchWindowDay
+                            - ScheduleWatchWindowWeek
+                            - ScheduleWatchWindowMonth
+                            - ScheduleWatchWindowYear
+                            - ScheduleWatchWindowAll
+                        redditConsent:
+                          type: boolean
+                          description: |
+                            For `watch`, permission to read Reddit when the schedule runs.
+                            Without it the posting client holds the Reddit leg and reads
+                            nothing there; the other platforms run as usual.
                     heldMaxRetries:
                       type: integer
                       minimum: 0
@@ -113794,7 +114115,9 @@ paths:
                             maxLength: 255
                           limit:
                             type: integer
-                            description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                            description: >-
+                              The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                              alone; for `watch`, it is the most results each platform reads, 1 to 100.
                             minimum: 0
                           olderThan:
                             type: integer
@@ -113835,6 +114158,56 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          query:
+                            type: string
+                            description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                            minLength: 1
+                            maxLength: 2048
+                          subreddit:
+                            type: string
+                            description: >-
+                              For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                              prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                            minLength: 1
+                            maxLength: 255
+                          sort:
+                            type: string
+                            description: |
+                              The order a `watch` ranks results in. The posting client reads `top`
+                              or `latest` on every platform, and `latest` when it is left out; its
+                              Reddit and GitHub searches refuse any other value.
+                            enum:
+                              - top
+                              - latest
+                            x-enum-varnames:
+                              - ScheduleWatchSortTop
+                              - ScheduleWatchSortLatest
+                          window:
+                            type: string
+                            description: |
+                              The time window of a `watch` on `platform` `reddit` that sorts by
+                              `top`. A write that sets it with any other platform, or without
+                              `sort` `top`, is refused with 400.
+                            enum:
+                              - hour
+                              - day
+                              - week
+                              - month
+                              - year
+                              - all
+                            x-enum-varnames:
+                              - ScheduleWatchWindowHour
+                              - ScheduleWatchWindowDay
+                              - ScheduleWatchWindowWeek
+                              - ScheduleWatchWindowMonth
+                              - ScheduleWatchWindowYear
+                              - ScheduleWatchWindowAll
+                          redditConsent:
+                            type: boolean
+                            description: |
+                              For `watch`, permission to read Reddit when the schedule runs.
+                              Without it the posting client holds the Reddit leg and reads
+                              nothing there; the other platforms run as usual.
                       heldMaxRetries:
                         type: integer
                         minimum: 0
@@ -115133,8 +115506,8 @@ paths:
                                 limit:
                                   type: integer
                                   description: >-
-                                    The most people or accounts one run acts on. For `follow`, 0 follows the target
-                                    alone.
+                                    The most people, accounts or results one run acts on. For `follow`, 0 follows the
+                                    target alone; for `watch`, it is the most results each platform reads, 1 to 100.
                                   minimum: 0
                                 olderThan:
                                   type: integer
@@ -115177,6 +115550,57 @@ paths:
                                 verbose:
                                   type: boolean
                                   description: Write a detailed run log.
+                                query:
+                                  type: string
+                                  description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                                  minLength: 1
+                                  maxLength: 2048
+                                subreddit:
+                                  type: string
+                                  description: >-
+                                    For `watch` with `platform` `reddit`, the one subreddit to search, named without the
+                                    `r/` prefix. A write that sets it with any other platform, or with none, is refused
+                                    with 400.
+                                  minLength: 1
+                                  maxLength: 255
+                                sort:
+                                  type: string
+                                  description: |
+                                    The order a `watch` ranks results in. The posting client reads `top`
+                                    or `latest` on every platform, and `latest` when it is left out; its
+                                    Reddit and GitHub searches refuse any other value.
+                                  enum:
+                                    - top
+                                    - latest
+                                  x-enum-varnames:
+                                    - ScheduleWatchSortTop
+                                    - ScheduleWatchSortLatest
+                                window:
+                                  type: string
+                                  description: |
+                                    The time window of a `watch` on `platform` `reddit` that sorts by
+                                    `top`. A write that sets it with any other platform, or without
+                                    `sort` `top`, is refused with 400.
+                                  enum:
+                                    - hour
+                                    - day
+                                    - week
+                                    - month
+                                    - year
+                                    - all
+                                  x-enum-varnames:
+                                    - ScheduleWatchWindowHour
+                                    - ScheduleWatchWindowDay
+                                    - ScheduleWatchWindowWeek
+                                    - ScheduleWatchWindowMonth
+                                    - ScheduleWatchWindowYear
+                                    - ScheduleWatchWindowAll
+                                redditConsent:
+                                  type: boolean
+                                  description: |
+                                    For `watch`, permission to read Reddit when the schedule runs.
+                                    Without it the posting client holds the Reddit leg and reads
+                                    nothing there; the other platforms run as usual.
                             heldMaxRetries:
                               type: integer
                               minimum: 0
@@ -116176,7 +116600,9 @@ paths:
                             maxLength: 255
                           limit:
                             type: integer
-                            description: The most people or accounts one run acts on. For `follow`, 0 follows the target alone.
+                            description: >-
+                              The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                              alone; for `watch`, it is the most results each platform reads, 1 to 100.
                             minimum: 0
                           olderThan:
                             type: integer
@@ -116217,6 +116643,56 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          query:
+                            type: string
+                            description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                            minLength: 1
+                            maxLength: 2048
+                          subreddit:
+                            type: string
+                            description: >-
+                              For `watch` with `platform` `reddit`, the one subreddit to search, named without the `r/`
+                              prefix. A write that sets it with any other platform, or with none, is refused with 400.
+                            minLength: 1
+                            maxLength: 255
+                          sort:
+                            type: string
+                            description: |
+                              The order a `watch` ranks results in. The posting client reads `top`
+                              or `latest` on every platform, and `latest` when it is left out; its
+                              Reddit and GitHub searches refuse any other value.
+                            enum:
+                              - top
+                              - latest
+                            x-enum-varnames:
+                              - ScheduleWatchSortTop
+                              - ScheduleWatchSortLatest
+                          window:
+                            type: string
+                            description: |
+                              The time window of a `watch` on `platform` `reddit` that sorts by
+                              `top`. A write that sets it with any other platform, or without
+                              `sort` `top`, is refused with 400.
+                            enum:
+                              - hour
+                              - day
+                              - week
+                              - month
+                              - year
+                              - all
+                            x-enum-varnames:
+                              - ScheduleWatchWindowHour
+                              - ScheduleWatchWindowDay
+                              - ScheduleWatchWindowWeek
+                              - ScheduleWatchWindowMonth
+                              - ScheduleWatchWindowYear
+                              - ScheduleWatchWindowAll
+                          redditConsent:
+                            type: boolean
+                            description: |
+                              For `watch`, permission to read Reddit when the schedule runs.
+                              Without it the posting client holds the Reddit leg and reads
+                              nothing there; the other platforms run as usual.
                       heldMaxRetries:
                         type: integer
                         minimum: 0
