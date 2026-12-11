@@ -742,6 +742,13 @@
       
     
   
+    
+      
+      
+        
+      
+    
+  
 
   
     <h2>Catalog Permissions</h2>
@@ -1422,6 +1429,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -3469,6 +3478,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -4958,6 +4969,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -5475,6 +5488,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -6561,6 +6576,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -7300,6 +7317,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -7746,6 +7765,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -9778,6 +9799,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -11517,6 +11540,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -12559,6 +12584,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -13745,6 +13772,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -14769,6 +14798,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -16223,6 +16254,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -17277,6 +17310,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -18951,6 +18986,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -19406,6 +19443,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -20304,6 +20343,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -20769,6 +20810,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -21282,6 +21325,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -21751,6 +21796,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -22623,6 +22670,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -23604,6 +23653,499 @@
                     
                       
                         ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+            </tr>
+          
+        
+          
+        
+      </tbody>
+    </table>
+  
+    <h2>Watches Permissions</h2>
+    <table class="csvtable td-initial">
+      <thead>
+        <tr>
+          
+            
+          
+            
+              
+                <th>Permission</th>
+              
+            
+          
+            
+              
+                <th>Description</th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/user-role">User</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/team-roles">Team Admin</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/academy-roles">Academy Admin</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/academy-roles/#learner">Leaner</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/workspace-roles">Workspace Admin</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/organization-roles">Org Billing Manager</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/organization-roles">Org Admin</a></th>
+              
+            
+          
+            
+              
+                
+                
+                
+                  
+                
+                <th><a href="/cloud/concepts/identity-and-security/roles/#provider-admin-role">Provider Admin</a></th>
+              
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </tr>
+      </thead>
+      <tbody>
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            <tr>
+              
+                
+                
+              
+                
+                
+                  <td>
+                    
+                      Watch Keywords
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      Create and run keyword watches in Blowhorn: scheduled keyword searches of Reddit, Bluesky and GitHub whose findings are kept for review.
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
                       
                     
                   </td>
@@ -37203,6 +37745,112 @@
               </tr>
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -50016,6 +50664,112 @@
               
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -50108,6 +50862,112 @@
         </thead>
         <tbody>
            
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
              
            
              
@@ -76482,6 +77342,112 @@
               </tr>
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -82675,6 +83641,112 @@
                 <td>View Organizations </td>
                 <td>See all organizations of which you are an administrator. See all members of those organizations.</td>
               </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
               
              
            
@@ -103338,6 +104410,122 @@
               </tr>
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Watch Keywords </td>
+                <td>Create and run keyword watches in Blowhorn: scheduled keyword searches of Reddit, Bluesky and GitHub whose findings are kept for review.</td>
+              </tr>
+              
+             
           
         </tbody>
       </table>
@@ -117329,6 +118517,112 @@
                 <td>Assign schedules to workspaces </td>
                 <td>Link a schedule of the organization to a workspace, or remove the link</td>
               </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
               
              
           
