@@ -1,9 +1,11 @@
 {{- $level := .Level -}}
-{{- $text := .Text | safeHTML -}}
-{{- $anchor := .Anchor | safeURL -}}
+{{- $anchor := .Anchor -}}
+{{- $labelText := .Text | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $showAnchor := and (ge $level 2) (le $level 4) (ne $anchor "") -}}
 
-{{ $level := .Level }}
-<h{{ $level }} id="{{ .Anchor | safeURL }}" class="heading-link">
+<h{{ $level }}{{ with $anchor }} id="{{ . | safeURL }}"{{ end }}{{ if $showAnchor }} class="heading-link"{{ end }}>
   {{ .Text }}
-  <a href="#{{ .Anchor | safeURL }}" class="heading-anchor" aria-label="Permalink to this heading">🔗</a>
+  {{- if $showAnchor -}}
+    <a href="#{{ $anchor | safeURL }}" class="heading-anchor" aria-label="Link to section: {{ $labelText }}"><span aria-hidden="true">#</span></a>
+  {{- end -}}
 </h{{ $level }}>
