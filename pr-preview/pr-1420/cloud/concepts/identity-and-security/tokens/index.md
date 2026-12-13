@@ -88,7 +88,7 @@ The limits are set once, when the token is created. No request changes a token's
 
 Name any keychain you can see: a default keychain, or one you created. `GET /api/auth/keychains?search=<name>` returns a keychain's ID, and `GET /api/auth/keychains/{keychainId}/keys` lists the keys it holds. See [Keychains](/pr-preview/pr-1420/cloud/concepts/identity-and-security/keychains/).
 
-Thirteen default keychains each hold the permissions of one access scope. Twelve of them exist only to limit tokens, and no role holds them. Platform Read is the exception: every member role holds it as shipped, as described below the table.
+Thirteen default keychains each hold the permissions of one access scope. Twelve of them exist only to limit tokens, and no role holds them. Platform Read is the exception: User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin hold it as shipped, as described below the table.
 
 | Keychain | ID | Access scope |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ Thirteen default keychains each hold the permissions of one access scope. Twelve
 | Schedule Edit | `7d41ff30-4224-4724-a944-9f9b9d7bbe68` | `schedule:write` |
 | Platform Read | `98cd7cf3-98b1-42b0-ad15-280fec13037b` | `platforms:read` |
 
-Platform Read holds one key, Read Reddit, which lets a keyword watch read Reddit through your signed-in browser. Creating or arming a watch whose platform is `reddit`, `all`, or left out, and claiming one to run, needs that key. Watches on other platforms do not. User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin hold Platform Read as shipped, so a token without keychains can run Reddit watches wherever you can. A keychain-scoped token can run them only if one of its keychains holds Read Reddit, as Platform Read does. To stop a role from reading Reddit without taking away anything else, remove Platform Read from that role. Platform Read ships in Layer5 Cloud releases after v1.0.419.
+Platform Read holds one key, Read Reddit, which lets a keyword watch read Reddit through your signed-in browser. Creating or arming a watch whose platform is `reddit`, `all`, or left out, and claiming one to run, needs that key. Watches on other platforms do not. Because those roles hold Platform Read as shipped, a token without keychains can run Reddit watches wherever you can. A keychain-scoped token can run them only if one of its keychains holds Read Reddit, as Platform Read does. Removing Platform Read from a role takes away Reddit reading and nothing else. A user keeps Read Reddit while any role they hold in the organization still grants it, so to stop a user from reading Reddit, remove Platform Read from every role they hold there. This does not apply to a Provider Admin, who holds every key whatever their roles' keychains. Platform Read ships in Layer5 Cloud releases after v1.0.419.
 
 A token holds its keychains' current keys. If a Provider Admin adds a key to one of them, the token can use that key wherever you hold it. If every keychain of a token is deleted, the token holds no keys.
 
