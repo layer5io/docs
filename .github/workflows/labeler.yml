@@ -43,6 +43,10 @@ jobs:
             echo "::error::Unexpected head SHA '$HEAD_SHA' in the workflow_run event."
             exit 1
           fi
+          if [[ -z "$HEAD_OWNER" ]]; then
+            echo "::notice::No head repository in the workflow_run event; nothing to label."
+            exit 0
+          fi
           number=$(gh api --method GET "repos/$REPO/pulls" \
             -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" -f per_page=100 \
             --jq "map(select(.head.sha == \"$HEAD_SHA\"))[0].number // empty")
