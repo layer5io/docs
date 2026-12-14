@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.150
+  version: v1.3.151
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -96467,8 +96467,9 @@ paths:
                     type: array
                     description: >-
                       Scopes the client asks for, as the identity provider recorded them. An accept grants only what the
-                      client requested, never more: these scopes, and any audience the client asked the identity
-                      provider for. Empty when the client asks for none.
+                      client requested, never more: these scopes, or the subset the user chose in `grantScopes` of
+                      OauthConsentDecisionPayload, and any audience the client asked the identity provider for. Empty
+                      when the client asks for none.
                     items:
                       type: string
                       description: One OAuth scope token (RFC 6749 section 3.3).
@@ -97045,13 +97046,17 @@ paths:
       description: |
         Allows the pending consent request named by `consentChallenge` in
         the body, on behalf of the signed-in user. The grant holds only what
-        the client requested, never more: the `requestedScopes` of
-        getOauthConsentRequest, and any audience the client asked the
-        identity provider for. The body cannot widen or narrow it. When
-        `remember` is true, the identity provider remembers the grant so a
-        later request from the same client for the same scopes is not shown
-        again while the grant is remembered; when false or omitted, the grant
-        covers this request only.
+        the client requested, never more. When the body names `grantScopes`,
+        the grant holds exactly those scopes, which the user chose from the
+        `requestedScopes` of getOauthConsentRequest. When it omits
+        `grantScopes`, the grant holds every requested scope, so a page that
+        sends no scope list keeps working. Any audience the client asked the
+        identity provider for is granted as requested. The body can narrow
+        the grant and never widen it. When `remember` is true, the identity
+        provider remembers the grant, so a later request from the same client
+        that asks only for scopes the remembered grant holds is not shown
+        again while the grant is remembered, and is granted only those
+        scopes; when false or omitted, the grant covers this request only.
 
         The answer is an OauthConsentRedirect: the browser must navigate to
         its `redirectTo` to finish the authorization. The challenge is single
@@ -97061,8 +97066,18 @@ paths:
         a challenge issued for another user answers 403 and is not decided.
         A challenge the identity provider does not know, that has expired, or
         that was already accepted or rejected answers 404. A malformed body,
-        or a missing or blank `consentChallenge`, answers 400. A 503 leaves
-        the outcome unknown; the 503 response says how to retry.
+        or a missing or blank `consentChallenge`, answers 400. A
+        `grantScopes` that is empty, repeats a scope, is malformed, or names
+        a scope not in `requestedScopes` answers 400, and the request is not
+        decided, so the user can choose again. The effective grant
+        (`grantScopes` when sent, otherwise every requested scope) then
+        follows the consent rules of the oauth_consent construct: a scope
+        string the server's scope map does not know answers 400 and changes
+        nothing; a first consent that names no keychain scope answers 400 and
+        stores nothing; and a re-consent that names no keychain scope revokes
+        the user's live consent to the client and every token issued to the
+        client for that user.
+        A 503 leaves the outcome unknown; the 503 response says how to retry.
       requestBody:
         required: true
         content:
@@ -97072,8 +97087,9 @@ paths:
               additionalProperties: false
               description: >-
                 Names the pending consent request to allow (acceptOauthConsentRequest) or deny
-                (rejectOauthConsentRequest). The grant is always what the client requested, so the body carries no
-                scopes.
+                (rejectOauthConsentRequest). On accept, the optional `grantScopes` narrows the grant to the scopes the
+                user chose; without it the grant is every scope the client requested. The body can never widen the
+                grant.
               required:
                 - consentChallenge
               properties:
@@ -97090,10 +97106,31 @@ paths:
                   type: boolean
                   description: >-
                     On accept, true asks the identity provider to remember the grant, so a later request from the same
-                    client for the same scopes is not shown again while the grant is remembered. False or omitted grants
-                    this request only. Ignored on reject.
+                    client that asks only for scopes the remembered grant holds is not shown again while the grant is
+                    remembered. False or omitted grants this request only. Ignored on reject.
                   default: false
                   x-order: 2
+                grantScopes:
+                  type: array
+                  description: >-
+                    On accept, the scopes the user chose to grant, each one of the `requestedScopes` of
+                    getOauthConsentRequest; the grant holds only these. Omitted means every requested scope is granted,
+                    so a page that sends no scope list keeps working. The schema refuses an empty list, a repeated scope
+                    and a malformed scope token, and the server answers 400 when an entry is not in `requestedScopes`;
+                    in each case the request is not decided. To grant nothing, reject the request instead. The granted
+                    scopes then follow the consent rules of the oauth_consent construct, as for an accept without this
+                    list: an unknown scope string or a first consent with no keychain scope answers 400, and a
+                    re-consent with no keychain scope revokes the consent and the client's tokens. Ignored on reject.
+                  minItems: 1
+                  maxItems: 100
+                  uniqueItems: true
+                  items:
+                    type: string
+                    description: One OAuth scope token (RFC 6749 section 3.3), exactly as it appears in `requestedScopes`.
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[\x21\x23-\x5B\x5D-\x7E]+$
+                  x-order: 3
       responses:
         '200':
           description: Consent request allowed; navigate to redirectTo
@@ -97684,7 +97721,7 @@ paths:
         Denies the pending consent request named by `consentChallenge` in
         the body, on behalf of the signed-in user. Nothing is granted, and
         the client receives an OAuth `access_denied` error. Only
-        `consentChallenge` is read; `remember` is ignored.
+        `consentChallenge` is read; `remember` and `grantScopes` are ignored.
 
         The answer is an OauthConsentRedirect: the browser must navigate to
         its `redirectTo`, which returns the user to the client with the
@@ -97706,8 +97743,9 @@ paths:
               additionalProperties: false
               description: >-
                 Names the pending consent request to allow (acceptOauthConsentRequest) or deny
-                (rejectOauthConsentRequest). The grant is always what the client requested, so the body carries no
-                scopes.
+                (rejectOauthConsentRequest). On accept, the optional `grantScopes` narrows the grant to the scopes the
+                user chose; without it the grant is every scope the client requested. The body can never widen the
+                grant.
               required:
                 - consentChallenge
               properties:
@@ -97724,10 +97762,31 @@ paths:
                   type: boolean
                   description: >-
                     On accept, true asks the identity provider to remember the grant, so a later request from the same
-                    client for the same scopes is not shown again while the grant is remembered. False or omitted grants
-                    this request only. Ignored on reject.
+                    client that asks only for scopes the remembered grant holds is not shown again while the grant is
+                    remembered. False or omitted grants this request only. Ignored on reject.
                   default: false
                   x-order: 2
+                grantScopes:
+                  type: array
+                  description: >-
+                    On accept, the scopes the user chose to grant, each one of the `requestedScopes` of
+                    getOauthConsentRequest; the grant holds only these. Omitted means every requested scope is granted,
+                    so a page that sends no scope list keeps working. The schema refuses an empty list, a repeated scope
+                    and a malformed scope token, and the server answers 400 when an entry is not in `requestedScopes`;
+                    in each case the request is not decided. To grant nothing, reject the request instead. The granted
+                    scopes then follow the consent rules of the oauth_consent construct, as for an accept without this
+                    list: an unknown scope string or a first consent with no keychain scope answers 400, and a
+                    re-consent with no keychain scope revokes the consent and the client's tokens. Ignored on reject.
+                  minItems: 1
+                  maxItems: 100
+                  uniqueItems: true
+                  items:
+                    type: string
+                    description: One OAuth scope token (RFC 6749 section 3.3), exactly as it appears in `requestedScopes`.
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[\x21\x23-\x5B\x5D-\x7E]+$
+                  x-order: 3
       responses:
         '200':
           description: Consent request denied; navigate to redirectTo
