@@ -158,20 +158,27 @@ Each plan records a quantity for the following entitlements.
 | Image size in a design | 250 KB | 1 MiB | 1 MiB | 10 MiB |
 | Designs per workspace | Unlimited | Unlimited | Unlimited | Unlimited |
 | Workspaces per organization | See note | 10 | 10 | Unlimited |
+| Schedules created per day | 100 | 100 | 100 | 100 |
 
 For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10.
 
 #### Which limits Layer5 Cloud enforces
 
-Layer5 Cloud enforces one limit today: components per design. When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. To proceed, reduce the number of components in the design or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
+Layer5 Cloud enforces two limits today: components per design, and schedules created per day.
 
-Layer5 Cloud records every other quantity in the table and lists it through the entitlements API (`GET /api/entitlement/features`), but it does not refuse an action because of any of them. For the API's base URL and authentication, see the [Cloud API]({{< ref "cloud/reference/api-reference/_index.md" >}}).
+When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. To proceed, reduce the number of components in the design or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
+
+Schedules created per day are counted per organization since midnight UTC, deleted schedules included, whoever created them. No role or key lifts the limit. A create at the limit is refused with HTTP 429, and the `Retry-After` header gives the seconds to the next UTC midnight. See [Schedule creates per day]({{< ref "cloud/reference/api-reference/rate-limits.md#schedule-creates-per-day" >}}).
+
+Layer5 Cloud records the other quantities in the table and lists them through the entitlements API (`GET /api/entitlement/features`), but it does not refuse an action because of any of them. For the API's base URL and authentication, see the [Cloud API]({{< ref "cloud/reference/api-reference/_index.md" >}}).
 
 ### Availability depends on more than your plan
 
 #### Your role
 
 Authorization in Layer5 Cloud is by permission key. Each role you hold grants a set of keys, and your effective permissions are the union of the keys from every role you hold in the organization you are working in. An action your role does not grant is refused with HTTP 403, even when your plan includes the capability. See [Default Permissions]({{< ref "cloud/reference/default-permissions.md" >}}) for which role holds which permission.
+
+One plan rule also needs a key. On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission, held by Organization Admin and Provider Admin by default. Without it the request is refused with HTTP 403 and code `meshery_cloud-3961`. See [Live engagement schedules]({{< ref "cloud/reference/api-reference/rate-limits.md#live-engagement-schedules" >}}).
 
 #### Where your deployment runs
 
@@ -185,7 +192,7 @@ The Custom Roles and User-defined Roles rows in the Identity and Access Manageme
 
 #### Plan rows and enforcement
 
-The component limit is the only entitlement Layer5 Cloud enforces by plan. The capability rows in the matrix describe how Layer5 packages its plans. When an action is unavailable and the plan is not the component limit, check your role and your deployment first.
+The component limit and the daily schedule limit are the only entitlements Layer5 Cloud enforces by plan. The capability rows in the matrix describe how Layer5 packages its plans. When an action is unavailable and the plan is not the component limit, check your role and your deployment first.
 
 ### Support by plan
 
