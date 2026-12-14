@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.152
+  version: v1.3.153
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -110980,15 +110980,16 @@ paths:
           platform (`kind` run) or per scheduler tick (`kind` tick), with `command` (such as post, comment or
           analytics), `profile`, `platform`, `source` (cli, scheduler or desktop), `scheduleRow` (the schedule that
           started it), `dryRun`, `status` (ok, failed, error, cancelled or noop), `counts` (attempted, confirmed,
-          skipped, failed, unconfirmed), `error`, `durationS`, `host` (the computer) and `ts` (when it ended, UTC).
-          Filter by `profile`, `platform`, `status`, `kind`, `command`, and `since` and `until` times (RFC 3339,
-          inclusive). Scope `user` (the default) lists the runs the signed-in person's computers recorded in the
-          organization. Scope `organization` lists every member's runs and needs organization administration permission
-          (Edit Organization) in the organization; no AI app scope carries that permission, so through an AI app it
-          answers 403: read scope `user` instead. Send `nextCursor` back as `cursor`, with the same filters, until it is
-          null. Runs appear only after the computer that ran them is online and synced. For one content item's delivery,
-          read `getActivityResult`. An `X-Current-Orgid` that is not a UUID, a malformed time, `since` after `until` or
-          a cursor the server did not issue answers 400.
+          skipped, failed, unconfirmed), `error`, `note` (one plain sentence beside a clean run that did less than its
+          counts suggest, such as a page with no invite credits left), `durationS`, `host` (the computer) and `ts` (when
+          it ended, UTC). Filter by `profile`, `platform`, `status`, `kind`, `command`, and `since` and `until` times
+          (RFC 3339, inclusive). Scope `user` (the default) lists the runs the signed-in person's computers recorded in
+          the organization. Scope `organization` lists every member's runs and needs organization administration
+          permission (Edit Organization) in the organization; no AI app scope carries that permission, so through an AI
+          app it answers 403: read scope `user` instead. Send `nextCursor` back as `cursor`, with the same filters,
+          until it is null. Runs appear only after the computer that ran them is online and synced. For one content
+          item's delivery, read `getActivityResult`. An `X-Current-Orgid` that is not a UUID, a malformed time, `since`
+          after `until` or a cursor the server did not issue answers 400.
       description: |
         Returns the run records of the session organization, newest `ts`
         first, then by `runId`, `profile` and `platform`. Each row is the
@@ -111342,6 +111343,17 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: host
                           x-order: 18
+                        note:
+                          type: string
+                          nullable: true
+                          maxLength: 4096
+                          description: >-
+                            One plain sentence a person reads beside a run that went through cleanly but did less than
+                            its counts suggest (for example, a page with no invite credits left); null when the run
+                            carried none. Information, never an error: the status stays `ok`.
+                          x-oapi-codegen-extra-tags:
+                            db: note
+                          x-order: 19
                   nextCursor:
                     type: string
                     nullable: true
