@@ -156,9 +156,9 @@ The pending media limit is a plan entitlement, `PendingMediaUploadsPerMember`. E
 
 ### Held content item writes
 
-On a plan with publish approval, a content item write under an inherited approval policy is held for approval when its caller lacks Decide Content Item Approvals. The item is saved unapproved with a pending approval request, and it stays held until a person who holds the permission approves it.
+On a plan with publish approval, a new content item, or an edit that changes an item's content, under an inherited approval policy is held for approval when its caller lacks Decide Content Item Approvals. The item is saved unapproved with a pending approval request, and it stays held until a person who holds the permission approves it. A write that leaves the item unchanged opens no request and does not change its approval status.
 
-- An explicit approval policy on the item wins over the plan, so the hold applies only to items whose policy is inherited.
+- An explicit `required` policy holds the item whatever the plan or the caller's permission. The plan rule applies only to items whose policy is inherited.
 - The caller's token must carry the permission in its scopes. A token whose scopes do not include it is held even when its user holds the permission.
 - A caller without the permission is held regardless of kind: a person, the desktop app and an AI app are one case.
 
