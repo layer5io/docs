@@ -19742,7 +19742,7 @@ Meshery Server, running in your environment, is what talks to your Kubernetes cl
 
 Layer5 sells four plans: Free, Team Designer, Team Operator, and Enterprise, each with monthly and annual billing. In subscription and entitlement records the Free plan is named Personal. Entitlements follow the organization's plan. Current prices are on the [pricing page](https://layer5.io/pricing).
 
-Layer5 Cloud enforces one plan limit: components per design. The recorded limits are 100 on Free, 200 on Team Designer, 100 on Team Operator, and 300 on Enterprise. Saving or importing a design over the active plan's limit is refused with `Design exeeds maximum limit of N components supported by your current plan`. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design: the request fails with HTTP 500 and `Org is not entitled to adding components to a design`.
+Layer5 Cloud enforces two plan limits: components per design, and schedules created per day. The recorded component limits are 100 on Free, 200 on Team Designer, 100 on Team Operator, and 300 on Enterprise. Saving or importing a design over the active plan's limit is refused with `Design exeeds maximum limit of N components supported by your current plan`. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design: the request fails with HTTP 500 and `Org is not entitled to adding components to a design`. Every plan allows 100 schedules created per organization per UTC day; a create past that number is refused with HTTP 429.
 
 Other recorded quantities (relationships per design, image size, designs per workspace, workspaces per organization) are listed by `GET /api/entitlement/features` and are not enforced. For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10. Authorization is by permission key. An action your role does not grant is refused with HTTP 403 even when the plan includes the capability. See [Subscriptions and billing](/cloud/getting-started/getting-started-with-layer5-account/#subscriptions-and-billing) for how a subscription is started, upgraded, and canceled.
 
@@ -20747,7 +20747,7 @@ Removing a user from the organization, or deleting their account, lowers the cou
 
 ### What a plan enforces
 
-Plans record several limits. Layer5 Cloud enforces only the number of components in a design.
+Plans record several limits. Layer5 Cloud enforces two of them: the number of components in a design, and the number of schedules an organization creates per day.
 
 | Entitlement | Free (Personal) | Team Designer | Team Operator | Enterprise |
 |---|---|---|---|---|
@@ -20756,12 +20756,15 @@ Plans record several limits. Layer5 Cloud enforces only the number of components
 | Image size in a design | 250 KB | 1 MiB | 1 MiB | 10 MiB |
 | Designs per workspace | Unlimited | Unlimited | Unlimited | Unlimited |
 | Workspaces per organization | See note | 10 | 10 | Unlimited |
+| Schedules created per day | 100 | 100 | 100 | 100 |
 
 For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10.
 
 When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. Reduce the number of components or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
 
-Layer5 Cloud records every other quantity in the table and lists it through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](/cloud/reference/api-reference/).
+Every plan allows 100 schedules created per organization per UTC day, deleted schedules included. A create past that number is refused with HTTP 429 until midnight UTC. See [Schedule creates per day](/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
+
+Layer5 Cloud records the other quantities in the table and lists them through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](/cloud/reference/api-reference/).
 
 Only Provider Admins create custom roles. Layer5 Cloud refuses a role creation request from anyone else with HTTP 403. On hosted Layer5 Cloud, an organization cannot create a custom role itself. On a self-hosted deployment, the operator's Provider Admins can. Roles are defined for the whole deployment, not per organization. Layer5 Cloud does not check your plan when a custom role is created.
 
@@ -28500,6 +28503,25 @@ The limit is checked after authentication and before the organization of the req
 
 - A request with a missing or invalid credential receives HTTP 401 before any rate check, and does not spend a token.
 - A refused request does no work: no organization is resolved and the endpoint does not run.
+
+## Schedule creates per day
+
+The daily schedule limit is not a rate bucket, and it is not in the [limits table](#limits-by-route-family). It is a plan entitlement, `SchedulesPerDay`, which every plan grants at 100 schedules per UTC day. Each organization has its own count against its plan's number.
+
+- The count is every schedule the organization created since midnight UTC, deleted schedules included, whoever created it: a person in the browser or the desktop app, a personal token, or an AI app.
+- No role or key lifts the limit. An Organization Admin or a Provider Admin is limited like any other caller.
+- A create at the limit receives HTTP 429 with the code `meshery_cloud-3963`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity. The code differs from the rate-limit code `meshery_cloud-3629` above, so identify each refusal by its code.
+- An organization whose plan does not grant `SchedulesPerDay` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`.
+
+The count is checked after the create's other checks, so a create that the [live-engagement rule](#live-engagement-schedules) refuses is refused before it is counted.
+
+### Live engagement schedules
+
+On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission. A schedule is ad-hoc when its action is an engagement action (follow, invite, connect, accept, a comment with `args.message`, or a post with `args.amplify`). It is armed when a create or update leaves it with `dryRun` set to false.
+
+- Without the permission, the request is refused with HTTP 403 and code `meshery_cloud-3961`, and nothing is stored.
+- A caller holds the permission through a role in the organization. A token also needs the permission in its scopes, because a token's scopes narrow what its user can do.
+- A dry run, a pause, a cancel and a rename are never refused by this rule.
 
 ## Where the counts are kept
 
@@ -47466,6 +47488,11 @@ description: List of default permissions granted to the Organizations, Teams and
     
       
       
+    
+  
+    
+      
+      
         
       
     
@@ -48321,6 +48348,8 @@ description: List of default permissions granted to the Organizations, Teams and
                 
               
             </tr>
+          
+        
           
         
           
@@ -50675,6 +50704,8 @@ description: List of default permissions granted to the Organizations, Teams and
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -52166,6 +52197,8 @@ description: List of default permissions granted to the Organizations, Teams and
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -52683,6 +52716,8 @@ description: List of default permissions granted to the Organizations, Teams and
                 
               
             </tr>
+          
+        
           
         
           
@@ -53596,6 +53631,133 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+            <tr>
+              
+                
+                
+              
+                
+                
+                  <td>
+                    
+                      Decide Content Item Approvals
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      Approve or deny held content items, and arm live engagement schedules where the plan has publish approval
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+            </tr>
+          
+        
+          
         
           
         
@@ -53894,6 +54056,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -54709,6 +54873,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -55251,6 +55417,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -57219,6 +57387,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -58982,6 +59152,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -59974,6 +60146,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -61234,6 +61408,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -62206,6 +62382,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -63746,6 +63924,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -64688,6 +64868,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -66514,6 +66696,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -66795,6 +66979,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -67881,6 +68067,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -68152,6 +68340,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -68867,6 +69057,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -69134,6 +69326,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -70234,6 +70428,8 @@ description: List of default permissions granted to the Organizations, Teams and
           
         
           
+        
+          
             <tr>
               
                 
@@ -70991,6 +71187,8 @@ description: List of default permissions granted to the Organizations, Teams and
         </tr>
       </thead>
       <tbody>
+        
+          
         
           
         
@@ -75230,6 +75428,112 @@ description: List of default permissions granted to the Organizations, Teams and
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
               </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
               
              
            
@@ -85138,6 +85442,112 @@ description: List of default permissions granted to the Organizations, Teams and
         </thead>
         <tbody>
            
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
              
            
              
@@ -110884,6 +111294,112 @@ description: List of default permissions granted to the Organizations, Teams and
               
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -114677,6 +115193,112 @@ description: List of default permissions granted to the Organizations, Teams and
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
               </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
               
              
            
@@ -124735,6 +125357,112 @@ description: List of default permissions granted to the Organizations, Teams and
         </thead>
         <tbody>
            
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
              
            
              
@@ -141528,6 +142256,122 @@ description: List of default permissions granted to the Organizations, Teams and
               
               
               <tr>
+                <td>Decide Content Item Approvals </td>
+                <td>Approve or deny held content items, and arm live engagement schedules where the plan has publish approval</td>
+              </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
                 <td>Install extension </td>
                 <td>Install or enable or disabble extensions in Meshery</td>
               </tr>
@@ -155513,6 +156357,122 @@ description: List of default permissions granted to the Organizations, Teams and
               <tr>
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
+              </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Decide Content Item Approvals </td>
+                <td>Approve or deny held content items, and arm live engagement schedules where the plan has publish approval</td>
               </tr>
               
              

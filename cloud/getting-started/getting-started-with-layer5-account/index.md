@@ -418,7 +418,7 @@ Removing a user from the organization, or deleting their account, lowers the cou
 
 ### What a plan enforces
 
-Plans record several limits. Layer5 Cloud enforces only the number of components in a design.
+Plans record several limits. Layer5 Cloud enforces two of them: the number of components in a design, and the number of schedules an organization creates per day.
 
 | Entitlement | Free (Personal) | Team Designer | Team Operator | Enterprise |
 |---|---|---|---|---|
@@ -427,12 +427,15 @@ Plans record several limits. Layer5 Cloud enforces only the number of components
 | Image size in a design | 250 KB | 1 MiB | 1 MiB | 10 MiB |
 | Designs per workspace | Unlimited | Unlimited | Unlimited | Unlimited |
 | Workspaces per organization | See note | 10 | 10 | Unlimited |
+| Schedules created per day | 100 | 100 | 100 | 100 |
 
 For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10.
 
 When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. Reduce the number of components or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
 
-Layer5 Cloud records every other quantity in the table and lists it through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](/cloud/reference/api-reference/).
+Every plan allows 100 schedules created per organization per UTC day, deleted schedules included. A create past that number is refused with HTTP 429 until midnight UTC. See [Schedule creates per day](/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
+
+Layer5 Cloud records the other quantities in the table and lists them through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](/cloud/reference/api-reference/).
 
 Only Provider Admins create custom roles. Layer5 Cloud refuses a role creation request from anyone else with HTTP 403. On hosted Layer5 Cloud, an organization cannot create a custom role itself. On a self-hosted deployment, the operator's Provider Admins can. Roles are defined for the whole deployment, not per organization. Layer5 Cloud does not check your plan when a custom role is created.
 
