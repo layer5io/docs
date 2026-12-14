@@ -26730,7 +26730,7 @@ For instance, the system-shipped `Team Management` keychain groups the keys for 
 
 ### Keychains Types
 
-Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419, each grouping the keys for one area. The system account owns them. Representative examples:
+Layer5 Cloud ships 47 default keychains, as of Layer5 Cloud v1.0.420, each grouping the keys for one area. The system account owns them. Representative examples:
 
 | Keychain | What it groups |
 |---|---|
@@ -26745,7 +26745,7 @@ Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419, each group
 | Workspace Management | Managing workspaces of your organization |
 | Events Management | Event statistics, audit, and summaries |
 
-Other default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrives in Layer5 Cloud releases after v1.0.419. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. [Default Permissions](/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
+Other default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. [Default Permissions](/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
 
 Only a Provider Admin can change a default keychain, as with every other keychain. See [Who can change a keychain](#who-can-change-a-keychain).
 
@@ -26800,7 +26800,7 @@ Test with a user who holds the role. Sign in as that user in a specific organiza
 
 ### Keychains Lifecycle
 
-Layer5 Cloud ships with 46 default keychains, as of Layer5 Cloud v1.0.419. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
+Layer5 Cloud ships with 47 default keychains, as of Layer5 Cloud v1.0.420. The system account owns them. Only a Provider Admin can add or remove keys on a default keychain, or on any other keychain.
 
 - **Deleting a keychain** removes its key mappings, so the keychain stops granting anything immediately, in every role that included it. Deleting is a soft delete.
 - **Removing a key from a keychain** stops that key flowing to every role that includes the keychain.
@@ -27182,7 +27182,7 @@ For instance, consider the system-shipped default key `Create Organization`, whi
 </div>
 
 
-A default installation ships more than 240 keys grouped into 46 default keychains, as of Layer5 Cloud v1.0.419. The system account owns every default key and keychain.
+A default installation ships more than 240 keys grouped into 47 default keychains, as of Layer5 Cloud v1.0.420. The system account owns every default key and keychain.
 
 ### Keys Types
 
@@ -27982,7 +27982,7 @@ Thirteen default keychains each hold the permissions of one access scope. Twelve
 | Schedule Edit | `7d41ff30-4224-4724-a944-9f9b9d7bbe68` | `schedule:write` |
 | Platform Read | `98cd7cf3-98b1-42b0-ad15-280fec13037b` | `platforms:read` |
 
-Platform Read holds one key, Read Reddit, which lets a keyword watch read Reddit through your signed-in browser. Creating or arming a watch whose platform is `reddit`, `all`, or left out, and claiming one to run, needs that key. Watches on other platforms do not. Because those roles hold Platform Read as shipped, a token without keychains can run Reddit watches wherever you can. A keychain-scoped token can run them only if one of its keychains holds Read Reddit, as Platform Read does. A user keeps Read Reddit while any keychain of any role they hold in the organization carries it. Taking Platform Read off a role is a Provider Admin action, and because roles are global it changes that role for every user who holds it, in every organization. As shipped, Platform Read holds only Read Reddit, so removing it takes nothing else away, unless a Provider Admin has added keys to it. To stop one user from reading Reddit, give them only roles with no keychain that carries Read Reddit. A Provider Admin holds every key whatever their roles' keychains. Platform Read ships in Layer5 Cloud releases after v1.0.419.
+Platform Read holds one key, Read Reddit, which lets a keyword watch read Reddit through your signed-in browser. Creating or arming a watch whose platform is `reddit`, `all`, or left out, and claiming one to run, needs that key. Watches on other platforms do not. Because those roles hold Platform Read as shipped, a token without keychains can run Reddit watches wherever you can. A keychain-scoped token can run them only if one of its keychains holds Read Reddit, as Platform Read does. A user keeps Read Reddit while any keychain of any role they hold in the organization carries it. Taking Platform Read off a role is a Provider Admin action, and because roles are global it changes that role for every user who holds it, in every organization. As shipped, Platform Read holds only Read Reddit, so removing it takes nothing else away, unless a Provider Admin has added keys to it. To stop one user from reading Reddit, give them only roles with no keychain that carries Read Reddit. A Provider Admin holds every key whatever their roles' keychains. Platform Read arrived in Layer5 Cloud v1.0.420.
 
 A token holds its keychains' current keys. If a Provider Admin adds a key to one of them, the token can use that key wherever you hold it. If every keychain of a token is deleted, the token holds no keys.
 
@@ -165968,7 +165968,7 @@ Academy Admin holds the Academy management permissions, plus team management and
 
 ## Default keychains
 
-Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419. Each groups the permissions for one area. Roles hold keychains, so granting a keychain to a role grants every permission in it. The system account owns the default keychains. Only a Provider Admin can change a keychain or assign one to a role, as of Layer5 Cloud v1.0.280.
+Layer5 Cloud ships 47 default keychains, as of Layer5 Cloud v1.0.420. Each groups the permissions for one area. Roles hold keychains, so granting a keychain to a role grants every permission in it. The system account owns the default keychains. Only a Provider Admin can change a keychain or assign one to a role, as of Layer5 Cloud v1.0.280.
 
 | Keychain | What it groups |
 |---|---|
@@ -165980,7 +165980,7 @@ Layer5 Cloud ships 46 default keychains, as of Layer5 Cloud v1.0.419. Each group
 | Events Management | Event management: statistics, audit, and summaries. |
 | Security Management | Creating, downloading, and deleting API tokens, and managing credentials. Key and keychain management belongs to Provider Management. See [security permission keys](/cloud/reference/#permission-keys). |
 
-Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the two Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrives in Layer5 Cloud releases after v1.0.419. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. For keychain behavior, see [Keychains](/cloud/concepts/identity-and-security/keychains/).
+Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the two Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. For keychain behavior, see [Keychains](/cloud/concepts/identity-and-security/keychains/).
 
 ## Profile permissions
 
