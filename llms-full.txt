@@ -19742,7 +19742,7 @@ Meshery Server, running in your environment, is what talks to your Kubernetes cl
 
 Layer5 sells four plans: Free, Team Designer, Team Operator, and Enterprise, each with monthly and annual billing. In subscription and entitlement records the Free plan is named Personal. Entitlements follow the organization's plan. Current prices are on the [pricing page](https://layer5.io/pricing).
 
-Layer5 Cloud enforces two plan limits: components per design, and schedules created per day. The recorded component limits are 100 on Free, 200 on Team Designer, 100 on Team Operator, and 300 on Enterprise. Saving or importing a design over the active plan's limit is refused with `Design exeeds maximum limit of N components supported by your current plan`. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design: the request fails with HTTP 500 and `Org is not entitled to adding components to a design`. Every plan allows 100 schedules created per organization per UTC day; a create past that number is refused with HTTP 429.
+Layer5 Cloud enforces four plan limits: components per design, schedules created per day, content items created per day, and pending media uploads per member. The recorded component limits are 100 on Free, 200 on Team Designer, 100 on Team Operator, and 300 on Enterprise. Saving or importing a design over the active plan's limit is refused with `Design exeeds maximum limit of N components supported by your current plan`. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design: the request fails with HTTP 500 and `Org is not entitled to adding components to a design`. Every plan allows 100 schedules created per organization per UTC day; a create past that number is refused with HTTP 429. Every plan allows 100 content items created per organization per UTC day and 25 pending media uploads per member.
 
 Other recorded quantities (relationships per design, image size, designs per workspace, workspaces per organization) are listed by `GET /api/entitlement/features` and are not enforced. For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10. Authorization is by permission key. An action your role does not grant is refused with HTTP 403 even when the plan includes the capability. See [Subscriptions and billing](/cloud/getting-started/getting-started-with-layer5-account/#subscriptions-and-billing) for how a subscription is started, upgraded, and canceled.
 
@@ -20747,7 +20747,7 @@ Removing a user from the organization, or deleting their account, lowers the cou
 
 ### What a plan enforces
 
-Plans record several limits. Layer5 Cloud enforces two of them: the number of components in a design, and the number of schedules an organization creates per day.
+Plans record several limits. Layer5 Cloud enforces four of them: the number of components in a design, and the number of schedules and content items an organization creates per day, and the number of pending media uploads a member holds.
 
 | Entitlement | Free (Personal) | Team Designer | Team Operator | Enterprise |
 |---|---|---|---|---|
@@ -20757,6 +20757,8 @@ Plans record several limits. Layer5 Cloud enforces two of them: the number of co
 | Designs per workspace | Unlimited | Unlimited | Unlimited | Unlimited |
 | Workspaces per organization | See note | 10 | 10 | Unlimited |
 | Schedules created per day | 100 | 100 | 100 | 100 |
+| Content items created per day | 100 | 100 | 100 | 100 |
+| Pending media uploads per member | 25 | 25 | 25 | 25 |
 
 For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10.
 
@@ -28523,10 +28525,35 @@ On a plan with publish approval, arming a live ad-hoc schedule needs the Decide 
 - A caller holds the permission through a role in the organization. A token also needs the permission in its scopes, because a token's scopes narrow what its user can do.
 - A dry run, a pause, a cancel and a rename are never refused by this rule.
 
+## Content item creates per day
+
+The daily content item limit is a plan entitlement, `ContentItemsPerDay`, like the schedule limit. Every plan grants 100 content items per UTC day. Each organization has its own count against its plan's number.
+
+- The count is every content item the organization created since midnight UTC, deleted items included, whoever created it: a person in the browser or the desktop app, a personal token, or an AI app.
+- No role or key lifts the limit. An Organization Admin or a Provider Admin is limited like any other caller.
+- A create at the limit receives HTTP 429 with the code `meshery_cloud-3826`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity.
+- An organization whose plan does not grant `ContentItemsPerDay` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`.
+
+## Pending media uploads per member
+
+The pending media limit is a plan entitlement, `PendingMediaUploadsPerMember`. Every plan grants 25. It limits how many uploads one member may hold in the `pending` state in an organization, not how many a day.
+
+- The count is per member, over every caller acting for that member. A person, the desktop app and an AI app share one count, so one member's runaway client does not block another member.
+- A create at the limit receives HTTP 429 with the code `meshery_cloud-3882`, and no upload session is opened. The `Retry-After` header is 60 seconds: a slot frees when an upload completes, is deleted or lapses.
+- An organization whose plan does not grant `PendingMediaUploadsPerMember` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`, never a 429.
+
+## Held content item writes
+
+On a plan with publish approval, a new content item, or an edit that changes an item's content, under an inherited approval policy is held for approval when its caller lacks Decide Content Item Approvals. The item is saved unapproved with a pending approval request, and it stays held until a person who holds the permission approves it. A write that leaves the item unchanged opens no request and does not change its approval status.
+
+- An explicit `required` policy holds the item whatever the plan or the caller's permission. The plan rule applies only to items whose policy is inherited.
+- The caller's token must carry the permission in its scopes. A token whose scopes do not include it is held even when its user holds the permission.
+- A caller without the permission is held regardless of kind: a person, the desktop app and an AI app are one case.
+
 ## Where the counts are kept
 
-- Counts are kept in memory in the Layer5 Cloud server process, separately on each pod. They are not shared between pods and are not saved.
-- Counts reset when the server restarts or a new version is deployed.
+- Rate-limit buckets are kept in memory in the Layer5 Cloud server process, separately on each pod. They are not shared between pods and are not saved.
+- Rate-limit buckets reset when the server restarts or a new version is deployed. The content item and pending media counts are read from the database, so a restart does not reset them.
 - Hosted Layer5 Cloud runs one replica, so the per-pod count is the real limit.
 - The limits are fixed in the server code. They cannot be configured per organization or per deployment, and a [self-hosted deployment](/cloud/guides/self-hosted/) has the same values.
 

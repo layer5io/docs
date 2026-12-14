@@ -418,7 +418,7 @@ Removing a user from the organization, or deleting their account, lowers the cou
 
 ### What a plan enforces
 
-Plans record several limits. Layer5 Cloud enforces two of them: the number of components in a design, and the number of schedules an organization creates per day.
+Plans record several limits. Layer5 Cloud enforces four of them: the number of components in a design, and the number of schedules and content items an organization creates per day, and the number of pending media uploads a member holds.
 
 | Entitlement | Free (Personal) | Team Designer | Team Operator | Enterprise |
 |---|---|---|---|---|
@@ -428,6 +428,8 @@ Plans record several limits. Layer5 Cloud enforces two of them: the number of co
 | Designs per workspace | Unlimited | Unlimited | Unlimited | Unlimited |
 | Workspaces per organization | See note | 10 | 10 | Unlimited |
 | Schedules created per day | 100 | 100 | 100 | 100 |
+| Content items created per day | 100 | 100 | 100 | 100 |
+| Pending media uploads per member | 25 | 25 | 25 | 25 |
 
 For workspaces per organization on the Free plan, the plan records disagree: the monthly billing record sets 1 and the annual billing record sets 10.
 
