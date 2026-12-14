@@ -187,7 +187,7 @@ The Custom Roles and User-defined Roles rows in the Identity and Access Manageme
 
 #### Plan rows and enforcement
 
-The component limit and the daily schedule limit are the only entitlements Layer5 Cloud enforces by plan. The capability rows in the matrix describe how Layer5 packages its plans. When an action is unavailable and the plan is not the component limit, check your role and your deployment first.
+The component limit and the daily schedule limit are the only entitlements Layer5 Cloud enforces by plan. The capability rows in the matrix describe how Layer5 packages its plans. When an action is unavailable and the plan is neither the component limit nor the daily schedule limit, check your role and your deployment first.
 
 ### Support by plan
 
