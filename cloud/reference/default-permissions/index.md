@@ -271,11 +271,6 @@
     
       
       
-    
-  
-    
-      
-      
         
       
     
@@ -1131,8 +1126,6 @@
                 
               
             </tr>
-          
-        
           
         
           
@@ -3487,8 +3480,6 @@
         
           
         
-          
-        
       </tbody>
     </table>
   
@@ -4980,8 +4971,6 @@
         
           
         
-          
-        
       </tbody>
     </table>
   
@@ -5499,8 +5488,6 @@
                 
               
             </tr>
-          
-        
           
         
           
@@ -6414,133 +6401,6 @@
           
         
           
-            <tr>
-              
-                
-                
-              
-                
-                
-                  <td>
-                    
-                      Decide Content Item Approvals
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      Approve or deny held content items, and arm live engagement schedules where the plan has publish approval
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ❌
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ✅
-                      
-                    
-                  </td>
-                
-              
-                
-                
-                  <td>
-                    
-                      
-                        ✅
-                      
-                    
-                  </td>
-                
-              
-                
-                
-              
-                
-                
-              
-                
-                
-              
-                
-                
-              
-            </tr>
-          
-        
-          
         
           
         
@@ -6839,8 +6699,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -7656,8 +7514,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -8200,8 +8056,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -10170,8 +10024,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -11935,8 +11787,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -12929,8 +12779,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -14191,8 +14039,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -15165,8 +15011,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -16707,8 +16551,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -17651,8 +17493,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -19479,8 +19319,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -19762,8 +19600,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -20850,8 +20686,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -21123,8 +20957,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -21840,8 +21672,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -22109,8 +21939,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -23211,8 +23039,6 @@
           
         
           
-        
-          
             <tr>
               
                 
@@ -23970,8 +23796,6 @@
         </tr>
       </thead>
       <tbody>
-        
-          
         
           
         
@@ -28211,112 +28035,6 @@
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
               </tr>
-              
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-              
-              
-
-              
               
              
            
@@ -38225,112 +37943,6 @@
         </thead>
         <tbody>
            
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-              
-              
-
-              
-              
              
            
              
@@ -64077,112 +63689,6 @@
               
               
              
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-              
-              
-
-              
-              
-             
           
         </tbody>
       </table>
@@ -67976,112 +67482,6 @@
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
               </tr>
-              
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-              
-              
-
-              
               
              
            
@@ -78140,112 +77540,6 @@
         </thead>
         <tbody>
            
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-              
-              
-
-              
-              
              
            
              
@@ -95039,122 +94333,6 @@
               
               
               <tr>
-                <td>Decide Content Item Approvals </td>
-                <td>Approve or deny held content items, and arm live engagement schedules where the plan has publish approval</td>
-              </tr>
-              
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-                
-              
-              
-              
-                
-                
-              
-
-              
-              
-              <tr>
                 <td>Install extension </td>
                 <td>Install or enable or disabble extensions in Meshery</td>
               </tr>
@@ -109140,122 +108318,6 @@
               <tr>
                 <td>Delete Content Item </td>
                 <td>Delete a content item of the organization</td>
-              </tr>
-              
-             
-           
-             
-              
-               
-              
-               
-              
-               
-              
-
-              
-              
-              
-              
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                  
-                
-                
-               
-                
-                
-                
-                
-                  
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                 
-                  
-                  
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-               
-                
-                
-                
-                
-              
-              
-              
-              
-                
-              
-              
-              
-                
-                
-              
-
-              
-              
-              <tr>
-                <td>Decide Content Item Approvals </td>
-                <td>Approve or deny held content items, and arm live engagement schedules where the plan has publish approval</td>
               </tr>
               
              
