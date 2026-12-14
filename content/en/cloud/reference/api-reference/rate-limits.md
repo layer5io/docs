@@ -118,6 +118,25 @@ The limit is checked after authentication and before the organization of the req
 - A request with a missing or invalid credential receives HTTP 401 before any rate check, and does not spend a token.
 - A refused request does no work: no organization is resolved and the endpoint does not run.
 
+## Schedule creates per day
+
+The daily schedule limit is not a rate bucket, and it is not in the [limits table](#limits-by-route-family). It is a plan entitlement, `SchedulesPerDay`, which every plan grants at 100 schedules per UTC day. Each organization has its own count against its plan's number.
+
+- The count is every schedule the organization created since midnight UTC, deleted schedules included, whoever created it: a person in the browser or the desktop app, a personal token, or an AI app.
+- No role or key lifts the limit. An Organization Admin or a Provider Admin is limited like any other caller.
+- A create at the limit receives HTTP 429 with the code `meshery_cloud-3963`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity. The code differs from the rate-limit code `meshery_cloud-3629` above, so identify each refusal by its code.
+- An organization whose plan does not grant `SchedulesPerDay` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`.
+
+The count is checked after the create's other checks, so a create that the [live-engagement rule](#live-engagement-schedules) refuses is refused before it is counted.
+
+### Live engagement schedules
+
+On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission. A schedule is ad-hoc when its action is an engagement action (follow, invite, connect, accept, a comment with `args.message`, or a post with `args.amplify`). It is armed when a create or update leaves it with `dryRun` set to false.
+
+- Without the permission, the request is refused with HTTP 403 and code `meshery_cloud-3961`, and nothing is stored.
+- A caller holds the permission through a role in the organization. A token also needs the permission in its scopes, because a token's scopes narrow what its user can do.
+- A dry run, a pause, a cancel and a rename are never refused by this rule.
+
 ## Where the counts are kept
 
 - Counts are kept in memory in the Layer5 Cloud server process, separately on each pod. They are not shared between pods and are not saved.
