@@ -154,7 +154,7 @@ The pending media limit is a plan entitlement, `PendingMediaUploadsPerMember`. E
 - A create at the limit receives HTTP 429 with the code `meshery_cloud-3882`, and no upload session is opened. The `Retry-After` header is 60 seconds: a slot frees when an upload completes, is deleted or lapses.
 - An organization whose plan does not grant `PendingMediaUploadsPerMember` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`, never a 429.
 
-### Held content item writes
+## Held content item writes
 
 On a plan with publish approval, a new content item, or an edit that changes an item's content, under an inherited approval policy is held for approval when its caller lacks Decide Content Item Approvals. The item is saved unapproved with a pending approval request, and it stays held until a person who holds the permission approves it. A write that leaves the item unchanged opens no request and does not change its approval status.
 
