@@ -1,4 +1,42 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/cloud/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/cloud/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.419</title><link>/cloud/reference/releases/v1.0.419/</link><pubDate>Thu, 10 Dec 2026 16:45:50 +0000</pubDate><guid>/cloud/reference/releases/v1.0.419/</guid><description>&lt;ul&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/cloud/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/cloud/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.420</title><link>/cloud/reference/releases/v1.0.420/</link><pubDate>Mon, 14 Dec 2026 06:34:33 +0000</pubDate><guid>/cloud/reference/releases/v1.0.420/</guid><description>&lt;ul&gt;
+&lt;li&gt;fix(events): write fire-and-forget events on their own pop handle @leecalcote (#6639)&lt;/li&gt;
+&lt;li&gt;fix(schedules): name the missing argument and the refused platform in refusals @leecalcote (#6638)&lt;/li&gt;
+&lt;li&gt;feat(oauth): let a person choose the scopes a connected app gets @leecalcote (#6640)&lt;/li&gt;
+&lt;li&gt;chore(db): state that browser OAuth sessions are never bound to an organization @yi-nuo426 (#6637)&lt;/li&gt;
+&lt;li&gt;feat(schedules): hold live engagement by key and limit daily creates by plan @leecalcote (#6634)&lt;/li&gt;
+&lt;li&gt;feat(schedules): require the Read Reddit key for Reddit watches @leecalcote (#6633)&lt;/li&gt;
+&lt;li&gt;Fix broken Contributing to Models Quick Start link on Models exam page @hortison (#6629)&lt;/li&gt;
+&lt;li&gt;feat(schedules): accept the keyword watch action @leecalcote (#6628)&lt;/li&gt;
+&lt;li&gt;docs: BYOM model-provider design - library lock and storage shape @pontusringblom (#6544)&lt;/li&gt;
+&lt;li&gt;chore(helm): email the support and contact inboxes on marketing form submissions @yi-nuo426 (#6627)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="-dependencies" class="heading-link"&gt;
+ ⬆️ Dependencies
+ &lt;a href="#-dependencies" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;details&gt;
+&lt;summary&gt;10 changes&lt;/summary&gt;
+&lt;ul&gt;
+&lt;li&gt;build(deps): bump github.com/labstack/echo/v4 from 4.16.0 to 4.16.6 @dependabot (#6573)&lt;/li&gt;
+&lt;li&gt;build(deps): bump github.com/mattn/go-sqlite3 from 1.14.52 to 1.14.53 @dependabot (#6577)&lt;/li&gt;
+&lt;li&gt;chore(deps): bump github.com/jszwec/csvutil from 1.10.1 to 1.10.2 @dependabot (#6574)&lt;/li&gt;
+&lt;li&gt;chore(deps): bump next from 16.3.8 to 16.4.6 in /ui @dependabot (#6575)&lt;/li&gt;
+&lt;li&gt;build(deps): bump golang.org/x/text from 0.43.0 to 0.44.0 @dependabot (#6576)&lt;/li&gt;
+&lt;li&gt;chore(deps): bump xstate from 5.33.2 to 5.33.4 in /ui @dependabot (#6578)&lt;/li&gt;
+&lt;li&gt;chore(deps-dev): bump @next/eslint-plugin-next from 16.3.8 to 16.4.6 in /ui @dependabot (#6580)&lt;/li&gt;
+&lt;li&gt;build(deps): bump npm from 12.2.0 to 12.2.3 in /ui @dependabot (#6582)&lt;/li&gt;
+&lt;li&gt;chore(deps-dev): bump eslint-plugin-prettier from 5.5.6 to 5.5.7 in /ui @dependabot (#6581)&lt;/li&gt;
+&lt;li&gt;chore(deps): bump github.com/PuerkitoBio/goquery from 1.13.0 to 1.14.0 @dependabot (#6579)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/details&gt;
+
+&lt;h3 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@dependabot, @dependabot[bot], @hortison, @leecalcote, @major-blowhorn, @pontusringblom and @yi-nuo426&lt;/p&gt;</description></item><item><title>v1.0.419</title><link>/cloud/reference/releases/v1.0.419/</link><pubDate>Thu, 10 Dec 2026 16:45:50 +0000</pubDate><guid>/cloud/reference/releases/v1.0.419/</guid><description>&lt;ul&gt;
 &lt;li&gt;feat(permissions): seed the Blowhorn Watch Keywords key and keychain @leecalcote (#6626)&lt;/li&gt;
 &lt;/ul&gt;
 
