@@ -181,10 +181,10 @@ For images and other assets that live next to `index.md` or `_index.md`, or insi
 ![Alt text](images/example.png)
 ```
 
-If you need HTML for custom sizing, keep the same relative path:
+If you need custom sizing, use the `image` shortcode with the same relative path:
 
-```html
-<img src="images/example.png" alt="Example description" style="max-width: 40vw; max-height: 60vh; display: block; margin: 1rem auto;" />
+```markdown
+{{</* image src="images/example.png" alt="Example description" style="width: 40%" */>}}
 ```
 
 For global shared assets that physically live under `static/`, use the `static` shortcode:
@@ -201,22 +201,19 @@ By default, Markdown images are rendered with:
 * `max-height: 80vh` of the viewport height
 * centered block layout
 
-This default styling works well for most landscape (horizontal) images. However, if an image is very tall, narrow, or otherwise looks awkward, you can override the default by embedding raw HTML and specifying a custom size:
+This default styling works well for most landscape (horizontal) images. However, if an image is very tall, narrow, or otherwise looks awkward, you can override the default with the `image` shortcode:
 
-```html
-<img src="images/example.png" alt="Example description" style="max-width: 40vw; max-height: 60vh; display: block; margin: 1rem auto;" />
+```markdown
+{{</* image src="images/example.png" alt="Example description" style="width: 40%" */>}}
 ```
 
-If you want your image to include a caption for explanation or accessibility, you can use the `<figure>` element:
+To add a caption, pass `caption` to the same shortcode:
 
-```html
-<figure>
-  <img src="images/example.png" alt="Example description" />
-  <figcaption>Example: Control which layers of your design are visible using the Layers panel.</figcaption>
-</figure>
+```markdown
+{{</* image src="images/example.png" alt="Example description" caption="Example: Control which layers of your design are visible using the Layers panel." */>}}
 ```
 
-Using `<figure>` allows you to pair an image with a caption while preserving semantic structure and visual consistency. It's particularly useful for annotated screenshots or UI illustrations.
+With `caption`, the shortcode renders a `<figure>` with a `<figcaption>`. It also accepts `class`, `width` and `height`. The shortcode sends PNG and JPEG images through the same WebP pipeline as Markdown images, so use it instead of raw HTML `<img>` or `<figure>` tags in content pages. It's particularly useful for annotated screenshots or UI illustrations.
 
 ### Additional resources
 

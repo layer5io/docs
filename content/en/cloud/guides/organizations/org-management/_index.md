@@ -32,7 +32,7 @@ An Organization provides a way to structure your teams, users, and resource acce
     -   Region (Optional): Choose the time zone for your Organization.
     -   Add Organization Members (Optional): You can begin adding **existing** Layer5 Cloud users to your new Organization in this field.
 
-<img src="images/create_org.png" alt="Filling out new Organization details" style="width: 30%;" />
+{{< image src="images/create_org.png" alt="Filling out new Organization details" style="width: 30%;" >}}
 
 What creation does: you become the owner, you and any users you picked are added as members, and Layer5 Cloud creates a default workspace named **My Workspace**, owned by you. Ownership cannot be transferred. A new organization does not carry a domain. A Provider Admin assigns one afterward. Creating a child inside a parent also makes the creator a member and an Organization Admin of the child.
 
@@ -59,7 +59,7 @@ You can update your Organization's name, location, associated teams, branding, a
     -   Identity Providers: Configure which OAuth applications power your Organization's sign-in (see [Configuring Identity Providers](#configuring-identity-providers-bring-your-own-credentials) below).
     -   Email: Send your Organization's email through your own mail server, from your own domain (see [Configuring Your Own Mail Server](#configuring-your-own-mail-server) below).
 
-<img src="images/edit_org.png" alt="Editing Organization Details" style="width: 30%;" />
+{{< image src="images/edit_org.png" alt="Editing Organization Details" style="width: 30%;" >}}
 
 ### Configuring Identity Providers (Bring-Your-Own Credentials)
 
@@ -160,7 +160,7 @@ Avoid deleting an Organization if:
 2.  A confirmation modal will appear, requiring you to verify this action.
 3. Click the "Delete" button to permanently remove the Organization. To abort the deletion, click "Cancel".
 
-<img src="images/delete_org.png" alt="Delete Organization" style="width: 30%;" />
+{{< image src="images/delete_org.png" alt="Delete Organization" style="width: 30%;" >}}
 
 ## Branding
 

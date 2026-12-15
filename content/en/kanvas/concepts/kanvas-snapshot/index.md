@@ -16,7 +16,7 @@ aliases:
 
 <h3>Functional Sequence Diagram</h3>
 
-<img src="images/kanvas-snapshot.png" />
+{{< image src="images/kanvas-snapshot.png" alt="Kanvas Snapshot functional sequence diagram" >}}
 </details>
 
 <h3>Installing Kanvas Snapshot: Github Pull Request</h3>

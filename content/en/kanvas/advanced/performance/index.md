@@ -73,10 +73,7 @@ An image or text file added to a design is limited to 512,000 bytes (about 500 K
 
 To improve the performance of your design, consider optimizing by disabling one or more layers.
 
-<figure>
-  <img src="images/layers-panel.png" alt="Layers panel in Kanvas Designer" />
-  <figcaption>Control which layers of your design are visible using the Layers panel.</figcaption>
-</figure>
+{{< image src="images/layers-panel.png" alt="Layers panel in Kanvas Designer" caption="Control which layers of your design are visible using the Layers panel." >}}
 
 Some layers specifically offer control of **visibility of components**, while other layers offer control over the **ongoing evaluation of relationships** between components. 
 

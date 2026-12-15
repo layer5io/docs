@@ -494,7 +494,13 @@ a:not([href]):not([class]):hover {
   align-items: center;
 }
 
-.td-content figure > img {
+.td-content figure > picture {
+  display: block;
+  max-width: 100%;
+}
+
+.td-content figure > img,
+.td-content figure > picture > img {
   width: auto;
   max-width: 100%;
   border-radius: .5rem .5rem 0 0;

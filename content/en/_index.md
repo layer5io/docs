@@ -125,7 +125,7 @@ onmouseover="changeImage('nighthawk', this.dataset.hover)" onmouseout="restoreIm
               <p>Get help. Find your answer on the forum. Share your knowledge with others.</p>
           </div>
           <div class="forum-image">
-              <img src='images/landing/discuss.png' alt="Discussion Forum Image" />
+              {{< image src="images/landing/discuss.png" alt="Discussion Forum Image" modal="false" >}}
           </div>
         </div>
       </a>

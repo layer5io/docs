@@ -66,13 +66,13 @@ Instantly revoke access by switching an invitation's status between **enabled** 
 
 To create a new invitation, navigate to the [Invitations page](https://cloud.layer5.io/identity/invitations) from the main menu. Click the **Create New Invitation** button to open the creation dialog.
 
-<img src="./images/create-invitation.png" alt="Create Invitation Dialog" style="width:30%; height:auto;" />
+{{< image src="./images/create-invitation.png" alt="Create Invitation Dialog" style="width:30%; height:auto;" >}}
 
 {{< alert type="info" title="Email notifications" >}}
 After an invitation is created, a notification email is sent only to addresses listed in the `emails` field that are exact email addresses. Domain-wide patterns (e.g., `@layer5.io`) and public invitations (empty `emails` field) do not trigger individual notification emails. Share the invitation link directly in those cases. The email is sent at creation only. Editing an invitation does not send it again, and there is no resend. A failed send does not fail the creation. Sending stops at the first failure, so addresses after it are not emailed. The subject reads `<Inviter name> has invited you to <Organization name> Organization`. The body names the organization and the teams you pre-assigned, and carries an Accept Invitation button. It does not list roles. The sender is your organization's mail configuration when set, otherwise the deployment default. See [Bring Your Own Mail Server]({{< ref "cloud/guides/organizations/org-management/bring-your-own-mail-server.md" >}}). Address matching is exact and case-sensitive: `User@Example.com` does not match `user@example.com`.
 {{< /alert >}}
 
-<img src="./images/invitation-email.png" alt="Invitation Email" style="width:50%; height:auto;" />
+{{< image src="./images/invitation-email.png" alt="Invitation Email" style="width:50%; height:auto;" >}}
 
 
 #### Invitation properties explained
@@ -141,7 +141,7 @@ Every invitation has an `acceptanceOutcome` that decides where the accepting use
 
 In the **Create New Invitation** and **Edit Invitation** dialogs, choose it under **When accepted**. **Direct membership** is selected by default. **Child organization** appears only if you have the **Create Organization** permission in the current organization. If you lack that permission and edit an invitation that already uses Child organization, the option is shown selected but cannot be changed.
 
-<img src="./images/acceptance-outcome.png" alt="When accepted picker in the Create New Invitation dialog" style="width:50%; height:auto;" />
+{{< image src="./images/acceptance-outcome.png" alt="When accepted picker in the Create New Invitation dialog" style="width:50%; height:auto;" >}}
 
 | `acceptanceOutcome` | Result of accepting |
 | :--- | :--- |
