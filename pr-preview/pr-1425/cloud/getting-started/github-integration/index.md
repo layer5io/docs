@@ -88,7 +88,7 @@ The wizard replaces an existing `.github/workflows/kanvas.yml`, including any ch
 
 The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
 
-Releases after Layer5 Cloud v1.0.421 report a failed check. In v1.0.421 and earlier, a repository shows no warning when GitHub does not answer.
+Releases after Layer5 Cloud v1.0.421 report a failed check. In v1.0.421 and earlier, a repository shows no warning when GitHub does not answer, so look for the file on GitHub before you continue.
 
 ### Finish Setup
 
