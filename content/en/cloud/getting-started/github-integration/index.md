@@ -77,7 +77,20 @@ These steps are optional. They commit a workflow so pull requests can show a Kan
 1. **Configure Secrets**. Copy the **API TOKEN** and add it to the repository secrets. Tick the checkbox to confirm.
 1. **Add workflows**. The workflow runs when a pull request is opened, synchronized, or reopened. See [Kanvas Snapshot]({{< ref "kanvas/concepts/kanvas-snapshot/index.md" >}}).
 
-If the workflow file is already present, GitHub refuses the write with `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml`. Delete that file first. The wizard does not overwrite it.
+#### If the repository already has a snapshot workflow {#existing-snapshot-workflow}
+
+The wizard replaces an existing `.github/workflows/kanvas.yml`, including any changes you made to it. The earlier version stays in the repository's Git history.
+
+**Select Designs** checks each repository you imported from and shows a warning icon beside one that has the file or could not be checked. Hover over the icon to read the warning:
+
+| Warning | Meaning |
+| --- | --- |
+| `Workflow already exists at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
+| `This repository could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
+
+The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
+
+Releases after Layer5 Cloud v1.0.421 report a failed check. In v1.0.421 and earlier, a repository shows no warning when GitHub does not answer.
 
 ### Finish Setup
 
@@ -197,7 +210,8 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 | **Refresh from source** fails because the file is not importable | The file is no longer a valid Helm chart, Kubernetes manifest, Docker Compose file or Meshery design. | Fix the file in its repository and refresh again. |
 | **Refresh from source** fails because the App cannot reach the repository | The GitHub App no longer has access to the repository. | Reconfigure the connection with **Add Repository**. |
 | **Refresh from source** fails because GitHub could not be reached | GitHub was unreachable, rate-limited the request or rejected the App's credentials. | Retry in a few minutes, and reconfigure the connection if the problem persists. |
-| `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml` | GitHub refused to write the snapshot workflow. | See [Kanvas Snapshot]({{< ref "kanvas/concepts/kanvas-snapshot/index.md" >}}). |
+| `This repository could not be checked for an existing workflow.` in **Select Designs** | The check for `.github/workflows/kanvas.yml` failed. When the reason reads `GitHub could not be reached to look for .github/workflows/kanvas.yml in <owner>/<repository>`, GitHub was unavailable, rate-limited the App, or answered with an unexpected status. | Wait a few minutes, then click **Back** and **Next** to check again. To continue without a check, look for the file on GitHub first, because [the wizard may overwrite it](#existing-snapshot-workflow). If the reason is different, such as a repository the App cannot access, fix that first. |
+| `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml` in **Finish** | The file exists, but Layer5 Cloud could not read it just before the write, so GitHub refused to overwrite it. Nothing was changed. | To replace the file, click **Retry**. If the message returns, delete the file on GitHub and click **Retry** again. To keep the file, do nothing. |
 
 ## Permissions
 
