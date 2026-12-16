@@ -15,7 +15,7 @@ Limits apply per caller and per route family. There is no global limit.
 
 - Each route family has its own bucket for each caller. Using up one family never refuses a request in another family.
 - Routes outside the families in the [limits table](#limits-by-route-family) are not rate limited.
-- The families cover the routes the desktop app calls: claims, schedules, ledgers, content items, events, profiles, desktop connections, and capabilities.
+- The families cover the routes the desktop app calls: claims, schedules, ledgers, content items, events, profiles, desktop connections, the Blowhorn desktop reads, and capabilities.
 
 ### Who counts as the caller
 
@@ -53,6 +53,7 @@ In the route column, `*` means the path and every path under it.
 | `events_read` | `GET /api/events*`, `GET /api/workspaces/{workspaceId}/events` | 20 per second | 500 |
 | `events_manage` | `PUT` and `DELETE` on `/api/events*`: `DELETE /api/events`, `DELETE /api/events/{id}`, `PUT /api/events/status`, `PUT /api/events/{id}/status` | 5 per second | 100 |
 | `profiles` | `/api/profiles*`, `/api/workspaces/{workspaceId}/profiles*` | 5 per second | 100 |
+| `blowhorn_desktop` | `GET /api/blowhorn/desktop/shell`, `GET /api/blowhorn/desktop/activity`, `GET /api/blowhorn/desktop/revision` ([Blowhorn desktop reads](/cloud/reference/api-reference/blowhorn-desktop-reads/)) | 5 per second | 300 |
 | `desktop_connections` | `POST /api/integrations/connections`, `POST /api/integrations/connections/{connectionId}/heartbeat`, `DELETE /api/integrations/connections/desktop/{installationId}` | 2 per second | 200 |
 | `capabilities` (counted by IP address) | `GET /capabilities` (deprecated), `GET /{version}/capabilities` | 10 per second | 200 |
 
@@ -72,6 +73,7 @@ Registering a connection uses the generic `POST /api/integrations/connections` r
 | `events_read` | 25 seconds | 1,700 |
 | `events_manage` | 20 seconds | 400 |
 | `profiles` | 20 seconds | 400 |
+| `blowhorn_desktop` | 60 seconds | 600 |
 | `desktop_connections` | 100 seconds | 320 |
 | `capabilities` | 20 seconds | 800 |
 

@@ -1659,7 +1659,34 @@ Choose the option that matches your workflow (see table below).&lt;/li&gt;
  Step 2: Select Design in Sidebar
  &lt;a href="#step-2-select-design-in-sidebar" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h3&gt;
-&lt;p&gt;Publish designs through two methods. Click the &lt;strong&gt;info (&amp;ldquo;i&amp;rdquo;)&lt;/strong&gt; button for details.&lt;/p&gt;</description></item><item><title>Pinning Models to the Dock</title><link>/kanvas/designer/pin-model-to-dock/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/pin-model-to-dock/</guid><description>&lt;p&gt;The Kanvas Designer dock allows you to keep your most-used models and tools within easy reach. You can pin any model to the dock for quick access, and unpin it just as easily.&lt;/p&gt;
+&lt;p&gt;Publish designs through two methods. Click the &lt;strong&gt;info (&amp;ldquo;i&amp;rdquo;)&lt;/strong&gt; button for details.&lt;/p&gt;</description></item><item><title>Blowhorn desktop reads</title><link>/cloud/reference/api-reference/blowhorn-desktop-reads/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/reference/api-reference/blowhorn-desktop-reads/</guid><description>&lt;p&gt;The Blowhorn desktop app reads what it shows from three routes. Each answer comes from one consistent snapshot of your organization&amp;rsquo;s data, so its parts always agree with each other.&lt;/p&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Route&lt;/th&gt;
+ &lt;th&gt;Returns&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;GET /api/blowhorn/desktop/shell&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Your organization&amp;rsquo;s profiles and their linked accounts, members, preferences, the schedule pause, and counts&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;GET /api/blowhorn/desktop/activity?view=posts&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;One page of posts, each with its schedule and its live claim&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;GET /api/blowhorn/desktop/activity?view=routines&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;One page of routines (schedules), most recently updated first&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;GET /api/blowhorn/desktop/revision&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;Only the &lt;code&gt;revision&lt;/code&gt; token&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The routes are described field by field in the &lt;a href="/cloud/reference/api-reference/rest/"&gt;REST API Reference&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Pinning Models to the Dock</title><link>/kanvas/designer/pin-model-to-dock/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/pin-model-to-dock/</guid><description>&lt;p&gt;The Kanvas Designer dock allows you to keep your most-used models and tools within easy reach. You can pin any model to the dock for quick access, and unpin it just as easily.&lt;/p&gt;
 
 &lt;h2 id="overview" class="heading-link"&gt;
  Overview
