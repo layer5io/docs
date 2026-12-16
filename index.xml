@@ -1764,7 +1764,57 @@ to read the relationship indicator, and how to diagnose results that look wrong.
 &lt;/h2&gt;
 &lt;p&gt;A support request never leaves your browser for a third party. Kanvas submits the form to Meshery Server, which forwards it to your provider&amp;rsquo;s support intake:&lt;/p&gt;</description></item><item><title>Notification Preferences</title><link>/cloud/concepts/identity-and-security/users/notification-preferences/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/notification-preferences/</guid><description>&lt;p&gt;Layer5 Cloud sends email when something happens that involves you: you earn a badge, your role changes, someone comments on your design. Notification preferences decide which of those emails reach you. Preferences belong to your account, so they apply in every organization you belong to.&lt;/p&gt;
 &lt;p&gt;Email is the only channel. Layer5 Cloud has no per-event choice between email and another channel.&lt;/p&gt;
-&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.88-1</title><link>/kanvas/reference/releases/v1.0.88-1/</link><pubDate>Tue, 15 Dec 2026 00:14:36 +0000</pubDate><guid>/kanvas/reference/releases/v1.0.88-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+&lt;p&gt;You need the &lt;strong&gt;View Profile&lt;/strong&gt; permission, which the default user role holds. The preferences are on your own account, and you cannot set them for anyone else.&lt;/p&gt;</description></item><item><title>v1.0.422</title><link>/cloud/reference/releases/v1.0.422/</link><pubDate>Wed, 16 Dec 2026 06:18:49 +0000</pubDate><guid>/cloud/reference/releases/v1.0.422/</guid><description>&lt;ul&gt;
+&lt;li&gt;feat(server): add Blowhorn desktop shell, activity and revision read routes @yi-nuo426 (#6695)&lt;/li&gt;
+&lt;li&gt;fix(identity): let an admin add an existing user by exact email address @leecalcote (#6694)&lt;/li&gt;
+&lt;li&gt;fix(events): store a signed-in caller&amp;rsquo;s event in their own organization @leecalcote (#6693)&lt;/li&gt;
+&lt;li&gt;fix(auth): return every sign-in to its own host, whatever ENVIRONMENT says @leecalcote (#6691)&lt;/li&gt;
+&lt;li&gt;test(server): sign the integration tests in to staging on each run @leecalcote (#6683)&lt;/li&gt;
+&lt;li&gt;test(ui): answer every outside host inside the mocked browser suite @leecalcote (#6682)&lt;/li&gt;
+&lt;li&gt;fix(ui): explain a refused publish on the catalog publish form @leecalcote (#6681)&lt;/li&gt;
+&lt;li&gt;fix(server): answer every request before the write timeout closes it @leecalcote (#6679)&lt;/li&gt;
+&lt;li&gt;fix(email): paint the theme colors the Branding tab saves in mail @leecalcote (#6680)&lt;/li&gt;
+&lt;li&gt;fix(github): report a failed repository check when GitHub does not answer @leecalcote (#6678)&lt;/li&gt;
+&lt;li&gt;test(mcp): set the plan gate test&amp;rsquo;s base URL before its first call @leecalcote (#6676)&lt;/li&gt;
+&lt;li&gt;fix(email): make the copyright line readable on the default mail footer @leecalcote (#6677)&lt;/li&gt;
+&lt;li&gt;fix(email): make every line of the themed mail footer readable @leecalcote (#6675)&lt;/li&gt;
+&lt;li&gt;fix(ui): show each form validation message under its own field @leecalcote (#6669)&lt;/li&gt;
+&lt;li&gt;build(ui): install, build and test ui/ with pnpm instead of npm @leecalcote (#6662)&lt;/li&gt;
+&lt;li&gt;fix(server): bound the Stripe reads that answer a request @leecalcote (#6664)&lt;/li&gt;
+&lt;li&gt;refactor(billing): remove the unused AttachPaymentMethod @leecalcote (#6668)&lt;/li&gt;
+&lt;li&gt;test(media): always alter the relay signature that must be refused @leecalcote (#6665)&lt;/li&gt;
+&lt;li&gt;fix(billing): report a failed Stripe customer lookup @leecalcote (#6666)&lt;/li&gt;
+&lt;li&gt;fix(capabilities): never offer an extension package address without a version @leecalcote (#6667)&lt;/li&gt;
+&lt;li&gt;fix(email): make the organization name readable on themed mail headers @leecalcote (#6663)&lt;/li&gt;
+&lt;li&gt;fix(server): bound outbound HTTP calls with time limits @leecalcote (#6656)&lt;/li&gt;
+&lt;li&gt;test(e2e): add a signed-in release smoke tier for the production sites @leecalcote (#6657)&lt;/li&gt;
+&lt;li&gt;docs: production builds image, chart and values from the release tag @yi-nuo426 (#6661)&lt;/li&gt;
+&lt;li&gt;fix(email): make the help line readable in unthemed verification and recovery mail @leecalcote (#6660)&lt;/li&gt;
+&lt;li&gt;fix(organizations): save the description sent to the organization update @leecalcote (#6659)&lt;/li&gt;
+&lt;li&gt;fix(ui): keep schema-declared min and max on RJSF number fields @leecalcote (#6652)&lt;/li&gt;
+&lt;li&gt;test(e2e): give real provider sign-ins their own budget and send the ngrok header only to tunnels @leecalcote (#6654)&lt;/li&gt;
+&lt;li&gt;fix(email): name a custom-domain organization with no logo in the mail footer @leecalcote (#6658)&lt;/li&gt;
+&lt;li&gt;fix(email): keep the organization name in mail after a theme reset @leecalcote (#6653)&lt;/li&gt;
+&lt;li&gt;test(kratos): run the Kratos-database tests armed against the pinned Kratos schema @leecalcote (#6655)&lt;/li&gt;
+&lt;li&gt;docs(testing): map per-organization SMTP handler files to TP-011 @yi-nuo426 (#6651)&lt;/li&gt;
+&lt;li&gt;fix(ui): center the passkey button&amp;rsquo;s key icon on its label with a gap @leecalcote (#6650)&lt;/li&gt;
+&lt;li&gt;fix(oidc): write identity_id on linked OIDC credential identifiers @leecalcote (#6649)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="-dependencies" class="heading-link"&gt;
+ ⬆️ Dependencies
+ &lt;a href="#-dependencies" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;build(deps): bump golang.org/x/oauth2 from 0.37.0 to 0.38.0 @dependabot (#6674)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h3&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@chellej, @craig-hollis, @ddeanwhitaker, @dependabot, @dependabot[bot], @ellison-matt, @jamieplu, @leecalcote, @marblom007, @pontusringblom, @winkletinkle and @yi-nuo426&lt;/p&gt;</description></item><item><title>v1.0.88-1</title><link>/kanvas/reference/releases/v1.0.88-1/</link><pubDate>Tue, 15 Dec 2026 00:14:36 +0000</pubDate><guid>/kanvas/reference/releases/v1.0.88-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
  What&amp;rsquo;s New
  &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
