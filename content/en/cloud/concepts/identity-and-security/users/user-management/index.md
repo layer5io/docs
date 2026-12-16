@@ -64,7 +64,7 @@ The search finds two kinds of account:
 * **Someone outside the organization:** type their full email address. The search matches the whole address, ignoring case, and returns that one account if it is active and not deleted. Part of an address, a name, or a mail domain finds nobody outside the organization. The result shows the person's display name, picture, and the address you typed, but not their first or last name.
 * **A member of the organization:** type part of their name, username, or email address. The match ignores case.
 
-Accounts that are pending verification or deactivated are not found, members included. An empty search returns nothing. Layer5 Cloud v1.0.421 and earlier find members only, so a person outside the organization cannot be found by any search.
+Accounts that are pending verification or deactivated are not found, members included. An empty search returns nothing. Finding someone outside the organization by full email address needs Layer5 Cloud v1.0.422 or later. In v1.0.421 and earlier the search finds members only, so a person outside the organization cannot be found by any search.
 
 1. Go to the Users tab in the Identity section.
 2. Click the **Add Existing User** button.
