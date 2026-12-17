@@ -72,13 +72,13 @@ A **recognition** is a badge that an organization defines and awards to its memb
 
 Two kinds of badges exist:
 
-- **Organization recognitions** are created and awarded by an organization's administrators. This section covers them.
+- **Organization recognitions** are created by an organization's administrators and awarded only by a Provider Admin. This section covers them.
 - **Layer5 community badges** belong to the Layer5 community recognition program described above.
 
 | Task | What it needs |
 | --- | --- |
 | Create, edit, or delete a recognition | The **Manage Recognitions** permission in the organization that owns the recognition. Organization Admin, Provider Admin, and Academy Admin hold it by default. The **Manage Recognitions** control on the Organizations page is enabled for holders of **Edit Organization**. |
-| Award a recognition to a member | Permission to update that member's profile, held in an organization you share with the member. |
+| Award or withdraw a recognition for a member | A Provider Admin. No other role can award or withdraw a badge, including an Organization Admin in an organization you share with the member. |
 | View a badge | Anyone who can open the recipient's public profile. |
 
 You cannot award a badge to yourself. Layer5 Cloud refuses the request with a 403 error, including for a Provider Admin. The recipient is notified, and an event records who awarded which badge to whom.
@@ -91,7 +91,7 @@ Open **Manage Recognitions** from the Organizations page to see every recognitio
 
 The recognition catalog read is unauthenticated and not scoped to an organization, so any recognition's name and label can be read by anyone. Do not put sensitive text in a recognition's name or description.
 
-Administrators award a recognition to one member at a time, or set a member's full badge list from the member's profile editor. Both paths apply the same rules. Completing an Academy quiz awards the badge tied to that quiz. Removing a badge uses a separate request and needs the same permission to update the member's profile.
+A Provider Admin awards a recognition to one member at a time, or sets a member's full badge list from the member's profile editor. Both paths apply the same rules. Completing an Academy quiz awards the badge tied to that quiz; the system does this, not a person. Removing a badge uses a separate request, which only a Provider Admin can send.
 
 A member opens a badge from the **Badges** tab of their public profile. The badge detail offers share buttons for X, LinkedIn, and Facebook, and an HTML snippet that embeds the badge image and links to the badge on the member's profile. A profile badge link has the form `https://cloud.layer5.io/user/<profile-id>?tab=badges&badge=<label>`.
 
