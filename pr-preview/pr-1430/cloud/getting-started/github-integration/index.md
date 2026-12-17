@@ -166,18 +166,20 @@ From Layer5 Cloud v1.0.291, your GitHub connection lists every design you have i
 
 The list shows only your own designs, and only you can see it on your connection. It includes every design you imported from GitHub, whatever its workspace, so designs imported before Layer5 Cloud v1.0.291 are listed here until you move them to a workspace. When you have not imported any designs yet, it reads "No imported designs yet" and offers **Import designs**. If the list cannot be loaded, it reads "Imported designs could not be loaded"; click **Try again**.
 
-### Source changed badge {#source-changed-badge}
+### Branch moved badge {#branch-moved-badge}
 
-A design shows a **Source changed** badge when its repository branch has a newer commit than the one the design was imported or last refreshed from. Layer5 Cloud compares the design's recorded commit with the latest commit on the branch the design tracks. That is the branch shown in its Source, or the repository's default branch when the design follows it.
+A design shows a **Branch moved** badge when the branch it tracks has a newer commit than the one the design was imported or last refreshed from. Layer5 Cloud compares the design's recorded commit with the latest commit on that branch. The branch is the one shown in its Source, or the repository's default branch when the design follows it.
+
+The badge says that the branch moved, not that the design's file changed. The file may be the same as before. A refresh replaces the design's content with the file's current content, so edits made to the design since its last import or refresh are lost.
 
 The badge appears in two places:
 
 - The **Source** column of **Imported designs**, beside the repository and file path.
 - The **Source** section of the design's details page. This section shows the badge to the design's owner only.
 
-Hover over the badge to see both commits: the one the design was imported from and the current head of its branch. To bring the design up to date, click **Refresh from source**, as described in [Refresh a design from its source](#refresh-a-design-from-its-source).
+Hover over the badge to see both commits: the one the design was imported from and the current head of its branch. In the **Imported designs** table, the tooltip names **Refresh from source** only if your role allows a refresh. From the **Source** section, the tooltip points you to **Imported designs** on your connection, where the refresh action is.
 
-The badge is silent when Layer5 Cloud cannot tell whether the design has changed. It does not appear when the design has no recorded commit, when its branch is not among the branches Layer5 Cloud can read, which includes tags and branches beyond the first 1,000, or when GitHub does not answer for the repository. A missing badge therefore does not prove that the design matches its source. Check the file on GitHub when you need to be sure.
+The badge is silent when Layer5 Cloud cannot tell whether the branch has moved. It does not appear when the design has no recorded commit, when its branch is not among the branches Layer5 Cloud can read, which includes tags and branches beyond the first 1,000, or when GitHub does not answer for the repository. A missing badge therefore does not prove that the design matches its source. Check the file on GitHub when you need to be sure.
 
 ## Refresh a design from its source
 
