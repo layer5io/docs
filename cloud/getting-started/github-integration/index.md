@@ -79,12 +79,12 @@ These steps are optional. They commit a workflow so pull requests can show a Kan
 
 The wizard replaces an existing `.github/workflows/kanvas.yml`, including any changes you made to it. The earlier version stays in the repository's Git history.
 
-**Select Designs** checks each repository you imported from and shows a warning icon beside one that has the file or could not be checked. Hover over the icon to read the warning:
+**Select Designs** checks each repository you imported from. A repository that already has the file, or could not be checked, shows a warning beside its name. The warning stays visible when the repository is collapsed. It reads:
 
 | Warning | Meaning |
 | --- | --- |
-| `Workflow already exists at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
-| `This repository could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
+| `Workflow already exists in OWNER/REPO at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
+| `OWNER/REPO could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
 
 The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
 
