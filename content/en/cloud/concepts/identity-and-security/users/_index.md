@@ -158,7 +158,7 @@ Every account has a public profile. Display name, avatar, tagline, country, regi
 
 The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
 
-Badges are public claims about a person. Only a Provider Admin can award or withdraw a badge. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
+Badges are public claims about a person. Only a Provider Admin can award a badge by hand, and only a Provider Admin can withdraw one. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
 
 **Active users** are accounts that signed in within the last 24 hours. The list does not reflect a live connection. The **Last Active** time on the Users page is the most recent sign-in.
 
