@@ -85,8 +85,8 @@ The wizard replaces an existing `.github/workflows/kanvas.yml`, including any ch
 
 | Warning | Meaning |
 | --- | --- |
-| `Workflow already exists at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
-| `This repository could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
+| `Workflow already exists in OWNER/REPO at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
+| `OWNER/REPO could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
 
 The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
 
