@@ -21791,7 +21791,7 @@ The wizard has seven stages.
 | Stage | What happens | Required |
 | --- | --- | --- |
 | Connect GitHub App | GitHub asks you to install the App and to choose repository access. | Yes |
-| Select Repositories | Lists the repositories the App can reach. **Add Repository** reopens the GitHub installation page. | Yes |
+| Select Repositories | Lists the repositories your GitHub account can reach through the App's installations. **Add Repository** reopens the GitHub installation page. | Yes |
 | Import Designs | Lists the files in the chosen repositories. You select files or whole directories and import them. | Yes |
 | Select a design for snapshots | Chooses one file per repository for pull-request snapshots. | Optional |
 | Configure Secrets | Generates an API token that you add to the repository as a secret. | Optional |
@@ -21847,8 +21847,8 @@ The wizard replaces an existing `.github/workflows/kanvas.yml`, including any ch
 
 | Warning | Meaning |
 | --- | --- |
-| `Workflow already exists at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
-| `This repository could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
+| `Workflow already exists in OWNER/REPO at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
+| `OWNER/REPO could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
 
 The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
 
@@ -21879,12 +21879,14 @@ You connect a GitHub account, import files as private designs, and optionally ad
 ## How the connection works
 
 - **The connection belongs to you, not to your organization.** Each user has at most one GitHub connection.
-- **GitHub confirms which installations are yours.** This check ships in Layer5 Cloud v1.0.287.
-- **The App sees only what you grant.** Layer5 Cloud lists exactly those repositories.
+- **GitHub confirms which installations and repositories are yours.** Cloud checks which installations your GitHub account can access, and which repositories in each of them it can reach.
+- **The App sees only what you grant.** Layer5 Cloud lists only the repositories your GitHub account can reach through those installations.
 - **Cloud reads the default branch.**
 - **Import is read-only.** Importing creates designs. It never writes to your repository.
 
 Layer5 Cloud verifies that the App installation the wizard opens on still exists. If you uninstalled the App from that account, Cloud removes only that installation from the connection and opens the wizard on the next installation your connection holds. Cloud deletes the connection only once none of its installations remain.
+
+Each visit to the wizard goes through GitHub to refresh the installations and repositories your GitHub account reaches, unless the wizard already did so in the last 5 minutes. If that trip does not confirm the connection, the wizard shows a **Re-authorize** button. Re-authorizing keeps your repository settings.
 
 ## What an import produces
 
@@ -21930,6 +21932,21 @@ From Layer5 Cloud v1.0.291, your GitHub connection lists every design you have i
 
 The list shows only your own designs, and only you can see it on your connection. It includes every design you imported from GitHub, whatever its workspace, so designs imported before Layer5 Cloud v1.0.291 are listed here until you move them to a workspace. When you have not imported any designs yet, it reads "No imported designs yet" and offers **Import designs**. If the list cannot be loaded, it reads "Imported designs could not be loaded"; click **Try again**.
 
+### Branch moved badge {#branch-moved-badge}
+
+A design shows a **Branch moved** badge when the branch it tracks has a newer commit than the one the design was imported or last refreshed from. Layer5 Cloud compares the design's recorded commit with the latest commit on that branch. The branch is the one shown in its Source, or the repository's default branch when the design follows it.
+
+The badge says that the branch moved, not that the design's file changed. The file may be the same as before. A refresh replaces the design's content with the file's current content, so edits made to the design since its last import or refresh are lost.
+
+The badge appears in two places:
+
+- The **Source** column of **Imported designs**, beside the repository and file path.
+- The **Source** section of the design's details page. This section shows the badge to the design's owner only.
+
+Hover over the badge to see both commits: the one the design was imported from and the current head of its branch. In the **Imported designs** table, the tooltip names **Refresh from source** only if your role allows a refresh. From the **Source** section, the tooltip points you to **Imported designs** on your connection, where the refresh action is.
+
+The badge is silent when Layer5 Cloud cannot tell whether the branch has moved. It does not appear when the design has no recorded commit, when its branch is not among the branches Layer5 Cloud can read, which includes tags and branches beyond the first 1,000, or when GitHub does not answer for the repository. A missing badge therefore does not prove that the design matches its source. Check the file on GitHub when you need to be sure.
+
 ## Refresh a design from its source
 
 When a file changes in its repository, refresh the design instead of importing the file again:
@@ -21941,7 +21958,7 @@ The refresh updates the same design, so it keeps its ID, owner, visibility, cata
 
 ## Re-authorize an existing connection
 
-A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
+A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations and repositories your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
 
 ## Self-hosted GitHub App requirements {#self-hosted-github-app-requirements}
 
@@ -21958,14 +21975,15 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 
 | You see | Cause | What to do |
 | --- | --- | --- |
-| A repository is missing from the list | The App is not installed on it. | Use **Add Repository** and grant access in GitHub. |
+| A repository is missing from the list | The App is not installed on it, or your GitHub account cannot reach it through the App's installations. | Use **Add Repository** and grant access in GitHub. If the App is already installed on it, sign in to GitHub with an account that can access it, or ask an owner of the repository for access, then connect GitHub again. |
 | `invalid or unsupported file` for a file | The extension or content is not an importable type. | Check the file against the table above. |
 | A partial file list | GitHub truncated the tree of a large repository. | Select the directory you need, or import the file directly. |
 | `GitHub did not confirm that your GitHub account can access that installation, so it was not connected.` | The GitHub account you are signed in with cannot access the installation you chose. | Sign in to GitHub with an account that can access it, then connect GitHub again. |
+| `Repository "owner/repo" is not available through your GitHub App installations.` | The App reaches the repository, but your GitHub account does not, so Cloud does not connect it. In the picker, that repository is missing. | Sign in to GitHub with an account that can access the repository, or ask an owner of the repository for access, then connect GitHub again. |
 | `Your GitHub account cannot access any installation of the GitHub App. Install the app on your account or organization to connect a repository.` | GitHub reports no installation of the App that your GitHub account can access. | Install the App on your account or organization, then connect GitHub again. |
 | `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support](/pr-preview/pr-1431/cloud/getting-started/support/). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
 | Connect, **Add Repository** or **Re-authorize** ends anywhere other than the wizard, or shows `GitHub authorization could not be completed, so GitHub was not connected. Please connect GitHub again.` or `This GitHub connection was not started from this session, took too long, or was already used, so GitHub was not connected. Please connect GitHub again.` | You declined the authorization on GitHub, took more than five minutes on GitHub, reused a return page, or are signed in to Layer5 Cloud as a different user than the one who started. Changing repository access from GitHub's own settings, instead of the wizard, returns you without the request the wizard started. On a self-hosted deployment, the GitHub App can also miss one of its requirements. | Connect GitHub again from the wizard, approve the authorization, and finish on GitHub within five minutes. Change repository access with **Add Repository**. On a self-hosted deployment, check [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements). |
-| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation confirmation. | Click **Re-authorize**. |
+| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation and repository confirmation. | Click **Re-authorize**. |
 | The connection vanished | The App was uninstalled from every account it was connected through. | Run the wizard again. |
 | `unable to create JWT for GitHub integration, please uninstall app and try again` | The deployment cannot sign requests as the GitHub App. | On the hosted service, uninstall and reinstall the App. On a self-hosted deployment, check the GitHub App credentials. |
 | **Refresh from source** fails because the source file no longer exists | The file was moved, renamed or deleted in its repository. | Import the file from its new location. |
@@ -24634,7 +24652,7 @@ To create a new invitation, navigate to the [Invitations page](https://cloud.lay
 
 ### Managing existing invitations
 
-All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status.
+All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status. An invitation with no roles or no teams shows **None** in that column.
 
 ![Invitations Overview Table](./images/overview.png)
 
@@ -24649,7 +24667,7 @@ From the table you can perform the following management actions on each invitati
 * **Edit Invitation**: Click the pencil icon to open the edit dialog and modify any invitation properties.
 * **Delete Invitation**: Click the trash icon to permanently remove the invitation. This action cannot be undone.
 
-If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an edit cannot be saved, the dialog reports the specific reason it was refused.
+If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an invitation cannot be saved, whether you are creating or editing it, the dialog stays open with everything you entered and reports the reason, so you can correct it and try again. The dialog closes only after the invitation is saved.
 
 ### Tracking who has accepted an invitation
 
