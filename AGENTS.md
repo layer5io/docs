@@ -62,9 +62,11 @@ the pull-request reference in the commit message and the docs pull request, wher
 can open it.
 
 Behavior can also disagree with `data/openapi.yml`. The server is the arbiter for what a
-response looks like: that file declares `401` as `text/plain` on every route, while any handler
-behind `AuthorizationMiddlewareForAdmin` answers `echo.NewHTTPError`, which echo serializes as
-JSON. Document what the handler sends and flag the specification.
+response looks like: that file declares `401` as `text/plain` on most routes, while the
+authentication middleware answers the MeshKit JSON body, `error` with `code` and `severity`. Its
+`403` still goes through `echo.NewHTTPError` in places, such as `AuthorizationMiddlewareForAdmin`,
+which echo serializes as `{"message": ...}`. Document what the handler sends and flag the
+specification.
 
 ## Worktrees and landing a change
 

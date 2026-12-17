@@ -22,7 +22,7 @@ In order to authenticate to Layer5 Cloud's REST API, you need to generate and us
 
 A token belongs to your user account, not to an organization. Unless it is bound to one organization, one token reaches every organization you are a member of. Every guarded endpoint checks that you hold the required permission in the organization the request runs in. An unrestricted token can do what you can do there. A keychain-scoped token can do only the part of that its keychains allow. See [Default Permissions]({{< ref "cloud/reference/default-permissions.md" >}}).
 
-When a request has no `Authorization` header, Layer5 Cloud reads the browser session cookie instead. Scripts and integrations always send the header. A request with a missing or invalid credential receives HTTP 401. The body is JSON, `{"message": "user must be logged in to perform this operation"}`.
+When a request has no `Authorization` header, Layer5 Cloud reads the browser session cookie instead. Scripts and integrations always send the header. A request with a missing or invalid credential receives HTTP 401. The body is JSON, for example `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. See [Errors](#errors).
 
 To authenticate with the API, pass the token as a bearer token in the `Authorization` header. For example, in cURL:
 
@@ -299,8 +299,8 @@ An error response is identified by its HTTP status code. The body takes one of t
 
 | Shape | Where you see it | Example |
 |---|---|---|
-| JSON with `message` | Authentication failures and some middleware refusals | `{"message": "user must be logged in to perform this operation"}` |
-| JSON with `error` | Permission refusals and endpoints that report structured errors. May also carry `code`, `severity`, `probableCause`, and `suggestedRemediation`. | `{"error": "You do not hold the permission this action requires in this organization", "code": "..."}` |
+| JSON with `error` | Authentication failures, permission refusals, and endpoints that report structured errors. May also carry `code`, `severity`, `probableCause`, and `suggestedRemediation`. | `{"error": "You do not hold the permission this action requires in this organization", "code": "..."}` |
+| JSON with `message` | Some middleware refusals, such as the 403 of a Provider Admin check and the 401 of a client key (`X-Client-Key`) | `{"message": "user you@example.com must be Provider Admin to perform this operation"}` |
 | Plain text | Endpoints that report a short message, for example a malformed request body | `malformed request body` |
 
 | Status | Meaning |
@@ -311,4 +311,8 @@ An error response is identified by its HTTP status code. The body takes one of t
 | 429 | You called a rate-limited route family faster than its limit. Wait the number of seconds in the `Retry-After` header, then retry. See [Rate limits]({{< ref "cloud/reference/api-reference/rate-limits.md" >}}). |
 | 500 | The server could not complete the request. |
 
-Branch on the status code first, then parse the body defensively. The generated [REST API Reference]({{< ref "cloud/reference/api-reference/rest.md" >}}) documents 401 responses as plain text, but the authentication layer answers with JSON.
+When authentication fails, `error` holds the sentence, and `code` and `severity` are usually present. The `code` depends on the cause. A request with no credential gets `meshery_cloud-1162`. Other causes can carry another code, or none.
+
+Layer5 Cloud v1.0.424 and earlier sent that sentence under `message`, with no `code` or `severity`. A client that also calls an older self-hosted deployment should read both fields.
+
+Branch on the status code first, then parse the body defensively. The generated [REST API Reference]({{< ref "cloud/reference/api-reference/rest.md" >}}) documents most 401 responses as plain text, but the authentication layer answers with JSON.

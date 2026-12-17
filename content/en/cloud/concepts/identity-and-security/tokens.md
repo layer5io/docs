@@ -276,7 +276,7 @@ Manage your tokens at [cloud.layer5.io/security/tokens](https://cloud.layer5.io/
 
 ## Token endpoints
 
-Paths sit under `/api` unless noted. Success responses are JSON unless stated. A missing, revoked, or expired credential returns `401` with `{"message": "user must be logged in to perform this operation"}`. When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
+Paths sit under `/api` unless noted. Success responses are JSON unless stated. A missing, revoked, or expired credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors]({{< ref "cloud/reference/api-reference/_index.md#errors" >}}). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
 
 | Method and path | Who may call | Behavior |
 | --- | --- | --- |
