@@ -117,12 +117,14 @@ You connect a GitHub account, import files as private designs, and optionally ad
 ## How the connection works
 
 - **The connection belongs to you, not to your organization.** Each user has at most one GitHub connection.
-- **GitHub confirms which installations are yours.** This check ships in Layer5 Cloud v1.0.287.
+- **GitHub confirms which installations and repositories are yours.** Cloud checks which installations your GitHub account can access, and which repositories in each of them it can reach. This check ships in Layer5 Cloud v1.0.287.
 - **The App sees only what you grant.** Layer5 Cloud lists exactly those repositories.
 - **Cloud reads the default branch.**
 - **Import is read-only.** Importing creates designs. It never writes to your repository.
 
 Layer5 Cloud verifies that the App installation the wizard opens on still exists. If you uninstalled the App from that account, Cloud removes only that installation from the connection and opens the wizard on the next installation your connection holds. Cloud deletes the connection only once none of its installations remain.
+
+GitHub's confirmation of your access is valid for one day. After that, the wizard asks you to **Re-authorize** your GitHub connection before it lets you use your repositories. Re-authorizing keeps your repository settings.
 
 ## What an import produces
 
@@ -200,6 +202,7 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 | `invalid or unsupported file` for a file | The extension or content is not an importable type. | Check the file against the table above. |
 | A partial file list | GitHub truncated the tree of a large repository. | Select the directory you need, or import the file directly. |
 | `GitHub did not confirm that your GitHub account can access that installation, so it was not connected.` | The GitHub account you are signed in with cannot access the installation you chose. | Sign in to GitHub with an account that can access it, then connect GitHub again. |
+| `GitHub did not confirm that your GitHub account can access that repository, so it was not connected.` (HTTP 403) | The App reaches the repository, but your GitHub account does not, so Cloud withholds it from your connection. | Sign in to GitHub with an account that can access the repository, or ask an owner of the repository for access, then connect GitHub again. |
 | `Your GitHub account cannot access any installation of the GitHub App. Install the app on your account or organization to connect a repository.` | GitHub reports no installation of the App that your GitHub account can access. | Install the App on your account or organization, then connect GitHub again. |
 | `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support]({{< ref "cloud/getting-started/support.md" >}}). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
 | Connect, **Add Repository** or **Re-authorize** ends anywhere other than the wizard, or shows `GitHub authorization could not be completed, so GitHub was not connected. Please connect GitHub again.` or `This GitHub connection was not started from this session, took too long, or was already used, so GitHub was not connected. Please connect GitHub again.` | You declined the authorization on GitHub, took more than five minutes on GitHub, reused a return page, or are signed in to Layer5 Cloud as a different user than the one who started. Changing repository access from GitHub's own settings, instead of the wizard, returns you without the request the wizard started. On a self-hosted deployment, the GitHub App can also miss one of its requirements. | Connect GitHub again from the wizard, approve the authorization, and finish on GitHub within five minutes. Change repository access with **Add Repository**. On a self-hosted deployment, check [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements). |
