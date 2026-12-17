@@ -81,7 +81,7 @@ These steps are optional. They commit a workflow so pull requests can show a Kan
 
 The wizard replaces an existing `.github/workflows/kanvas.yml`, including any changes you made to it. The earlier version stays in the repository's Git history.
 
-**Select Designs** checks each repository you imported from and shows a warning icon beside one that has the file or could not be checked. Hover over the icon to read the warning:
+**Select Designs** checks each repository you imported from. A repository that already has the file, or could not be checked, shows a warning beside its name. The warning stays visible when the repository is collapsed. It reads:
 
 | Warning | Meaning |
 | --- | --- |
