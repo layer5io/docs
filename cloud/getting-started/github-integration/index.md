@@ -27,7 +27,7 @@ The wizard has seven stages.
 | Stage | What happens | Required |
 | --- | --- | --- |
 | Connect GitHub App | GitHub asks you to install the App and to choose repository access. | Yes |
-| Select Repositories | Lists the repositories the App can reach. **Add Repository** reopens the GitHub installation page. | Yes |
+| Select Repositories | Lists the repositories your GitHub account can reach through the App's installations. **Add Repository** reopens the GitHub installation page. | Yes |
 | Import Designs | Lists the files in the chosen repositories. You select files or whole directories and import them. | Yes |
 | Select a design for snapshots | Chooses one file per repository for pull-request snapshots. | Optional |
 | Configure Secrets | Generates an API token that you add to the repository as a secret. | Optional |
@@ -115,12 +115,14 @@ You connect a GitHub account, import files as private designs, and optionally ad
 ## How the connection works
 
 - **The connection belongs to you, not to your organization.** Each user has at most one GitHub connection.
-- **GitHub confirms which installations are yours.** This check ships in Layer5 Cloud v1.0.287.
-- **The App sees only what you grant.** Layer5 Cloud lists exactly those repositories.
+- **GitHub confirms which installations and repositories are yours.** Cloud checks which installations your GitHub account can access, and which repositories in each of them it can reach.
+- **The App sees only what you grant.** Layer5 Cloud lists only the repositories your GitHub account can reach through those installations.
 - **Cloud reads the default branch.**
 - **Import is read-only.** Importing creates designs. It never writes to your repository.
 
 Layer5 Cloud verifies that the App installation the wizard opens on still exists. If you uninstalled the App from that account, Cloud removes only that installation from the connection and opens the wizard on the next installation your connection holds. Cloud deletes the connection only once none of its installations remain.
+
+Each visit to the wizard goes through GitHub to refresh the installations and repositories your GitHub account reaches, unless the wizard already did so in the last 5 minutes. If that trip does not confirm the connection, the wizard shows a **Re-authorize** button. Re-authorizing keeps your repository settings.
 
 ## What an import produces
 
@@ -192,7 +194,7 @@ The refresh updates the same design, so it keeps its ID, owner, visibility, cata
 
 ## Re-authorize an existing connection
 
-A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
+A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations and repositories your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
 
 ## Self-hosted GitHub App requirements {#self-hosted-github-app-requirements}
 
@@ -209,14 +211,15 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 
 | You see | Cause | What to do |
 | --- | --- | --- |
-| A repository is missing from the list | The App is not installed on it. | Use **Add Repository** and grant access in GitHub. |
+| A repository is missing from the list | The App is not installed on it, or your GitHub account cannot reach it through the App's installations. | Use **Add Repository** and grant access in GitHub. If the App is already installed on it, sign in to GitHub with an account that can access it, or ask an owner of the repository for access, then connect GitHub again. |
 | `invalid or unsupported file` for a file | The extension or content is not an importable type. | Check the file against the table above. |
 | A partial file list | GitHub truncated the tree of a large repository. | Select the directory you need, or import the file directly. |
 | `GitHub did not confirm that your GitHub account can access that installation, so it was not connected.` | The GitHub account you are signed in with cannot access the installation you chose. | Sign in to GitHub with an account that can access it, then connect GitHub again. |
+| `Repository "owner/repo" is not available through your GitHub App installations.` | The App reaches the repository, but your GitHub account does not, so Cloud does not connect it. In the picker, that repository is missing. | Sign in to GitHub with an account that can access the repository, or ask an owner of the repository for access, then connect GitHub again. |
 | `Your GitHub account cannot access any installation of the GitHub App. Install the app on your account or organization to connect a repository.` | GitHub reports no installation of the App that your GitHub account can access. | Install the App on your account or organization, then connect GitHub again. |
 | `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support](/cloud/getting-started/support/). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
 | Connect, **Add Repository** or **Re-authorize** ends anywhere other than the wizard, or shows `GitHub authorization could not be completed, so GitHub was not connected. Please connect GitHub again.` or `This GitHub connection was not started from this session, took too long, or was already used, so GitHub was not connected. Please connect GitHub again.` | You declined the authorization on GitHub, took more than five minutes on GitHub, reused a return page, or are signed in to Layer5 Cloud as a different user than the one who started. Changing repository access from GitHub's own settings, instead of the wizard, returns you without the request the wizard started. On a self-hosted deployment, the GitHub App can also miss one of its requirements. | Connect GitHub again from the wizard, approve the authorization, and finish on GitHub within five minutes. Change repository access with **Add Repository**. On a self-hosted deployment, check [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements). |
-| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation confirmation. | Click **Re-authorize**. |
+| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation and repository confirmation. | Click **Re-authorize**. |
 | The connection vanished | The App was uninstalled from every account it was connected through. | Run the wizard again. |
 | `unable to create JWT for GitHub integration, please uninstall app and try again` | The deployment cannot sign requests as the GitHub App. | On the hosted service, uninstall and reinstall the App. On a self-hosted deployment, check the GitHub App credentials. |
 | **Refresh from source** fails because the source file no longer exists | The file was moved, renamed or deleted in its repository. | Import the file from its new location. |
