@@ -68,7 +68,7 @@ You can initiate a comment thread by adding a remark to an existing comment. Col
 
 ### Utilize Mentions
 
-Easily draw the attention of relevant team members by tagging them in your comment. To activate this, type @ in the comment box and a list of your team members will appear then you can select who you want to mention. This ensures that the right people are notified and can contribute to the discussion.
+Easily draw the attention of relevant team members by tagging them in your comment. To activate this, type `@` and the start of a name in the comment box, then select the person you want to mention from the list. This ensures that the right people are notified and can contribute to the discussion.
 
 ### Comment on Specific Elements
 
@@ -350,6 +350,6 @@ If someone resolves a comment while you're still typing in it, the comment will 
 
 ## Mentions and mail
 
-Type `@` and the start of a name. The picker searches every user on the platform, not only people with access to the design, and shows up to seven matches. A bare `@` shows none. The search needs the View All Users permission. If it fails, Kanvas shows an error instead of "no users". Mentioning someone does not give them access.
+Type `@` and part of a first name, last name, or email username, without spaces. The picker finds active accounts that share an organization with you, whether or not they have access to the design, and shows up to seven matches. It cannot find anyone outside your organizations: a mention ends at a space or a second `@`, so you cannot type a full email address. Members of the provider organization can find any active account. A bare `@` shows none. The search needs the View All Users permission. If it fails, Kanvas shows an error instead of "no users". Mentioning someone does not give them access.
 
 A first comment that mentions nobody sends no email, including to the design owner. Muting a thread stops mention and participant emails to you. The owner's email ignores the owner's own mute, and Kanvas skips it when the commenter has muted the thread. Comments are part of the design: they sync live, save with the design, and travel with clones and exports. Anyone who can edit the design can comment on it.
