@@ -71,11 +71,15 @@ error, which names the relay, stays in the log:
 SMTP configuration error for field 'SMTP_HOST'
 ```
 
-**Expected Response (Unauthenticated):** `401 Unauthorized`
+**Expected Response (Unauthenticated):** `401 Unauthorized`. The `code` depends
+on the cause. This one is for a request with no credential. See
+[Errors](/cloud/reference/api-reference/#errors).
 
 ```json
 {
-  "message": "user must be logged in to perform this operation"
+  "code": "meshery_cloud-1162",
+  "error": "user must be logged in to perform this operation",
+  "severity": "alert"
 }
 ```
 

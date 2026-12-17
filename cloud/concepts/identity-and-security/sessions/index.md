@@ -102,7 +102,7 @@ You see only your own sessions. Sessions are scoped to your user account, not to
 
 ## Session endpoints
 
-Paths sit under `/api` unless noted. A missing or revoked credential returns `401` with `{"message": "user must be logged in to perform this operation"}`. When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
+Paths sit under `/api` unless noted. A missing or revoked credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors](/cloud/reference/api-reference/#errors). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
 
 | Method and path | Who may call | Behavior |
 | --- | --- | --- |
