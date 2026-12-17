@@ -1,11 +1,11 @@
 # Bring Your Own Mail Server
 
 
-> Send your Organization's email through your own mail server, from your own domain, instead of through Layer5's shared mail server.
+> Send your Organization's email through your own mail server, from your own domain, instead of through the provider's shared mail server.
 
 
 
-By default, every email Layer5 Cloud sends to the members of your Organization leaves through Layer5's shared mail server and arrives from a Layer5 address. The body of the message already carries your branding. The address it arrives from does not.
+By default, email sent to the members of your Organization leaves through the provider's shared mail server. On Layer5 Cloud, Layer5 is the provider and the email arrives from a Layer5 address. The body of the message already carries your branding. The address it arrives from does not.
 
 The **Email** tab of Edit Organization changes that. Your Organization registers its own SMTP server and its own from address, and once you have proven control of the sending domain and turned the server on, application mail such as invitations and notifications leaves through your server from your domain. Nothing about the message points to a shared provider.
 
@@ -71,7 +71,7 @@ The form takes these fields:
 
 Saving the form stores the configuration.
 
-The tab confirms with "Saved *your Organization's name*'s mail server. Test the connection, verify the from domain, then turn it on to start routing mail through it." Nothing about your email has changed yet. Mail keeps leaving through Layer5's shared server until you have verified the domain, passed a connection test, and turned the server on.
+The tab confirms with "Saved *your Organization's name*'s mail server. Test the connection, verify the from domain, then turn it on to start routing mail through it." Nothing about your email has changed yet. Mail keeps leaving through the provider's shared mail server until you have verified the domain, passed a connection test, and turned the server on.
 
 Once saved, the tab switches to its configured view. The heading names your Organization and states where its mail is going: it reads "*Your Organization* has its own mail server set up." while the server is off, and "*Your Organization* is using its own mail server." once it is on. A status chip sits beside it, followed by the panels **Delivery health**, **From-domain verification**, **Mail server settings**, **Password** and **Stop using your own mail server**.
 
@@ -156,7 +156,7 @@ The status chip beside the heading reports one of four states. It is derived fro
 
 | Chip | Meaning |
 | --- | --- |
-| **Off** | The server is not turned on: either nobody has turned it on yet, or an administrator turned it off. Mail is going out through the shared mail server. This is also what a newly saved configuration reads as, and what any settings save or password rotation returns it to. |
+| **Off** | The server is not turned on: either nobody has turned it on yet, or an administrator turned it off. Mail is going out through the provider's shared mail server. This is also what a newly saved configuration reads as, and what any settings save or password rotation returns it to. |
 | **Delivering** | The server is on and the last connection test or delivery through it succeeded. Mail for this Organization is leaving through it. |
 | **Failing** | The server is on and the last connection test or delivery through it failed. The **Last failure** line names the reason, and what happened to that message depends on your fallback setting. Your server is still used for the next message. |
 | **Not yet proven** | The server is on and nothing has succeeded through it yet. Mail for this Organization is leaving through it. You are unlikely to see this: turning a server on requires a passed test, and every settings save turns it back off. |
@@ -173,7 +173,7 @@ The **Delivery health** panel also shows the **Server** host and port, the **Fro
 
 **Fall back to the shared mail server when delivery fails** is on by default. It decides what happens to a message your server does not accept.
 
-**With fallback on**, a message your server does not accept is re-sent through Layer5's shared mail server, and the failure is recorded against your server's delivery health. "Does not accept" is every way a delivery can fail against your server, not only a refusal it voiced: a host nobody can reach, a connection that times out, a TLS handshake that fails and a rejected password all take the same path. The re-sent message cannot claim your from address, because Layer5's server is not authorized to send as your domain and the message would fail your own SPF and DMARC checks. Instead it arrives from Layer5's address with a display name of your Organization's name followed by "(via Layer5)", and its Reply-To is your Reply-To address, or your from address if you did not set one. Your members still receive the message. Your Organization's name still appears on it.
+**With fallback on**, a message your server does not accept is re-sent through the provider's shared mail server, and the failure is recorded against your server's delivery health. "Does not accept" is every way a delivery can fail against your server, not only a refusal it voiced: a host nobody can reach, a connection that times out, a TLS handshake that fails and a rejected password all take the same path. The re-sent message cannot claim your from address, because the provider's server is not authorized to send as your domain and the message would fail your own SPF and DMARC checks. On Layer5 Cloud, it arrives from Layer5's address with a display name of your Organization's name followed by "(via Layer5)", and its Reply-To is your Reply-To address, or your from address if you did not set one. Your members still receive the message. Your Organization's name still appears on it.
 
 **With fallback off**, your Organization owns delivery entirely. A message your server does not accept is dropped and is not re-sent. Turning it off is a deliberate decision, so the tab asks you to confirm it with the dialog **Turn off fallback to the shared mail server?**, which states the consequence in full:
 
@@ -202,11 +202,11 @@ Paste the password exactly. Leading and trailing whitespace is kept, because it 
 
 ### Turning it off
 
-**Turn off** in the **Delivery health** panel stops routing through your server. The dialog **Turn off this mail server?** explains that mail goes back to Layer5's shared server and stops arriving from your domain, and that the configuration and stored password are kept so you can turn it back on. The tab confirms with "Mail server turned off. Mail is going out through Layer5 again." The chip returns to **Off**, and the recorded test result is kept, so turning it back on needs only the domain to still be verified.
+**Turn off** in the **Delivery health** panel stops routing through your server. The dialog **Turn off this mail server?** explains that mail goes back to the provider's shared mail server and stops arriving from your domain, and that the configuration and stored password are kept so you can turn it back on. The tab confirms that the mail server has been turned off. The chip returns to **Off**, and the recorded test result is kept, so turning it back on needs only the domain to still be verified.
 
 ### Removing it
 
-The **Stop using your own mail server** panel's **Remove mail server** button deletes the configuration and the stored password together. The dialog **Remove this mail server?** states that this cannot be undone, and the tab confirms with "Removed *your Organization*'s mail server. Mail is going out through Layer5 again." Mail is not interrupted: every message leaves through Layer5's shared server from the moment the configuration is removed. Re-adding means entering the host, credentials and from address again, and verifying the domain again.
+The **Stop using your own mail server** panel's **Remove mail server** button deletes the configuration and the stored password together. The dialog **Remove this mail server?** states that this cannot be undone, and the tab confirms that your Organization's mail server has been removed. Mail is not interrupted: every message leaves through the provider's shared mail server from the moment the configuration is removed. Re-adding means entering the host, credentials and from address again, and verifying the domain again.
 
 ## Google Workspace
 
