@@ -93,7 +93,7 @@ After an invitation is created, a notification email is sent only to addresses l
 
 ### Managing existing invitations
 
-All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status.
+All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status. An invitation with no roles or no teams shows **None** in that column.
 
 ![Invitations Overview Table](./images/overview.png)
 
@@ -108,7 +108,7 @@ From the table you can perform the following management actions on each invitati
 * **Edit Invitation**: Click the pencil icon to open the edit dialog and modify any invitation properties.
 * **Delete Invitation**: Click the trash icon to permanently remove the invitation. This action cannot be undone.
 
-If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an edit cannot be saved, the dialog reports the specific reason it was refused.
+If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an invitation cannot be saved, whether you are creating or editing it, the dialog stays open with everything you entered and reports the reason, so you can correct it and try again. The dialog closes only after the invitation is saved.
 
 ### Tracking who has accepted an invitation
 
