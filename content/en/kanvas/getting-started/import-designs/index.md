@@ -191,12 +191,12 @@ Layer5 Cloud lists your repositories only after GitHub confirms which installati
 
 ![Import Designs step with the acme/catalog repository expanded, showing 3 imported](images/importing-from-github/import-designs.png)
 
-1. Select files. Selecting a folder selects every file in it.
+1. Select files. Selecting a folder selects every file the tree lists in it.
 1. Click **Import**. Kanvas imports the selected files from every repository at once.
 1. Check each file's result. An imported file shows a check mark. A file that failed shows an error with Layer5 Cloud's reason, and does not stop the other files. Each section's header counts the files imported and failed.
 1. Pick more files and import again if you like, then click **Next**. **Next** is enabled once at least one file is imported or [skipped as imported before](#re-importing-from-github).
 
-The tree lists `.yaml`, `.yml`, `.tar.gz`, `.tgz`, and `.tar` files. Turn on **Show all file types** to see every file. Turning it off again clears the selection of any file it hides, so a hidden file is never imported.
+The tree lists `.yaml`, `.yml`, `.tar.gz`, `.tgz`, and `.tar` files, and hides folders that hold none of them. A folder's checkbox selects only the files listed, so a hidden file, such as a `.json` file, is not imported with its folder. Turn on **Show all file types** to list and select every file. Turning it off again clears the selection of any file it hides, so a hidden file is never imported.
 
 **Back** returns to **Select Repositories** and keeps the files you loaded and selected.
 
