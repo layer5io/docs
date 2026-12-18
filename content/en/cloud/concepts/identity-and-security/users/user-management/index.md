@@ -155,7 +155,7 @@ Organization Admins can edit the profile of members of their organizations. Prov
 
 A Provider Admin can change the email address. An Organization Admin who submits a different email is refused with `user is not authorized to change the e-mail address of this account`. Changing an email address marks the new address unverified and sends a verification message. The person signs in with the new address once it is verified.
 
-Granting badges is covered in [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
+Editing a profile does not let an Organization Admin award or withdraw badges. Only a Provider Admin can, as covered in [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
 
 ## Change a member's roles {#change-a-members-roles}
 
