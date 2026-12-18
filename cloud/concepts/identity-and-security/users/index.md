@@ -160,14 +160,14 @@ Every account has one status. The status decides whether the account appears in 
 | --- | --- |
 | `active` | A working account. Only active accounts appear in member lists by default, in the public user directory, and in the billable user count. |
 | `pending` | An account that has been created or invited but has not yet signed in, or a password registration whose email address is not yet verified. Pending accounts are hidden from member lists until an administrator applies a filter. |
-| `inactive` | A deleted account. It cannot sign in, its public profile is no longer served, and API requests made with its tokens fail. |
+| `inactive` | A deleted account. It cannot sign in, its public profile is no longer served, and API requests made with its tokens fail. Directories hide it: the public user directory never lists an account marked deleted. |
 | `anonymous` | An anonymous account. It never appears in member lists, user search, or the active users list, and it sees only the public portion of other users' profiles. |
 
 ## What others can see
 
 Every account has a public profile. Display name, avatar, tagline, country, region, social links, join date, badges, and public activity are visible to anyone, including people who are not signed in. Email address, role names, teams, and organizations are hidden from signed-out and anonymous viewers and visible to signed-in viewers.
 
-The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
+The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. Accounts marked deleted are hidden from it. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
 
 Badges are public claims about a person. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/).
 
