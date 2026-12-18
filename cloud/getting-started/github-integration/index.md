@@ -10,6 +10,8 @@ The GitHub integration connects your GitHub account to Layer5 Cloud through the 
 
 Use it when your infrastructure already lives in Git. For a one-off file, [import it directly](/kanvas/getting-started/import-designs/) instead.
 
+You can also connect and import without leaving Kanvas, from **Import from GitHub** in its File menu. See [Importing from GitHub](/kanvas/getting-started/import-designs/#import-from-github).
+
 You need:
 
 - A Layer5 Cloud account.

@@ -2519,8 +2519,8 @@ There are multiple ways to import a design.
     </li><li class="nav-item">
       <button class="nav-link"
           id="tabs-00-03-tab" data-bs-toggle="tab" data-bs-target="#tabs-00-03" role="tab"
-          data-td-tp-persist="via github integration" aria-controls="tabs-00-03" aria-selected="false">
-        Via GitHub Integration
+          data-td-tp-persist="from github" aria-controls="tabs-00-03" aria-selected="false">
+        From GitHub
       </button>
     </li>
 </ul>
@@ -2573,9 +2573,23 @@ There are multiple ways to import a design.
     </div>
     <div class="tab-body tab-pane fade"
         id="tabs-00-03" role="tabpanel" aria-labelled-by="tabs-00-03-tab" tabindex="0">
-        <p>For a more advanced, repository-based workflow, you can establish a persistent connection between your GitHub account and Meshery. This allows you to browse your repositories and import multiple designs directly.</p>
+        <p>Open the <strong>hamburger menu</strong> (☰) and select <strong>Import from GitHub&hellip;</strong>, or click the <strong>Import from GitHub</strong> tip on an empty canvas. You connect your GitHub account once, then pick repositories and files to turn into designs.
+
+
+
+
+
+<div class="md__image">
+  <picture>
+    <source srcset="/contentimg/kanvas/getting-started/import-designs/images/importing-from-github/file-menu_hu_463180d1a7d6777f.webp" type="image/webp" width="1440" height="900">
+    <img src="images/importing-from-github/file-menu.png" onclick="openModal(this)" alt="File menu with the Import from GitHub entry under Import"
+    width="1440" height="900"
+    class="md-image-responsive" />
+  </picture>
+</div>
+</p>
 <blockquote>
-<p>Learn more about <a href="/cloud/getting-started/github-integration/">GitHub integration</a>.</p>
+<p>See <a href="/kanvas/getting-started/import-designs/#import-from-github">Importing from GitHub</a> for each step.</p>
 </blockquote>
 
     </div>
@@ -2688,6 +2702,109 @@ Kanvas supports a diverse set of infrastructure types and packaging formats. The
 </div>
 
 
+## Importing from GitHub {#import-from-github}
+
+**Import from GitHub** turns Kubernetes manifests, Helm charts, Docker Compose files, and Meshery designs in your GitHub repositories into designs, without downloading them first. Kanvas reads your repositories through Layer5 Cloud's GitHub App. Layer5 Cloud keeps the connection, so you connect once and every Kanvas session uses it. It is the same connection the [GitHub integration](/cloud/getting-started/github-integration/) in Layer5 Cloud creates.
+
+You need:
+
+- To be signed in to Layer5 Cloud. A Meshery Server that uses the local provider answers `GitHub import needs a remote provider, and this Meshery Server is using the local provider.`
+- A GitHub account that can install the Layer5 GitHub App on the account or organization that owns the repositories.
+
+Open it in Designer mode from the **hamburger menu** (☰) with **Import from GitHub...**, or from the **Import from GitHub** tip on an empty canvas. If neither appears, your Meshery Server's UI predates the feature. Upgrade Meshery, or import from the [Layer5 Cloud wizard](/cloud/getting-started/github-integration/) instead.
+
+The **Import from GitHub** dialog has four steps:
+
+| Step | What happens |
+| --- | --- |
+| Connect GitHub App | You install the Layer5 GitHub App on GitHub. Skipped when you are already connected. |
+| Select Repositories | You choose the repositories to import from. |
+| Import Designs | You pick files in each repository and import them. |
+| Finish | Lists the designs this import created, each ready to open. |
+
+Kanvas leaves out the optional snapshot steps of the Layer5 Cloud wizard. To add the [Kanvas Snapshot](/kanvas/concepts/kanvas-snapshot/) workflow to a repository, use the Layer5 Cloud wizard.
+
+Clicking outside the dialog does not close it, so a click back onto Kanvas from the GitHub window keeps your picks. Close it with **Cancel** or the close button.
+
+### Connect GitHub {#connect-github}
+
+1. Click **Connect**. GitHub opens in a new window.
+1. In that window, install the Layer5 GitHub App and choose which repositories it may reach.
+1. Close the window when GitHub is done. While you are there, the dialog reads `Waiting for GitHub`. Kanvas checks for the new connection every few seconds and moves on to **Select Repositories** as soon as it appears.
+
+![Connect GitHub App step showing GitHub as Not connected, with a Connect button](images/importing-from-github/connect.png)
+
+If connecting does not finish, the step says why and offers the next step:
+
+| Notice | What happened | What to do |
+| --- | --- | --- |
+| `Your browser blocked the GitHub window` | Your browser refused the new window. | Allow pop-ups for the site and click **Connect Again**, or click **Continue In This Tab**. See [Continue in this tab](#continue-in-this-tab). |
+| `Could not open GitHub` | Kanvas could not open or use the GitHub window. | Click **Connect Again**, or **Continue In This Tab**. |
+| `The GitHub window closed before you finished` | You closed the window before GitHub created the connection. Nothing was connected. | Click **Connect Again**, or **Continue In This Tab**. |
+| `GitHub did not finish connecting` | Kanvas stopped waiting after 15 minutes. | If you finished on GitHub, click **Check Again**. Otherwise click **Connect Again**. |
+| `GitHub is not connected yet` | You came back from GitHub in this tab and Layer5 Cloud has no connection for you. | If you finished in Layer5 Cloud, click **Check Again**. Otherwise click **Connect Again**. |
+| `Could not check your GitHub connection` | Kanvas could not ask Layer5 Cloud whether you are connected. | Click **Check Again**. If your Layer5 Cloud session expired, sign in again first. |
+| `GitHub cannot be connected right now` | Layer5 Cloud did not give Kanvas a usable address for installing its GitHub App. | Click **Connect Again**. If the notice returns, connect from the Layer5 Cloud wizard instead. |
+
+#### Continue in this tab {#continue-in-this-tab}
+
+When your browser blocks the GitHub window, you can connect without one.
+
+![Notice that the browser blocked the GitHub window, with Connect Again and Continue In This Tab](images/importing-from-github/popup-blocked.png)
+
+1. Click **Continue In This Tab**. The dialog reads `Taking you to GitHub`, and the tab goes to GitHub.
+1. Install the Layer5 GitHub App on GitHub.
+1. GitHub sends the tab back. Layer5 Cloud returns it to Kanvas when it recognizes your Meshery Server's address. **Import from GitHub** then reopens by itself, checks for the connection, and moves on to **Select Repositories**.
+
+If the tab ends up in Layer5 Cloud instead, go back to Kanvas and open **Import from GitHub** again. Your connection is already there, so the dialog starts at **Select Repositories**.
+
+The dialog reopens by itself only in the same browser tab and within an hour. A browser that blocks site data for Kanvas does not reopen it either. In those cases, open **Import from GitHub** yourself.
+
+### Select repositories {#select-repositories}
+
+The list shows only the repositories the Layer5 GitHub App can reach for your GitHub account, in pages of 15. Select one or more, then click **Next**. When the App reaches a single repository, it is selected for you.
+
+A repository is missing when the App was not granted access to it. Grant the App access to it on GitHub, then re-authorize your connection in Layer5 Cloud. When the list is empty, the step offers **Check Again** and **Manage access in Layer5 Cloud**.
+
+#### Re-authorize your GitHub connection {#re-authorize}
+
+Layer5 Cloud lists your repositories only after GitHub confirms which installations and repositories your GitHub account can reach. When that confirmation is missing, for example for a connection made before Layer5 Cloud checked it, or when it no longer covers the App's installation, the step shows `Re-authorize your GitHub connection` instead of the list.
+
+![Notice asking to re-authorize the GitHub connection, with Check Again and Re-authorize in Layer5 Cloud](images/importing-from-github/re-authorize.png)
+
+1. Click **Re-authorize in Layer5 Cloud**. The Layer5 Cloud GitHub wizard opens in a new tab.
+1. Click **Re-authorize** there and let GitHub confirm your access. Your repository settings are kept. See [Re-authorize an existing connection](/cloud/getting-started/github-integration/#re-authorize-an-existing-connection).
+1. Come back to Kanvas and click **Check Again**.
+
+### Pick files and import {#pick-files-and-import}
+
+**Import Designs** shows one section for each repository you selected, with its file tree from the repository's default branch. Expand a section to work in it.
+
+![Import Designs step with the acme/catalog repository expanded, showing 3 imported](images/importing-from-github/import-designs.png)
+
+1. Select files. Selecting a folder selects every file the tree lists in it.
+1. Click **Import**. Kanvas imports the selected files from every repository at once.
+1. Check each file's result. An imported file shows a check mark. A file that failed shows an error with Layer5 Cloud's reason, and does not stop the other files. Each section's header counts the files imported and failed.
+1. Pick more files and import again if you like, then click **Next**. **Next** is enabled once at least one file is imported or [skipped as imported before](#re-importing-from-github).
+
+The tree lists `.yaml`, `.yml`, `.tar.gz`, `.tgz`, and `.tar` files, and hides folders that hold none of them. A folder's checkbox selects only the files listed, so a hidden file, such as a `.json` file, is not imported with its folder. Turn on **Show all file types** to list and select every file. Turning it off again clears the selection of any file it hides, so a hidden file is never imported.
+
+**Back** returns to **Select Repositories** and keeps the files you loaded and selected.
+
+Each file becomes a private design named after the file, which records the repository and path it came from. See [What an import produces](/cloud/getting-started/github-integration/#what-an-import-produces).
+
+#### What a re-import skips {#re-importing-from-github}
+
+Kanvas never changes a design you imported before. When a selected file has already been imported from the same repository and path, Layer5 Cloud skips it: the design is left as it is, including any edits you made to it since. The file shows `Already imported. Left unchanged.`, and the **Finish** step adds a line such as `2 files imported before were left unchanged.`
+
+To bring a changed file into its design, use **Refresh from source** in Layer5 Cloud, which replaces the design's content with the file's current content. See [Refresh a design from its source](/cloud/getting-started/github-integration/#refresh-a-design-from-its-source). To update the existing designs or import a file again as a new design, use the Layer5 Cloud wizard, which asks what to do with files you imported before. See [Import from a repository again](/cloud/getting-started/github-integration/#import-from-a-repository-again).
+
+### Finish {#finish}
+
+**Finish** lists, for each repository, the designs this import created and the files that failed. Click **Open** beside a design to load it in Kanvas, which also closes the dialog. Click **Finish** to close the dialog and find the designs later among your designs. **Back** returns to **Import Designs**.
+
+If your Layer5 Cloud session expires during any step, the step says `Your session with Layer5 Cloud has expired.` Sign in again, then retry.
+
 ## Frequently Asked Questions
 
 <details>
@@ -2722,7 +2839,7 @@ When you choose to **merge** a new design into an existing one, Meshery first cr
   
 Yes. File Upload and URL Import are simple, one-time actions for importing a single design. In contrast, the **GitHub Integration** creates a deep, persistent connection to your GitHub account.
 
-It requires you to authorize the Meshery GitHub App, which then allows you to browse your repositories and select designs directly from the Meshery UI. Most importantly, this integration can enable a GitOps workflow by adding a GitHub Action to your repository that provides visual snapshots of design changes in your pull requests.
+It requires you to install the Layer5 GitHub App, which then allows you to browse your repositories and select designs directly from [Kanvas](#import-from-github) or Layer5 Cloud. Importing a file you imported before leaves its design unchanged in Kanvas; see [What a re-import skips](#re-importing-from-github). Most importantly, this integration can enable a GitOps workflow by adding a GitHub Action to your repository that provides visual snapshots of design changes in your pull requests.
 </details>
 
 <details>
@@ -21602,6 +21719,8 @@ The GitHub integration connects your GitHub account to Layer5 Cloud through the 
 
 Use it when your infrastructure already lives in Git. For a one-off file, [import it directly](/kanvas/getting-started/import-designs/) instead.
 
+You can also connect and import without leaving Kanvas, from **Import from GitHub** in its File menu. See [Importing from GitHub](/kanvas/getting-started/import-designs/#import-from-github).
+
 You need:
 
 - A Layer5 Cloud account.
@@ -25749,13 +25868,13 @@ A **recognition** is a badge that an organization defines and awards to its memb
 
 Two kinds of badges exist:
 
-- **Organization recognitions** are created and awarded by an organization's administrators. This section covers them.
+- **Organization recognitions** are created by an organization's administrators and awarded by hand only by a Provider Admin. This section covers them.
 - **Layer5 community badges** belong to the Layer5 community recognition program described above.
 
 | Task | What it needs |
 | --- | --- |
 | Create, edit, or delete a recognition | The **Manage Recognitions** permission in the organization that owns the recognition. Organization Admin, Provider Admin, and Academy Admin hold it by default. The **Manage Recognitions** control on the Organizations page is enabled for holders of **Edit Organization**. |
-| Award a recognition to a member | Permission to update that member's profile, held in an organization you share with the member. |
+| Award or withdraw a recognition for a member | A Provider Admin, by hand. No other role can award or withdraw a badge by hand, including an Organization Admin in an organization you share with the member. The Academy still awards its badge on a passed final assessment. |
 | View a badge | Anyone who can open the recipient's public profile. |
 
 You cannot award a badge to yourself. Layer5 Cloud refuses the request with a 403 error, including for a Provider Admin. The recipient is notified, and an event records who awarded which badge to whom.
@@ -25768,7 +25887,7 @@ Open **Manage Recognitions** from the Organizations page to see every recognitio
 
 The recognition catalog read is unauthenticated and not scoped to an organization, so any recognition's name and label can be read by anyone. Do not put sensitive text in a recognition's name or description.
 
-Administrators award a recognition to one member at a time, or set a member's full badge list from the member's profile editor. Both paths apply the same rules. Completing an Academy quiz awards the badge tied to that quiz. Removing a badge uses a separate request and needs the same permission to update the member's profile.
+A Provider Admin awards a recognition by hand to one member at a time, or sets a member's full badge list from the member's profile editor. Both paths apply the same rules. Completing an Academy quiz awards the badge tied to that quiz; the system does this, not a person. Removing a badge uses a separate request, which only a Provider Admin can send.
 
 A member opens a badge from the **Badges** tab of their public profile. The badge detail offers share buttons for X, LinkedIn, and Facebook, and an HTML snippet that embeds the badge image and links to the badge on the member's profile. A profile badge link has the form `https://cloud.layer5.io/user/<profile-id>?tab=badges&badge=<label>`.
 
@@ -26009,7 +26128,7 @@ Organization Admins can edit the profile of members of their organizations. Prov
 
 A Provider Admin can change the email address. An Organization Admin who submits a different email is refused with `user is not authorized to change the e-mail address of this account`. Changing an email address marks the new address unverified and sends a verification message. The person signs in with the new address once it is verified.
 
-Granting badges is covered in [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/).
+Editing a profile does not let an Organization Admin award or withdraw badges. Only a Provider Admin can, as covered in [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/).
 
 ## Change a member's roles {#change-a-members-roles}
 

@@ -12,7 +12,7 @@ Use these guides to create, edit, invite members to, navigate, and delete organi
 | Nest an organization inside another | [Child Organizations](/cloud/guides/organizations/org-management/child-organizations/) |
 | Send organization email through your own SMTP server | [Bring Your Own Mail Server](/cloud/guides/organizations/org-management/bring-your-own-mail-server/) |
 | Choose a custom domain and identity provider | [Organization Configuration Scenarios](/cloud/guides/organizations/configuration-scenarios/) |
-| Recognize members with badges | [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/) |
+| Recognize members with badges (only a Provider Admin awards or withdraws them by hand) | [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/) |
 
 For people in an organization, see [Teams](/cloud/concepts/identity-and-security/teams/), [Users](/cloud/concepts/identity-and-security/users/), [User Management](/cloud/concepts/identity-and-security/users/user-management/), [User Invitations](/cloud/concepts/identity-and-security/users/user-invitations/), and [Roles](/cloud/concepts/identity-and-security/roles/). Domain changes require a Provider Admin. Creating an organization requires Create Organization, which Organization Admin and Provider Admin hold by default.
 
