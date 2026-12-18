@@ -61,6 +61,12 @@ version instead (`v1.0.253`), which an operator can check against their own depl
 the pull-request reference in the commit message and the docs pull request, where the audience
 can open it.
 
+Kanvas's **Import from GitHub** dialog (the GitHub section of
+`content/en/kanvas/getting-started/import-designs/index.md`) is built in `meshery-extensions`, also
+private. Its on-screen strings and step rules are in `ui/src/modules/githubImport/`:
+`wizardView.ts`, `connectHandoffView.ts` and `copy.ts` for the words, `githubImportWizard.ts` for
+what each step allows. Re-read them before changing that section.
+
 Behavior can also disagree with `data/openapi.yml`. The server is the arbiter for what a
 response looks like: that file declares `401` as `text/plain` on most routes, while the
 authentication middleware answers the MeshKit JSON body, `error` with `code` and `severity`. Its
