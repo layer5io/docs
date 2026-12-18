@@ -57,7 +57,7 @@ The page also warns you to continue only if you just started this from your own 
 
 ### The link works once, for about a minute
 
-Each link can be opened one time and stops working after about 60 seconds. Cloud never stores the link, and the app receives it only when it asks. Asking again replaces the earlier attempt, so only the newest link works. Finish the connection in the same browser where you opened the link. Opening it in another browser, or sending it to someone else, does not work.
+Each link can be opened one time and stops working after about 60 seconds. Cloud never stores the link, and the app receives it only when it asks. Asking again replaces the earlier attempt, so only the newest link works. Finish the connection in the same browser where you opened the link. A link that you have already opened cannot be opened again, so reopening it or sending it to someone else does not work. Never send a link you have not opened: whoever opens it first can continue, and the connection then goes to the account that started it (see the warning above).
 
 If the link has already been used or has timed out, the browser shows **This link has expired**. Go back to the app and connect again. An attempt you start and then leave unfinished is removed within a few minutes.
 
