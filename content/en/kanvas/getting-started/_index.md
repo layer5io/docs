@@ -17,10 +17,7 @@ Throughout the Kanvas docs, you'll follow **Jordan Reyes** — a developer and d
 
 Anonymous users can author designs and save them into a guest account. Sharing or publishing opens a sign-in prompt. On kanvas.new, Validate, Dry run, Deploy, Undeploy, connecting a cluster, and Operator mode open a prompt that directs you to the Meshery Playground or a self-hosted Meshery, including when you are signed in.
 
-<figure>
-  <img src="images/auth-login.png" alt="Layer5 Cloud login with GitHub, Google, and email options" />
-  <figcaption>Sign-in page: continue with GitHub or Google, or log in with email.</figcaption>
-</figure>
+{{< image src="images/auth-login.png" alt="Layer5 Cloud login with GitHub, Google, and email options" caption="Sign-in page: continue with GitHub or Google, or log in with email." >}}
 
 ## Start here
 

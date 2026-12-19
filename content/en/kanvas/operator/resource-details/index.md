@@ -16,13 +16,13 @@ Depending on the type of resource selected, the Instance Details tab will displa
 <div style="display:flex;justify-content:center;">
 {{< cardpane >}}
   {{< card header="Node Details" >}}
-    <img src="images/operator-node-details.png" alt="Example description" />
+    {{< image src="images/operator-node-details.png" alt="Example description" >}}
     <p><i>Example: Kubernetes Node details.</i></p>
   {{< /card >}}
     </a>
   
   {{< card header="Container Details" >}}  
-    <img src="images/operator-container-details.png" alt="Example description" />
+    {{< image src="images/operator-container-details.png" alt="Example description" >}}
     <p><i>Example: Kubernetes Pod Container details.</i></p>
   {{< /card >}}
   </a>

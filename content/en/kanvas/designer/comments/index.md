@@ -14,17 +14,11 @@ aliases:
 
 Kanvas's Designer enables you to place comments "inline" with your infrastructure as code. Use comments to offer feedback to team members, take detailed design notes, capture helpful tips for your team members, and include justification as to your infrastructure and application configuration decisions. Pay it forward to your future self by leaving historical record for reference later.
 
-<figure>
-  <img src="images/kanvas-comment.png" alt="Comments in Designer" />
-  <figcaption>Example of comments in Designer</figcaption>
-</figure>
+{{< image src="images/kanvas-comment.png" alt="Comments in Designer" caption="Example of comments in Designer" >}}
 
 Your comment may be a request for design review, to offer feedback to peers, or to simply record notes.
 
-<figure>
-  <img src="../images/audit-2026-09/designer-comments.png" alt="Comments panel empty state in Kanvas Designer" />
-  <figcaption>Comments panel empty state (anonymous capture, Sep 2026). Figures elsewhere on this page show populated threads from earlier chrome.</figcaption>
-</figure>
+{{< image src="../images/audit-2026-09/designer-comments.png" alt="Comments panel empty state in Kanvas Designer" caption="Comments panel empty state (anonymous capture, Sep 2026). Figures elsewhere on this page show populated threads from earlier chrome." >}}
 
 ## Commenting on a Design
 
@@ -35,19 +29,13 @@ You can add comments in a number of convenient ways. Since designs are public by
 1. Click on the comment icon in the toolbar to open a comment instantly. This is your go-to method for quick annotations without leaving your design or first identifying where you want to place your comment.
 2. You can also create a comment by dragging and dropping the comment icon from the Dock to your design. This method allows you to place comments directly on specific elements or areas of your design.
 
-<figure>
-<img src="images/comment-dock.png" alt="Create a comment from the Dock" />
-  <figcaption>Create a comment from the Dock</figcaption>
-</figure>
+{{< image src="images/comment-dock.png" alt="Create a comment from the Dock" caption="Create a comment from the Dock" >}}
 
 ### Commenting via context-click
 
 Context-click on any area of your design, and from the contextual menu, select "Add a Comment". Using this context-click method allows for inline placement of your remarks right where you need them - _in context_.
 
-<figure>
-<img src="images/comment-canvas.png" alt="Comment by context-clicking on your design" />
-  <figcaption>Comment by context-clicking on your design</figcaption>
-</figure>
+{{< image src="images/comment-canvas.png" alt="Comment by context-clicking on your design" caption="Comment by context-clicking on your design" >}}
 
 ### Commenting via hotkey
 
@@ -55,10 +43,7 @@ Context-click on any area of your design, and from the contextual menu, select "
 
 ## Design review using comments
 
-<figure>
-  <img src="images/conversation-screenshot.png" alt="Peer review using comments in Designer" />
-  <figcaption>Peer review using comments in Designer</figcaption>
-</figure>
+{{< image src="images/conversation-screenshot.png" alt="Peer review using comments in Designer" caption="Peer review using comments in Designer" >}}
 
 ### Conversations in Comment Threads
 
@@ -173,10 +158,7 @@ Kanvas auto-generates comment names, useful for quick feedback. When duplicating
 You can temporarily hide or reveal open comments using the Layers panel—just like toggling layers in Photoshop.  
 This helps you focus on the most important parts of your design and improves clarity during reviews.
 
-<figure>
-  <img src="images/comments-hide.png" alt="Hide comments using Layers" />
-  <figcaption>Hide comments using the Layers panel</figcaption>
-</figure>
+{{< image src="images/comments-hide.png" alt="Hide comments using Layers" caption="Hide comments using the Layers panel" >}}
 
 {{< alert type="info" title="Explore More Panel Features" >}}
 Want to improve the performance of your workspace? [Learn more about using the Layers panel](https://docs.layer5.io/kanvas/advanced/performance/#optimize-your-design-using-the-layers-panel).
@@ -186,10 +168,7 @@ Want to improve the performance of your workspace? [Learn more about using the L
 
 If you plan to keep certain comments in your design for documentation, team reference, or historical context, it's a good idea to give them meaningful names. This simple habit improves clarity for both you and your team—especially when reviewing or revisiting designs later.
 
-<figure>
-  <img src="images/naming-comments.png" alt="Naming a comment in Designer" />
-    <figcaption>Naming a comment in Designer</figcaption>
-</figure>
+{{< image src="images/naming-comments.png" alt="Naming a comment in Designer" caption="Naming a comment in Designer" >}}
 
 {{< alert type="info" title="Best Practice" >}}
 Give long-lived comments short, descriptive names like `"Needs Load Balancer"` or `"Review DNS settings"`  
@@ -211,10 +190,7 @@ Follow the steps below to reopen a comment:
 
 Each time that a new comment is made in a design, remark placed into existing comment, a comment is resolved or reopened, you and your collaborators might receive notification via email.
 
-<figure>
-<img src="images/example-notification-email.png" alt="Example email notification received when design comment is made" />
-  <figcaption>Example email notification received when design comment is made.</figcaption>
-</figure>
+{{< image src="images/example-notification-email.png" alt="Example email notification received when design comment is made" caption="Example email notification received when design comment is made." >}}
 
 As the owner of a design, you will receive notification each time a comment is made in your design. Tag other users and have them receive notification of your comment by mentioning their username with the `@` symbol. All users participating in a comment will be notified as new remarks are added in a comment thread.
 
@@ -230,10 +206,7 @@ Customize your [notification preferences]({{< ref "cloud/concepts/identity-and-s
 
 You can mute email notifications for a specific comment thread directly from the comment box by clicking the notification bell icon, or from the comment history panel. Muting is useful when you want to temporarily pause updates on a specific discussion or reduce overall email clutter.
 
-<figure>
-  <img src="images/comment-notificationBell.png" alt="Turn Off notification from comments in designer" style="width:auto">
-  <figcaption>Example of comments in Designer</figcaption>
-</figure>
+{{< image src="images/comment-notificationBell.png" alt="Turn Off notification from comments in designer" caption="Example of comments in Designer" style="width:auto" >}}
 
 {{< alert type="info" title="Thread-level Muting Behavior" >}}
 Muting a comment thread applies only to participants in that thread. Design owners continue to receive notifications for all activity within their design regardless of thread-level muting.
@@ -241,10 +214,7 @@ Muting a comment thread applies only to participants in that thread. Design owne
 
 You can also manage all your comment notification settings centrally through the **Cloud -> Account -> [Preference](https://docs.layer5.io/cloud/concepts/identity-and-security/users/notification-preferences/)**.
 
-<figure>
-  <img src="images/comment-cloud-manage.png" alt="Manage comment notifications in the Cloud Portal" style="width:auto">
-  <figcaption>Manage all comment notifications centrally in the Cloud</figcaption>
-</figure>
+{{< image src="images/comment-cloud-manage.png" alt="Manage comment notifications in the Cloud Portal" caption="Manage all comment notifications centrally in the Cloud" style="width:auto" >}}
 
 {{< alert type="info" title="Global Notification Preferences" >}}
 Notification preferences set in Cloud apply across all designs. Disabling notifications via preferences stops email notifications for both owners and collaborators.
@@ -278,10 +248,7 @@ To make your reviews more structured, Kanvas offers a number of tools inside the
 You can use color to visually categorize your comments. Here is one common example:
 
 
-<figure>
-  <img src="images/comments-color.png" alt="Categorize Comments" />
-  <figcaption>Use color to visually categorize your comments</figcaption>
-</figure>
+{{< image src="images/comments-color.png" alt="Categorize Comments" caption="Use color to visually categorize your comments" >}}
 
 - 🔴 **Security** concerns
 - 🔵 **Scalability** or performance-related notes

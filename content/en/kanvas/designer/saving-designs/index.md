@@ -27,10 +27,7 @@ If the indicator sits on "Unable to save" for more than a moment, stop making ch
 
 Clicking the indicator forces a save immediately rather than waiting for the next automatic one.
 
-<figure>
-  <img src="../images/audit-2026-09/designer-autosave.png" alt="Autosave indicator showing Saving… beside the design name" />
-  <figcaption>Anonymous capture (Sep 2026): the save indicator reads <strong>Saving…</strong> while the design syncs. Notification toasts from a recent Validate may also appear in this view.</figcaption>
-</figure>
+{{< image src="../images/audit-2026-09/designer-autosave.png" alt="Autosave indicator showing Saving… beside the design name" caption="Anonymous capture (Sep 2026): the save indicator reads <strong>Saving…</strong> while the design syncs. Notification toasts from a recent Validate may also appear in this view." >}}
 
 ## Save history
 
@@ -50,10 +47,7 @@ Use it to:
 
 **Save as...** is disabled while the canvas is empty.
 
-<figure>
-  <img src="../images/audit-2026-09/designer-file-menu.png" alt="File menu listing Save as… and other design operations" />
-  <figcaption>File menu (hamburger): New, Open, Import, <strong>Save as…</strong>, Export, Share, View in Operator, Details, and Delete.</figcaption>
-</figure>
+{{< image src="../images/audit-2026-09/designer-file-menu.png" alt="File menu listing Save as… and other design operations" caption="File menu (hamburger): New, Open, Import, <strong>Save as…</strong>, Export, Share, View in Operator, Details, and Delete." >}}
 
 ## Signed out
 

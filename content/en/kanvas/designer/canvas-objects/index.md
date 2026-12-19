@@ -45,19 +45,13 @@ Open the shapes tool in the dock. Kanvas presents its shape libraries: **Amazon 
 **Shapes** and **Simple Line Icons**. Search across all of them from the box at the top, or drill
 into one library at a time.
 
-<figure>
-  <img src="images/shape-libraries.png" alt="The shapes tool open in Kanvas Designer, listing the available shape libraries" />
-  <figcaption>The shapes tool lists every shape library available to your design</figcaption>
-</figure>
+{{< image src="images/shape-libraries.png" alt="The shapes tool open in Kanvas Designer, listing the available shape libraries" caption="The shapes tool lists every shape library available to your design" >}}
 
 Drill into a library to browse its contents. The built-in **Shapes** library alone carries 66
 primitives - Actor, Barrel, Bevel, Card, Circle, Cloud, Cone, Corner, Crescent, Cross, Cube,
 Diamond, Explosion, Flash, HalfFrame, Heptagon, Hexagon and more.
 
-<figure>
-  <img src="images/shapes-library-expanded.png" alt="The built-in Shapes library expanded, showing 66 shape primitives" />
-  <figcaption>The built-in Shapes library, expanded</figcaption>
-</figure>
+{{< image src="images/shapes-library-expanded.png" alt="The built-in Shapes library expanded, showing 66 shape primitives" caption="The built-in Shapes library, expanded" >}}
 
 Drag a shape from the picker onto the canvas to place it where you want it. If you find yourself
 reaching for the same library repeatedly, pin it to the dock - see
@@ -83,10 +77,7 @@ A new textbox arrives 60 pixels tall with a dashed gray border and a transparent
 sits at the top left of the box. To edit the text of an existing textbox - or of any shape, since
 shapes accept body text too - double-click it.
 
-<figure>
-  <img src="images/textbox-on-canvas.png" alt="A textbox on the Kanvas Designer canvas with a dashed border, a transparent fill and the caption 'Ingress tier - north/south traffic'" />
-  <figcaption>A textbox carrying a caption, with its dashed border and transparent fill</figcaption>
-</figure>
+{{< image src="images/textbox-on-canvas.png" alt="A textbox on the Kanvas Designer canvas with a dashed border, a transparent fill and the caption 'Ingress tier - north/south traffic'" caption="A textbox carrying a caption, with its dashed border and transparent fill" >}}
 
 ## Selecting and acting on objects {#object-menu}
 
@@ -102,10 +93,7 @@ shown.
 | Delete | <button class="kbc-button kbc-button-xs">Delete</button> or <button class="kbc-button kbc-button-xs">Backspace</button> | Removes the object from the design |
 | Reset styles | - | Restores the object's styling to its model's defaults |
 
-<figure>
-  <img src="images/object-context-menu.png" alt="The circular context menu open on a selected object in Kanvas Designer, with Lock, Reset styles, Copy, Duplicate and Delete around the object" />
-  <figcaption>The circular context menu, open on a selected object</figcaption>
-</figure>
+{{< image src="images/object-context-menu.png" alt="The circular context menu open on a selected object in Kanvas Designer, with Lock, Reset styles, Copy, Duplicate and Delete around the object" caption="The circular context menu, open on a selected object" >}}
 
 Every one of these acts on your whole selection, not just the object under the cursor. To build a
 selection first, hold <button class="kbc-button kbc-button-xs">Shift</button> or

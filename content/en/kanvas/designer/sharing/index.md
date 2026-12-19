@@ -63,10 +63,7 @@ Share is hidden while the design is empty or published, and while it is still lo
 
 ![Share Modal](images/share-model.png)
 
-<figure>
-  <img src="../images/audit-2026-09/designer-share.png" alt="Share design modal with People with Access and visibility controls" />
-  <figcaption>Updated Share modal (Sep 2026): add users, <strong>People with Access</strong>, Private/Public visibility, and <strong>Copy Link</strong>.</figcaption>
-</figure>
+{{< image src="../images/audit-2026-09/designer-share.png" alt="Share design modal with People with Access and visibility controls" caption="Updated Share modal (Sep 2026): add users, <strong>People with Access</strong>, Private/Public visibility, and <strong>Copy Link</strong>." >}}
 
 ## Owner vs. Collaborator
 

@@ -1,0 +1,31 @@
+{{/*
+  Image shortcode backed by partials/content-image.html, so PNG/JPEG images get
+  the same WebP <picture> output as Markdown images.
+
+  Usage:
+    {{< image src="images/example.png" alt="Example description" >}}
+    {{< image src="images/example.png" alt="Example description" style="width: 50%" >}}
+    {{< image src="images/example.png" alt="Example description" caption="Caption text" >}}
+
+  Params: src, alt, caption, class, style, width, height, modal ("false" to disable).
+  With "caption" the image is wrapped in <figure>/<figcaption>; without it, in <div class="md__image">.
+*/}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $class := .Get "class" | default "" -}}
+{{- $style := .Get "style" | default "" -}}
+{{- $width := .Get "width" | default "" -}}
+{{- $height := .Get "height" | default "" -}}
+{{- $modal := ne (lower (.Get "modal" | default "true")) "false" -}}
+{{- $img := partial "content-image.html" (dict "Page" .Page "Src" $src "Alt" $alt "Class" $class "Style" $style "Width" $width "Height" $height "Modal" $modal) -}}
+{{- if $caption -}}
+<figure>
+  {{ $img }}
+  <figcaption>{{ $caption | safeHTML }}</figcaption>
+</figure>
+{{- else -}}
+<div class="md__image">
+  {{ $img }}
+</div>
+{{- end -}}

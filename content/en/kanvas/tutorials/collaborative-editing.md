@@ -54,10 +54,7 @@ In the Share modal you should see:
 - **Private / Public** — overall visibility
 - **Copy Link** — shareable URL to the design
 
-<figure>
-  <img src="../images/collaborative-editing/designer-share.png" alt="Kanvas Designer Share modal showing Add Users, People with Access, Private/Public, and Copy Link" />
-  <figcaption>Designer Share: Add Users, People with Access, Private/Public, and Copy Link</figcaption>
-</figure>
+{{< image src="../images/collaborative-editing/designer-share.png" alt="Kanvas Designer Share modal showing Add Users, People with Access, Private/Public, and Copy Link" caption="Designer Share: Add Users, People with Access, Private/Public, and Copy Link" >}}
 
 {{< alert type="warning" title="People with Access is the source of truth" >}}
 After every grant or revoke, re-open **Share** and confirm the **People with Access** list. Treat that list as authoritative — do not rely on a toast alone. See [Sharing Designs]({{< ref "kanvas/designer/sharing/index.md" >}}).
@@ -100,11 +97,8 @@ Comments are the primary async review tool on the canvas.
 3. Pin feedback to a specific component or canvas area; use `@` mentions when you need someone's attention.
 4. Resolve threads when discussion is done (prefer resolve over delete so history remains).
 
-<figure>
-  <!-- Prefer a signed-in comments thread screenshot when available; audit capture shows empty Comments panel with docs learn-more link. -->
-  <img src="../images/collaborative-editing/designer-comments.png" alt="Kanvas Designer Comments panel showing the empty No Comments state with a Who sees comments note and Learn more link" />
-  <figcaption>Comments panel in Designer (empty state includes a learn-more link to the comments docs)</figcaption>
-</figure>
+<!-- Prefer a signed-in comments thread screenshot when available; audit capture shows empty Comments panel with docs learn-more link. -->
+{{< image src="../images/collaborative-editing/designer-comments.png" alt="Kanvas Designer Comments panel showing the empty No Comments state with a Who sees comments note and Learn more link" caption="Comments panel in Designer (empty state includes a learn-more link to the comments docs)" >}}
 
 <!-- SCREENSHOT: Signed-in comment thread with @mention and Resolve — replace designer-comments.png empty-state shot when available. Source candidate: /workspace/kanvas-docs-audit/screenshots/designer-comments.png -->
 
