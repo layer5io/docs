@@ -135,18 +135,46 @@ div.tip {
 
   .heading-anchor {
     display: inline-block;
-    font-size: 0.6em;
-    opacity: 0;
-    transform: translateY(2px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    margin-left: 0.25rem;
+    margin-left: 0.35rem;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: $lightslategray;
     text-decoration: none;
     white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus,
+    &:focus-visible {
+      opacity: 1;
+      color: $primary;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+      border-radius: 0.2rem;
+    }
   }
 
-  &:hover .heading-anchor {
+  &:hover .heading-anchor,
+  &:focus-within .heading-anchor {
+    opacity: 0.85;
+  }
+
+  @media (hover: none) {
+    .heading-anchor {
+      opacity: 0.85;
+    }
+  }
+
+  &:hover .heading-anchor:hover,
+  &:focus-within .heading-anchor:focus,
+  &:focus-within .heading-anchor:focus-visible {
     opacity: 1;
-    transform: translateY(0);
+    color: $primary;
   }
 }
 
