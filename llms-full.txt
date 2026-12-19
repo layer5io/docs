@@ -167180,6 +167180,40 @@ The result page shows **Google Drive was not connected** with a message. These m
 
 If the Google account is already connected in that organization, Cloud adds the new access to the existing connection and keeps its name.
 
+## Pick a Drive file
+
+Because Cloud has only the `drive.file` permission, it cannot browse your Drive. You choose a file with the Google Picker, and Cloud uses only that file.
+
+1. In the app or in Cloud, choose to add a file from Google Drive and select the Drive connection to use.
+1. Cloud opens a Picker page in your browser. The page is for one pick only, and its address is signed, so it works only for the session that started it.
+1. In Google's Picker, choose a file. If the organization allows shared drives, the Picker shows a **My Drive** view and a shared drives view. Otherwise it shows only My Drive.
+1. Cloud imports the file. When the import finishes, the file is a ready media asset.
+
+Choosing a file never gives Cloud access to the rest of your Drive. The Picker page holds a short-lived `drive.file` token for that one session. Cloud does not store it.
+
+## Where imported files go
+
+Cloud does not use the picked file in place. It copies the file into your own My Drive and uses the copy.
+
+- The copy goes in `Blowhorn/activity/<content item id>/`. When the file is added without a content item, the copy goes in `Blowhorn/`.
+- Cloud creates these folders when they are missing. If you already have a `Blowhorn` folder, Cloud uses the oldest one.
+- Cloud copies every picked or uploaded file, even a file that is already in that folder. Importing the same file again makes another copy and another media asset. Cloud does not replace the earlier one.
+- Cloud checks the copy, not the original: its type, its size for the kind of media, and its checksum. If any check fails, or the organization is over its storage limit, Cloud moves the copy to the Drive trash. An organization already over its limit is refused before anything is copied.
+- Cloud does not change a file's location metadata. It keeps what the file already had.
+
+Files you upload through Cloud go in the same folders.
+
+## Set up the Picker on a self-hosted installation
+
+An administrator needs two settings in the Google Cloud console, in the same Google Cloud project as the Google Drive OAuth client:
+
+1. **Enable the Google Picker API** for the project, under **APIs & Services**, **Library**.
+1. **Create a browser API key** for the project, under **APIs & Services**, **Credentials**. Restrict it to the Google Picker API and to the HTTP referrers of your Cloud address. Set it in the deployment as the `GDRIVE_PICKER_API_KEY` environment variable, which the Helm chart exposes as `env.gdrivePickerApiKey`.
+
+The Picker also needs the app ID, which is the project number of the Google Cloud project that holds the Drive OAuth client. Cloud derives it from that client. You do not set it separately.
+
+The key is empty by default. Until it is set, the Picker page cannot open Google's Picker, so picking a file fails and the file is not imported. Connecting an account and the rest of the integration keep working.
+
 
 --------------------------------------------------------------------------------
 title: "Profiles"
