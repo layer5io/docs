@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.158
+  version: v1.3.159
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -8270,6 +8270,18 @@ paths:
                           x-go-type-skip-optional-pointer: true
                           x-oapi-codegen-extra-tags:
                             db: secret
+                        fingerprint:
+                          type: string
+                          description: >-
+                            Opaque version marker of the credential's `type` and `secret`, computed by the server and
+                            changed by every write that changes either. Send it back as `expectedFingerprint` on
+                            `updateUserCredential` to make the write conditional. Clients compare it for equality only
+                            and never interpret it.
+                          minLength: 1
+                          maxLength: 255
+                          x-order: 10
+                          x-oapi-codegen-extra-tags:
+                            db: fingerprint
                         createdAt:
                           type: string
                           format: date-time
@@ -8571,6 +8583,15 @@ paths:
                   x-go-type-import:
                     path: github.com/meshery/schemas/models/core
                   x-go-type-skip-optional-pointer: true
+                expectedFingerprint:
+                  type: string
+                  description: >-
+                    The `fingerprint` of the credential as last read. Honored on update only: when supplied, the update
+                    applies only while the stored fingerprint still matches, and is refused with a 409 otherwise. Omit
+                    it for an unconditional write. Ignored on create.
+                  minLength: 1
+                  maxLength: 255
+                  x-order: 7
       responses:
         '201':
           description: Credential saved
@@ -8650,6 +8671,18 @@ paths:
                     x-go-type-skip-optional-pointer: true
                     x-oapi-codegen-extra-tags:
                       db: secret
+                  fingerprint:
+                    type: string
+                    description: >-
+                      Opaque version marker of the credential's `type` and `secret`, computed by the server and changed
+                      by every write that changes either. Send it back as `expectedFingerprint` on
+                      `updateUserCredential` to make the write conditional. Clients compare it for equality only and
+                      never interpret it.
+                    minLength: 1
+                    maxLength: 255
+                    x-order: 10
+                    x-oapi-codegen-extra-tags:
+                      db: fingerprint
                   createdAt:
                     type: string
                     format: date-time
@@ -8808,7 +8841,14 @@ paths:
         - credential_credentials
       summary: Update credential
       operationId: updateUserCredential
-      description: Updates an existing credential for the authenticated user.
+      description: >-
+        Updates an existing credential for the authenticated user. When `expectedFingerprint` is supplied, the update
+        applies only while the stored `fingerprint` still matches it, and is refused with a 409 otherwise, with nothing
+        changed. Without it the update is unconditional. A client that spends a one-use secret, such as a GitHub refresh
+        token, reads the credential, spends the token, then writes the replacement with the fingerprint it read: a
+        second computer that spent the same token gets the 409 and reads again instead of overwriting the first
+        computer's replacement. A retry of an update that succeeded also gets the 409, because the fingerprint changed,
+        so it never applies twice.
       requestBody:
         required: true
         content:
@@ -8873,6 +8913,15 @@ paths:
                   x-go-type-import:
                     path: github.com/meshery/schemas/models/core
                   x-go-type-skip-optional-pointer: true
+                expectedFingerprint:
+                  type: string
+                  description: >-
+                    The `fingerprint` of the credential as last read. Honored on update only: when supplied, the update
+                    applies only while the stored fingerprint still matches, and is refused with a 409 otherwise. Omit
+                    it for an unconditional write. Ignored on create.
+                  minLength: 1
+                  maxLength: 255
+                  x-order: 7
       responses:
         '200':
           description: Credential updated
@@ -8952,6 +9001,18 @@ paths:
                     x-go-type-skip-optional-pointer: true
                     x-oapi-codegen-extra-tags:
                       db: secret
+                  fingerprint:
+                    type: string
+                    description: >-
+                      Opaque version marker of the credential's `type` and `secret`, computed by the server and changed
+                      by every write that changes either. Send it back as `expectedFingerprint` on
+                      `updateUserCredential` to make the write conditional. Clients compare it for equality only and
+                      never interpret it.
+                    minLength: 1
+                    maxLength: 255
+                    x-order: 10
+                    x-oapi-codegen-extra-tags:
+                      db: fingerprint
                   createdAt:
                     type: string
                     format: date-time
@@ -9098,6 +9159,15 @@ paths:
                           minLength: 1
         '404':
           description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            The stored credential's fingerprint no longer matches `expectedFingerprint`: another write changed the
+            credential after the caller read it. Nothing was changed. Read the credential again and decide whether to
+            write.
           content:
             text/plain:
               schema:
@@ -9364,6 +9434,18 @@ paths:
                     x-go-type-skip-optional-pointer: true
                     x-oapi-codegen-extra-tags:
                       db: secret
+                  fingerprint:
+                    type: string
+                    description: >-
+                      Opaque version marker of the credential's `type` and `secret`, computed by the server and changed
+                      by every write that changes either. Send it back as `expectedFingerprint` on
+                      `updateUserCredential` to make the write conditional. Clients compare it for equality only and
+                      never interpret it.
+                    minLength: 1
+                    maxLength: 255
+                    x-order: 10
+                    x-oapi-codegen-extra-tags:
+                      db: fingerprint
                   createdAt:
                     type: string
                     format: date-time
@@ -9639,6 +9721,18 @@ paths:
                     x-go-type-skip-optional-pointer: true
                     x-oapi-codegen-extra-tags:
                       db: secret
+                  fingerprint:
+                    type: string
+                    description: >-
+                      Opaque version marker of the credential's `type` and `secret`, computed by the server and changed
+                      by every write that changes either. Send it back as `expectedFingerprint` on
+                      `updateUserCredential` to make the write conditional. Clients compare it for equality only and
+                      never interpret it.
+                    minLength: 1
+                    maxLength: 255
+                    x-order: 10
+                    x-oapi-codegen-extra-tags:
+                      db: fingerprint
                   createdAt:
                     type: string
                     format: date-time
@@ -119827,14 +119921,17 @@ paths:
                       title: Media Asset Schema
                       description: |
                         Server-returned media asset: one image or video file an organization
-                        uploaded so that a content item can post it without a link. A content
+                        uploaded, or picked from their Google Drive, so that a content item can
+                        post it without a link. A content
                         item refers to an asset by its `id`, never by a URL; a short-lived
                         download URL is minted only when the file is about to be used
                         (`getMediaAssetDownload`) and is never stored.
                         An asset is created `pending` with a short-lived upload URL, becomes
                         `ready` once `completeMediaAsset` has checked the stored bytes against
                         the declared size, type and SHA-256, or `rejected` when they do not
-                        match. A `pending` asset that is never completed, and a `ready` asset
+                        match. An asset made by `importMediaAsset` from a picked Google Drive
+                        file has no upload: it is created `ready`, with its type, size and
+                        SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
                         whose retention ended, read as `expired` from `expiresAt` on: expiry is
                         evaluated when the asset is read, so an asset never reads `pending` or
                         `ready` past its `expiresAt`.
@@ -119906,8 +120003,9 @@ paths:
                             - MediaAssetBackendGdrive
                         connectionId:
                           description: >
-                            ID of the Google Drive connection (`connections.id`) the file was uploaded through. Set only
-                            when `backend` is `gdrive`; omitted for `r2`, and when that connection was later deleted.
+                            ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the
+                            one a Picker session picked the file through. Set only when `backend` is `gdrive`; omitted
+                            for `r2`, and when that connection was later deleted.
                           x-go-name: ConnectionID
                           x-oapi-codegen-extra-tags:
                             db: connection_id
@@ -119922,8 +120020,9 @@ paths:
                           type: string
                           description: >
                             Identifier of the file in the person's own storage: the Google Drive file ID when `backend`
-                            is `gdrive`. Server-written once the upload is completed; omitted for `r2`, whose storage
-                            location is never on the wire, and while a `gdrive` asset is `pending`.
+                            is `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`),
+                            where it names the server's copy of the picked file in the person's My Drive; omitted for
+                            `r2`, whose storage location is never on the wire, and while a `gdrive` asset is `pending`.
                           x-id-format: external
                           minLength: 1
                           maxLength: 255
@@ -119974,8 +120073,8 @@ paths:
                           type: integer
                           format: int64
                           description: >
-                            Size of the file in bytes, as declared at create. `completeMediaAsset` refuses an upload
-                            whose stored size differs.
+                            Size of the file in bytes, as declared at create or, for an import, read from the Drive
+                            file. `completeMediaAsset` refuses an upload whose stored size differs.
                           minimum: 1
                           maximum: 5368709120
                           x-oapi-codegen-extra-tags:
@@ -119985,8 +120084,9 @@ paths:
                           type: string
                           description: >
                             Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as
-                            declared at create. `completeMediaAsset` refuses an upload whose stored bytes hash
-                            differently, and a reader compares the bytes it downloads against it before posting them.
+                            declared at create or, for an import, computed over the bytes the server copied.
+                            `completeMediaAsset` refuses an upload whose stored bytes hash differently, and a reader
+                            compares the bytes it downloads against it before posting them.
                           minLength: 64
                           maxLength: 64
                           pattern: ^[0-9a-f]{64}$
@@ -120009,9 +120109,10 @@ paths:
                           description: >
                             Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes
                             and device serial numbers) from the file before uploading it. Declared by the client and
-                            recorded as sent; the server does not inspect the bytes for metadata. `false` records that
-                            the bytes may still carry where they were captured, for example a video whose location the
-                            client could not remove.
+                            recorded as sent; the server does not inspect the bytes for metadata. Always `false` on an
+                            imported asset, whose file is copied as it is. `false` records that the bytes may still
+                            carry where they were captured, for example a video whose location the client could not
+                            remove.
                           x-oapi-codegen-extra-tags:
                             db: location_stripped
                           x-order: 12
@@ -120056,9 +120157,9 @@ paths:
                           type: string
                           format: date-time
                           description: >
-                            Time the client asked the asset to stay downloadable until, from the create payload or the
-                            last `updateMediaAsset`. Null when the client never asked, in which case the organization's
-                            default retention applies once the asset is completed.
+                            Time the client asked the asset to stay downloadable until, from the create or import
+                            payload or the last `updateMediaAsset`. Null when the client never asked, in which case the
+                            organization's default retention applies once the asset is completed.
                           nullable: true
                           x-go-type: core.NullTime
                           x-go-type-import:
@@ -120071,8 +120172,8 @@ paths:
                           type: string
                           format: date-time
                           description: >-
-                            Time `completeMediaAsset` accepted the upload. Null until the asset is `ready`, and on a
-                            `rejected` asset.
+                            Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null
+                            until the asset is `ready`, and on a `rejected` asset.
                           nullable: true
                           x-go-type: core.NullTime
                           x-go-type-import:
@@ -120458,21 +120559,21 @@ paths:
           pick a backend from its `backends`; send `backend`, `contentType`, `bytes` and the file's `sha256`, and send
           `locationStripped` `false` unless you removed location metadata before hashing. For `gdrive`, omit
           `connectionId` to use the caller's single live Google Drive connection, or pass one id from the quota's
-          `driveConnections` when there are several; never pass `connectionId` with `r2`. The answer carries an `upload`
-          object. Send the file's bytes in one request, using `upload.method` to `upload.url` with exactly
-          `upload.headers`, before `upload.expiresAt`. `upload.url` is a secret that grants one file transfer: never
-          store, log, show or post it. Then call `completeMediaAsset` with the asset id. When the asset is `ready`,
-          reference its id in the `mediaAssetIds` of `insertContentItem` or `updateContentItem`, which answer 400 for an
-          asset that is not `ready`. A create that is never completed lapses when the upload window ends, and a member
-          may hold only as many `pending` assets in the organization as their plan allows (the Pending media uploads per
-          member quantity), whoever started them. A 400 means the type, size, backend, `connectionId` or `retainUntil`
-          is not accepted, or `gdrive` was named with no `connectionId` while several Google Drive connections exist; a
-          404 means no live Google Drive connection, or a `connectionId` that is not the caller's own; a 409 means the
-          organization is past its storage limit or no organization was named and several qualify (repeat with one of
-          `choices[].id` as the `organizationId` argument); a 429 means the member already holds as many `pending`
-          assets as their plan's positive quantity allows, or the call is rate limited, and a 403 with a plan
-          requirement means the plan does not list the feature or lists it with quantity 0; a 502 means the storage
-          provider could not start the upload.
+          `driveConnections` when there are several; send `contentItemId` for its item; pass neither with `r2`. The
+          answer carries an `upload` object. Send the file's bytes in one request, using `upload.method` to `upload.url`
+          with exactly `upload.headers`, before `upload.expiresAt`. `upload.url` is a secret that grants one file
+          transfer: never store, log, show or post it. Then call `completeMediaAsset` with the asset id. When the asset
+          is `ready`, reference its id in the `mediaAssetIds` of `insertContentItem` or `updateContentItem`, which
+          answer 400 for an asset that is not `ready`. A create that is never completed lapses when the upload window
+          ends, and a member may hold only as many `pending` assets in the organization as their plan allows (the
+          Pending media uploads per member quantity), whoever started them. A 400 means the type, size, backend,
+          `connectionId`, `contentItemId` or `retainUntil` is not accepted, or `gdrive` was named with no `connectionId`
+          while several Google Drive connections exist; a 404 means no live Google Drive connection, or a `connectionId`
+          that is not the caller's own; a 409 means the organization is past its storage limit or no organization was
+          named and several qualify (repeat with one of `choices[].id` as the `organizationId` argument); a 429 means
+          the member already holds as many `pending` assets as their plan's positive quantity allows, or the call is
+          rate limited, and a 403 with a plan requirement means the plan does not list the feature or lists it with
+          quantity 0; a 502 means the storage provider could not start the upload.
       description: |
         Records a new `pending` asset from the declared `contentType`,
         `bytes` and `sha256`, and answers it with a short-lived upload URL.
@@ -120485,11 +120586,18 @@ paths:
         (`MediaAssetQuota.contentTypes`), when `bytes` exceeds the
         per-kind limit (`maxImageBytes`, `maxVideoBytes`), when `backend`
         is one the provider does not serve, when `r2` is named with a
-        `connectionId`, when `gdrive` is named without a `connectionId` while
-        the caller has more than one live Google Drive connection in the
-        session organization, and when `retainUntil` is not in the future or
+        `connectionId` or a `contentItemId`, when `contentItemId` does not
+        name a live content item of the session organization, when `gdrive`
+        is named without a `connectionId` while the caller has more than one
+        live Google Drive connection in the session organization, and when
+        `retainUntil` is not in the future or
         lies beyond `maxRetentionDays` from now. Refused with 409 when the
         asset would take the organization past `bytesLimit`.
+        With `gdrive`, `contentItemId` names the content item the file is
+        for and so the folder `Blowhorn/activity/<contentItemId>/` in the
+        person's My Drive that stores it; omitted, the file goes in the
+        provider's Blowhorn folder outside any activity folder. With `r2`
+        it is refused with 400.
         With `gdrive` and no `connectionId`, the server uses the caller's
         single live Google Drive connection in the session organization,
         and answers 404 when the caller has none. A `connectionId` that is
@@ -120618,6 +120726,21 @@ paths:
                   x-go-type: uuid.UUID
                   x-go-type-import:
                     path: github.com/gofrs/uuid
+                contentItemId:
+                  description: >
+                    The content item (the post, comment or repost) the file is for. With `backend` `gdrive` the file is
+                    stored in `Blowhorn/activity/<contentItemId>/` in the person's My Drive, beside the files imported
+                    for the same item; omitted, it goes in the provider's Blowhorn folder outside any activity folder.
+                    Refused with 400 when `backend` is `r2`, and when it does not name a live content item of the
+                    session organization (the check `mediaAssetIds` gets); no folder is made for it.
+                  x-go-name: ContentItemID
+                  x-oapi-codegen-extra-tags:
+                    json: contentItemId,omitempty
+                  type: string
+                  format: uuid
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
                 retainUntil:
                   type: string
                   format: date-time
@@ -120642,14 +120765,17 @@ paths:
                     title: Media Asset Schema
                     description: |
                       Server-returned media asset: one image or video file an organization
-                      uploaded so that a content item can post it without a link. A content
+                      uploaded, or picked from their Google Drive, so that a content item can
+                      post it without a link. A content
                       item refers to an asset by its `id`, never by a URL; a short-lived
                       download URL is minted only when the file is about to be used
                       (`getMediaAssetDownload`) and is never stored.
                       An asset is created `pending` with a short-lived upload URL, becomes
                       `ready` once `completeMediaAsset` has checked the stored bytes against
                       the declared size, type and SHA-256, or `rejected` when they do not
-                      match. A `pending` asset that is never completed, and a `ready` asset
+                      match. An asset made by `importMediaAsset` from a picked Google Drive
+                      file has no upload: it is created `ready`, with its type, size and
+                      SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
                       whose retention ended, read as `expired` from `expiresAt` on: expiry is
                       evaluated when the asset is read, so an asset never reads `pending` or
                       `ready` past its `expiresAt`.
@@ -120721,8 +120847,9 @@ paths:
                           - MediaAssetBackendGdrive
                       connectionId:
                         description: >
-                          ID of the Google Drive connection (`connections.id`) the file was uploaded through. Set only
-                          when `backend` is `gdrive`; omitted for `r2`, and when that connection was later deleted.
+                          ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the one
+                          a Picker session picked the file through. Set only when `backend` is `gdrive`; omitted for
+                          `r2`, and when that connection was later deleted.
                         x-go-name: ConnectionID
                         x-oapi-codegen-extra-tags:
                           db: connection_id
@@ -120737,8 +120864,9 @@ paths:
                         type: string
                         description: >
                           Identifier of the file in the person's own storage: the Google Drive file ID when `backend` is
-                          `gdrive`. Server-written once the upload is completed; omitted for `r2`, whose storage
-                          location is never on the wire, and while a `gdrive` asset is `pending`.
+                          `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`),
+                          where it names the server's copy of the picked file in the person's My Drive; omitted for
+                          `r2`, whose storage location is never on the wire, and while a `gdrive` asset is `pending`.
                         x-id-format: external
                         minLength: 1
                         maxLength: 255
@@ -120789,8 +120917,8 @@ paths:
                         type: integer
                         format: int64
                         description: >
-                          Size of the file in bytes, as declared at create. `completeMediaAsset` refuses an upload whose
-                          stored size differs.
+                          Size of the file in bytes, as declared at create or, for an import, read from the Drive file.
+                          `completeMediaAsset` refuses an upload whose stored size differs.
                         minimum: 1
                         maximum: 5368709120
                         x-oapi-codegen-extra-tags:
@@ -120800,8 +120928,9 @@ paths:
                         type: string
                         description: >
                           Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as
-                          declared at create. `completeMediaAsset` refuses an upload whose stored bytes hash
-                          differently, and a reader compares the bytes it downloads against it before posting them.
+                          declared at create or, for an import, computed over the bytes the server copied.
+                          `completeMediaAsset` refuses an upload whose stored bytes hash differently, and a reader
+                          compares the bytes it downloads against it before posting them.
                         minLength: 64
                         maxLength: 64
                         pattern: ^[0-9a-f]{64}$
@@ -120824,9 +120953,9 @@ paths:
                         description: >
                           Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes and
                           device serial numbers) from the file before uploading it. Declared by the client and recorded
-                          as sent; the server does not inspect the bytes for metadata. `false` records that the bytes
-                          may still carry where they were captured, for example a video whose location the client could
-                          not remove.
+                          as sent; the server does not inspect the bytes for metadata. Always `false` on an imported
+                          asset, whose file is copied as it is. `false` records that the bytes may still carry where
+                          they were captured, for example a video whose location the client could not remove.
                         x-oapi-codegen-extra-tags:
                           db: location_stripped
                         x-order: 12
@@ -120871,9 +121000,9 @@ paths:
                         type: string
                         format: date-time
                         description: >
-                          Time the client asked the asset to stay downloadable until, from the create payload or the
-                          last `updateMediaAsset`. Null when the client never asked, in which case the organization's
-                          default retention applies once the asset is completed.
+                          Time the client asked the asset to stay downloadable until, from the create or import payload
+                          or the last `updateMediaAsset`. Null when the client never asked, in which case the
+                          organization's default retention applies once the asset is completed.
                         nullable: true
                         x-go-type: core.NullTime
                         x-go-type-import:
@@ -120886,8 +121015,8 @@ paths:
                         type: string
                         format: date-time
                         description: >-
-                          Time `completeMediaAsset` accepted the upload. Null until the asset is `ready`, and on a
-                          `rejected` asset.
+                          Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null
+                          until the asset is `ready`, and on a `rejected` asset.
                         nullable: true
                         x-go-type: core.NullTime
                         x-go-type-import:
@@ -121522,6 +121651,1931 @@ paths:
                         items:
                           type: string
                           minLength: 1
+  /api/media-assets/import:
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - MediaAsset_mediaAssets
+      summary: Make a ready media asset from a Google Drive file the person picked
+      operationId: importMediaAsset
+      description: |
+        Records a `ready` `gdrive` asset for a file the person picked with
+        Google Picker in the Picker session `pickerSessionId`, so a content
+        item can post it without a link. The client uploads no bytes: the
+        server reads the file through the session's Google Drive
+        connection (scope `drive.file`, which reaches a file the person
+        picked and no other), checks its type against
+        `MediaAssetQuota.contentTypes` and its size against
+        `maxImageBytes` or `maxVideoBytes`, and copies it into the
+        person's My Drive under `Blowhorn/activity/<contentItemId>/`, even
+        when the picked file is already in that Drive. The asset names the
+        copy by `externalId`, and `sha256` is the hash of the copied bytes.
+        The copy is the provider's own, kept like an uploaded `gdrive`
+        file, so a later edit or removal of the picked file never changes
+        the asset. `contentType`, `bytes`, `sha256` and `name` are
+        server-derived, `locationStripped` is `false` (the bytes are
+        copied as they are), `kind` follows `contentType`, and
+        `completedAt` is set at once. A Drive file name longer than 255
+        characters is shortened to 255, keeping its extension, so every
+        pickable file imports. Files in shared drives import the
+        same way as files in My Drive. A different version of the same
+        media is a new import, which makes a new copy: no versions are kept.
+        Refused with 400 when `driveFileId` is not among the files the
+        session picked, when the file's type is not accepted, when it is
+        larger than the limit of its kind, when it is not a regular file
+        (a folder, a Google Docs file), when `contentItemId` does not name a
+        live content item of the session organization, and when
+        `retainUntil` is not in
+        the future or lies beyond `maxRetentionDays` from now. Refused with
+        404 when the session is not the caller's own in the session
+        organization or its connection is gone. Refused with 409 when the
+        session is not `picked` (it is still `pending`, canceled or
+        expired) or when the asset would take the organization past
+        `bytesLimit`. Answered 502 when Google Drive could not be read.
+        Every import is a new asset: nothing is deduplicated by `sha256`
+        or `externalId`. An import never holds a `pending` asset, so it
+        counts against no pending limit. It takes the Create Content Item
+        key. It is not a hosted MCP tool: the pick happens in a browser
+        page only the person can use, and the call reads a file out of the
+        person's Drive on a pick an AI app cannot make.
+      parameters:
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: |
+                Payload for making a `ready` asset from a Google Drive file the
+                person picked. Contains only client-settable fields: the type,
+                size, hash and name are read from the file by the server, and the
+                connection is the Picker session's.
+              additionalProperties: false
+              required:
+                - pickerSessionId
+                - driveFileId
+              properties:
+                pickerSessionId:
+                  description: The Picker session in which the person picked the file. Its status must be `picked`.
+                  x-go-name: PickerSessionID
+                  x-oapi-codegen-extra-tags:
+                    json: pickerSessionId
+                  type: string
+                  format: uuid
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
+                driveFileId:
+                  description: Google Drive file ID of one of the session's `pickedFiles`.
+                  x-go-name: DriveFileID
+                  x-oapi-codegen-extra-tags:
+                    json: driveFileId
+                  type: string
+                  x-id-format: external
+                  minLength: 1
+                  maxLength: 255
+                  pattern: ^[A-Za-z0-9_-]+$
+                contentItemId:
+                  description: >
+                    The content item (the post, comment or repost) the media is for. The server copies the file into
+                    `Blowhorn/activity/<contentItemId>/` in the person's My Drive; omitted, the copy goes in the
+                    provider's Blowhorn folder outside any activity folder. Refused with 400 when it does not name a
+                    live content item of the session organization (the check `mediaAssetIds` gets); no folder is made
+                    for it.
+                  x-go-name: ContentItemID
+                  x-oapi-codegen-extra-tags:
+                    json: contentItemId,omitempty
+                  type: string
+                  format: uuid
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
+                retainUntil:
+                  type: string
+                  format: date-time
+                  description: >
+                    Time the asset must stay usable until, for example a little after the post that uses it is
+                    scheduled. Omitted, the organization's default retention applies from the import.
+      responses:
+        '201':
+          description: Media asset imported
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Media Asset Schema
+                description: |
+                  Server-returned media asset: one image or video file an organization
+                  uploaded, or picked from their Google Drive, so that a content item can
+                  post it without a link. A content
+                  item refers to an asset by its `id`, never by a URL; a short-lived
+                  download URL is minted only when the file is about to be used
+                  (`getMediaAssetDownload`) and is never stored.
+                  An asset is created `pending` with a short-lived upload URL, becomes
+                  `ready` once `completeMediaAsset` has checked the stored bytes against
+                  the declared size, type and SHA-256, or `rejected` when they do not
+                  match. An asset made by `importMediaAsset` from a picked Google Drive
+                  file has no upload: it is created `ready`, with its type, size and
+                  SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
+                  whose retention ended, read as `expired` from `expiresAt` on: expiry is
+                  evaluated when the asset is read, so an asset never reads `pending` or
+                  `ready` past its `expiresAt`.
+                  No field carries a storage credential, a bucket name, an object key or a
+                  signed URL. The bytes live in the backend `backend` names, under a
+                  location only the server knows.
+                type: object
+                additionalProperties: false
+                required:
+                  - id
+                  - organizationId
+                  - backend
+                  - kind
+                  - contentType
+                  - bytes
+                  - sha256
+                  - locationStripped
+                  - status
+                  - expiresAt
+                  - createdAt
+                  - updatedAt
+                properties:
+                  id:
+                    description: Server-generated media asset ID. Reveals nothing about the file or where it is stored.
+                    x-oapi-codegen-extra-tags:
+                      db: id
+                    x-order: 1
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  organizationId:
+                    description: Owning organization ID. Derived from the authenticated session, never client-settable.
+                    x-go-name: OrganizationID
+                    x-oapi-codegen-extra-tags:
+                      db: organization_id
+                    x-order: 2
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  createdBy:
+                    description: >
+                      ID of the user whose session created the asset. Derived from the authenticated session, never
+                      client-settable. Omitted when that user was later purged.
+                    x-go-name: CreatedBy
+                    x-oapi-codegen-extra-tags:
+                      db: created_by
+                      json: createdBy,omitempty
+                    x-order: 3
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  backend:
+                    description: Where the bytes are stored (`r2` or `gdrive`).
+                    x-oapi-codegen-extra-tags:
+                      db: backend
+                    x-order: 4
+                    type: string
+                    enum:
+                      - r2
+                      - gdrive
+                    x-enum-varnames:
+                      - MediaAssetBackendR2
+                      - MediaAssetBackendGdrive
+                  connectionId:
+                    description: >
+                      ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the one a
+                      Picker session picked the file through. Set only when `backend` is `gdrive`; omitted for `r2`, and
+                      when that connection was later deleted.
+                    x-go-name: ConnectionID
+                    x-oapi-codegen-extra-tags:
+                      db: connection_id
+                      json: connectionId,omitempty
+                    x-order: 5
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  externalId:
+                    type: string
+                    description: >
+                      Identifier of the file in the person's own storage: the Google Drive file ID when `backend` is
+                      `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`), where it
+                      names the server's copy of the picked file in the person's My Drive; omitted for `r2`, whose
+                      storage location is never on the wire, and while a `gdrive` asset is `pending`.
+                    x-id-format: external
+                    minLength: 1
+                    maxLength: 255
+                    pattern: ^[A-Za-z0-9_-]+$
+                    x-oapi-codegen-extra-tags:
+                      db: external_id
+                      json: externalId,omitempty
+                    x-order: 6
+                  kind:
+                    description: Image or video, derived by the server from `contentType`.
+                    x-oapi-codegen-extra-tags:
+                      db: kind
+                    x-order: 7
+                    type: string
+                    enum:
+                      - image
+                      - video
+                    x-enum-varnames:
+                      - MediaAssetKindImage
+                      - MediaAssetKindVideo
+                  contentType:
+                    description: >-
+                      Media type of the file, from the closed allowlist; checked against the sniffed bytes on
+                      completion.
+                    x-oapi-codegen-extra-tags:
+                      db: content_type
+                    x-order: 8
+                    type: string
+                    enum:
+                      - image/png
+                      - image/jpeg
+                      - image/gif
+                      - image/webp
+                      - image/heic
+                      - video/mp4
+                      - video/quicktime
+                      - video/webm
+                    x-enum-varnames:
+                      - MediaAssetContentTypeImagePng
+                      - MediaAssetContentTypeImageJpeg
+                      - MediaAssetContentTypeImageGif
+                      - MediaAssetContentTypeImageWebp
+                      - MediaAssetContentTypeImageHeic
+                      - MediaAssetContentTypeVideoMp4
+                      - MediaAssetContentTypeVideoQuicktime
+                      - MediaAssetContentTypeVideoWebm
+                  bytes:
+                    type: integer
+                    format: int64
+                    description: >
+                      Size of the file in bytes, as declared at create or, for an import, read from the Drive file.
+                      `completeMediaAsset` refuses an upload whose stored size differs.
+                    minimum: 1
+                    maximum: 5368709120
+                    x-oapi-codegen-extra-tags:
+                      db: bytes
+                    x-order: 9
+                  sha256:
+                    type: string
+                    description: >
+                      Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as declared
+                      at create or, for an import, computed over the bytes the server copied. `completeMediaAsset`
+                      refuses an upload whose stored bytes hash differently, and a reader compares the bytes it
+                      downloads against it before posting them.
+                    minLength: 64
+                    maxLength: 64
+                    pattern: ^[0-9a-f]{64}$
+                    x-oapi-codegen-extra-tags:
+                      db: sha256
+                    x-order: 10
+                  name:
+                    type: string
+                    description: >
+                      Display name of the file, typically its original file name. Shown to people only; the type is
+                      never inferred from it.
+                    minLength: 1
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: name
+                      json: name,omitempty
+                    x-order: 11
+                  locationStripped:
+                    type: boolean
+                    description: >
+                      Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes and
+                      device serial numbers) from the file before uploading it. Declared by the client and recorded as
+                      sent; the server does not inspect the bytes for metadata. Always `false` on an imported asset,
+                      whose file is copied as it is. `false` records that the bytes may still carry where they were
+                      captured, for example a video whose location the client could not remove.
+                    x-oapi-codegen-extra-tags:
+                      db: location_stripped
+                    x-order: 12
+                  status:
+                    type: string
+                    description: >
+                      Lifecycle of the asset. `pending` from create until it is completed; `ready` once the stored bytes
+                      matched the declaration; `rejected` when they did not (see `rejectionReason`); `expired` once
+                      `expiresAt` passed, whether the upload was never completed or the retention of a `ready` asset
+                      ended. Evaluated when the asset is read.
+                    enum:
+                      - pending
+                      - ready
+                      - rejected
+                      - expired
+                    x-enum-varnames:
+                      - MediaAssetStatusPending
+                      - MediaAssetStatusReady
+                      - MediaAssetStatusRejected
+                      - MediaAssetStatusExpired
+                    x-oapi-codegen-extra-tags:
+                      db: status
+                    x-order: 13
+                  rejectionReason:
+                    description: Why the upload was rejected. Set only on a `rejected` asset.
+                    x-oapi-codegen-extra-tags:
+                      db: rejection_reason
+                      json: rejectionReason,omitempty
+                    x-order: 14
+                    type: string
+                    enum:
+                      - missing
+                      - size
+                      - type
+                      - checksum
+                    x-enum-varnames:
+                      - MediaAssetRejectionReasonMissing
+                      - MediaAssetRejectionReasonSize
+                      - MediaAssetRejectionReasonType
+                      - MediaAssetRejectionReasonChecksum
+                  retainUntil:
+                    type: string
+                    format: date-time
+                    description: >
+                      Time the client asked the asset to stay downloadable until, from the create or import payload or
+                      the last `updateMediaAsset`. Null when the client never asked, in which case the organization's
+                      default retention applies once the asset is completed.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: retain_until
+                    x-order: 15
+                  completedAt:
+                    type: string
+                    format: date-time
+                    description: >-
+                      Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null until
+                      the asset is `ready`, and on a `rejected` asset.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: completed_at
+                    x-order: 16
+                  expiresAt:
+                    description: >
+                      Time the asset stops being usable. Always set by the server. While `pending` it is the end of the
+                      upload window (`uploadWindowSeconds` of the quota after creation). Once `ready` it is
+                      `retainUntil` when the client set one, otherwise `completedAt` plus the organization's
+                      `defaultRetentionDays`. Past it the asset reads `expired`, no download is minted, and the stored
+                      bytes of an `r2` asset are removed.
+                    x-oapi-codegen-extra-tags:
+                      db: expires_at
+                    x-order: 17
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  createdAt:
+                    description: Timestamp of media asset creation.
+                    x-oapi-codegen-extra-tags:
+                      db: created_at
+                    x-order: 18
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  updatedAt:
+                    description: Timestamp of last media asset modification.
+                    x-oapi-codegen-extra-tags:
+                      db: updated_at
+                    x-order: 19
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+                  deletedAt:
+                    type: string
+                    format: date-time
+                    description: Timestamp when the media asset was deleted. A deleted asset is never returned by the API.
+                    nullable: true
+                    x-go-type: core.NullTime
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/core
+                      name: core
+                    x-oapi-codegen-extra-tags:
+                      db: deleted_at
+                      json: deletedAt,omitempty
+                    x-order: 20
+                  createdByClient:
+                    type: string
+                    description: >
+                      OAuth client ID of the AI app that created the asset. Server-set from the access token, never
+                      client-settable (it is not in `MediaAssetPayload`), and never changed by an update. Empty or
+                      omitted on an asset a person created. Provenance only: it takes no part in the member's pending
+                      upload limit.
+                    maxLength: 255
+                    x-oapi-codegen-extra-tags:
+                      db: created_by_client
+                      json: createdByClient,omitempty
+                    x-order: 21
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >
+            Conflict - the asset is not in a status the operation accepts, the uploaded bytes did not match the declared
+            size, type or SHA-256 (or nothing was uploaded), or the asset would take the organization past its storage
+            limit. A JSON body whose `code` is `organization_selection_required` means the call needs an organization,
+            none was named, and more than one of the caller's organizations qualifies: repeat the call with one of
+            `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). Nothing changes in either case.
+          content:
+            text/plain:
+              schema:
+                type: string
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+        '502':
+          description: Bad gateway - an upstream service the operation depends on could not be reached or rejected the request
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+  /api/media-assets/picker-sessions:
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - MediaAsset_mediaAssets
+      summary: Start a Google Picker session
+      operationId: createMediaAssetPickerSession
+      description: |
+        Starts a Picker session: one pick of Google Drive files by the
+        caller, through one of their Google Drive connections. The answer
+        carries `pickerUrl`, the address of the provider's Picker page,
+        which the desktop app opens in the system browser. The person
+        picks files there, the page records the picked ids on the session,
+        and the app reads them back with `getMediaAssetPickerSession`
+        before it calls `importMediaAsset` for each. `includeSharedDrives`
+        (default `true`) lets the person pick from shared drives as well
+        as My Drive. The session is the caller's own, lapses at
+        `expiresAt` and is `pending` until the person confirms or cancels
+        the pick.
+        With no `connectionId` the server uses the caller's single live
+        Google Drive connection in the session organization, and refuses
+        with 400 asking for `connectionId` when there is more than one. A
+        `connectionId` that is not the caller's own live Google Drive
+        connection receives 404, as does a caller with none. Takes the
+        Create Content Item key. Not a hosted MCP tool: the Picker is a
+        page for a person.
+      parameters:
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Payload for starting a Picker session. Contains only client-settable fields.
+              additionalProperties: false
+              properties:
+                connectionId:
+                  description: >
+                    The caller's own live Google Drive connection in the session organization. Omitted, the server uses
+                    the caller's single live Google Drive connection (404 when there is none, 400 asking for
+                    `connectionId` when there is more than one).
+                  x-go-name: ConnectionID
+                  x-oapi-codegen-extra-tags:
+                    json: connectionId,omitempty
+                  type: string
+                  format: uuid
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
+                includeSharedDrives:
+                  type: boolean
+                  default: true
+                  description: Whether the person may also pick files from shared drives. `false` limits the Picker to My Drive.
+      responses:
+        '201':
+          description: Picker session started
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >
+                  One pick of Google Drive files by a person. The session belongs to the caller who started it. It
+                  carries no Google token: `pickerUrl` is the provider's own page, and the Google Drive connection stays
+                  on the server.
+                additionalProperties: false
+                required:
+                  - id
+                  - status
+                  - pickerUrl
+                  - includeSharedDrives
+                  - pickedFiles
+                  - expiresAt
+                properties:
+                  id:
+                    description: Server-generated Picker session ID.
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  status:
+                    type: string
+                    description: >
+                      Lifecycle of a Picker session. `pending` until the person confirms or cancels the pick; `picked`
+                      once they confirmed and `pickedFiles` holds their files; `canceled` when they closed the Picker;
+                      `expired` once `expiresAt` passed. Evaluated when the session is read.
+                    enum:
+                      - pending
+                      - picked
+                      - canceled
+                      - expired
+                    x-enum-varnames:
+                      - MediaAssetPickerSessionStatusPending
+                      - MediaAssetPickerSessionStatusPicked
+                      - MediaAssetPickerSessionStatusCanceled
+                      - MediaAssetPickerSessionStatusExpired
+                  pickerUrl:
+                    type: string
+                    format: uri
+                    description: >
+                      Absolute HTTPS URL of the provider's Picker page for this session. The desktop app opens it in the
+                      system browser. It works for the signed-in person only until `expiresAt`; never log it or put it
+                      in a content item.
+                    maxLength: 4096
+                  connectionId:
+                    description: >-
+                      The Google Drive connection the session picks through. Omitted when that connection was later
+                      deleted.
+                    x-go-name: ConnectionID
+                    x-oapi-codegen-extra-tags:
+                      json: connectionId,omitempty
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  includeSharedDrives:
+                    type: boolean
+                    description: Whether the Picker offers shared drives as well as My Drive.
+                  pickedFiles:
+                    type: array
+                    description: The files the person picked. Empty until `status` is `picked`.
+                    items:
+                      type: object
+                      description: One file the person picked in a Picker session, as Google Picker described it.
+                      additionalProperties: false
+                      required:
+                        - driveFileId
+                        - name
+                        - contentType
+                      properties:
+                        driveFileId:
+                          x-go-name: DriveFileID
+                          x-oapi-codegen-extra-tags:
+                            json: driveFileId
+                          type: string
+                          description: Identifier of a file in Google Drive, as Google Picker returns it.
+                          x-id-format: external
+                          minLength: 1
+                          maxLength: 255
+                          pattern: ^[A-Za-z0-9_-]+$
+                        name:
+                          type: string
+                          description: >-
+                            File name in Drive, shortened to 255 characters (keeping its extension) when Drive's is
+                            longer.
+                          minLength: 1
+                          maxLength: 255
+                        contentType:
+                          type: string
+                          description: >-
+                            Media type Google Drive reports. The import checks it against
+                            `MediaAssetQuota.contentTypes`; it can be one the provider refuses.
+                          minLength: 1
+                          maxLength: 255
+                    maxItems: 100
+                  expiresAt:
+                    description: Time the session stops working. After it the status reads `expired`.
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+        '502':
+          description: Bad gateway - an upstream service the operation depends on could not be reached or rejected the request
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+  /api/media-assets/picker-sessions/{pickerSessionId}:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - MediaAsset_mediaAssets
+      summary: Read a Google Picker session
+      operationId: getMediaAssetPickerSession
+      description: |
+        Returns the caller's own Picker session: its `status` and, once
+        the person confirmed the pick, the files they picked in
+        `pickedFiles`. The app polls it while the Picker page is open in
+        the browser. A session that is not the caller's own in the session
+        organization, and one that does not exist, receive the same 404.
+        Takes the Create Content Item key, the key of the import it feeds.
+        Not a hosted MCP tool.
+      parameters:
+        - name: pickerSessionId
+          in: path
+          description: Picker session ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: Picker session
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >
+                  One pick of Google Drive files by a person. The session belongs to the caller who started it. It
+                  carries no Google token: `pickerUrl` is the provider's own page, and the Google Drive connection stays
+                  on the server.
+                additionalProperties: false
+                required:
+                  - id
+                  - status
+                  - pickerUrl
+                  - includeSharedDrives
+                  - pickedFiles
+                  - expiresAt
+                properties:
+                  id:
+                    description: Server-generated Picker session ID.
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  status:
+                    type: string
+                    description: >
+                      Lifecycle of a Picker session. `pending` until the person confirms or cancels the pick; `picked`
+                      once they confirmed and `pickedFiles` holds their files; `canceled` when they closed the Picker;
+                      `expired` once `expiresAt` passed. Evaluated when the session is read.
+                    enum:
+                      - pending
+                      - picked
+                      - canceled
+                      - expired
+                    x-enum-varnames:
+                      - MediaAssetPickerSessionStatusPending
+                      - MediaAssetPickerSessionStatusPicked
+                      - MediaAssetPickerSessionStatusCanceled
+                      - MediaAssetPickerSessionStatusExpired
+                  pickerUrl:
+                    type: string
+                    format: uri
+                    description: >
+                      Absolute HTTPS URL of the provider's Picker page for this session. The desktop app opens it in the
+                      system browser. It works for the signed-in person only until `expiresAt`; never log it or put it
+                      in a content item.
+                    maxLength: 4096
+                  connectionId:
+                    description: >-
+                      The Google Drive connection the session picks through. Omitted when that connection was later
+                      deleted.
+                    x-go-name: ConnectionID
+                    x-oapi-codegen-extra-tags:
+                      json: connectionId,omitempty
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                  includeSharedDrives:
+                    type: boolean
+                    description: Whether the Picker offers shared drives as well as My Drive.
+                  pickedFiles:
+                    type: array
+                    description: The files the person picked. Empty until `status` is `picked`.
+                    items:
+                      type: object
+                      description: One file the person picked in a Picker session, as Google Picker described it.
+                      additionalProperties: false
+                      required:
+                        - driveFileId
+                        - name
+                        - contentType
+                      properties:
+                        driveFileId:
+                          x-go-name: DriveFileID
+                          x-oapi-codegen-extra-tags:
+                            json: driveFileId
+                          type: string
+                          description: Identifier of a file in Google Drive, as Google Picker returns it.
+                          x-id-format: external
+                          minLength: 1
+                          maxLength: 255
+                          pattern: ^[A-Za-z0-9_-]+$
+                        name:
+                          type: string
+                          description: >-
+                            File name in Drive, shortened to 255 characters (keeping its extension) when Drive's is
+                            longer.
+                          minLength: 1
+                          maxLength: 255
+                        contentType:
+                          type: string
+                          description: >-
+                            Media type Google Drive reports. The import checks it against
+                            `MediaAssetQuota.contentTypes`; it can be one the provider refuses.
+                          minLength: 1
+                          maxLength: 255
+                    maxItems: 100
+                  expiresAt:
+                    description: Time the session stops working. After it the status reads `expired`.
+                    type: string
+                    format: date-time
+                    x-go-type-skip-optional-pointer: true
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
   /api/media-assets/quota:
     get:
       x-internal:
@@ -121690,9 +123744,11 @@ paths:
                         - name
                       properties:
                         id:
-                          description: ID of the Google Drive connection.
                           type: string
                           format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
                           x-go-type: uuid.UUID
                           x-go-type-import:
                             path: github.com/gofrs/uuid
@@ -122064,14 +124120,17 @@ paths:
                 title: Media Asset Schema
                 description: |
                   Server-returned media asset: one image or video file an organization
-                  uploaded so that a content item can post it without a link. A content
+                  uploaded, or picked from their Google Drive, so that a content item can
+                  post it without a link. A content
                   item refers to an asset by its `id`, never by a URL; a short-lived
                   download URL is minted only when the file is about to be used
                   (`getMediaAssetDownload`) and is never stored.
                   An asset is created `pending` with a short-lived upload URL, becomes
                   `ready` once `completeMediaAsset` has checked the stored bytes against
                   the declared size, type and SHA-256, or `rejected` when they do not
-                  match. A `pending` asset that is never completed, and a `ready` asset
+                  match. An asset made by `importMediaAsset` from a picked Google Drive
+                  file has no upload: it is created `ready`, with its type, size and
+                  SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
                   whose retention ended, read as `expired` from `expiresAt` on: expiry is
                   evaluated when the asset is read, so an asset never reads `pending` or
                   `ready` past its `expiresAt`.
@@ -122143,8 +124202,9 @@ paths:
                       - MediaAssetBackendGdrive
                   connectionId:
                     description: >
-                      ID of the Google Drive connection (`connections.id`) the file was uploaded through. Set only when
-                      `backend` is `gdrive`; omitted for `r2`, and when that connection was later deleted.
+                      ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the one a
+                      Picker session picked the file through. Set only when `backend` is `gdrive`; omitted for `r2`, and
+                      when that connection was later deleted.
                     x-go-name: ConnectionID
                     x-oapi-codegen-extra-tags:
                       db: connection_id
@@ -122159,8 +124219,9 @@ paths:
                     type: string
                     description: >
                       Identifier of the file in the person's own storage: the Google Drive file ID when `backend` is
-                      `gdrive`. Server-written once the upload is completed; omitted for `r2`, whose storage location is
-                      never on the wire, and while a `gdrive` asset is `pending`.
+                      `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`), where it
+                      names the server's copy of the picked file in the person's My Drive; omitted for `r2`, whose
+                      storage location is never on the wire, and while a `gdrive` asset is `pending`.
                     x-id-format: external
                     minLength: 1
                     maxLength: 255
@@ -122211,8 +124272,8 @@ paths:
                     type: integer
                     format: int64
                     description: >
-                      Size of the file in bytes, as declared at create. `completeMediaAsset` refuses an upload whose
-                      stored size differs.
+                      Size of the file in bytes, as declared at create or, for an import, read from the Drive file.
+                      `completeMediaAsset` refuses an upload whose stored size differs.
                     minimum: 1
                     maximum: 5368709120
                     x-oapi-codegen-extra-tags:
@@ -122222,8 +124283,9 @@ paths:
                     type: string
                     description: >
                       Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as declared
-                      at create. `completeMediaAsset` refuses an upload whose stored bytes hash differently, and a
-                      reader compares the bytes it downloads against it before posting them.
+                      at create or, for an import, computed over the bytes the server copied. `completeMediaAsset`
+                      refuses an upload whose stored bytes hash differently, and a reader compares the bytes it
+                      downloads against it before posting them.
                     minLength: 64
                     maxLength: 64
                     pattern: ^[0-9a-f]{64}$
@@ -122246,8 +124308,9 @@ paths:
                     description: >
                       Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes and
                       device serial numbers) from the file before uploading it. Declared by the client and recorded as
-                      sent; the server does not inspect the bytes for metadata. `false` records that the bytes may still
-                      carry where they were captured, for example a video whose location the client could not remove.
+                      sent; the server does not inspect the bytes for metadata. Always `false` on an imported asset,
+                      whose file is copied as it is. `false` records that the bytes may still carry where they were
+                      captured, for example a video whose location the client could not remove.
                     x-oapi-codegen-extra-tags:
                       db: location_stripped
                     x-order: 12
@@ -122292,9 +124355,9 @@ paths:
                     type: string
                     format: date-time
                     description: >
-                      Time the client asked the asset to stay downloadable until, from the create payload or the last
-                      `updateMediaAsset`. Null when the client never asked, in which case the organization's default
-                      retention applies once the asset is completed.
+                      Time the client asked the asset to stay downloadable until, from the create or import payload or
+                      the last `updateMediaAsset`. Null when the client never asked, in which case the organization's
+                      default retention applies once the asset is completed.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
@@ -122307,8 +124370,8 @@ paths:
                     type: string
                     format: date-time
                     description: >-
-                      Time `completeMediaAsset` accepted the upload. Null until the asset is `ready`, and on a
-                      `rejected` asset.
+                      Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null until
+                      the asset is `ready`, and on a `rejected` asset.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
@@ -122754,14 +124817,17 @@ paths:
                 title: Media Asset Schema
                 description: |
                   Server-returned media asset: one image or video file an organization
-                  uploaded so that a content item can post it without a link. A content
+                  uploaded, or picked from their Google Drive, so that a content item can
+                  post it without a link. A content
                   item refers to an asset by its `id`, never by a URL; a short-lived
                   download URL is minted only when the file is about to be used
                   (`getMediaAssetDownload`) and is never stored.
                   An asset is created `pending` with a short-lived upload URL, becomes
                   `ready` once `completeMediaAsset` has checked the stored bytes against
                   the declared size, type and SHA-256, or `rejected` when they do not
-                  match. A `pending` asset that is never completed, and a `ready` asset
+                  match. An asset made by `importMediaAsset` from a picked Google Drive
+                  file has no upload: it is created `ready`, with its type, size and
+                  SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
                   whose retention ended, read as `expired` from `expiresAt` on: expiry is
                   evaluated when the asset is read, so an asset never reads `pending` or
                   `ready` past its `expiresAt`.
@@ -122833,8 +124899,9 @@ paths:
                       - MediaAssetBackendGdrive
                   connectionId:
                     description: >
-                      ID of the Google Drive connection (`connections.id`) the file was uploaded through. Set only when
-                      `backend` is `gdrive`; omitted for `r2`, and when that connection was later deleted.
+                      ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the one a
+                      Picker session picked the file through. Set only when `backend` is `gdrive`; omitted for `r2`, and
+                      when that connection was later deleted.
                     x-go-name: ConnectionID
                     x-oapi-codegen-extra-tags:
                       db: connection_id
@@ -122849,8 +124916,9 @@ paths:
                     type: string
                     description: >
                       Identifier of the file in the person's own storage: the Google Drive file ID when `backend` is
-                      `gdrive`. Server-written once the upload is completed; omitted for `r2`, whose storage location is
-                      never on the wire, and while a `gdrive` asset is `pending`.
+                      `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`), where it
+                      names the server's copy of the picked file in the person's My Drive; omitted for `r2`, whose
+                      storage location is never on the wire, and while a `gdrive` asset is `pending`.
                     x-id-format: external
                     minLength: 1
                     maxLength: 255
@@ -122901,8 +124969,8 @@ paths:
                     type: integer
                     format: int64
                     description: >
-                      Size of the file in bytes, as declared at create. `completeMediaAsset` refuses an upload whose
-                      stored size differs.
+                      Size of the file in bytes, as declared at create or, for an import, read from the Drive file.
+                      `completeMediaAsset` refuses an upload whose stored size differs.
                     minimum: 1
                     maximum: 5368709120
                     x-oapi-codegen-extra-tags:
@@ -122912,8 +124980,9 @@ paths:
                     type: string
                     description: >
                       Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as declared
-                      at create. `completeMediaAsset` refuses an upload whose stored bytes hash differently, and a
-                      reader compares the bytes it downloads against it before posting them.
+                      at create or, for an import, computed over the bytes the server copied. `completeMediaAsset`
+                      refuses an upload whose stored bytes hash differently, and a reader compares the bytes it
+                      downloads against it before posting them.
                     minLength: 64
                     maxLength: 64
                     pattern: ^[0-9a-f]{64}$
@@ -122936,8 +125005,9 @@ paths:
                     description: >
                       Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes and
                       device serial numbers) from the file before uploading it. Declared by the client and recorded as
-                      sent; the server does not inspect the bytes for metadata. `false` records that the bytes may still
-                      carry where they were captured, for example a video whose location the client could not remove.
+                      sent; the server does not inspect the bytes for metadata. Always `false` on an imported asset,
+                      whose file is copied as it is. `false` records that the bytes may still carry where they were
+                      captured, for example a video whose location the client could not remove.
                     x-oapi-codegen-extra-tags:
                       db: location_stripped
                     x-order: 12
@@ -122982,9 +125052,9 @@ paths:
                     type: string
                     format: date-time
                     description: >
-                      Time the client asked the asset to stay downloadable until, from the create payload or the last
-                      `updateMediaAsset`. Null when the client never asked, in which case the organization's default
-                      retention applies once the asset is completed.
+                      Time the client asked the asset to stay downloadable until, from the create or import payload or
+                      the last `updateMediaAsset`. Null when the client never asked, in which case the organization's
+                      default retention applies once the asset is completed.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
@@ -122997,8 +125067,8 @@ paths:
                     type: string
                     format: date-time
                     description: >-
-                      Time `completeMediaAsset` accepted the upload. Null until the asset is `ready`, and on a
-                      `rejected` asset.
+                      Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null until
+                      the asset is `ready`, and on a `rejected` asset.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
@@ -123806,14 +125876,17 @@ paths:
                 title: Media Asset Schema
                 description: |
                   Server-returned media asset: one image or video file an organization
-                  uploaded so that a content item can post it without a link. A content
+                  uploaded, or picked from their Google Drive, so that a content item can
+                  post it without a link. A content
                   item refers to an asset by its `id`, never by a URL; a short-lived
                   download URL is minted only when the file is about to be used
                   (`getMediaAssetDownload`) and is never stored.
                   An asset is created `pending` with a short-lived upload URL, becomes
                   `ready` once `completeMediaAsset` has checked the stored bytes against
                   the declared size, type and SHA-256, or `rejected` when they do not
-                  match. A `pending` asset that is never completed, and a `ready` asset
+                  match. An asset made by `importMediaAsset` from a picked Google Drive
+                  file has no upload: it is created `ready`, with its type, size and
+                  SHA-256 read from the file. A `pending` asset that is never completed, and a `ready` asset
                   whose retention ended, read as `expired` from `expiresAt` on: expiry is
                   evaluated when the asset is read, so an asset never reads `pending` or
                   `ready` past its `expiresAt`.
@@ -123885,8 +125958,9 @@ paths:
                       - MediaAssetBackendGdrive
                   connectionId:
                     description: >
-                      ID of the Google Drive connection (`connections.id`) the file was uploaded through. Set only when
-                      `backend` is `gdrive`; omitted for `r2`, and when that connection was later deleted.
+                      ID of the Google Drive connection (`connections.id`) the file was uploaded through, or the one a
+                      Picker session picked the file through. Set only when `backend` is `gdrive`; omitted for `r2`, and
+                      when that connection was later deleted.
                     x-go-name: ConnectionID
                     x-oapi-codegen-extra-tags:
                       db: connection_id
@@ -123901,8 +125975,9 @@ paths:
                     type: string
                     description: >
                       Identifier of the file in the person's own storage: the Google Drive file ID when `backend` is
-                      `gdrive`. Server-written once the upload is completed; omitted for `r2`, whose storage location is
-                      never on the wire, and while a `gdrive` asset is `pending`.
+                      `gdrive`. Server-written once the upload is completed, or at import (`importMediaAsset`), where it
+                      names the server's copy of the picked file in the person's My Drive; omitted for `r2`, whose
+                      storage location is never on the wire, and while a `gdrive` asset is `pending`.
                     x-id-format: external
                     minLength: 1
                     maxLength: 255
@@ -123953,8 +126028,8 @@ paths:
                     type: integer
                     format: int64
                     description: >
-                      Size of the file in bytes, as declared at create. `completeMediaAsset` refuses an upload whose
-                      stored size differs.
+                      Size of the file in bytes, as declared at create or, for an import, read from the Drive file.
+                      `completeMediaAsset` refuses an upload whose stored size differs.
                     minimum: 1
                     maximum: 5368709120
                     x-oapi-codegen-extra-tags:
@@ -123964,8 +126039,9 @@ paths:
                     type: string
                     description: >
                       Lowercase hex SHA-256 of the file's bytes as uploaded (after any metadata stripping), as declared
-                      at create. `completeMediaAsset` refuses an upload whose stored bytes hash differently, and a
-                      reader compares the bytes it downloads against it before posting them.
+                      at create or, for an import, computed over the bytes the server copied. `completeMediaAsset`
+                      refuses an upload whose stored bytes hash differently, and a reader compares the bytes it
+                      downloads against it before posting them.
                     minLength: 64
                     maxLength: 64
                     pattern: ^[0-9a-f]{64}$
@@ -123988,8 +126064,9 @@ paths:
                     description: >
                       Whether the uploading client removed location metadata (EXIF and XMP GPS, plus maker notes and
                       device serial numbers) from the file before uploading it. Declared by the client and recorded as
-                      sent; the server does not inspect the bytes for metadata. `false` records that the bytes may still
-                      carry where they were captured, for example a video whose location the client could not remove.
+                      sent; the server does not inspect the bytes for metadata. Always `false` on an imported asset,
+                      whose file is copied as it is. `false` records that the bytes may still carry where they were
+                      captured, for example a video whose location the client could not remove.
                     x-oapi-codegen-extra-tags:
                       db: location_stripped
                     x-order: 12
@@ -124034,9 +126111,9 @@ paths:
                     type: string
                     format: date-time
                     description: >
-                      Time the client asked the asset to stay downloadable until, from the create payload or the last
-                      `updateMediaAsset`. Null when the client never asked, in which case the organization's default
-                      retention applies once the asset is completed.
+                      Time the client asked the asset to stay downloadable until, from the create or import payload or
+                      the last `updateMediaAsset`. Null when the client never asked, in which case the organization's
+                      default retention applies once the asset is completed.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
@@ -124049,8 +126126,8 @@ paths:
                     type: string
                     format: date-time
                     description: >-
-                      Time `completeMediaAsset` accepted the upload. Null until the asset is `ready`, and on a
-                      `rejected` asset.
+                      Time `completeMediaAsset` accepted the upload, or `importMediaAsset` made the asset. Null until
+                      the asset is `ready`, and on a `rejected` asset.
                     nullable: true
                     x-go-type: core.NullTime
                     x-go-type-import:
