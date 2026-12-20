@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.160
+  version: v1.3.161
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -52475,10 +52475,10 @@ paths:
                               desktop connection, its heartbeat liveness as those routes present it). It carries no
                               secret: `credentialId` names the credential that holds the account's secret, which stays
                               readable only through getCredentialById under its own rules, and `metadata` keeps only the
-                              two keys DestinationConnectionMetadata declares (`url` and `userId`); every other metadata
-                              key a connection can hold (install details, provider tokens) is left out. The connection's
-                              `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`,
-                              `modelReference` and `environments` are not part of it.
+                              keys DestinationConnectionMetadata declares (`url`, `userId` and `expiresAt`); every other
+                              metadata key a connection can hold (install details, provider tokens) is left out. The
+                              connection's `description`, `credentialSchema`, `connectionSchema`, `styles`,
+                              `transitionMap`, `modelReference` and `environments` are not part of it.
                             additionalProperties: false
                             required:
                               - id
@@ -52565,6 +52565,17 @@ paths:
                                     minLength: 1
                                     maxLength: 512
                                     x-order: 2
+                                  expiresAt:
+                                    description: >-
+                                      When the account's sign-in ends, as the client last read it; a time in the past
+                                      means signed out.
+                                    x-go-type: connectionv1beta3.SignInExpiresAt
+                                    x-go-type-import:
+                                      path: github.com/meshery/schemas/models/v1beta3/connection
+                                      name: connectionv1beta3
+                                    x-order: 3
+                                    type: string
+                                    format: date-time
                               owner:
                                 description: ID of the user who registered the connection.
                                 x-order: 10
@@ -66821,6 +66832,13 @@ paths:
                         description: >-
                           The id of the connection that is the account itself (kind is the platform), when the account
                           is mapped to a connection.
+                      expiresAt:
+                        description: >-
+                          When this sign-in ends, as the install read it at `lastVerifiedAt`: the earliest expiry among
+                          the login cookies in this session's Chrome profile. Absent when the install could not read it;
+                          a time in the past means this session is signed out.
+                        type: string
+                        format: date-time
       responses:
         '200':
           description: The stored report
@@ -66968,6 +66986,13 @@ paths:
                           description: >-
                             The id of the connection that is the account itself (kind is the platform), when the account
                             is mapped to a connection.
+                        expiresAt:
+                          description: >-
+                            When this sign-in ends, as the install read it at `lastVerifiedAt`: the earliest expiry
+                            among the login cookies in this session's Chrome profile. Absent when the install could not
+                            read it; a time in the past means this session is signed out.
+                          type: string
+                          format: date-time
         '400':
           description: Invalid request body or request param
           content:
@@ -67534,6 +67559,13 @@ paths:
                               description: >-
                                 The id of the connection that is the account itself (kind is the platform), when the
                                 account is mapped to a connection.
+                            expiresAt:
+                              description: >-
+                                When this sign-in ends, as the install read it at `lastVerifiedAt`: the earliest expiry
+                                among the login cookies in this session's Chrome profile. Absent when the install could
+                                not read it; a time in the past means this session is signed out.
+                              type: string
+                              format: date-time
                   totalCount:
                     type: integer
                     description: Total number of matches on all pages.
