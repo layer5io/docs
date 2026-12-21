@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.162
+  version: v1.3.163
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -30314,7 +30314,11 @@ paths:
         - User_users
       operationId: getUsersForOrg
       summary: Get organization users
-      description: Returns organization users, optionally filtered by team membership.
+      description: >-
+        Returns organization users, optionally filtered by team membership. Optional keyset paging (`cursor` and
+        `limit`, docs/http-api-design.md) orders rows by `lastLoginTime DESC NULLS LAST, id ASC` and returns
+        `nextCursor`; omitting both keeps offset paging unchanged. Combining `cursor` or `limit` with `page`,
+        `pageSize`, or `order` answers 400.
       parameters:
         - name: orgId
           in: path
@@ -30333,6 +30337,29 @@ paths:
           description: Get responses by page size
           schema:
             type: integer
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Get responses that match search param value
@@ -30989,6 +31016,14 @@ paths:
                                 json: totalCount
                       additionalProperties: false
                     description: The data of the userspageforadmin.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -58714,7 +58749,9 @@ paths:
         support. When `X-Current-Orgid` is also sent, it must name the same organization as the `orgId` query; a
         mismatch is refused with a 400 (the organization selector in docs/mcp-operation-contract.md). When
         `X-Current-Orgid` is omitted, a sent `orgId` query names the acting organization (subject to the live-membership
-        rule) and does not have to equal a selected organization.
+        rule) and does not have to equal a selected organization. Optional keyset paging (`cursor` and `limit`,
+        docs/http-api-design.md) orders rows by `updatedAt DESC, id ASC` and returns `nextCursor`; omitting both keeps
+        offset paging unchanged. Combining `cursor` or `limit` with `page`, `pageSize`, or `order` answers 400.
       parameters:
         - name: page
           in: query
@@ -58732,6 +58769,29 @@ paths:
             type: integer
             minimum: 1
             default: 10
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Search term
@@ -59849,6 +59909,15 @@ paths:
                       json: pageSize
                     x-order: 4
                     minimum: 1
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
+                    x-order: 6
                   statusSummary:
                     type: object
                     description: Aggregate count of connections grouped by status
@@ -73092,6 +73161,10 @@ paths:
         case-insensitively. An `X-Current-Orgid` that is not a UUID answers
         400. A `threadId` query parameter is not part of this operation; a
         server ignores it like any unknown query parameter.
+        Optional keyset paging (`cursor` and `limit`, docs/http-api-design.md)
+        orders rows by `rowNumber ASC, id ASC` and returns `nextCursor`;
+        omitting both keeps offset paging unchanged. Combining `cursor` or
+        `limit` with `page`, `pageSize`, `pagesize`, or `order` answers 400.
       parameters:
         - name: page
           in: query
@@ -73114,6 +73187,29 @@ paths:
           schema:
             type: integer
             minimum: 1
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Get responses that match search param value
@@ -73702,6 +73798,14 @@ paths:
                             json: retractionReason,omitempty
                           x-order: 20
                     description: Content items included on this page of results.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -103019,6 +103123,14 @@ paths:
                         - category
                         - action
                     description: The events returned on the current page.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request
           content:
@@ -105111,8 +105223,11 @@ paths:
         scope: events:read
         description: Read-only. Returns a page of events. An `X-Current-Orgid` that is not a UUID answers 400.
       summary: Get events list
-      description: |
-        Returns a page of events. An `X-Current-Orgid` that is not a UUID answers 400.
+      description: >
+        Returns a page of events. An `X-Current-Orgid` that is not a UUID answers 400. Optional keyset paging (`cursor`
+        and `limit`, docs/http-api-design.md) orders rows by `createdAt DESC, id DESC` and returns `nextCursor`;
+        omitting both keeps offset paging unchanged. Combining `cursor` or `limit` with `page`, `pagesize`, or `order`
+        answers 400.
       parameters:
         - name: page
           in: query
@@ -105125,6 +105240,29 @@ paths:
           description: Get responses by pagesize
           schema:
             type: integer
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Get responses that match search param value
@@ -105502,6 +105640,14 @@ paths:
                         - category
                         - action
                     description: The events returned on the current page.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -121880,7 +122026,9 @@ paths:
         Returns a paginated list of the entries in the ledger, in the organization of the authenticated session.
         `search` matches entry keys that contain the term, ignoring case. `order` sorts by `entryKey`, `createdAt` or
         `updatedAt` (`asc` or `desc`); the default is `entryKey asc`. A ledger with no entries returns an empty page,
-        and a caller who is not a member of the session organization gets `404`.
+        and a caller who is not a member of the session organization gets `404`. Optional keyset paging (`cursor` and
+        `limit`, docs/http-api-design.md) orders rows by `entryKey ASC` and returns `nextCursor`; omitting both keeps
+        offset paging unchanged. Combining `cursor` or `limit` with `page`, `pageSize`, or `order` answers 400.
       parameters:
         - name: ledger
           in: path
@@ -121905,6 +122053,29 @@ paths:
           schema:
             type: integer
             minimum: 1
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Get responses that match search param value
@@ -122060,6 +122231,14 @@ paths:
                           format: date-time
                           x-go-type-skip-optional-pointer: true
                     description: Ledger entries included on this page of results.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -141686,7 +141865,10 @@ paths:
         organization admins, every profile of the organization. Provider admins are not granted visibility
         automatically. `search` matches the name or description case-insensitively; `name` matches the name exactly,
         ignoring case. When `X-Current-Orgid` is also sent, it must name the same organization as the `orgId` query; a
-        mismatch is refused with a 400 (the organization selector in docs/mcp-operation-contract.md).
+        mismatch is refused with a 400 (the organization selector in docs/mcp-operation-contract.md). Optional keyset
+        paging (`cursor` and `limit`, docs/http-api-design.md) orders rows by `updatedAt DESC, id ASC` and returns
+        `nextCursor`; omitting both keeps offset paging unchanged. Combining `cursor` or `limit` with `page`,
+        `pageSize`, `pagesize`, or `order` answers 400.
       parameters:
         - name: X-Current-Orgid
           in: header
@@ -141745,6 +141927,29 @@ paths:
           schema:
             type: integer
             minimum: 1
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: orgId
           in: query
           description: Organization ID used to scope the listing. Defaults to the organization the session resolved to.
@@ -141967,6 +142172,14 @@ paths:
                           format: date-time
                           x-go-type-skip-optional-pointer: true
                       x-go-type: Profile
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -145252,6 +145465,15 @@ paths:
                       json: pageSize
                     x-order: 4
                     minimum: 1
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
+                    x-order: 6
                   statusSummary:
                     type: object
                     description: Aggregate count of connections grouped by status
@@ -150894,6 +151116,10 @@ paths:
         schedule carries its live claim, when one is held. The live claim names
         the connection (typically a desktop app install) that is currently
         running the schedule.
+        Optional keyset paging (`cursor` and `limit`, docs/http-api-design.md)
+        orders rows by `updatedAt DESC, id DESC` and returns `nextCursor`;
+        omitting both keeps offset paging unchanged. Combining `cursor` or
+        `limit` with `page`, `pageSize`, or `order` answers 400.
       parameters:
         - name: X-Current-Orgid
           in: header
@@ -150925,6 +151151,29 @@ paths:
           schema:
             type: integer
             minimum: 1
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
         - name: search
           in: query
           description: Get responses that match search param value
@@ -151930,6 +152179,14 @@ paths:
                             json: lastOutcomeEventId,omitempty
                           x-order: 33
                     description: Schedules included on this page of results.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -158850,6 +159107,14 @@ paths:
                             json: lastOutcomeEventId,omitempty
                           x-order: 33
                     description: Schedules included on this page of results.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
@@ -182557,6 +182822,14 @@ paths:
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: >-
+                      Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
+                      as `cursor` with the same filters; null or omitted on the last cursor page, and omitted in offset
+                      mode.
         '400':
           description: Invalid request body or request param
           content:
