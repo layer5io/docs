@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.161
+  version: v1.3.162
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -98,6 +98,8 @@ tags:
     description: >-
       GitHub App connection status and authorization, installation repositories, repository trees and the Kanvas
       workflow.
+  - name: IdentityProvider_IdentityProviders
+    description: Operations on an organization's own identity providers.
   - name: Invitation_Invitation
     description: Operations related to invitation
   - name: Ledger_ledgers
@@ -368,9 +370,9 @@ paths:
                   format: uuid
                   maxLength: 128
                   description: >-
-                    Optional per-install id, present only when the person has not opted out of failure reports. A random
-                    uuid4 minted once per install (the client's installationId, written beside cloud.yaml and reused),
-                    never a hardware id. Omitted entirely when opted out.
+                    Optional id for failure reports only: a random uuid4 the client mints for failure reports alone and
+                    keeps on its own. It is never the client's installationId, an account id or a hardware id. Omitted
+                    entirely when the person has opted out of failure reports.
       responses:
         '201':
           description: Failure diagnostic stored
@@ -50121,10 +50123,16 @@ paths:
           is the subject's followers at the reading before the post and the first reading at least `windowDays` after
           it: correlation, not cause. Anything not collected has `collected` false and a `reason` (`platform`,
           `notdelivered`, `nolink`, `notmatched`, `noreadings` or `unavailable`) and a `message`, never zeros. Narrow
-          the entries with `profile` and `platform`. The ledger key (View Ledger Entries) covers the whole join: it is
-          about one item of the organization's own queue and shows only the facts of the run that delivered or attempted
-          that item, so it needs neither View Events nor View Content Items. An `X-Current-Orgid` or `contentItemId`
-          that is not a UUID answers 400; an ID that names no live content item of the organization answers 404.
+          the entries with `profile` and `platform`. `limit` (1 to 500) answers at most that many entries, the first in
+          profile, then platform order; a result with exactly `limit` entries may have been cut, so narrow by `profile`
+          or ask again with a larger `limit`. `since` and `until` (RFC 3339, inclusive) bound what the join considers:
+          run records whose `ts` is outside them, and readings whose day is outside them, are not used, so a fact from
+          outside the range reads as not collected. Without these three the result is the same as before they existed.
+          The ledger key (View Ledger Entries) covers the whole join: it is about one item of the organization's own
+          queue and shows only the facts of the run that delivered or attempted that item, so it needs neither View
+          Events nor View Content Items. An `X-Current-Orgid` or `contentItemId` that is not a UUID, a `limit` outside 1
+          to 500, a malformed time or `since` after `until` answers 400; an ID that names no live content item of the
+          organization answers 404.
       description: |
         Assembles the result of one live content item of the session
         organization, the same result the posting client's `analytics
@@ -50155,11 +50163,33 @@ paths:
         already see as its delivery. The run join is organization-wide, not
         limited to the caller's own runs, because one desktop often posts the
         organization's queue.
+        Bounds: `limit`, `since` and `until` are optional and bound the
+        work and the answer. When none is sent the result is the one this
+        operation answered before they existed, the same join and the same
+        bytes for the same data and time, so a client that never sends them
+        sees no change.
+        - `limit` (1 to 500, no default) answers at most that many entries:
+          the first `limit` in the order entries are always answered
+          (profile order, then platform). It never changes an answered
+          entry. The response carries no truncation field: the client knows
+          the profiles the item addresses, and a result with exactly
+          `limit` entries may have been cut; `profile` reads any one entry.
+        - `since` and `until` (RFC 3339, each inclusive) narrow what the
+          join considers, on top of the windows above: a run record joins
+          only when its `ts` is within them, and an `activity-metrics` or
+          `analytics-history` reading is used only when its `readingDate`
+          is on or after the UTC day of `since` and on or before the UTC
+          day of `until`, for reception, its median comparison and the
+          follower change alike. A fact outside the range reads as not
+          found (for example `notmatched` or `noreadings`), never as zero.
+          The item's recorded outcome (`date_promoted`, `promotion_link`)
+          is on the item, not in a range, and always counts.
         `activityId` is the item's row number as a string and
         `contentItemId` its ID. An `X-Current-Orgid` or `contentItemId` that
-        is not a UUID answers 400; an ID that names no live content item of
-        the organization answers 404, the same answer as another
-        organization's item.
+        is not a UUID, a `limit` that is not an integer from 1 to 500, a
+        malformed time, or `since` after `until` answers 400; an ID that
+        names no live content item of the organization answers 404, the
+        same answer as another organization's item.
       parameters:
         - name: contentItemId
           in: path
@@ -50190,6 +50220,36 @@ paths:
             type: string
             minLength: 1
             maxLength: 64
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most entries to answer, 1 to 500: the first that many in the order entries are always answered. Omitted,
+            every entry is answered, as before this parameter existed. A result with exactly `limit` entries may have
+            been cut.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+        - name: since
+          in: query
+          required: false
+          description: >-
+            Only run records whose `ts` is at or after this time (RFC 3339), and readings on or after its UTC day, join.
+            Omitted, the join's own windows alone apply, as before this parameter existed.
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          required: false
+          description: >-
+            Only run records whose `ts` is at or before this time (RFC 3339), and readings on or before its UTC day,
+            join. Omitted, the join's own windows alone apply, as before this parameter existed. A `since` after it
+            answers 400.
+          schema:
+            type: string
+            format: date-time
         - name: X-Current-Orgid
           in: header
           required: false
@@ -114725,6 +114785,2046 @@ paths:
                         items:
                           type: string
                           minLength: 1
+  /api/orgs/{orgId}/environments/identity-providers:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: getIdentityProvidersEnvironment
+      summary: Get the identity-providers environment
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      responses:
+        '200':
+          description: The organization's identity-providers environment.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                description: The organization's identity-providers environment as returned by the BYOC SSO routes.
+                required:
+                  - id
+                  - name
+                  - orgId
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ID
+                    x-order: 1
+                  name:
+                    description: Name of the environment.
+                    type: string
+                    maxLength: 100
+                    x-order: 2
+                  description:
+                    description: Description of the environment.
+                    type: string
+                    maxLength: 1000
+                    x-order: 3
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 4
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 5
+                  createdAt:
+                    description: Time the environment was created.
+                    type: string
+                    format: date-time
+                    x-order: 6
+                  updatedAt:
+                    description: Time the environment was last updated.
+                    type: string
+                    format: date-time
+                    x-order: 7
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: createIdentityProvidersEnvironment
+      summary: Create the identity-providers environment
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      responses:
+        '200':
+          description: The existing environment, when one has already been created.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                description: The organization's identity-providers environment as returned by the BYOC SSO routes.
+                required:
+                  - id
+                  - name
+                  - orgId
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ID
+                    x-order: 1
+                  name:
+                    description: Name of the environment.
+                    type: string
+                    maxLength: 100
+                    x-order: 2
+                  description:
+                    description: Description of the environment.
+                    type: string
+                    maxLength: 1000
+                    x-order: 3
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 4
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 5
+                  createdAt:
+                    description: Time the environment was created.
+                    type: string
+                    format: date-time
+                    x-order: 6
+                  updatedAt:
+                    description: Time the environment was last updated.
+                    type: string
+                    format: date-time
+                    x-order: 7
+        '201':
+          description: The created environment.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                description: The organization's identity-providers environment as returned by the BYOC SSO routes.
+                required:
+                  - id
+                  - name
+                  - orgId
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ID
+                    x-order: 1
+                  name:
+                    description: Name of the environment.
+                    type: string
+                    maxLength: 100
+                    x-order: 2
+                  description:
+                    description: Description of the environment.
+                    type: string
+                    maxLength: 1000
+                    x-order: 3
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 4
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 5
+                  createdAt:
+                    description: Time the environment was created.
+                    type: string
+                    format: date-time
+                    x-order: 6
+                  updatedAt:
+                    description: Time the environment was last updated.
+                    type: string
+                    format: date-time
+                    x-order: 7
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+    delete:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: deleteIdentityProvidersEnvironment
+      summary: Delete the identity-providers environment
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      responses:
+        '204':
+          description: The environment was deleted.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/orgs/{orgId}/environments/identity-providers/connections:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: listIdentityProviderConnections
+      summary: List identity provider connections
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      responses:
+        '200':
+          description: The organization's identity provider connections.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                description: The identity provider connections of one organization.
+                required:
+                  - connections
+                properties:
+                  connections:
+                    type: array
+                    description: The connections.
+                    items:
+                      title: Identity Provider Connection Schema
+                      description: |
+                        A sign-in connection to an organization's own identity provider (GitHub,
+                        Google or an OpenID Connect issuer), as the server returns it. It is stored
+                        on the organization's identity-providers environment. The client secret is
+                        masked: responses carry `***` in its place.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - connectionId
+                        - orgId
+                        - environmentId
+                        - provider
+                        - clientId
+                        - clientSecret
+                      properties:
+                        connectionId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-go-name: ConnectionID
+                          x-order: 1
+                        orgId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-go-name: OrgID
+                          x-order: 2
+                        environmentId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-go-name: EnvironmentID
+                          x-order: 3
+                        provider:
+                          description: Which identity provider the connection signs in with.
+                          x-order: 4
+                          type: string
+                          enum:
+                            - github
+                            - google
+                            - oidc
+                        scopes:
+                          type: array
+                          description: OAuth scopes requested at sign-in.
+                          items:
+                            type: string
+                            maxLength: 255
+                          x-order: 5
+                        clientId:
+                          type: string
+                          description: OAuth client ID issued by the identity provider.
+                          maxLength: 512
+                          x-id-format: external
+                          x-go-name: ClientID
+                          x-order: 6
+                        clientSecret:
+                          type: string
+                          description: Always the redaction sentinel `***`, never the stored secret.
+                          maxLength: 3
+                          pattern: ^\*\*\*$
+                          x-order: 7
+                        issuer:
+                          type: string
+                          format: uri
+                          description: OpenID Connect issuer URL. Present when `provider` is `oidc`.
+                          maxLength: 2048
+                          x-order: 8
+                        createdByUserId:
+                          type: string
+                          format: uuid
+                          description: >-
+                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                            definition is used across different schemas.
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          x-go-name: CreatedByUserID
+                          x-order: 9
+                        createdAt:
+                          type: string
+                          format: date-time
+                          description: Time the connection was created.
+                          x-order: 10
+                        updatedAt:
+                          type: string
+                          format: date-time
+                          description: Time the connection was last updated.
+                          x-order: 11
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: createIdentityProviderConnection
+      summary: Create an identity provider connection
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              description: The client-settable fields of a connection, sent to create one and to replace one.
+              required:
+                - provider
+                - clientId
+                - clientSecret
+              properties:
+                provider:
+                  x-order: 1
+                  type: string
+                  description: Kind of identity provider.
+                  enum:
+                    - github
+                    - google
+                    - oidc
+                clientId:
+                  type: string
+                  description: OAuth client ID issued by the identity provider.
+                  minLength: 1
+                  maxLength: 512
+                  x-id-format: external
+                  x-go-name: ClientID
+                  x-order: 2
+                clientSecret:
+                  type: string
+                  description: 'OAuth client secret. Write-only: responses carry `***` instead.'
+                  minLength: 1
+                  maxLength: 2048
+                  not:
+                    enum:
+                      - '***'
+                  x-order: 3
+                scopes:
+                  type: array
+                  description: OAuth scopes to request at sign-in.
+                  maxItems: 100
+                  items:
+                    type: string
+                    description: One OAuth scope.
+                    minLength: 1
+                    maxLength: 255
+                  x-order: 4
+                issuer:
+                  type: string
+                  format: uri
+                  description: OpenID Connect issuer URL. Required when `provider` is `oidc`; the schema does not enforce this.
+                  maxLength: 2048
+                  x-order: 5
+      responses:
+        '201':
+          description: The created connection.
+          content:
+            application/json:
+              schema:
+                title: Identity Provider Connection Schema
+                description: |
+                  A sign-in connection to an organization's own identity provider (GitHub,
+                  Google or an OpenID Connect issuer), as the server returns it. It is stored
+                  on the organization's identity-providers environment. The client secret is
+                  masked: responses carry `***` in its place.
+                type: object
+                additionalProperties: false
+                required:
+                  - connectionId
+                  - orgId
+                  - environmentId
+                  - provider
+                  - clientId
+                  - clientSecret
+                properties:
+                  connectionId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ConnectionID
+                    x-order: 1
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 2
+                  environmentId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: EnvironmentID
+                    x-order: 3
+                  provider:
+                    description: Which identity provider the connection signs in with.
+                    x-order: 4
+                    type: string
+                    enum:
+                      - github
+                      - google
+                      - oidc
+                  scopes:
+                    type: array
+                    description: OAuth scopes requested at sign-in.
+                    items:
+                      type: string
+                      maxLength: 255
+                    x-order: 5
+                  clientId:
+                    type: string
+                    description: OAuth client ID issued by the identity provider.
+                    maxLength: 512
+                    x-id-format: external
+                    x-go-name: ClientID
+                    x-order: 6
+                  clientSecret:
+                    type: string
+                    description: Always the redaction sentinel `***`, never the stored secret.
+                    maxLength: 3
+                    pattern: ^\*\*\*$
+                    x-order: 7
+                  issuer:
+                    type: string
+                    format: uri
+                    description: OpenID Connect issuer URL. Present when `provider` is `oidc`.
+                    maxLength: 2048
+                    x-order: 8
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 9
+                  createdAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was created.
+                    x-order: 10
+                  updatedAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was last updated.
+                    x-order: 11
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: A connection already exists for this provider. Use PUT to rotate it.
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/orgs/{orgId}/environments/identity-providers/connections/{providerId}:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: getIdentityProviderConnection
+      summary: Get an identity provider connection
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: providerId
+          in: path
+          description: >-
+            The identity provider the connection signs in with. An organization addresses a connection by its provider,
+            not by `connectionId`.
+          required: true
+          schema:
+            type: string
+            description: Kind of identity provider.
+            enum:
+              - github
+              - google
+              - oidc
+      responses:
+        '200':
+          description: The connection.
+          content:
+            application/json:
+              schema:
+                title: Identity Provider Connection Schema
+                description: |
+                  A sign-in connection to an organization's own identity provider (GitHub,
+                  Google or an OpenID Connect issuer), as the server returns it. It is stored
+                  on the organization's identity-providers environment. The client secret is
+                  masked: responses carry `***` in its place.
+                type: object
+                additionalProperties: false
+                required:
+                  - connectionId
+                  - orgId
+                  - environmentId
+                  - provider
+                  - clientId
+                  - clientSecret
+                properties:
+                  connectionId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ConnectionID
+                    x-order: 1
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 2
+                  environmentId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: EnvironmentID
+                    x-order: 3
+                  provider:
+                    description: Which identity provider the connection signs in with.
+                    x-order: 4
+                    type: string
+                    enum:
+                      - github
+                      - google
+                      - oidc
+                  scopes:
+                    type: array
+                    description: OAuth scopes requested at sign-in.
+                    items:
+                      type: string
+                      maxLength: 255
+                    x-order: 5
+                  clientId:
+                    type: string
+                    description: OAuth client ID issued by the identity provider.
+                    maxLength: 512
+                    x-id-format: external
+                    x-go-name: ClientID
+                    x-order: 6
+                  clientSecret:
+                    type: string
+                    description: Always the redaction sentinel `***`, never the stored secret.
+                    maxLength: 3
+                    pattern: ^\*\*\*$
+                    x-order: 7
+                  issuer:
+                    type: string
+                    format: uri
+                    description: OpenID Connect issuer URL. Present when `provider` is `oidc`.
+                    maxLength: 2048
+                    x-order: 8
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 9
+                  createdAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was created.
+                    x-order: 10
+                  updatedAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was last updated.
+                    x-order: 11
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+    put:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: updateIdentityProviderConnection
+      summary: Update an identity provider connection
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: providerId
+          in: path
+          description: >-
+            The identity provider the connection signs in with. An organization addresses a connection by its provider,
+            not by `connectionId`.
+          required: true
+          schema:
+            type: string
+            description: Kind of identity provider.
+            enum:
+              - github
+              - google
+              - oidc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              description: The client-settable fields of a connection, sent to create one and to replace one.
+              required:
+                - provider
+                - clientId
+                - clientSecret
+              properties:
+                provider:
+                  x-order: 1
+                  type: string
+                  description: Kind of identity provider.
+                  enum:
+                    - github
+                    - google
+                    - oidc
+                clientId:
+                  type: string
+                  description: OAuth client ID issued by the identity provider.
+                  minLength: 1
+                  maxLength: 512
+                  x-id-format: external
+                  x-go-name: ClientID
+                  x-order: 2
+                clientSecret:
+                  type: string
+                  description: 'OAuth client secret. Write-only: responses carry `***` instead.'
+                  minLength: 1
+                  maxLength: 2048
+                  not:
+                    enum:
+                      - '***'
+                  x-order: 3
+                scopes:
+                  type: array
+                  description: OAuth scopes to request at sign-in.
+                  maxItems: 100
+                  items:
+                    type: string
+                    description: One OAuth scope.
+                    minLength: 1
+                    maxLength: 255
+                  x-order: 4
+                issuer:
+                  type: string
+                  format: uri
+                  description: OpenID Connect issuer URL. Required when `provider` is `oidc`; the schema does not enforce this.
+                  maxLength: 2048
+                  x-order: 5
+      responses:
+        '200':
+          description: The updated connection.
+          content:
+            application/json:
+              schema:
+                title: Identity Provider Connection Schema
+                description: |
+                  A sign-in connection to an organization's own identity provider (GitHub,
+                  Google or an OpenID Connect issuer), as the server returns it. It is stored
+                  on the organization's identity-providers environment. The client secret is
+                  masked: responses carry `***` in its place.
+                type: object
+                additionalProperties: false
+                required:
+                  - connectionId
+                  - orgId
+                  - environmentId
+                  - provider
+                  - clientId
+                  - clientSecret
+                properties:
+                  connectionId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: ConnectionID
+                    x-order: 1
+                  orgId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: OrgID
+                    x-order: 2
+                  environmentId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: EnvironmentID
+                    x-order: 3
+                  provider:
+                    description: Which identity provider the connection signs in with.
+                    x-order: 4
+                    type: string
+                    enum:
+                      - github
+                      - google
+                      - oidc
+                  scopes:
+                    type: array
+                    description: OAuth scopes requested at sign-in.
+                    items:
+                      type: string
+                      maxLength: 255
+                    x-order: 5
+                  clientId:
+                    type: string
+                    description: OAuth client ID issued by the identity provider.
+                    maxLength: 512
+                    x-id-format: external
+                    x-go-name: ClientID
+                    x-order: 6
+                  clientSecret:
+                    type: string
+                    description: Always the redaction sentinel `***`, never the stored secret.
+                    maxLength: 3
+                    pattern: ^\*\*\*$
+                    x-order: 7
+                  issuer:
+                    type: string
+                    format: uri
+                    description: OpenID Connect issuer URL. Present when `provider` is `oidc`.
+                    maxLength: 2048
+                    x-order: 8
+                  createdByUserId:
+                    type: string
+                    format: uuid
+                    description: >-
+                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                      definition is used across different schemas.
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
+                    x-go-name: CreatedByUserID
+                    x-order: 9
+                  createdAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was created.
+                    x-order: 10
+                  updatedAt:
+                    type: string
+                    format: date-time
+                    description: Time the connection was last updated.
+                    x-order: 11
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+    delete:
+      x-internal:
+        - cloud
+      tags:
+        - IdentityProvider_IdentityProviders
+      operationId: deleteIdentityProviderConnection
+      summary: Delete an identity provider connection
+      parameters:
+        - name: orgId
+          in: path
+          description: Organization ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: >-
+              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
+              used across different schemas.
+            x-go-type: uuid.UUID
+            x-go-type-import:
+              path: github.com/gofrs/uuid
+        - name: providerId
+          in: path
+          description: >-
+            The identity provider the connection signs in with. An organization addresses a connection by its provider,
+            not by `connectionId`.
+          required: true
+          schema:
+            type: string
+            description: Kind of identity provider.
+            enum:
+              - github
+              - google
+              - oidc
+      responses:
+        '204':
+          description: The connection was deleted.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
   /api/organizations/invitations/{invitationId}:
     get:
       x-internal:
@@ -147243,6 +149343,1229 @@ paths:
                     nullable: true
                     maxLength: 512
                     description: Send it back as `cursor`, with the same filters, for the next page; null on the last page.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/analytics/runs/summary:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - Run_Record_runs
+      summary: Summarize run records
+      operationId: getRunSummary
+      x-mcp:
+        expose: true
+        title: Summarize run history
+        scope: events:read
+        description: >-
+          Read-only. Returns counts over the posting client's run records, computed on the server, never the records
+          themselves: the records `listRuns` would return for the same filters, summarized. `totals` has `records`
+          (every matching record), `dryRuns` (how many were dry runs, which publish nothing), and over the records that
+          are not dry runs `outcomes` (ok, failed, error, cancelled, noop, and `none` for a record with no status),
+          `counts` (attempted, confirmed, skipped, failed and unconfirmed, summed) and `earliestTs` and `latestTs`.
+          `groups` breaks the same figures down by `groupBy`: one or two of command (the default), profile, platform,
+          host, source and kind, at most 500 groups, most records first; `groupsTruncated` is true when more existed.
+          Filter by `profile`, `platform`, `status`, `kind`, `command`, and `since` and `until` times (RFC 3339,
+          inclusive). Scope `user` (the default) summarizes the runs the signed-in person's computers recorded in the
+          organization. Scope `organization` summarizes every member's runs and needs organization administration
+          permission (Edit Organization) in the organization; no AI app scope carries that permission, so through an AI
+          app it answers 403: read scope `user` instead. Runs appear only after the computer that ran them is online and
+          synced. An `X-Current-Orgid` that is not a UUID, a malformed time, `since` after `until`, an unknown value or
+          a repeated `groupBy` value answers 400.
+      description: |
+        Summarizes the run records of the session organization that
+        `listRuns` answers for the same `profile`, `platform`, `status`,
+        `kind`, `command`, `since`, `until` and `scope`, with the same
+        meaning, validation and 400 rules, computed on the server. It
+        answers figures only, never a record or its fields. The records
+        summarized are exactly those `listRuns` would page through: a
+        record whose `organization_id` differs from its event's
+        organization is left out, and of two records with the same (runId,
+        kind, ts, profile, platform) only the first recorded is counted.
+        `records` and `dryRuns` count every matching record and the dry
+        runs among them. Every other figure describes the records that are
+        not dry runs, because a dry run publishes nothing: `outcomes`
+        tallies them by `status` (their sum is `records` minus `dryRuns`),
+        `counts` sums each of their counts, and `earliestTs` and `latestTs`
+        bound their `ts`.
+        `groupBy` names one or two dimensions (default `command`); each
+        group is one distinct value, or pair of values, of them among the
+        matching records, with the same figures. `command` values are
+        trimmed of surrounding whitespace before filtering, grouping and
+        sorting. Groups come most records
+        first, then by their key values in `groupBy` order; at most 500 are
+        answered and `groupsTruncated` says whether more existed.
+        `scope` `user` (the default) summarizes the records of events the
+        caller owns in the session organization; `organization` summarizes
+        every member's, and requires organization administration permission
+        in the session organization (Edit Organization), as `listRuns`
+        does: a caller whose effective keys lack it receives a 403. An
+        OAuth client's token never carries that key, because no scope's
+        keychain does.
+        An `X-Current-Orgid` that is not a UUID, a malformed time, `since`
+        after `until`, a value outside an enum, or a `groupBy` that repeats
+        a dimension or names more than two answers 400.
+      parameters:
+        - name: profile
+          in: query
+          required: false
+          description: Only records of this profile, by its name as the record carries it.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+        - name: platform
+          in: query
+          required: false
+          description: Only records on this platform (for example `linkedin`).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+        - name: status
+          in: query
+          required: false
+          description: Only records with this outcome.
+          schema:
+            type: string
+            enum:
+              - ok
+              - failed
+              - error
+              - cancelled
+              - noop
+        - name: kind
+          in: query
+          required: false
+          description: Only action runs (`run`) or only scheduler ticks (`tick`).
+          schema:
+            type: string
+            enum:
+              - run
+              - tick
+        - name: command
+          in: query
+          required: false
+          description: Only records of this action (for example `post`).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+        - name: since
+          in: query
+          required: false
+          description: Only records whose `ts` is at or after this time (RFC 3339).
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          required: false
+          description: Only records whose `ts` is at or before this time (RFC 3339).
+          schema:
+            type: string
+            format: date-time
+        - name: scope
+          in: query
+          required: false
+          description: >-
+            Whose records to list. `user` (the default) lists the records of the caller's own runs; `organization` lists
+            every member's and requires organization administration permission (Edit Organization) in the organization,
+            else 403.
+          schema:
+            type: string
+            enum:
+              - user
+              - organization
+            default: user
+        - name: groupBy
+          in: query
+          required: false
+          description: >-
+            The dimensions `getRunSummary` breaks its figures down by: one or two of `command`, `profile`, `platform`,
+            `host`, `source` and `kind`, separated by a comma (`groupBy=profile,command`, the form the generated clients
+            send); `command` when omitted. An unknown dimension, a repeated one or more than two answers 400.
+          style: form
+          explode: false
+          schema:
+            type: array
+            minItems: 1
+            maxItems: 2
+            uniqueItems: true
+            default:
+              - command
+            items:
+              type: string
+              description: A run record field `getRunSummary` can group by.
+              enum:
+                - command
+                - profile
+                - platform
+                - host
+                - source
+                - kind
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: The summary of the matching run records
+          content:
+            application/json:
+              schema:
+                type: object
+                description: |
+                  The figures of the run records `listRuns` would answer for the same
+                  filters, computed on the server, with a breakdown by `groupBy`. It
+                  carries no record and no field of one.
+                additionalProperties: false
+                required:
+                  - totals
+                  - groupBy
+                  - groups
+                  - groupsTruncated
+                properties:
+                  totals:
+                    type: object
+                    description: |
+                      Figures over a set of run records. `records` and `dryRuns` count
+                      every record in the set and the dry runs among them; every other
+                      figure describes only the records that are not dry runs, because a
+                      dry run publishes nothing.
+                    additionalProperties: false
+                    required:
+                      - records
+                      - dryRuns
+                      - outcomes
+                      - counts
+                      - earliestTs
+                      - latestTs
+                    properties:
+                      records:
+                        type: integer
+                        minimum: 0
+                        description: Every record in the set, dry runs included.
+                      dryRuns:
+                        type: integer
+                        minimum: 0
+                        description: The records in the set that are dry runs.
+                      outcomes:
+                        description: The records that are not dry runs, by outcome; the keys sum to `records` minus `dryRuns`.
+                        type: object
+                        additionalProperties: false
+                        required:
+                          - ok
+                          - failed
+                          - error
+                          - cancelled
+                          - noop
+                          - none
+                        properties:
+                          ok:
+                            type: integer
+                            minimum: 0
+                            description: Records with status ok.
+                          failed:
+                            type: integer
+                            minimum: 0
+                            description: Records with status failed (the action did not go through).
+                          error:
+                            type: integer
+                            minimum: 0
+                            description: Records with status error (the run itself broke).
+                          cancelled:
+                            type: integer
+                            minimum: 0
+                            description: Records with status cancelled.
+                          noop:
+                            type: integer
+                            minimum: 0
+                            description: Records with status noop (nothing to do).
+                          none:
+                            type: integer
+                            minimum: 0
+                            description: Records that carry no status.
+                      counts:
+                        description: >-
+                          Each count summed over the records that are not dry runs and carry it; a count none of them
+                          carries is absent, not zero.
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          attempted:
+                            type: integer
+                            minimum: 0
+                            description: Actions the run attempted.
+                          confirmed:
+                            type: integer
+                            minimum: 0
+                            description: Actions whose outcome the run confirmed on the platform.
+                          skipped:
+                            type: integer
+                            minimum: 0
+                            description: Actions the run skipped (for example already done).
+                          failed:
+                            type: integer
+                            minimum: 0
+                            description: Actions that failed.
+                          unconfirmed:
+                            type: integer
+                            minimum: 0
+                            description: Actions taken whose outcome the run could not read.
+                      earliestTs:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        description: The oldest `ts` among the records that are not dry runs; null when there are none.
+                      latestTs:
+                        type: string
+                        format: date-time
+                        nullable: true
+                        description: The newest `ts` among the records that are not dry runs; null when there are none.
+                  groupBy:
+                    type: array
+                    description: The dimensions the groups are keyed by, as applied (`command` when the request named none).
+                    minItems: 1
+                    maxItems: 2
+                    uniqueItems: true
+                    items:
+                      type: string
+                      description: A run record field `getRunSummary` can group by.
+                      enum:
+                        - command
+                        - profile
+                        - platform
+                        - host
+                        - source
+                        - kind
+                  groups:
+                    type: array
+                    description: >-
+                      One entry per distinct key among the matching records, most records first, then by key values in
+                      `groupBy` order; at most 500.
+                    maxItems: 500
+                    items:
+                      type: object
+                      description: The figures of the matching records that share one key.
+                      additionalProperties: false
+                      required:
+                        - key
+                        - totals
+                      properties:
+                        key:
+                          type: object
+                          description: |
+                            The value of each `groupBy` dimension that one group shares. Only
+                            the dimensions named in `groupBy` are present. A text value the
+                            records leave out is the empty string.
+                          additionalProperties: false
+                          properties:
+                            command:
+                              type: string
+                              maxLength: 255
+                              description: The records' `command`.
+                            profile:
+                              type: string
+                              maxLength: 255
+                              description: The records' `profile`.
+                            platform:
+                              type: string
+                              maxLength: 64
+                              description: The records' `platform`.
+                            host:
+                              type: string
+                              maxLength: 255
+                              description: The records' `host`.
+                            source:
+                              type: string
+                              maxLength: 64
+                              description: The records' `source`.
+                            kind:
+                              type: string
+                              enum:
+                                - run
+                                - tick
+                              description: The records' `kind`.
+                        totals:
+                          type: object
+                          description: |
+                            Figures over a set of run records. `records` and `dryRuns` count
+                            every record in the set and the dry runs among them; every other
+                            figure describes only the records that are not dry runs, because a
+                            dry run publishes nothing.
+                          additionalProperties: false
+                          required:
+                            - records
+                            - dryRuns
+                            - outcomes
+                            - counts
+                            - earliestTs
+                            - latestTs
+                          properties:
+                            records:
+                              type: integer
+                              minimum: 0
+                              description: Every record in the set, dry runs included.
+                            dryRuns:
+                              type: integer
+                              minimum: 0
+                              description: The records in the set that are dry runs.
+                            outcomes:
+                              description: >-
+                                The records that are not dry runs, by outcome; the keys sum to `records` minus
+                                `dryRuns`.
+                              type: object
+                              additionalProperties: false
+                              required:
+                                - ok
+                                - failed
+                                - error
+                                - cancelled
+                                - noop
+                                - none
+                              properties:
+                                ok:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records with status ok.
+                                failed:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records with status failed (the action did not go through).
+                                error:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records with status error (the run itself broke).
+                                cancelled:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records with status cancelled.
+                                noop:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records with status noop (nothing to do).
+                                none:
+                                  type: integer
+                                  minimum: 0
+                                  description: Records that carry no status.
+                            counts:
+                              description: >-
+                                Each count summed over the records that are not dry runs and carry it; a count none of
+                                them carries is absent, not zero.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                attempted:
+                                  type: integer
+                                  minimum: 0
+                                  description: Actions the run attempted.
+                                confirmed:
+                                  type: integer
+                                  minimum: 0
+                                  description: Actions whose outcome the run confirmed on the platform.
+                                skipped:
+                                  type: integer
+                                  minimum: 0
+                                  description: Actions the run skipped (for example already done).
+                                failed:
+                                  type: integer
+                                  minimum: 0
+                                  description: Actions that failed.
+                                unconfirmed:
+                                  type: integer
+                                  minimum: 0
+                                  description: Actions taken whose outcome the run could not read.
+                            earliestTs:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: The oldest `ts` among the records that are not dry runs; null when there are none.
+                            latestTs:
+                              type: string
+                              format: date-time
+                              nullable: true
+                              description: The newest `ts` among the records that are not dry runs; null when there are none.
+                  groupsTruncated:
+                    type: boolean
+                    description: True when more groups existed than were answered. `totals` always covers every matching record.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/analytics/run-kinds:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - Run_Record_runs
+      summary: List the run kinds present
+      operationId: listRunKinds
+      x-mcp:
+        expose: true
+        title: List run kinds
+        scope: events:read
+        description: >-
+          Read-only. Returns the distinct kinds of run the posting client has recorded, never the records themselves:
+          one row per distinct (`kind`, `command`, `platform`) among run records whose `command` is not blank, with
+          `records` (how many, dry runs included) and `latestTs` (the newest), sorted by `command`, `platform` and
+          `kind`, at most 500 rows; `truncated` is true when more existed. Use it to offer filters for `listRuns` and
+          `getRunSummary`. Filter by `kind` and by `since` and `until` times (RFC 3339, inclusive). Scope `user` (the
+          default) covers the runs the signed-in person's computers recorded in the organization; scope `organization`
+          covers every member's and needs organization administration permission (Edit Organization), which no AI app
+          scope carries, so through an AI app it answers 403. An `X-Current-Orgid` that is not a UUID, a malformed time,
+          `since` after `until` or an unknown value answers 400.
+      description: |
+        Returns the distinct (`kind`, `command`, `platform`) triples present
+        among the run records of the session organization, each with how
+        many records carry it and the newest `ts` among them. `command` values
+        are trimmed of surrounding whitespace before blank-checking,
+        distinct grouping and sorting; a record whose `command` is blank
+        once trimmed (a tick that ran nothing) is no kind and is left out; a record with no platform contributes an
+        empty `platform`. Dry runs count. The records considered are those
+        `listRuns` answers for the same `kind`, `since`, `until` and
+        `scope`, with the same meaning, validation and 400 rules: a record
+        whose `organization_id` differs from its event's organization is
+        left out, and of two records with the same (runId, kind, ts,
+        profile, platform) only the first recorded is counted. Rows come
+        sorted by `command`, then `platform`, then `kind`; at most 500 are
+        answered and `truncated` says whether more existed.
+        `scope` `user` (the default) covers the records of events the
+        caller owns in the session organization; `organization` covers
+        every member's, and requires organization administration permission
+        in the session organization (Edit Organization), as `listRuns`
+        does: a caller whose effective keys lack it receives a 403.
+        An `X-Current-Orgid` that is not a UUID, a malformed time, `since`
+        after `until`, or a value outside an enum answers 400.
+      parameters:
+        - name: kind
+          in: query
+          required: false
+          description: Only action runs (`run`) or only scheduler ticks (`tick`).
+          schema:
+            type: string
+            enum:
+              - run
+              - tick
+        - name: since
+          in: query
+          required: false
+          description: Only records whose `ts` is at or after this time (RFC 3339).
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          required: false
+          description: Only records whose `ts` is at or before this time (RFC 3339).
+          schema:
+            type: string
+            format: date-time
+        - name: scope
+          in: query
+          required: false
+          description: >-
+            Whose records to list. `user` (the default) lists the records of the caller's own runs; `organization` lists
+            every member's and requires organization administration permission (Edit Organization) in the organization,
+            else 403.
+          schema:
+            type: string
+            enum:
+              - user
+              - organization
+            default: user
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: The run kinds present
+          content:
+            application/json:
+              schema:
+                type: object
+                description: The distinct run kinds present, sorted by command, platform and kind.
+                additionalProperties: false
+                required:
+                  - runKinds
+                  - truncated
+                properties:
+                  runKinds:
+                    type: array
+                    description: The kinds present; at most 500.
+                    maxItems: 500
+                    items:
+                      type: object
+                      description: One distinct (kind, command, platform) present among the run records.
+                      additionalProperties: false
+                      required:
+                        - kind
+                        - command
+                        - platform
+                        - records
+                        - latestTs
+                      properties:
+                        kind:
+                          type: string
+                          enum:
+                            - run
+                            - tick
+                          description: An action run (`run`) or a scheduler tick (`tick`).
+                        command:
+                          type: string
+                          minLength: 1
+                          maxLength: 255
+                          description: The action the records performed (for example `post`); never blank.
+                        platform:
+                          type: string
+                          maxLength: 64
+                          description: The platform the records are for; empty for records that cover no single platform.
+                        records:
+                          type: integer
+                          minimum: 1
+                          description: How many records carry this kind, dry runs included.
+                        latestTs:
+                          type: string
+                          format: date-time
+                          description: The newest `ts` among them.
+                  truncated:
+                    type: boolean
+                    description: True when more kinds existed than were answered.
         '400':
           description: Invalid request body or request param
           content:
