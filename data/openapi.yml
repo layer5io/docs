@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.164
+  version: v1.3.165
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -76,6 +76,8 @@ tags:
     description: Typed reads over the organization's analytics ledgers.
   - name: Analytics_History_analytics
     description: Typed reads over the organization's analytics ledgers.
+  - name: Analytics_Take-out_analytics
+    description: The organization's analytics history.
   - name: BlowhornDesktop_blowhornDesktop
     description: Aggregate reads for the Blowhorn desktop shell and activity pages.
   - name: Claim_claims
@@ -119,6 +121,8 @@ tags:
   - name: Metric_Rollup_analytics
     description: The organization's analytics history.
   - name: Metric_Subject_analytics
+    description: The organization's analytics history.
+  - name: Metric_Total_analytics
     description: The organization's analytics history.
   - name: OauthConsent_oauthConsents
     description: Operations related to the OAuth consents of the signed-in user.
@@ -1161,6 +1165,9 @@ paths:
                         - SchedulesPerDay
                         - ContentItemsPerDay
                         - PendingMediaUploadsPerMember
+                        - BlowhornAnalyticsHistoryDays
+                        - BlowhornAnalyticsReports
+                        - BlowhornAnalyticsRollup
                       x-enumDescriptions:
                         ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                         RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -1189,6 +1196,15 @@ paths:
                         PendingMediaUploadsPerMember: >-
                           Maximum number of pending media uploads a member may hold in an organization at once, counting
                           those started by any caller acting for the member; 999999999999 is unlimited.
+                        BlowhornAnalyticsHistoryDays: >-
+                          Maximum number of days, counted back from today, of analytics history the organization may see
+                          on a read; 999999999999 is unlimited. It limits what is shown, never what is kept or written.
+                        BlowhornAnalyticsReports: >-
+                          The client may export analytics reports; granted when quantity is greater than 0, and
+                          scheduled delivery where quantity is 2.
+                        BlowhornAnalyticsRollup: >-
+                          The client may read analytics totals across every seat of the workspace; granted when quantity
+                          is greater than 0.
                       x-enumTitles:
                         ComponentsInDesign: Components per design
                         RelationshipsInDesign: Relationships per design
@@ -1211,6 +1227,9 @@ paths:
                         SchedulesPerDay: Schedules created per day
                         ContentItemsPerDay: Content items created per day
                         PendingMediaUploadsPerMember: Pending media uploads per member
+                        BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
+                        BlowhornAnalyticsReports: Blowhorn analytics reports
+                        BlowhornAnalyticsRollup: Blowhorn workspace analytics
                     quantity:
                       type: number
                       format: double
@@ -1595,6 +1614,9 @@ paths:
                         - SchedulesPerDay
                         - ContentItemsPerDay
                         - PendingMediaUploadsPerMember
+                        - BlowhornAnalyticsHistoryDays
+                        - BlowhornAnalyticsReports
+                        - BlowhornAnalyticsRollup
                       x-enumDescriptions:
                         ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                         RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -1623,6 +1645,15 @@ paths:
                         PendingMediaUploadsPerMember: >-
                           Maximum number of pending media uploads a member may hold in an organization at once, counting
                           those started by any caller acting for the member; 999999999999 is unlimited.
+                        BlowhornAnalyticsHistoryDays: >-
+                          Maximum number of days, counted back from today, of analytics history the organization may see
+                          on a read; 999999999999 is unlimited. It limits what is shown, never what is kept or written.
+                        BlowhornAnalyticsReports: >-
+                          The client may export analytics reports; granted when quantity is greater than 0, and
+                          scheduled delivery where quantity is 2.
+                        BlowhornAnalyticsRollup: >-
+                          The client may read analytics totals across every seat of the workspace; granted when quantity
+                          is greater than 0.
                       x-enumTitles:
                         ComponentsInDesign: Components per design
                         RelationshipsInDesign: Relationships per design
@@ -1645,6 +1676,9 @@ paths:
                         SchedulesPerDay: Schedules created per day
                         ContentItemsPerDay: Content items created per day
                         PendingMediaUploadsPerMember: Pending media uploads per member
+                        BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
+                        BlowhornAnalyticsReports: Blowhorn analytics reports
+                        BlowhornAnalyticsRollup: Blowhorn workspace analytics
                     quantity:
                       type: number
                       format: double
@@ -49414,6 +49448,17 @@ paths:
         - Activity_analytics
       summary: List activities
       operationId: listActivities
+      x-mcp:
+        expose: true
+        title: List ranked posts and activities
+        scope: analytics:read
+        description: >-
+          Read-only. Returns the organization's posts, videos, submissions and comments with their latest figures,
+          newest first by `publishedAt`, or highest first by one figure when `rankBy` names it (which requires `since`).
+          Filter by `subjectId`, `platform`, `kind`, `contentItemId`, `platformRef`, `since` and `until`. The plan's
+          window applies: no activity published before `historyWindow.earliestShown` is returned, and `historyWindow`
+          says how much more is kept. Send `nextCursor` back as `cursor`, with the same filters, until it is null; a
+          ranked list can shift between pages.
       description: |
         Returns activities published in a range, newest first by (`publishedAt`,
         `id`), rows with no `publishedAt` last. With `rankBy`, ordered instead by
@@ -49426,6 +49471,11 @@ paths:
         needs a stable list reads the unranked order or takes the top rows from one
         page. Authorization: View Ledger Entries (Workflow Management / Ledgers) in
         the session organization.
+        The plan windows this read (docs/analytics-history-contract.md, "The plan
+        window"): it answers no row dated before `historyWindow.earliestShown`,
+        whatever `since` asked for, and `historyWindow` says what happened. An
+        activity with no `publishedAt` is held to the UTC day its row was first
+        stored (`createdAt`).
       parameters:
         - name: subjectId
           in: query
@@ -49610,6 +49660,7 @@ paths:
                 required:
                   - activities
                   - nextCursor
+                  - historyWindow
                 properties:
                   activities:
                     type: array
@@ -49782,6 +49833,69 @@ paths:
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
+                  historyWindow:
+                    x-go-type: metric_definitionv1beta3.HistoryWindow
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                      name: metric_definitionv1beta3
+                    description: >-
+                      What the organization's plan let this read show; the answer carries no row dated before
+                      `historyWindow.earliestShown`.
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - days
+                      - earliestShown
+                      - earliestKept
+                      - narrowed
+                      - followersAtStart
+                    properties:
+                      days:
+                        type: integer
+                        format: int64
+                        minimum: 0
+                        description: >-
+                          The organization's `BlowhornAnalyticsHistoryDays`: how many days back from today (UTC) the
+                          read may show. 999999999999 is unlimited.
+                      earliestShown:
+                        type: string
+                        format: date
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The first day the read may show: today (UTC) minus `days`, and never before 1970-01-01, so
+                          that an unlimited `days` (999999999999) answers 1970-01-01 and not a date no calendar holds. A
+                          row dated before it is never returned.
+                      earliestKept:
+                        type: string
+                        format: date
+                        nullable: true
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The earliest day kept for what the read selects (its subjects and platform), whatever the
+                          window; null when nothing is kept. It is how a client says how much history waits behind the
+                          window.
+                      narrowed:
+                        type: boolean
+                        description: >-
+                          True when the window hid rows the request's range would otherwise have reached: a kept row for
+                          what the read selects falls inside `since` and `until` and before `earliestShown`.
+                      followersAtStart:
+                        type: number
+                        format: double
+                        minimum: 0
+                        nullable: true
+                        description: >-
+                          The follower level as of the window's first day, answered as one figure so that a chart has
+                          its starting point though the days before it are hidden. The sum, over the subjects the read
+                          selects, of each one's newest `followers` reading on or before `earliestShown` (a level adds
+                          at one moment); a subject with no such reading adds nothing, and the figure is null when none
+                          has one.
                   nextCursor:
                     type: string
                     nullable: true
@@ -51472,6 +51586,9 @@ paths:
         An activity that is not the organization's answers 404. Paging is by cursor
         (docs/http-api-design.md, cursor paging). Authorization: View Ledger Entries
         (Workflow Management / Ledgers) in the session organization.
+        The plan windows this read (docs/analytics-history-contract.md, "The plan
+        window"): it answers no row dated before `historyWindow.earliestShown`,
+        whatever `since` asked for, and `historyWindow` says what happened.
       parameters:
         - name: activityId
           in: query
@@ -51553,6 +51670,7 @@ paths:
                 required:
                   - activityReadings
                   - nextCursor
+                  - historyWindow
                 properties:
                   activityReadings:
                     type: array
@@ -51709,6 +51827,69 @@ paths:
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
+                  historyWindow:
+                    x-go-type: metric_definitionv1beta3.HistoryWindow
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                      name: metric_definitionv1beta3
+                    description: >-
+                      What the organization's plan let this read show; the answer carries no row dated before
+                      `historyWindow.earliestShown`.
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - days
+                      - earliestShown
+                      - earliestKept
+                      - narrowed
+                      - followersAtStart
+                    properties:
+                      days:
+                        type: integer
+                        format: int64
+                        minimum: 0
+                        description: >-
+                          The organization's `BlowhornAnalyticsHistoryDays`: how many days back from today (UTC) the
+                          read may show. 999999999999 is unlimited.
+                      earliestShown:
+                        type: string
+                        format: date
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The first day the read may show: today (UTC) minus `days`, and never before 1970-01-01, so
+                          that an unlimited `days` (999999999999) answers 1970-01-01 and not a date no calendar holds. A
+                          row dated before it is never returned.
+                      earliestKept:
+                        type: string
+                        format: date
+                        nullable: true
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The earliest day kept for what the read selects (its subjects and platform), whatever the
+                          window; null when nothing is kept. It is how a client says how much history waits behind the
+                          window.
+                      narrowed:
+                        type: boolean
+                        description: >-
+                          True when the window hid rows the request's range would otherwise have reached: a kept row for
+                          what the read selects falls inside `since` and `until` and before `earliestShown`.
+                      followersAtStart:
+                        type: number
+                        format: double
+                        minimum: 0
+                        nullable: true
+                        description: >-
+                          The follower level as of the window's first day, answered as one figure so that a chart has
+                          its starting point though the days before it are hidden. The sum, over the subjects the read
+                          selects, of each one's newest `followers` reading on or before `earliestShown` (a level adds
+                          at one moment); a subject with no such reading adds nothing, and the figure is null when none
+                          has one.
                   nextCursor:
                     type: string
                     nullable: true
@@ -53916,6 +54097,1266 @@ paths:
                       When the newest reading matching `subject`, `kind` and `platform` was recorded, whatever the days
                       and the cursor; null when there is none. Readings exist only when a computer collected analytics,
                       so this says how fresh the figures are.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/analytics/take-out:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - Analytics_Take-out_analytics
+      summary: Take out the analytics history
+      operationId: listAnalyticsTakeOut
+      description: |
+        Returns every row the organization keeps in one history table, raw and
+        whole, for taking the data away. It is never windowed: the plan's
+        `BlowhornAnalyticsHistoryDays` does not apply and the answer carries no
+        `historyWindow`, so a Free organization takes out the two years kept as
+        a Solo one does. `table` picks the table; the answer carries that
+        table's array and the others are absent. Rows come in the order of the
+        table's key, and `nextCursor` pages by that key (docs/http-api-design.md,
+        cursor paging). `since` and `until` bound the table's dated column, both
+        inclusive: `day` of `metricDaily`, `publishedAt` of `activities` (as UTC
+        days), `readingDate` of `activityReadings` and `periodStart` of
+        `metricRollups`, which answers every revision. `metricSubjects` is not
+        dated, and a range on it answers 400. The figure catalog is not
+        organization data and is read with `listMetricDefinitions`. It is not an
+        MCP tool. Authorization: View Ledger Entries (Workflow Management /
+        Ledgers) in the session organization.
+      parameters:
+        - name: table
+          in: query
+          required: true
+          description: The history table to take out.
+          schema:
+            type: string
+            enum:
+              - metricSubjects
+              - metricDaily
+              - activities
+              - activityReadings
+              - metricRollups
+        - name: since
+          in: query
+          required: false
+          description: Only rows on or after this day (inclusive), by the table's dated column.
+          schema:
+            type: string
+            format: date
+        - name: until
+          in: query
+          required: false
+          description: Only rows on or before this day (inclusive), by the table's dated column.
+          schema:
+            type: string
+            format: date
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: A page of one table's rows
+          content:
+            application/json:
+              schema:
+                $schema: http://json-schema.org/draft-07/schema#
+                title: Analytics Take-out Schema
+                description: |
+                  One page of the rows an organization keeps in one analytics history table,
+                  as stored. The array named by `table` is present and the others are absent.
+                  Read-only: nothing is stored under this construct.
+                type: object
+                additionalProperties: false
+                required:
+                  - table
+                  - nextCursor
+                properties:
+                  table:
+                    type: string
+                    enum:
+                      - metricSubjects
+                      - metricDaily
+                      - activities
+                      - activityReadings
+                      - metricRollups
+                    description: The table the rows are from, as asked.
+                  metricSubjects:
+                    type: array
+                    maxItems: 500
+                    description: The rows when `table` is `metricSubjects`.
+                    items:
+                      x-go-type: metric_subjectv1beta3.MetricSubject
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/metric_subject
+                        name: metric_subjectv1beta3
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Metric Subject Schema
+                      description: >
+                        Server-returned metric subject: a page or profile on one platform whose figures an organization
+
+                        keeps. Stored in `metric_subjects`, keyed by (`organizationId`, `id`) and unique on
+
+                        (`organizationId`, `platform`, `kind`, `externalRef`). Every daily figure, activity and rollup
+                        belongs
+
+                        to one subject.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                        - organizationId
+                        - platform
+                        - kind
+                        - externalRef
+                        - displayName
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        id:
+                          description: Server-generated subject ID.
+                          x-go-name: ID
+                          x-oapi-codegen-extra-tags:
+                            db: id
+                          x-order: 1
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        organizationId:
+                          description: >-
+                            Owning organization, the first column of every key. Derived from the session, never
+                            client-settable.
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        platform:
+                          x-go-type: platformv1beta3.Platform
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/platform
+                            name: platformv1beta3
+                          description: The platform the subject is on.
+                          x-oapi-codegen-extra-tags:
+                            db: platform
+                          x-order: 3
+                          $schema: http://json-schema.org/draft-07/schema#
+                          title: Platform Schema
+                          type: string
+                          enum:
+                            - linkedin
+                            - x
+                            - reddit
+                            - hn
+                            - slack
+                            - bluesky
+                            - github
+                            - blog
+                            - youtube
+                            - tiktok
+                            - instagram
+                            - facebook
+                            - whatsapp
+                            - layer5
+                            - meshery
+                          x-ts-const: Platforms
+                          x-enum-varnames:
+                            - PlatformLinkedin
+                            - PlatformX
+                            - PlatformReddit
+                            - PlatformHn
+                            - PlatformSlack
+                            - PlatformBluesky
+                            - PlatformGithub
+                            - PlatformBlog
+                            - PlatformYoutube
+                            - PlatformTiktok
+                            - PlatformInstagram
+                            - PlatformFacebook
+                            - PlatformWhatsapp
+                            - PlatformLayer5
+                            - PlatformMeshery
+                        kind:
+                          x-go-type: metric_definitionv1beta3.MetricSubjectKind
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: Whether the subject is a page or a person's profile.
+                          x-oapi-codegen-extra-tags:
+                            db: kind
+                          x-order: 4
+                          type: string
+                          enum:
+                            - page
+                            - profile
+                          x-enum-varnames:
+                            - MetricSubjectKindPage
+                            - MetricSubjectKindProfile
+                        externalRef:
+                          type: string
+                          minLength: 1
+                          maxLength: 512
+                          description: >-
+                            The platform's stable identifier of the subject (a page URN, a channel ID, a DID, a handle).
+                            Where only a name is known, as for readings taken from an export, that name.
+                          x-oapi-codegen-extra-tags:
+                            db: external_ref
+                          x-order: 5
+                        profileId:
+                          description: >-
+                            The organization's posting profile this subject is measured for (`profiles.id`); omitted
+                            when none.
+                          x-go-name: ProfileID
+                          x-oapi-codegen-extra-tags:
+                            db: profile_id
+                            json: profileId,omitempty
+                          x-order: 6
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        displayName:
+                          type: string
+                          maxLength: 255
+                          description: Name shown for the subject.
+                          x-oapi-codegen-extra-tags:
+                            db: display_name
+                          x-order: 7
+                        createdAt:
+                          description: Timestamp of row creation.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 8
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Timestamp of the last write to the row.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 9
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                  metricDaily:
+                    type: array
+                    maxItems: 500
+                    description: The rows when `table` is `metricDaily`.
+                    items:
+                      x-go-type: metric_dailyv1beta3.MetricDaily
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/metric_daily
+                        name: metric_dailyv1beta3
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Metric Daily Schema
+                      description: >
+                        A subject's account figures for one day. Stored in `metric_daily`, keyed by (`organizationId`,
+
+                        `subjectId`, `day`) and partitioned by month on `day`. A write merges by figure: the keys it
+                        carries
+
+                        are set and the others are kept. A write whose `readAt` is older than the row's only adds keys
+                        the row
+
+                        lacks. `source`, `collector`, `readAt` and `runId` are those of the latest `readAt` written.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - organizationId
+                        - subjectId
+                        - day
+                        - values
+                        - source
+                        - readAt
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        organizationId:
+                          description: >-
+                            Owning organization, the first column of every key. Derived from the session, never
+                            client-settable.
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 1
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        subjectId:
+                          description: The measured subject (`metric_subjects.id`).
+                          x-go-name: SubjectID
+                          x-oapi-codegen-extra-tags:
+                            db: subject_id
+                          x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        day:
+                          type: string
+                          format: date
+                          x-go-type: core.Date
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: The platform's reporting day the figures are of.
+                          x-oapi-codegen-extra-tags:
+                            db: day
+                          x-order: 3
+                        values:
+                          type: object
+                          x-go-type-skip-optional-pointer: true
+                          maxProperties: 100
+                          additionalProperties:
+                            type: number
+                            format: double
+                          x-go-type: core.Map
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: >-
+                            The figures, keyed by the catalog's `key` for the subject's platform and kind. A figure that
+                            was not reported is absent, never zero. `values` is a reserved word in SQL: quote the
+                            column.
+                          x-oapi-codegen-extra-tags:
+                            db: values
+                          x-order: 4
+                        source:
+                          x-go-type: metric_definitionv1beta3.MetricSource
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: How the figures were obtained.
+                          x-oapi-codegen-extra-tags:
+                            db: source
+                          x-order: 5
+                          type: string
+                          enum:
+                            - export
+                            - api
+                            - page
+                          x-enum-varnames:
+                            - MetricSourceExport
+                            - MetricSourceApi
+                            - MetricSourcePage
+                        collector:
+                          x-go-type: metric_definitionv1beta3.MetricCollector
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: Where the collector ran.
+                          x-oapi-codegen-extra-tags:
+                            db: collector
+                            json: collector,omitempty
+                          x-order: 6
+                          type: string
+                          enum:
+                            - service
+                            - desktop
+                          x-enum-varnames:
+                            - MetricCollectorService
+                            - MetricCollectorDesktop
+                        readAt:
+                          description: >-
+                            When the figures were read from the platform or the export. Of two writes to one row, the
+                            later `readAt` wins a key both carry.
+                          x-oapi-codegen-extra-tags:
+                            db: read_at
+                          x-order: 7
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        runId:
+                          type: string
+                          maxLength: 255
+                          description: The collection run that wrote the row (the run record's `runId`); omitted when none.
+                          x-id-format: external
+                          x-go-name: RunID
+                          x-oapi-codegen-extra-tags:
+                            db: run_id
+                            json: runId,omitempty
+                          x-order: 8
+                        createdAt:
+                          description: Timestamp of row creation.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 9
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Timestamp of the last write to the row.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 10
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                  activities:
+                    type: array
+                    maxItems: 500
+                    description: The rows when `table` is `activities`.
+                    items:
+                      x-go-type: activityv1beta3.Activity
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/activity
+                        name: activityv1beta3
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Activity Schema
+                      description: |
+                        A post, video, submission or comment of a subject, with its latest figures. Stored in
+                        `activities`, keyed by (`organizationId`, `id`) and unique on (`organizationId`, `subjectId`,
+                        `platformRef`). `latestValues` and `latestReadingDate` are maintained by the server from the
+                        activity's readings, so ranking posts never reads `activity_readings`.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - id
+                        - organizationId
+                        - subjectId
+                        - platformRef
+                        - kind
+                        - latestValues
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        id:
+                          description: Server-generated activity ID.
+                          x-go-name: ID
+                          x-oapi-codegen-extra-tags:
+                            db: id
+                          x-order: 1
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        organizationId:
+                          description: >-
+                            Owning organization, the first column of every key. Derived from the session, never
+                            client-settable.
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        subjectId:
+                          description: The measured subject (`metric_subjects.id`).
+                          x-go-name: SubjectID
+                          x-oapi-codegen-extra-tags:
+                            db: subject_id
+                          x-order: 3
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        platformRef:
+                          type: string
+                          minLength: 1
+                          maxLength: 512
+                          description: >-
+                            The post's identifier on its platform: a LinkedIn URN (`urn:li:activity:<id>`,
+                            `urn:li:share:<id>` or `urn:li:ugcPost:<id>`), `youtube:video:<id>`,
+                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>` or
+                            `slack:message:<team>:<channel>:<ts>`.
+                          x-oapi-codegen-extra-tags:
+                            db: platform_ref
+                          x-order: 4
+                        kind:
+                          type: string
+                          enum:
+                            - post
+                            - video
+                            - submission
+                            - comment
+                          description: What the activity is. A message is a `post`.
+                          x-oapi-codegen-extra-tags:
+                            db: kind
+                          x-order: 5
+                        publishedAt:
+                          type: string
+                          format: date-time
+                          nullable: true
+                          x-go-type: core.NullTime
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: When the activity was published; null when the source does not say.
+                          x-oapi-codegen-extra-tags:
+                            db: published_at
+                          x-order: 6
+                        contentItemId:
+                          description: >-
+                            The organization's content item that posted it (`content_items.id`); omitted for an activity
+                            made outside the queue.
+                          x-go-name: ContentItemID
+                          x-oapi-codegen-extra-tags:
+                            db: content_item_id
+                            json: contentItemId,omitempty
+                          x-order: 7
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        title:
+                          type: string
+                          maxLength: 3000
+                          description: The post's title or opening text, for display; omitted when unknown.
+                          x-oapi-codegen-extra-tags:
+                            db: title
+                            json: title,omitempty
+                          x-order: 8
+                        link:
+                          type: string
+                          maxLength: 2048
+                          description: Address of the post, for display; omitted when unknown.
+                          x-oapi-codegen-extra-tags:
+                            db: link
+                            json: link,omitempty
+                          x-order: 9
+                        latestValues:
+                          type: object
+                          x-go-type-skip-optional-pointer: true
+                          maxProperties: 100
+                          additionalProperties:
+                            type: number
+                            format: double
+                          x-go-type: core.Map
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: Each figure's value in the newest reading that carries it; empty before the first reading.
+                          x-oapi-codegen-extra-tags:
+                            db: latest_values
+                          x-order: 10
+                        latestReadingDate:
+                          type: string
+                          format: date
+                          x-go-type: core.Date
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          nullable: true
+                          description: Day of the newest reading; null before the first reading.
+                          x-oapi-codegen-extra-tags:
+                            db: latest_reading_date
+                          x-order: 11
+                        createdAt:
+                          description: Timestamp of row creation.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 12
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Timestamp of the last write to the row.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 13
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                  activityReadings:
+                    type: array
+                    maxItems: 500
+                    description: The rows when `table` is `activityReadings`.
+                    items:
+                      x-go-type: activity_readingv1beta3.ActivityReading
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/activity_reading
+                        name: activity_readingv1beta3
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Activity Reading Schema
+                      description: >
+                        An activity's running figures as read on one day. Stored in `activity_readings`, keyed by
+
+                        (`organizationId`, `activityId`, `readingDate`) and partitioned by month on `readingDate`. A
+                        second
+
+                        reading of the same day merges into the first: the later `readAt` wins a key both carry. The
+                        figures
+
+                        are cumulative, so readings of one activity are never summed.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - organizationId
+                        - activityId
+                        - readingDate
+                        - values
+                        - source
+                        - readAt
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        organizationId:
+                          description: >-
+                            Owning organization, the first column of every key. Derived from the session, never
+                            client-settable.
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 1
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        activityId:
+                          description: The activity read (`activities.id`).
+                          x-go-name: ActivityID
+                          x-oapi-codegen-extra-tags:
+                            db: activity_id
+                          x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        readingDate:
+                          type: string
+                          format: date
+                          x-go-type: core.Date
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: The day the figures were true as of.
+                          x-oapi-codegen-extra-tags:
+                            db: reading_date
+                          x-order: 3
+                        values:
+                          type: object
+                          x-go-type-skip-optional-pointer: true
+                          maxProperties: 100
+                          additionalProperties:
+                            type: number
+                            format: double
+                          x-go-type: core.Map
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: >-
+                            The figures, keyed by the catalog's `key` for the subject's platform and kind. A figure that
+                            was not reported is absent, never zero. `values` is a reserved word in SQL: quote the
+                            column.
+                          x-oapi-codegen-extra-tags:
+                            db: values
+                          x-order: 4
+                        source:
+                          x-go-type: metric_definitionv1beta3.MetricSource
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: How the figures were obtained.
+                          x-oapi-codegen-extra-tags:
+                            db: source
+                          x-order: 5
+                          type: string
+                          enum:
+                            - export
+                            - api
+                            - page
+                          x-enum-varnames:
+                            - MetricSourceExport
+                            - MetricSourceApi
+                            - MetricSourcePage
+                        collector:
+                          x-go-type: metric_definitionv1beta3.MetricCollector
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: Where the collector ran.
+                          x-oapi-codegen-extra-tags:
+                            db: collector
+                            json: collector,omitempty
+                          x-order: 6
+                          type: string
+                          enum:
+                            - service
+                            - desktop
+                          x-enum-varnames:
+                            - MetricCollectorService
+                            - MetricCollectorDesktop
+                        readAt:
+                          description: >-
+                            When the figures were read from the platform or the export. Of two writes to one row, the
+                            later `readAt` wins a key both carry.
+                          x-oapi-codegen-extra-tags:
+                            db: read_at
+                          x-order: 7
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        runId:
+                          type: string
+                          maxLength: 255
+                          description: The collection run that wrote the row (the run record's `runId`); omitted when none.
+                          x-id-format: external
+                          x-go-name: RunID
+                          x-oapi-codegen-extra-tags:
+                            db: run_id
+                            json: runId,omitempty
+                          x-order: 8
+                        createdAt:
+                          description: Timestamp of row creation.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 9
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Timestamp of the last write to the row.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 10
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                  metricRollups:
+                    type: array
+                    maxItems: 500
+                    description: The rows when `table` is `metricRollups`, every revision.
+                    items:
+                      x-go-type: metric_rollupv1beta3.MetricRollup
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/metric_rollup
+                        name: metric_rollupv1beta3
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Metric Rollup Schema
+                      description: >
+                        A subject's stored figures for a week, month, quarter or year, or for a window the platform
+
+                        reported. Stored in `metric_rollups`, keyed by (`organizationId`, `subjectId`, `grain`,
+                        `periodStart`,
+
+                        `origin`, `windowDays`, `revision`). A rollup is kept beside the daily rows and never replaces
+                        them.
+
+                        A `computed` row is derived from the days and is rewritten until `closedAt` is set; after that a
+
+                        change is a new `revision`. A `reported` row is the platform's own figure, which nothing can
+
+                        recompute.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - organizationId
+                        - subjectId
+                        - grain
+                        - periodStart
+                        - origin
+                        - windowDays
+                        - revision
+                        - values
+                        - daysCovered
+                        - daysExpected
+                        - createdAt
+                        - updatedAt
+                      properties:
+                        organizationId:
+                          description: >-
+                            Owning organization, the first column of every key. Derived from the session, never
+                            client-settable.
+                          x-go-name: OrganizationID
+                          x-oapi-codegen-extra-tags:
+                            db: organization_id
+                          x-order: 1
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        subjectId:
+                          description: The measured subject (`metric_subjects.id`).
+                          x-go-name: SubjectID
+                          x-oapi-codegen-extra-tags:
+                            db: subject_id
+                          x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                        grain:
+                          type: string
+                          enum:
+                            - week
+                            - month
+                            - quarter
+                            - year
+                            - window
+                          description: >-
+                            Length of the period. A week starts on Monday; quarters and years are calendar. `window` is
+                            a span of `windowDays` days that the platform reported.
+                          x-oapi-codegen-extra-tags:
+                            db: grain
+                          x-order: 3
+                        periodStart:
+                          type: string
+                          format: date
+                          x-go-type: core.Date
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: First day of the period.
+                          x-oapi-codegen-extra-tags:
+                            db: period_start
+                          x-order: 4
+                        origin:
+                          type: string
+                          enum:
+                            - computed
+                            - reported
+                          description: Whether the figures were computed from the daily rows or reported by the platform.
+                          x-oapi-codegen-extra-tags:
+                            db: origin
+                          x-order: 5
+                        windowDays:
+                          type: integer
+                          minimum: 0
+                          description: Days in the reported window; 0 unless `grain` is `window`.
+                          x-oapi-codegen-extra-tags:
+                            db: window_days
+                          x-order: 6
+                        revision:
+                          type: integer
+                          minimum: 1
+                          description: Revision of the row for its period, from 1.
+                          x-oapi-codegen-extra-tags:
+                            db: revision
+                          x-order: 7
+                        values:
+                          type: object
+                          x-go-type-skip-optional-pointer: true
+                          maxProperties: 100
+                          additionalProperties:
+                            type: number
+                            format: double
+                          x-go-type: core.Map
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: >-
+                            The figures, keyed by the catalog's `key` for the subject's platform and kind. A figure that
+                            was not reported is absent, never zero. `values` is a reserved word in SQL: quote the
+                            column.
+                          x-oapi-codegen-extra-tags:
+                            db: values
+                          x-order: 8
+                        daysCovered:
+                          type: integer
+                          minimum: 0
+                          description: Days of the period with collected figures.
+                          x-oapi-codegen-extra-tags:
+                            db: days_covered
+                          x-order: 9
+                        daysExpected:
+                          type: integer
+                          minimum: 1
+                          description: Days the period has.
+                          x-oapi-codegen-extra-tags:
+                            db: days_expected
+                          x-order: 10
+                        closedAt:
+                          type: string
+                          format: date-time
+                          nullable: true
+                          x-go-type: core.NullTime
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: When the period was closed; null while it can still change.
+                          x-oapi-codegen-extra-tags:
+                            db: closed_at
+                          x-order: 11
+                        kernelVersion:
+                          type: string
+                          maxLength: 64
+                          description: Version of the arithmetic that computed the row; omitted on a reported row.
+                          x-oapi-codegen-extra-tags:
+                            db: kernel_version
+                            json: kernelVersion,omitempty
+                          x-order: 12
+                        createdAt:
+                          description: Timestamp of row creation.
+                          x-oapi-codegen-extra-tags:
+                            db: created_at
+                          x-order: 13
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                        updatedAt:
+                          description: Timestamp of the last write to the row.
+                          x-oapi-codegen-extra-tags:
+                            db: updated_at
+                          x-order: 14
+                          type: string
+                          format: date-time
+                          x-go-type-skip-optional-pointer: true
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: Send it back as `cursor`, with the same filters, for the next page; null on the last page.
         '400':
           description: Invalid request body or request param
           content:
@@ -136166,6 +137607,9 @@ paths:
         `values`. Paging is by cursor (docs/http-api-design.md, cursor paging).
         Authorization: View Ledger Entries (Workflow Management / Ledgers) in the
         session organization.
+        The plan windows this read (docs/analytics-history-contract.md, "The plan
+        window"): it answers no row dated before `historyWindow.earliestShown`,
+        whatever `since` asked for, and `historyWindow` says what happened.
       parameters:
         - name: subjectId
           in: query
@@ -136307,6 +137751,7 @@ paths:
                 required:
                   - metricDaily
                   - nextCursor
+                  - historyWindow
                 properties:
                   metricDaily:
                     type: array
@@ -136463,6 +137908,69 @@ paths:
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
+                  historyWindow:
+                    x-go-type: metric_definitionv1beta3.HistoryWindow
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                      name: metric_definitionv1beta3
+                    description: >-
+                      What the organization's plan let this read show; the answer carries no row dated before
+                      `historyWindow.earliestShown`.
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - days
+                      - earliestShown
+                      - earliestKept
+                      - narrowed
+                      - followersAtStart
+                    properties:
+                      days:
+                        type: integer
+                        format: int64
+                        minimum: 0
+                        description: >-
+                          The organization's `BlowhornAnalyticsHistoryDays`: how many days back from today (UTC) the
+                          read may show. 999999999999 is unlimited.
+                      earliestShown:
+                        type: string
+                        format: date
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The first day the read may show: today (UTC) minus `days`, and never before 1970-01-01, so
+                          that an unlimited `days` (999999999999) answers 1970-01-01 and not a date no calendar holds. A
+                          row dated before it is never returned.
+                      earliestKept:
+                        type: string
+                        format: date
+                        nullable: true
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The earliest day kept for what the read selects (its subjects and platform), whatever the
+                          window; null when nothing is kept. It is how a client says how much history waits behind the
+                          window.
+                      narrowed:
+                        type: boolean
+                        description: >-
+                          True when the window hid rows the request's range would otherwise have reached: a kept row for
+                          what the read selects falls inside `since` and `until` and before `earliestShown`.
+                      followersAtStart:
+                        type: number
+                        format: double
+                        minimum: 0
+                        nullable: true
+                        description: >-
+                          The follower level as of the window's first day, answered as one figure so that a chart has
+                          its starting point though the days before it are hidden. The sum, over the subjects the read
+                          selects, of each one's newest `followers` reading on or before `earliestShown` (a level adds
+                          at one moment); a subject with no such reading adds nothing, and the figure is null when none
+                          has one.
                   nextCursor:
                     type: string
                     nullable: true
@@ -137409,11 +138917,25 @@ paths:
         - Metric_Definition_analytics
       summary: List the figure catalog
       operationId: listMetricDefinitions
+      x-mcp:
+        expose: true
+        title: List the analytics figure catalog
+        scope: analytics:read
+        description: >-
+          Read-only. Returns the figures each platform can report, ordered by `platform`, `subjectKind`, `scope` and
+          `key`: the key, its unit and its `kind`, which says how it combines over time (`flow` adds across days,
+          `stock` is a level, `cumulative` is a running total, `window` is a period as the platform measured it and
+          never adds). Filter by `platform`, `subjectKind` and `scope`. Send `nextCursor` back as `cursor`, with the
+          same filters, until it is null.
       description: |
         Returns catalog rows ordered by (`platform`, `subjectKind`, `scope`,
         `key`). The catalog is not organization data: any signed-in caller reads
-        it, except a keychain-scoped token, which is refused with 403. Paging is by
-        cursor (docs/http-api-design.md, cursor paging).
+        it. A keychain-scoped token is accepted only when its keychain holds View
+        Ledger Entries, the key of the `analytics:read` scope, so that the hosted MCP
+        server can serve the read; any other scoped token is refused with 403.
+        `X-Current-Orgid` selects the organization whose token is checked and
+        changes nothing in the answer. Paging is by cursor (docs/http-api-design.md,
+        cursor paging).
       parameters:
         - name: platform
           in: query
@@ -137517,6 +139039,24 @@ paths:
             minimum: 1
             maximum: 500
             default: 100
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
       responses:
         '200':
           description: A page of catalog rows
@@ -137815,6 +139355,61 @@ paths:
             text/plain:
               schema:
                 type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -137947,6 +139542,18 @@ paths:
         - Metric_Rollup_analytics
       summary: List stored rollups
       operationId: listMetricRollups
+      x-mcp:
+        expose: true
+        title: List stored analytics rollups
+        scope: analytics:read
+        description: >-
+          Read-only. Returns stored figures per subject for one `grain` (`week`, `month`, `quarter`, `year` or
+          `window`), ordered by `subjectId`, `periodStart`, `origin` and `windowDays`. A `computed` row is the sum or
+          level of the days, with `daysCovered` of `daysExpected` saying how complete it is; a `reported` row is the
+          platform's own figure for a window and is never the sum of its days. Filter by `subjectId`, `platform`,
+          `origin`, `since` and `until`. The plan's window applies: no period starting before
+          `historyWindow.earliestShown` is returned, and `historyWindow` says how much more is kept. Send `nextCursor`
+          back as `cursor`, with the same filters, until it is null.
       description: |
         Returns one grain's periods that start in a range, ordered by (`subjectId`,
         `periodStart`, `origin`, `windowDays`), with `revision` added only when
@@ -137957,6 +139564,9 @@ paths:
         returns a period twice. Authorization:
         View Ledger Entries (Workflow Management / Ledgers) in the session
         organization.
+        The plan windows this read (docs/analytics-history-contract.md, "The plan
+        window"): it answers no row dated before `historyWindow.earliestShown`,
+        whatever `since` asked for, and `historyWindow` says what happened.
       parameters:
         - name: grain
           in: query
@@ -138126,6 +139736,7 @@ paths:
                 required:
                   - metricRollups
                   - nextCursor
+                  - historyWindow
                 properties:
                   metricRollups:
                     type: array
@@ -138306,6 +139917,69 @@ paths:
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
+                  historyWindow:
+                    x-go-type: metric_definitionv1beta3.HistoryWindow
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                      name: metric_definitionv1beta3
+                    description: >-
+                      What the organization's plan let this read show; the answer carries no row dated before
+                      `historyWindow.earliestShown`.
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - days
+                      - earliestShown
+                      - earliestKept
+                      - narrowed
+                      - followersAtStart
+                    properties:
+                      days:
+                        type: integer
+                        format: int64
+                        minimum: 0
+                        description: >-
+                          The organization's `BlowhornAnalyticsHistoryDays`: how many days back from today (UTC) the
+                          read may show. 999999999999 is unlimited.
+                      earliestShown:
+                        type: string
+                        format: date
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The first day the read may show: today (UTC) minus `days`, and never before 1970-01-01, so
+                          that an unlimited `days` (999999999999) answers 1970-01-01 and not a date no calendar holds. A
+                          row dated before it is never returned.
+                      earliestKept:
+                        type: string
+                        format: date
+                        nullable: true
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The earliest day kept for what the read selects (its subjects and platform), whatever the
+                          window; null when nothing is kept. It is how a client says how much history waits behind the
+                          window.
+                      narrowed:
+                        type: boolean
+                        description: >-
+                          True when the window hid rows the request's range would otherwise have reached: a kept row for
+                          what the read selects falls inside `since` and `until` and before `earliestShown`.
+                      followersAtStart:
+                        type: number
+                        format: double
+                        minimum: 0
+                        nullable: true
+                        description: >-
+                          The follower level as of the window's first day, answered as one figure so that a chart has
+                          its starting point though the days before it are hidden. The sum, over the subjects the read
+                          selects, of each one's newest `followers` reading on or before `earliestShown` (a level adds
+                          at one moment); a subject with no such reading adds nothing, and the figure is null when none
+                          has one.
                   nextCursor:
                     type: string
                     nullable: true
@@ -139297,6 +140971,14 @@ paths:
         - Metric_Subject_analytics
       summary: List metric subjects
       operationId: listMetricSubjects
+      x-mcp:
+        expose: true
+        title: List analytics subjects
+        scope: analytics:read
+        description: >-
+          Read-only. Returns the profiles and pages whose figures the organization keeps, ordered by `platform`, `kind`
+          and `externalRef`. Filter by `platform`, `kind` and `profileId`. Each row's `id` is the `subjectId` the other
+          analytics reads take. Send `nextCursor` back as `cursor`, with the same filters, until it is null.
       description: |
         Returns the organization's subjects ordered by (`platform`, `kind`,
         `externalRef`). Paging is by cursor (docs/http-api-design.md, cursor
@@ -140595,6 +142277,654 @@ paths:
       responses:
         '204':
           description: Deleted
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >-
+            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
+            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
+            `code` is `organization_selection_required`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  The call needs an acting organization, the caller named none, and more than one of the caller's live
+                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
+                  `X-Current-Orgid` (the `organizationId` tool argument).
+                required:
+                  - code
+                  - message
+                  - choices
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    description: Machine-readable reason. Always `organization_selection_required` for this body.
+                    enum:
+                      - organization_selection_required
+                  message:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  choices:
+                    type: array
+                    minItems: 2
+                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                    items:
+                      type: object
+                      description: An organization the call could act in. Same fields as AvailableOrganization.
+                      required:
+                        - id
+                        - name
+                        - description
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
+                          description: Organization ID.
+                          x-go-name: ID
+                        name:
+                          type: string
+                          description: Name of the organization.
+                        description:
+                          type: string
+                          description: Description of the organization.
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/analytics/metric-totals:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - Metric_Total_analytics
+      summary: List workspace totals
+      operationId: listMetricTotals
+      x-mcp:
+        expose: true
+        title: List analytics totals across subjects
+        scope: analytics:read
+        description: >-
+          Read-only. Returns one row per period for one `grain` (`week`, `month`, `quarter` or `year`), summed across
+          the organization's subjects from their stored `computed` rollups, oldest period first. Narrow the subjects
+          with `platform` or `subjectId` and the periods with `since` and `until`. `values` holds only the figures that
+          add (daily amounts, levels at the period's end, running totals); `unaddable` names the figures left out
+          because they cannot be added, such as a distinct count or a platform-reported window. `subjects`,
+          `daysCovered` and `daysExpected` say how complete a row is. Needs the plan's workspace analytics; the plan's
+          window applies, so no period starting before `historyWindow.earliestShown` is returned. Send `nextCursor` back
+          as `cursor`, with the same filters, until it is null.
+      description: |
+        Returns the figures of every subject of the organization, summed per
+        period, for `grain` periods that start in a range, oldest first by
+        `periodStart`. A row is the sum of the latest revision of each subject's
+        `computed` rollup of that period; `reported` rollups are not summed.
+        Figures of kind `flow` add across subjects, `stock` figures add at the
+        period's end, and `cumulative` figures add as each subject's latest
+        value. A figure of kind `window` (a distinct count, a rate or a
+        platform-reported total) does not add: it is left out of `values` and its
+        key is listed in `unaddable`. A figure a subject did not report adds
+        nothing, so the sum is of the subjects that reported it and `subjects`
+        counts those that contributed to the row. Paging is by cursor
+        (docs/http-api-design.md, cursor paging).
+        The plan windows this read (docs/analytics-history-contract.md, "The plan
+        window"): it answers no period starting before
+        `historyWindow.earliestShown`, whatever `since` asked for. It needs
+        `BlowhornAnalyticsRollup` above 0 on the organization's plan, else 403
+        with `planRequirement`. Authorization: View Ledger Entries (Workflow
+        Management / Ledgers) in the session organization.
+      parameters:
+        - name: grain
+          in: query
+          required: true
+          description: The length of the periods to total. `window` is not a period that adds and is not offered.
+          schema:
+            type: string
+            enum:
+              - week
+              - month
+              - quarter
+              - year
+        - name: subjectId
+          in: query
+          required: false
+          description: Only these subjects are summed (repeatable); all of the organization's subjects when absent.
+          schema:
+            type: array
+            maxItems: 200
+            items:
+              type: string
+              format: uuid
+              description: >-
+                A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition
+                is used across different schemas.
+              x-go-type: uuid.UUID
+              x-go-type-import:
+                path: github.com/gofrs/uuid
+        - name: platform
+          in: query
+          required: false
+          description: Only subjects on this platform are summed.
+          schema:
+            x-go-type: platformv1beta3.Platform
+            x-go-type-import:
+              path: github.com/meshery/schemas/models/v1beta3/platform
+              name: platformv1beta3
+            $schema: http://json-schema.org/draft-07/schema#
+            title: Platform Schema
+            description: |
+              The canonical name of a platform that content is published to, read
+              from or scheduled on, lower case, spelled one way. The
+              destination connection kind, the entitlement platforms and the mention alias
+              platform are this value itself. Every
+              other platform list names a subset of these values plus only the extras
+              its own description names: `twitter` on a content item is read as `x`,
+              `hacker-news` on an event is `hn`, a schedule's `all`
+              means every platform, and a social link's `company` and `personal` are
+              websites, not platforms. validation/platform_contract_test.go fails when
+              any of those lists gains a value that is neither a Platform value nor a
+              listed extra, so a new platform is added here first.
+            type: string
+            enum:
+              - linkedin
+              - x
+              - reddit
+              - hn
+              - slack
+              - bluesky
+              - github
+              - blog
+              - youtube
+              - tiktok
+              - instagram
+              - facebook
+              - whatsapp
+              - layer5
+              - meshery
+            x-ts-const: Platforms
+            x-enum-varnames:
+              - PlatformLinkedin
+              - PlatformX
+              - PlatformReddit
+              - PlatformHn
+              - PlatformSlack
+              - PlatformBluesky
+              - PlatformGithub
+              - PlatformBlog
+              - PlatformYoutube
+              - PlatformTiktok
+              - PlatformInstagram
+              - PlatformFacebook
+              - PlatformWhatsapp
+              - PlatformLayer5
+              - PlatformMeshery
+        - name: since
+          in: query
+          required: false
+          description: Only periods starting on or after this day (inclusive).
+          schema:
+            type: string
+            format: date
+        - name: until
+          in: query
+          required: false
+          description: Only periods starting on or before this day (inclusive).
+          schema:
+            type: string
+            format: date
+        - name: cursor
+          in: query
+          required: false
+          description: >-
+            Opaque position in a cursor-paged list: the `nextCursor` of the previous page, sent back unchanged with the
+            same filters. Omit it for the first page. A cursor is not a page number or an offset, so a row recorded
+            while a client pages is never skipped or read twice. A cursor that the server did not issue, or one sent
+            with different filters, answers 400 (docs/http-api-design.md, cursor paging).
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 512
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
+            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      responses:
+        '200':
+          description: A page of period totals
+          content:
+            application/json:
+              schema:
+                type: object
+                description: One cursor page of period totals.
+                additionalProperties: false
+                required:
+                  - metricTotals
+                  - nextCursor
+                  - historyWindow
+                properties:
+                  metricTotals:
+                    type: array
+                    description: The rows on this page, oldest period first.
+                    items:
+                      x-go-type: MetricTotal
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Metric Total Schema
+                      description: |
+                        One period's figures summed across the organization's subjects from their
+                        stored `computed` rollups. It is read from rollups at request time and is
+                        never stored, so it has no identity or timestamps of its own.
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - grain
+                        - periodStart
+                        - subjects
+                        - values
+                        - unaddable
+                        - daysCovered
+                        - daysExpected
+                        - closed
+                      properties:
+                        grain:
+                          type: string
+                          enum:
+                            - week
+                            - month
+                            - quarter
+                            - year
+                          description: Length of the period. A week starts on Monday; quarters and years are calendar.
+                        periodStart:
+                          type: string
+                          format: date
+                          x-go-type: core.Date
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: First day of the period.
+                        subjects:
+                          type: integer
+                          minimum: 0
+                          description: Subjects that have a `computed` rollup for the period and so contributed to the row.
+                        values:
+                          type: object
+                          x-go-type-skip-optional-pointer: true
+                          maxProperties: 100
+                          additionalProperties:
+                            type: number
+                            format: double
+                          x-go-type: core.Map
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/core
+                            name: core
+                          description: >-
+                            The figures that add, keyed by the catalog's `key`, each summed over the subjects that
+                            reported it. A figure no subject reported is absent, never zero.
+                        unaddable:
+                          type: array
+                          maxItems: 100
+                          description: >-
+                            Catalog keys of kind `window` that contributing rollups carry and the sum leaves out,
+                            because a distinct count, a rate or a platform-measured total is not the sum of its parts.
+                            Empty when none was left out.
+                          items:
+                            type: string
+                            maxLength: 64
+                        daysCovered:
+                          type: integer
+                          minimum: 0
+                          description: Days with collected figures, summed over the contributing subjects.
+                        daysExpected:
+                          type: integer
+                          minimum: 0
+                          description: Days the period has, summed over the contributing subjects; 0 when no subject contributed.
+                        closed:
+                          type: boolean
+                          description: >-
+                            True when every contributing rollup revision is closed; false while any is open. A closed
+                            rollup can still receive a new revision, so a closed total can change.
+                  historyWindow:
+                    x-go-type: metric_definitionv1beta3.HistoryWindow
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                      name: metric_definitionv1beta3
+                    description: >-
+                      What the organization's plan let this read show; the answer carries no period starting before
+                      `historyWindow.earliestShown`.
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - days
+                      - earliestShown
+                      - earliestKept
+                      - narrowed
+                      - followersAtStart
+                    properties:
+                      days:
+                        type: integer
+                        format: int64
+                        minimum: 0
+                        description: >-
+                          The organization's `BlowhornAnalyticsHistoryDays`: how many days back from today (UTC) the
+                          read may show. 999999999999 is unlimited.
+                      earliestShown:
+                        type: string
+                        format: date
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The first day the read may show: today (UTC) minus `days`, and never before 1970-01-01, so
+                          that an unlimited `days` (999999999999) answers 1970-01-01 and not a date no calendar holds. A
+                          row dated before it is never returned.
+                      earliestKept:
+                        type: string
+                        format: date
+                        nullable: true
+                        x-go-type: core.Date
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        description: >-
+                          The earliest day kept for what the read selects (its subjects and platform), whatever the
+                          window; null when nothing is kept. It is how a client says how much history waits behind the
+                          window.
+                      narrowed:
+                        type: boolean
+                        description: >-
+                          True when the window hid rows the request's range would otherwise have reached: a kept row for
+                          what the read selects falls inside `since` and `until` and before `earliestShown`.
+                      followersAtStart:
+                        type: number
+                        format: double
+                        minimum: 0
+                        nullable: true
+                        description: >-
+                          The follower level as of the window's first day, answered as one figure so that a chart has
+                          its starting point though the days before it are hidden. The sum, over the subjects the read
+                          selects, of each one's newest `followers` reading on or before `earliestShown` (a level adds
+                          at one moment); a subject with no such reading adds nothing, and the figure is null when none
+                          has one.
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    maxLength: 512
+                    description: Send it back as `cursor`, with the same filters, for the next page; null on the last page.
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
         '401':
           description: Expired or missing session, or insufficient privilege
           content:
@@ -154185,6 +156515,9 @@ paths:
                                 - SchedulesPerDay
                                 - ContentItemsPerDay
                                 - PendingMediaUploadsPerMember
+                                - BlowhornAnalyticsHistoryDays
+                                - BlowhornAnalyticsReports
+                                - BlowhornAnalyticsRollup
                               x-enumDescriptions:
                                 ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                                 RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -154219,6 +156552,16 @@ paths:
                                 PendingMediaUploadsPerMember: >-
                                   Maximum number of pending media uploads a member may hold in an organization at once,
                                   counting those started by any caller acting for the member; 999999999999 is unlimited.
+                                BlowhornAnalyticsHistoryDays: >-
+                                  Maximum number of days, counted back from today, of analytics history the organization
+                                  may see on a read; 999999999999 is unlimited. It limits what is shown, never what is
+                                  kept or written.
+                                BlowhornAnalyticsReports: >-
+                                  The client may export analytics reports; granted when quantity is greater than 0, and
+                                  scheduled delivery where quantity is 2.
+                                BlowhornAnalyticsRollup: >-
+                                  The client may read analytics totals across every seat of the workspace; granted when
+                                  quantity is greater than 0.
                               x-enumTitles:
                                 ComponentsInDesign: Components per design
                                 RelationshipsInDesign: Relationships per design
@@ -154241,6 +156584,9 @@ paths:
                                 SchedulesPerDay: Schedules created per day
                                 ContentItemsPerDay: Content items created per day
                                 PendingMediaUploadsPerMember: Pending media uploads per member
+                                BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
+                                BlowhornAnalyticsReports: Blowhorn analytics reports
+                                BlowhornAnalyticsRollup: Blowhorn workspace analytics
                             quantity:
                               type: number
                               format: double
