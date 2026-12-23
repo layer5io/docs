@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.167
+  version: v1.3.168
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -50059,12 +50059,12 @@ paths:
         title: List ranked posts and activities
         scope: analytics:read
         description: >-
-          Read-only. Returns the organization's posts, videos, submissions and comments with their latest figures,
-          newest first by `publishedAt`, or highest first by one figure when `rankBy` names it (which requires `since`).
-          Filter by `subjectId`, `platform`, `kind`, `contentItemId`, `platformRef`, `since` and `until`. The plan's
-          window applies: no activity published before `historyWindow.earliestShown` is returned, and `historyWindow`
-          says how much more is kept. Send `nextCursor` back as `cursor`, with the same filters, until it is null; a
-          ranked list can shift between pages.
+          Read-only. Returns the organization's posts, videos, submissions, comments and releases with their latest
+          figures, newest first by `publishedAt`, or highest first by one figure when `rankBy` names it (which requires
+          `since`). Filter by `subjectId`, `platform`, `kind`, `contentItemId`, `platformRef`, `since` and `until`. The
+          plan's window applies: no activity published before `historyWindow.earliestShown` is returned, and
+          `historyWindow` says how much more is kept. Send `nextCursor` back as `cursor`, with the same filters, until
+          it is null; a ranked list can shift between pages.
       description: |
         Returns activities published in a range, newest first by (`publishedAt`,
         `id`), rows with no `publishedAt` last. With `rankBy`, ordered instead by
@@ -50167,6 +50167,7 @@ paths:
               - video
               - submission
               - comment
+              - release
         - name: contentItemId
           in: query
           required: false
@@ -50276,7 +50277,7 @@ paths:
                       $schema: http://json-schema.org/draft-07/schema#
                       title: Activity Schema
                       description: |
-                        A post, video, submission or comment of a subject, with its latest figures. Stored in
+                        A post, video, submission, comment or release of a subject, with its latest figures. Stored in
                         `activities`, keyed by (`organizationId`, `id`) and unique on (`organizationId`, `subjectId`,
                         `platformRef`). `latestValues` and `latestReadingDate` are maintained by the server from the
                         activity's readings, so ranking posts never reads `activity_readings`.
@@ -50338,8 +50339,9 @@ paths:
                           description: >-
                             The post's identifier on its platform: a LinkedIn URN (`urn:li:activity:<id>`,
                             `urn:li:share:<id>` or `urn:li:ugcPost:<id>`), `youtube:video:<id>`,
-                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>` or
-                            `slack:message:<team>:<channel>:<ts>`.
+                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>`,
+                            `slack:message:<team>:<channel>:<ts>`, `instagram:media:<id>` or, for a release,
+                            `github:release:<repository id>:<release id>`.
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
@@ -50350,7 +50352,10 @@ paths:
                             - video
                             - submission
                             - comment
-                          description: What the activity is. A message is a `post`.
+                            - release
+                          description: >-
+                            What the activity is. A message is a `post`; a published release of a repository is a
+                            `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
                           x-order: 5
@@ -50396,6 +50401,74 @@ paths:
                             db: link
                             json: link,omitempty
                           x-order: 9
+                        postType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The post's type as the platform or export gives it (for example `Organic`); null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: post_type
+                          x-order: 10
+                        postedBy:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            Who posted the activity, as the platform or export names them; null until one is named, then
+                            the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: posted_by
+                          x-order: 11
+                        audience:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The audience the activity was shown to, as named by the platform or export; null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: audience
+                          x-order: 12
+                        contentType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The content type of the activity as named by the platform or export; null until one is
+                            named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_type
+                          x-order: 13
+                        contentRow:
+                          type: integer
+                          nullable: true
+                          minimum: 0
+                          description: >-
+                            The content row the activity matched; null until a match is recorded, then the last matched
+                            row is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_row
+                          x-order: 14
+                        contentProfile:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The profile whose promotion link matched, for an activity shared by several profiles; null
+                            until one is recorded, then the last one recorded is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_profile
+                          x-order: 15
+                        sourceFile:
+                          type: string
+                          maxLength: 1024
+                          description: The export file the activity was read from; empty when it did not come from a file export.
+                          x-oapi-codegen-extra-tags:
+                            db: source_file
+                            json: sourceFile,omitempty
+                          x-order: 16
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -50410,7 +50483,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 10
+                          x-order: 17
                         latestReadingDate:
                           type: string
                           format: date
@@ -50422,12 +50495,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 11
+                          x-order: 18
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 12
+                          x-order: 19
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -50435,7 +50508,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 13
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -50893,8 +50966,9 @@ paths:
                         description: >-
                           The post's identifier on its platform: a LinkedIn URN (`urn:li:activity:<id>`,
                           `urn:li:share:<id>` or `urn:li:ugcPost:<id>`), `youtube:video:<id>`,
-                          `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>` or
-                          `slack:message:<team>:<channel>:<ts>`.
+                          `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>`,
+                          `slack:message:<team>:<channel>:<ts>`, `instagram:media:<id>` or, for a release,
+                          `github:release:<repository id>:<release id>`.
                         x-oapi-codegen-extra-tags:
                           db: platform_ref
                       kind:
@@ -50904,7 +50978,10 @@ paths:
                           - video
                           - submission
                           - comment
-                        description: What the activity is. A message is a `post`.
+                          - release
+                        description: >-
+                          What the activity is. A message is a `post`; a published release of a repository is a
+                          `release`.
                         x-oapi-codegen-extra-tags:
                           db: kind
                       publishedAt:
@@ -50946,6 +51023,71 @@ paths:
                         x-oapi-codegen-extra-tags:
                           db: link
                           json: link,omitempty
+                      postType:
+                        type: string
+                        maxLength: 64
+                        nullable: true
+                        description: >-
+                          The post's type as the platform or export gives it (for example `Organic`); omitted or null
+                          keeps the stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: post_type
+                          json: postType,omitempty
+                      postedBy:
+                        type: string
+                        maxLength: 255
+                        nullable: true
+                        description: >-
+                          Who posted the activity, as the platform or export names them; omitted or null keeps the
+                          stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: posted_by
+                          json: postedBy,omitempty
+                      audience:
+                        type: string
+                        maxLength: 255
+                        nullable: true
+                        description: >-
+                          The audience the activity was shown to, as named by the platform or export; omitted or null
+                          keeps the stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: audience
+                          json: audience,omitempty
+                      contentType:
+                        type: string
+                        maxLength: 64
+                        nullable: true
+                        description: >-
+                          The content type of the activity as named by the platform or export; omitted or null keeps the
+                          stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: content_type
+                          json: contentType,omitempty
+                      contentRow:
+                        type: integer
+                        nullable: true
+                        minimum: 0
+                        description: The content row the activity matched; omitted or null keeps the stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: content_row
+                          json: contentRow,omitempty
+                      contentProfile:
+                        type: string
+                        maxLength: 255
+                        nullable: true
+                        description: >-
+                          The profile whose promotion link matched, for an activity shared by several profiles; omitted
+                          or null keeps the stored value.
+                        x-oapi-codegen-extra-tags:
+                          db: content_profile
+                          json: contentProfile,omitempty
+                      sourceFile:
+                        type: string
+                        maxLength: 1024
+                        description: The export file the activity was read from; empty when it did not come from a file export.
+                        x-oapi-codegen-extra-tags:
+                          db: source_file
+                          json: sourceFile,omitempty
       responses:
         '200':
           description: The stored activities
@@ -50968,7 +51110,7 @@ paths:
                       $schema: http://json-schema.org/draft-07/schema#
                       title: Activity Schema
                       description: |
-                        A post, video, submission or comment of a subject, with its latest figures. Stored in
+                        A post, video, submission, comment or release of a subject, with its latest figures. Stored in
                         `activities`, keyed by (`organizationId`, `id`) and unique on (`organizationId`, `subjectId`,
                         `platformRef`). `latestValues` and `latestReadingDate` are maintained by the server from the
                         activity's readings, so ranking posts never reads `activity_readings`.
@@ -51030,8 +51172,9 @@ paths:
                           description: >-
                             The post's identifier on its platform: a LinkedIn URN (`urn:li:activity:<id>`,
                             `urn:li:share:<id>` or `urn:li:ugcPost:<id>`), `youtube:video:<id>`,
-                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>` or
-                            `slack:message:<team>:<channel>:<ts>`.
+                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>`,
+                            `slack:message:<team>:<channel>:<ts>`, `instagram:media:<id>` or, for a release,
+                            `github:release:<repository id>:<release id>`.
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
@@ -51042,7 +51185,10 @@ paths:
                             - video
                             - submission
                             - comment
-                          description: What the activity is. A message is a `post`.
+                            - release
+                          description: >-
+                            What the activity is. A message is a `post`; a published release of a repository is a
+                            `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
                           x-order: 5
@@ -51088,6 +51234,74 @@ paths:
                             db: link
                             json: link,omitempty
                           x-order: 9
+                        postType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The post's type as the platform or export gives it (for example `Organic`); null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: post_type
+                          x-order: 10
+                        postedBy:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            Who posted the activity, as the platform or export names them; null until one is named, then
+                            the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: posted_by
+                          x-order: 11
+                        audience:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The audience the activity was shown to, as named by the platform or export; null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: audience
+                          x-order: 12
+                        contentType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The content type of the activity as named by the platform or export; null until one is
+                            named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_type
+                          x-order: 13
+                        contentRow:
+                          type: integer
+                          nullable: true
+                          minimum: 0
+                          description: >-
+                            The content row the activity matched; null until a match is recorded, then the last matched
+                            row is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_row
+                          x-order: 14
+                        contentProfile:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The profile whose promotion link matched, for an activity shared by several profiles; null
+                            until one is recorded, then the last one recorded is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_profile
+                          x-order: 15
+                        sourceFile:
+                          type: string
+                          maxLength: 1024
+                          description: The export file the activity was read from; empty when it did not come from a file export.
+                          x-oapi-codegen-extra-tags:
+                            db: source_file
+                            json: sourceFile,omitempty
+                          x-order: 16
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -51102,7 +51316,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 10
+                          x-order: 17
                         latestReadingDate:
                           type: string
                           format: date
@@ -51114,12 +51328,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 11
+                          x-order: 18
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 12
+                          x-order: 19
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -51127,7 +51341,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 13
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -55461,7 +55675,7 @@ paths:
                       $schema: http://json-schema.org/draft-07/schema#
                       title: Activity Schema
                       description: |
-                        A post, video, submission or comment of a subject, with its latest figures. Stored in
+                        A post, video, submission, comment or release of a subject, with its latest figures. Stored in
                         `activities`, keyed by (`organizationId`, `id`) and unique on (`organizationId`, `subjectId`,
                         `platformRef`). `latestValues` and `latestReadingDate` are maintained by the server from the
                         activity's readings, so ranking posts never reads `activity_readings`.
@@ -55519,8 +55733,9 @@ paths:
                           description: >-
                             The post's identifier on its platform: a LinkedIn URN (`urn:li:activity:<id>`,
                             `urn:li:share:<id>` or `urn:li:ugcPost:<id>`), `youtube:video:<id>`,
-                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>` or
-                            `slack:message:<team>:<channel>:<ts>`.
+                            `at://<did>/app.bsky.feed.post/<rkey>`, `x:status:<id>`, `hn:item:<id>`,
+                            `slack:message:<team>:<channel>:<ts>`, `instagram:media:<id>` or, for a release,
+                            `github:release:<repository id>:<release id>`.
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
@@ -55531,7 +55746,10 @@ paths:
                             - video
                             - submission
                             - comment
-                          description: What the activity is. A message is a `post`.
+                            - release
+                          description: >-
+                            What the activity is. A message is a `post`; a published release of a repository is a
+                            `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
                           x-order: 5
@@ -55577,6 +55795,74 @@ paths:
                             db: link
                             json: link,omitempty
                           x-order: 9
+                        postType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The post's type as the platform or export gives it (for example `Organic`); null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: post_type
+                          x-order: 10
+                        postedBy:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            Who posted the activity, as the platform or export names them; null until one is named, then
+                            the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: posted_by
+                          x-order: 11
+                        audience:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The audience the activity was shown to, as named by the platform or export; null until one
+                            is named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: audience
+                          x-order: 12
+                        contentType:
+                          type: string
+                          maxLength: 64
+                          nullable: true
+                          description: >-
+                            The content type of the activity as named by the platform or export; null until one is
+                            named, then the last one named is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_type
+                          x-order: 13
+                        contentRow:
+                          type: integer
+                          nullable: true
+                          minimum: 0
+                          description: >-
+                            The content row the activity matched; null until a match is recorded, then the last matched
+                            row is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_row
+                          x-order: 14
+                        contentProfile:
+                          type: string
+                          maxLength: 255
+                          nullable: true
+                          description: >-
+                            The profile whose promotion link matched, for an activity shared by several profiles; null
+                            until one is recorded, then the last one recorded is kept.
+                          x-oapi-codegen-extra-tags:
+                            db: content_profile
+                          x-order: 15
+                        sourceFile:
+                          type: string
+                          maxLength: 1024
+                          description: The export file the activity was read from; empty when it did not come from a file export.
+                          x-oapi-codegen-extra-tags:
+                            db: source_file
+                            json: sourceFile,omitempty
+                          x-order: 16
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -55591,7 +55877,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 10
+                          x-order: 17
                         latestReadingDate:
                           type: string
                           format: date
@@ -55603,12 +55889,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 11
+                          x-order: 18
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 12
+                          x-order: 19
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -55616,7 +55902,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 13
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -105972,7 +106258,6 @@ paths:
     delete:
       x-internal:
         - cloud
-        - meshery
       tags:
         - Events_events
       operationId: deleteEvent
@@ -106242,7 +106527,6 @@ paths:
     post:
       x-internal:
         - cloud
-        - meshery
       tags:
         - Events_events
       operationId: bulkDeleteEvents
@@ -106699,7 +106983,6 @@ paths:
     put:
       x-internal:
         - cloud
-        - meshery
       tags:
         - Events_events
       operationId: bulkUpdateEventStatus
@@ -106996,7 +107279,6 @@ paths:
     put:
       x-internal:
         - cloud
-        - meshery
       tags:
         - Events_events
       operationId: updateEventStatus
@@ -108520,7 +108802,6 @@ paths:
     post:
       x-internal:
         - cloud
-        - meshery
       tags:
         - Events_events
       operationId: createEvent
