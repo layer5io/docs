@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.165
+  version: v1.3.166
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -162371,6 +162371,7 @@ paths:
                     analytics:
                       - all
                       - bluesky
+                      - github
                       - linkedin
                       - x
                       - youtube
@@ -165733,6 +165734,7 @@ paths:
                     analytics:
                       - all
                       - bluesky
+                      - github
                       - linkedin
                       - x
                       - youtube
