@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.166
+  version: v1.3.167
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -36,6 +36,8 @@ tags:
     description: Operations related to help and support requests
   - name: System_API_System
     description: Operational endpoints for Meshery Server.
+  - name: Usage_Usage
+    description: Operations related to anonymous usage counts
   - name: Badge_Badge
     description: Operations related to user and organization badges.
   - name: credential_credentials
@@ -9472,6 +9474,610 @@ paths:
                           minLength: 1
         '500':
           description: Email configuration validation failed or the send attempt errored.
+  /api/usage/link-clicks:
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - Usage_Usage
+      summary: Submit a batch of link click counts
+      description: >-
+        Accepts one batch of per-day counts of how often a person opened each documentation or web link from the desktop
+        client, so maintainers learn which links are used. A count carries a day, a link id, the surface the click came
+        from and how many clicks there were; it never carries a URL, a query string, a fragment or a platform path.
+        Authentication is the per-client-kind, per-release-channel pre-shared key in the X-Client-Key header and nothing
+        else: there is deliberately no bearer alternative, so Cloud never attaches an organization or an account to a
+        count. The server enforces a body cap, strict decoding (unknown fields are rejected), rate limits and a bounded
+        retention, and stores no client IP address. A batch that repeats a day, link id and surface is rejected whole
+        with a 400, and so is a batch with a day later than tomorrow (UTC) or older than 35 days. A client sends a batch
+        only while the person's anonymous usage statistics setting is on. See docs/usage-link-clicks-contract.md.
+      operationId: submitLinkClickCounts
+      security:
+        - Usage_clientKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: >-
+                One batch of link click counts from one install. Every object in this schema is closed
+                (additionalProperties: false), so a client sending an unknown field gets a 400 rather than a silently
+                widened report.
+              additionalProperties: false
+              required:
+                - installId
+                - client
+                - counts
+              properties:
+                installId:
+                  type: string
+                  title: Install ID
+                  format: uuid
+                  description: >-
+                    Random per-install id: a uuid4 minted once per install and reused, never derived from hardware, an
+                    account or a name. It lets the server count how many computers clicked a link, not who they are. It
+                    is not an account id and Cloud never joins it to one.
+                client:
+                  type: object
+                  title: Client
+                  description: The client build that produced this batch.
+                  additionalProperties: false
+                  required:
+                    - kind
+                    - version
+                    - channel
+                  properties:
+                    kind:
+                      type: string
+                      title: Kind
+                      enum:
+                        - blowhorn-desktop
+                      description: The client that produced this batch.
+                    version:
+                      type: string
+                      title: Version
+                      minLength: 1
+                      maxLength: 64
+                      description: Client version, for example the app release version.
+                    channel:
+                      type: string
+                      title: Channel
+                      minLength: 1
+                      maxLength: 64
+                      description: >-
+                        Release channel the client build belongs to. Kept a free string rather than an enum: channel
+                        names are release-process values, and a new channel must not make older clients' batches
+                        undecodable.
+                counts:
+                  type: array
+                  title: Counts
+                  minItems: 1
+                  maxItems: 40
+                  description: The counts in this batch. A client sends at most one count per day, link and surface.
+                  items:
+                    type: object
+                    description: >-
+                      How many times one link was opened from one surface on one day on one install. It identifies the
+                      link by a coarse id, never by the URL that was opened.
+                    additionalProperties: false
+                    required:
+                      - day
+                      - linkId
+                      - surface
+                      - count
+                    properties:
+                      day:
+                        type: string
+                        title: Day
+                        format: date
+                        description: >-
+                          The calendar day of the clicks, as `YYYY-MM-DD` in the client's local time zone. A date and
+                          not a time, so a count does not say when in the day anyone clicked.
+                      linkId:
+                        type: string
+                        title: Link ID
+                        x-id-format: external
+                        pattern: ^(docs:[A-Za-z0-9][A-Za-z0-9._-]*|host:[A-Za-z0-9][A-Za-z0-9.-]*)$
+                        maxLength: 200
+                        description: >-
+                          Coarse id of the link: `docs:<key>` for a link the client's documentation table names,
+                          otherwise `host:<hostname>`. The pattern has no room for a path, a query string, a fragment, a
+                          port or a user name (after `host:` only letters, digits, `.` and `-`; after `docs:` only those
+                          and `_`), because those can name an account.
+                      surface:
+                        type: string
+                        title: Surface
+                        pattern: ^[a-z][a-z0-9_-]*$
+                        maxLength: 64
+                        description: >-
+                          Where in the client the click came from, for example `popover-link`, `console-link` or
+                          `console-tip`. Deliberately a patterned string, not a closed enum: a client names a new
+                          surface over time, and a closed enum would make the server reject a whole batch that carries
+                          one it does not know yet. Consumers treat an unknown surface as opaque, never as an error.
+                      count:
+                        type: integer
+                        title: Count
+                        minimum: 1
+                        maximum: 100000
+                        description: >-
+                          How many clicks the client counted for this day, link and surface. A day with no clicks is not
+                          sent.
+      responses:
+        '202':
+          description: Link click counts accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - accepted
+                properties:
+                  accepted:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      How many counts were added: always the number of counts in the batch, because a batch is added
+                      whole or not at all (any answer other than 202 adds nothing). Counts are added to the stored total
+                      for their day, link, surface and install; a resent count is not deduplicated, so a client discards
+                      a batch once it is accepted.
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '401':
+          description: >-
+            No valid X-Client-Key. A missing, revoked, expired, not-yet-valid or unknown key all answer alike, so key
+            existence is not an oracle. A bearer token is not accepted on this route. Rotate the client key.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+                    description: The refusal, for example "Client key required for operation is invalid or missing".
+        '413':
+          description: The request body exceeds the 16 KB cap. Do not retry the same body.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '429':
+          description: Rate limit exceeded; retry after the Retry-After interval.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying; always a whole number of at least 1.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
   /api/organizations/badges/{badgeId}:
     delete:
       x-internal:
@@ -156104,7 +156710,8 @@ paths:
                   describes the authenticated caller's roles, plan, entitlements and
                   permission keys. New fields arrive only with a new `contractVersion`
                   (1.1 added `compatibility` and `session`; 1.2 added `permissionKeys` to
-                  `session`).
+                  `session`; 1.3 adds `usageEndpoint`). `diagnosticsEndpoint` and
+                  `supportEndpoint` are served under 1.2.
                 type: object
                 additionalProperties: false
                 required:
@@ -156665,6 +157272,31 @@ paths:
                           overLimit:
                             type: boolean
                             description: True when `limit` is present and `registered` exceeds it.
+                  diagnosticsEndpoint:
+                    type: string
+                    description: >
+                      Path that accepts anonymous failure diagnostics, for example `/api/diagnostics/failures`
+                      (`v1beta1/diagnostics`). Absent when the provider does not serve it.
+                    maxLength: 1024
+                    pattern: ^/([^/\\\s][^\\\s]*)?$
+                  supportEndpoint:
+                    type: string
+                    description: >
+                      Path that accepts anonymous support requests, for example `/api/support/anonymous`
+                      (`v1beta1/support`). Absent when the provider does not serve it.
+                    maxLength: 1024
+                    pattern: ^/([^/\\\s][^\\\s]*)?$
+                  usageEndpoint:
+                    type: string
+                    description: >
+                      Path that accepts anonymous link click counts, for example `/api/usage/link-clicks`
+                      (`v1beta1/usage`). Authenticated by the `X-Client-Key` pre-shared key alone. Absent when the
+                      provider does not serve it, and a client then sends no counts and keeps no queue for it. Added in
+                      contract 1.3. A path relative to the provider's base URL, never an absolute or protocol-relative
+                      URL: a client sends the `X-Client-Key` to it, so a client resolves it against the base URL it
+                      fetched the document from and sends the key nowhere else.
+                    maxLength: 1024
+                    pattern: ^/([^/\\\s][^\\\s]*)?$
                   extensions:
                     type: object
                     description: Extension points; shape owned by the provider.
@@ -160868,25 +161500,44 @@ paths:
                       x-go-type: Schedule
                       $schema: http://json-schema.org/draft-07/schema#
                       title: Schedule Schema
-                      description: |
+                      description: >
                         Server-returned schedule. A schedule is a job: an action to run, what it
+
                         acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                         (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                         its outcome. Schedules belong to an organization and may be linked to a
+
                         workspace. A worker takes a schedule through the generic `claim`
-                        construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                        no schedule-specific claim route. While the claim is live no other worker
+
+                        construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                        and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no
+                        other worker
+
                         can take the schedule, and a claim past its `expiresAt` is stale so the
+
                         schedule is claimable again. Releasing the claim records the run's
+
                         outcome on the schedule in the same transaction (see `status`,
+
                         `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                         values `assigned`, `claimed` and `running` are server-managed; taking the
+
                         claim sets `running`. Pausing is data, not an operation: a client sets
+
                         `paused` (and optionally `pauseReason`) on create or update, and the
+
                         server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                         client sets `status` `cancelled`, and the schedule is never claimed
+
                         again until it is re-armed. Server-managed fields are absent from
+
                         SchedulePayload, so a write that carries one is refused
+
                         (docs/schedule-contract.md).
                       type: object
                       additionalProperties: false
@@ -162831,25 +163482,44 @@ paths:
               schema:
                 $schema: http://json-schema.org/draft-07/schema#
                 title: Schedule Schema
-                description: |
+                description: >
                   Server-returned schedule. A schedule is a job: an action to run, what it
+
                   acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                   (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                   its outcome. Schedules belong to an organization and may be linked to a
+
                   workspace. A worker takes a schedule through the generic `claim`
-                  construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                  no schedule-specific claim route. While the claim is live no other worker
+
+                  construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                  and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no other
+                  worker
+
                   can take the schedule, and a claim past its `expiresAt` is stale so the
+
                   schedule is claimable again. Releasing the claim records the run's
+
                   outcome on the schedule in the same transaction (see `status`,
+
                   `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                   values `assigned`, `claimed` and `running` are server-managed; taking the
+
                   claim sets `running`. Pausing is data, not an operation: a client sets
+
                   `paused` (and optionally `pauseReason`) on create or update, and the
+
                   server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                   client sets `status` `cancelled`, and the schedule is never claimed
+
                   again until it is re-armed. Server-managed fields are absent from
+
                   SchedulePayload, so a write that carries one is refused
+
                   (docs/schedule-contract.md).
                 type: object
                 additionalProperties: false
@@ -164182,6 +164852,2457 @@ paths:
             text/plain:
               schema:
                 type: string
+  /api/schedules/claims:
+    post:
+      x-internal:
+        - cloud
+      tags:
+        - Schedule_schedules
+      summary: Create a schedule and claim it
+      operationId: createScheduleClaim
+      description: |
+        Creates a schedule and takes its claim for the caller's connection in
+        one transaction, and answers with both. It is `createSchedule`
+        followed by `createClaim` (`resourceType` `schedule`), and either both
+        happen or neither does: a refusal at any step stores no schedule and
+        no claim, so a refused start leaves no schedule row behind. It is for
+        a worker that begins an activity the moment it is asked and must also
+        record it: the schedule is the record, the claim is the right to run
+        it.
+        `schedule` is the `createSchedule` body, validated and refused by the
+        same rules (`SchedulePayload`: the commands and arguments, the plan
+        approval rule for live ad-hoc engagement, the Read Reddit key for a
+        watch, the `SchedulesPerDay` quantity). `connectionId` and
+        `durationMinutes` are the `createClaim` body, with the same rules:
+        `connectionId` must be the caller's own live connection in the
+        session organization (`404` otherwise, the same answer as an unknown
+        organization), and the server applies its default duration. The claim
+        is refused with `409` when the new schedule may not be taken now: it
+        is created disabled, paused or `cancelled`, or the organization's
+        schedule pause or stop is in force. The schedule is new, so no other
+        claimant can hold it: a held-by-another `409` and a replayed claim
+        cannot occur, and success is always `201`. Taking the claim sets the
+        schedule's `status` to `running`, so the answer's `schedule` carries
+        `status` `running` and its live `claim`. A claim on a `watch` that
+        reads Reddit needs the Read Reddit key (`403` without it).
+        The caller needs both keys, each checked in the session organization:
+        Create schedule and Take and renew claims. The optional
+        `Idempotency-Key` header makes a retry safe exactly as for
+        `createSchedule`: the same key and request returns the first answer
+        without creating another schedule or claim, and a different request
+        under the same key answers 422. The replayed `201` is the stored first
+        answer, so its claim is a snapshot of that moment: it may since have
+        expired or been released. `getScheduleById` reads the live claim.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          description: >-
+            Client-chosen key that makes a create safe to retry. The server keeps the organization, the user, the key, a
+            hash of the request and the final response for 24 hours. Only a final response that is not a 5xx is stored.
+            The server answers a 5xx only after it has rolled back the write; a 5xx it answers is not stored and
+            releases the key's claim, so a retry with the same key is processed as new. A response the server has
+            committed is final and is stored, even if a gateway in front of the server later fails the client's
+            connection. A retry with the same key and the same request hash returns the stored response without creating
+            anything again. A retry with the same key and a different request hash answers 422 and creates nothing. A
+            retry with the same key that arrives while the earlier request with that key is still being processed
+            answers 409 with the body `code` `idempotency_key_in_flight` and creates nothing. Once the first request has
+            finished without a 5xx, a retry receives the stored response; after a 5xx, a retry is processed as new.
+            Precedence: while the first request with a key is in flight, every retry with that key answers 409 whatever
+            its body; only once the first request has finished does a retry with a different body answer 422. The
+            in-flight claim of a request that never finished expires 24 hours after it was taken, the same TTL as the
+            stored response; no shorter in-flight lease applies. A retry after that expiry is processed as new. Omitted,
+            the create is not deduplicated. Use a fresh random value (a UUID) per intended create.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+        - name: X-Current-Orgid
+          in: header
+          required: false
+          description: >-
+            Organization the call acts in, by ID (a UUID). When present, the server resolves the session organization
+            from it instead of the caller's selected organization, and runs its membership and permission checks there.
+            A caller who is not a live member of the named organization receives the same 404 as an unknown resource.
+            Omitted, a path or query `orgId` the operation takes names the organization when sent; otherwise the
+            caller's selected organization applies when it is not nil; otherwise the server defaults among the caller's
+            live organizations, using the only one when exactly one qualifies. When the call needs an acting
+            organization and several qualify, an operation that declares the OrganizationSelectionRequired response
+            answers 409 `organization_selection_required`. The resolution order is in docs/mcp-operation-contract.md,
+            the organization selector.
+          schema:
+            type: string
+            minLength: 36
+            maxLength: 36
+            pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              description: |
+                Payload for creating a schedule and taking its claim in one call: the
+                `createSchedule` body and the `createClaim` holder. The owning
+                `organizationId`, `claimantUserId`, `status` and timestamps are
+                server-managed.
+              required:
+                - schedule
+                - connectionId
+              properties:
+                schedule:
+                  type: object
+                  additionalProperties: false
+                  description: |
+                    Payload for creating or updating a schedule. Contains only
+                    client-settable fields; the owning `organizationId`, `createdBy`, the
+                    claim, `pausedAt`, `pausedBy`, `lastRunAt`, `lastError` and the
+                    timestamps are server-managed and refused as unknown fields, as are
+                    `createdByClient`, `lastOutcome`, `lastOutcomeEventId` and
+                    `params.rowNumber`. Pausing is a field, not an operation: `paused`
+                    pauses or resumes the schedule. `status` accepts only `pending`,
+                    `scheduled` and `cancelled` here (otherwise 400); the other values
+                    are set by the server as the schedule is claimed and released.
+                    `expectedUpdatedAt` is a precondition, not a stored field.
+                  required:
+                    - name
+                    - action
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                      description: >-
+                        A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                        definition is used across different schemas.
+                      x-go-type: uuid.UUID
+                      x-go-type-import:
+                        path: github.com/gofrs/uuid
+                      x-oapi-codegen-extra-tags:
+                        json: id,omitempty
+                    workspaceId:
+                      type: string
+                      format: uuid
+                      description: >-
+                        A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                        definition is used across different schemas.
+                      x-go-type: uuid.UUID
+                      x-go-type-import:
+                        path: github.com/gofrs/uuid
+                      x-oapi-codegen-extra-tags:
+                        json: workspaceId,omitempty
+                    name:
+                      type: string
+                      description: Human-readable name for the schedule.
+                      minLength: 1
+                      maxLength: 255
+                    action:
+                      type: string
+                      description: |
+                        The command the posting client runs when it holds the schedule's
+                        claim: one of its schedulable commands. Commands that are not here
+                        (unfollow, find, star, send, session checks, sign-in) cannot be
+                        scheduled. Three maps keyed by action carry the rest of the
+                        contract as data: `x-args-schema` names the component schema of the
+                        action's `args` (the keys it accepts, their types and the ones it
+                        requires), `x-platforms` lists the platforms it may run on (`all`
+                        among them where it may run on every platform it supports), and
+                        `x-multi-profile` lists the actions whose `params.profile` may be a
+                        comma-separated list or `all`; every other action acts as one
+                        profile. `x-ad-hoc` marks the ad-hoc engagement schedules, the ones
+                        that act on an audience the person did not queue content for: an
+                        action mapped to an empty list is always ad-hoc, and an action mapped
+                        to argument names is ad-hoc when `args` carries any of them. A server
+                        validates a write against these maps, and a live ad-hoc write (not a dry
+                        run) follows the approval rule (createSchedule).
+                      enum:
+                        - post
+                        - invite
+                        - connect
+                        - accept
+                        - withdraw
+                        - reconcile
+                        - follow
+                        - comment
+                        - analytics
+                        - report
+                        - watch
+                      x-enum-varnames:
+                        - ScheduleActionPost
+                        - ScheduleActionInvite
+                        - ScheduleActionConnect
+                        - ScheduleActionAccept
+                        - ScheduleActionWithdraw
+                        - ScheduleActionReconcile
+                        - ScheduleActionFollow
+                        - ScheduleActionComment
+                        - ScheduleActionAnalytics
+                        - ScheduleActionReport
+                        - ScheduleActionWatch
+                      x-enumDescriptions:
+                        post: >-
+                          Post the queue - every approved, due content item of the profile and platform - or, with
+                          `args.amplify`, amplify one URL.
+                        invite: Invite connections to follow a page (`args.page`).
+                        connect: Connect with suggested people.
+                        accept: Accept pending invitations.
+                        withdraw: >-
+                          Withdraw sent invitations older than `args.olderThan` days; without `args.apply` it only
+                          previews.
+                        reconcile: Reconcile the connection roster; without `args.apply` it only reports.
+                        follow: Follow the accounts `args.target` names.
+                        comment: Comment on a post - the queued comment item, or `args.message` on `args.target`.
+                        analytics: Collect analytics for the profile.
+                        report: Build the activity report.
+                        watch: >-
+                          Search for the keywords `args.query` as one profile and keep what each run finds; on a
+                          `reddit`, `all` or no-platform watch, creating, arming or claiming it needs the Read Reddit
+                          key (scope `platforms:read`).
+                      x-args-schema:
+                        post: ScheduleArgsPost
+                        invite: ScheduleArgsInvite
+                        connect: ScheduleArgsConnect
+                        accept: ScheduleArgsAccept
+                        withdraw: ScheduleArgsWithdraw
+                        reconcile: ScheduleArgsReconcile
+                        follow: ScheduleArgsFollow
+                        comment: ScheduleArgsComment
+                        analytics: ScheduleArgsAnalytics
+                        report: ScheduleArgsReport
+                        watch: ScheduleArgsWatch
+                      x-platforms:
+                        post:
+                          - all
+                          - bluesky
+                          - github
+                          - hn
+                          - layer5
+                          - linkedin
+                          - meshery
+                          - reddit
+                          - slack
+                          - x
+                          - youtube
+                          - tiktok
+                        invite:
+                          - all
+                          - linkedin
+                        connect:
+                          - all
+                          - linkedin
+                        accept:
+                          - all
+                          - linkedin
+                        withdraw:
+                          - all
+                          - linkedin
+                        reconcile:
+                          - all
+                          - linkedin
+                        follow:
+                          - all
+                          - bluesky
+                          - github
+                          - x
+                        comment:
+                          - all
+                          - bluesky
+                          - linkedin
+                          - reddit
+                        analytics:
+                          - all
+                          - bluesky
+                          - github
+                          - linkedin
+                          - x
+                          - youtube
+                        report:
+                          - all
+                        watch:
+                          - all
+                          - bluesky
+                          - github
+                          - reddit
+                      x-multi-profile:
+                        - post
+                        - invite
+                        - accept
+                        - follow
+                        - comment
+                        - analytics
+                        - report
+                      x-ad-hoc:
+                        follow: []
+                        invite: []
+                        connect: []
+                        accept: []
+                        post:
+                          - amplify
+                        comment:
+                          - message
+                    targetType:
+                      description: |
+                        Type of the resource the schedule acts on (`content_item` or
+                        `profile` where the server serves them). Stored and checked, but
+                        the posting client does not act on it yet: a `post` schedule
+                        posts every approved, due queue item of its profile and platform
+                        until the client supports a `content_item` target.
+                      x-oapi-codegen-extra-tags:
+                        json: targetType,omitempty
+                      type: string
+                      pattern: ^[a-z][a-z0-9_]*$
+                      minLength: 1
+                      maxLength: 64
+                    targetId:
+                      type: string
+                      format: uuid
+                      description: >-
+                        A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                        definition is used across different schemas.
+                      x-go-type: uuid.UUID
+                      x-go-type-import:
+                        path: github.com/gofrs/uuid
+                      x-go-name: TargetID
+                      x-oapi-codegen-extra-tags:
+                        json: targetId,omitempty
+                    params:
+                      type: object
+                      additionalProperties: false
+                      description: |
+                        Client-settable schedule parameters. Sent on a write, it replaces the
+                        stored parameters as a whole, except `rowNumber`, which the server
+                        assigns on create and keeps on every update; a payload that carries
+                        `rowNumber` is refused with 400, as is any other key not listed here.
+                        `profile` is required unless the action is `report`, and the server
+                        checks `platform` and `args` against the action (`ScheduleAction`).
+                        `args.subreddit` and `args.window` are refused with 400 unless
+                        `platform` is `reddit`: the posting client refuses them on a Bluesky
+                        or GitHub leg before it searches, so a watch on those platforms would
+                        never run, and one on `all` (or with no platform) would read only
+                        Reddit and fail its other legs on every run.
+                      not:
+                        required:
+                          - args
+                        properties:
+                          platform:
+                            not:
+                              enum:
+                                - reddit
+                          args:
+                            anyOf:
+                              - required:
+                                  - subreddit
+                              - required:
+                                  - window
+                      properties:
+                        profile:
+                          type: string
+                          description: |
+                            Name of the publishing profile the action runs as. A
+                            comma-separated list or `all` is accepted only for the actions in
+                            `x-multi-profile` on `ScheduleAction`. Required unless the action
+                            is `report`.
+                          minLength: 1
+                          maxLength: 255
+                          x-order: 1
+                        platform:
+                          x-order: 2
+                          type: string
+                          description: |
+                            The platform a schedule's action runs on. `all` runs it on every
+                            platform the action supports; an omitted `params.platform` reads as
+                            `all`. `tiktok` is accepted for `post` only. Which platforms each
+                            action accepts is the `x-platforms` map on `ScheduleAction`.
+                          enum:
+                            - all
+                            - bluesky
+                            - github
+                            - hn
+                            - layer5
+                            - linkedin
+                            - meshery
+                            - reddit
+                            - slack
+                            - x
+                            - youtube
+                            - tiktok
+                          x-enum-varnames:
+                            - SchedulePlatformAll
+                            - SchedulePlatformBluesky
+                            - SchedulePlatformGithub
+                            - SchedulePlatformHn
+                            - SchedulePlatformLayer5
+                            - SchedulePlatformLinkedin
+                            - SchedulePlatformMeshery
+                            - SchedulePlatformReddit
+                            - SchedulePlatformSlack
+                            - SchedulePlatformX
+                            - SchedulePlatformYoutube
+                            - SchedulePlatformTiktok
+                        driverMode:
+                          x-order: 3
+                          type: string
+                          description: |
+                            How the desktop app drives the browser for the run. `default` (the
+                            value an omitted `params.driverMode` reads as) lets the app choose.
+                          enum:
+                            - default
+                            - extension
+                            - extension-classic
+                            - extension-background
+                            - cdp
+                            - persistent
+                          x-enum-varnames:
+                            - ScheduleDriverModeDefault
+                            - ScheduleDriverModeExtension
+                            - ScheduleDriverModeExtensionClassic
+                            - ScheduleDriverModeExtensionBackground
+                            - ScheduleDriverModeCdp
+                            - ScheduleDriverModePersistent
+                        args:
+                          x-order: 4
+                          type: object
+                          additionalProperties: false
+                          description: |
+                            The action's own options, in camelCase; the posting client maps
+                            each key to its command's flag (`olderThan` to `--older-than`).
+                            This schema is the union of every action's keys; the keys one
+                            action accepts, and the ones it requires, are the component
+                            `x-args-schema` names for it on `ScheduleAction`, and a server
+                            refuses a key the action does not accept with 400. The run's Posture
+                            and visibility are not arguments: they are the schedule's `posture`
+                            and `visibility`.
+                          properties:
+                            target:
+                              type: string
+                              description: >-
+                                What the action acts on - a channel or thread for `post`, the accounts for `follow`, a
+                                post URL for `comment`.
+                              minLength: 1
+                              maxLength: 2048
+                            amplify:
+                              type: string
+                              description: A URL `post` amplifies instead of posting the queue. Makes the schedule ad-hoc.
+                              minLength: 1
+                              maxLength: 2048
+                            message:
+                              type: string
+                              description: >-
+                                The text `comment` posts on `target` instead of the queued comment. Makes the schedule
+                                ad-hoc.
+                              minLength: 1
+                              maxLength: 10000
+                            page:
+                              type: string
+                              description: The page `invite` invites connections to follow.
+                              minLength: 1
+                              maxLength: 2048
+                            source:
+                              type: string
+                              description: Where `invite` finds the people to invite. The client's default is `scrape`.
+                              minLength: 1
+                              maxLength: 255
+                            limit:
+                              type: integer
+                              description: >-
+                                The most people, accounts or results one run acts on. For `follow`, 0 follows the target
+                                alone; for `watch`, it is the most results each platform reads, 1 to 100.
+                              minimum: 0
+                            olderThan:
+                              type: integer
+                              description: For `withdraw`, the age in days an invitation must exceed.
+                              minimum: 0
+                            lookback:
+                              type: integer
+                              description: For `analytics`, how many days back to collect.
+                              minimum: 0
+                            sample:
+                              type: integer
+                              description: How many roster entries `connect` or `reconcile` samples.
+                              minimum: 0
+                            apply:
+                              type: boolean
+                              description: For `withdraw`, `reconcile` and `connect`, act instead of previewing.
+                            reconcile:
+                              type: boolean
+                              description: For `connect`, reconcile the roster first.
+                            connections:
+                              type: string
+                              description: |
+                                File name of a connections export in the desktop app's own data
+                                folder, where the app resolves it. A name only: a path (a `/` or
+                                `\`, or a leading `.`) is refused, so a write cannot point the app
+                                at any other file on the computer that runs the schedule.
+                              minLength: 1
+                              maxLength: 255
+                              pattern: ^[^/\\.][^/\\]*$
+                            exclude:
+                              type: string
+                              description: Comma-separated accounts or items the run leaves alone.
+                              minLength: 1
+                              maxLength: 2048
+                            headless:
+                              type: boolean
+                              description: >-
+                                Run the browser without a window (true) or with one (false). Omitted lets the app
+                                choose.
+                            verbose:
+                              type: boolean
+                              description: Write a detailed run log.
+                            query:
+                              type: string
+                              description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                              minLength: 1
+                              maxLength: 2048
+                            subreddit:
+                              type: string
+                              description: >-
+                                For `watch` with `platform` `reddit`, the one subreddit to search, named without the
+                                `r/` prefix. A write that sets it with any other platform, or with none, is refused with
+                                400.
+                              minLength: 1
+                              maxLength: 255
+                            sort:
+                              type: string
+                              description: |
+                                The order a `watch` ranks results in. The posting client reads `top`
+                                or `latest` on every platform, and `latest` when it is left out; its
+                                Reddit and GitHub searches refuse any other value.
+                              enum:
+                                - top
+                                - latest
+                              x-enum-varnames:
+                                - ScheduleWatchSortTop
+                                - ScheduleWatchSortLatest
+                            window:
+                              type: string
+                              description: |
+                                The time window of a `watch` on `platform` `reddit` that sorts by
+                                `top`. A write that sets it with any other platform, or without
+                                `sort` `top`, is refused with 400.
+                              enum:
+                                - hour
+                                - day
+                                - week
+                                - month
+                                - year
+                                - all
+                              x-enum-varnames:
+                                - ScheduleWatchWindowHour
+                                - ScheduleWatchWindowDay
+                                - ScheduleWatchWindowWeek
+                                - ScheduleWatchWindowMonth
+                                - ScheduleWatchWindowYear
+                                - ScheduleWatchWindowAll
+                            redditConsent:
+                              type: boolean
+                              deprecated: true
+                              description: |
+                                Deprecated and ignored: it grants nothing and withholds nothing.
+                                Still accepted so existing clients are not refused, and slated
+                                for removal in a later API version. Whether Reddit is read is
+                                decided by the Read Reddit permission key (scope `platforms:read`)
+                                alone; see docs/schedule-contract.md.
+                        heldMaxRetries:
+                          type: integer
+                          minimum: 0
+                          description: |
+                            Bookkeeping of the posting client: the schedule's own
+                            `maxRetries` while the client raised it for one retry its Posture
+                            granted. Written and removed by that client only; other clients
+                            leave it out.
+                          x-order: 5
+                    dryRun:
+                      type: boolean
+                      description: |
+                        `true` makes every run a rehearsal: the posting client walks the
+                        action without acting on any platform and records nothing as
+                        done, then releases the claim with the rehearsal's outcome and
+                        event. Omitted on create it is false; omitted on update it is
+                        kept. A dry-run schedule is never held by the approval rule.
+                      x-oapi-codegen-extra-tags:
+                        json: dryRun,omitempty
+                    expectedUpdatedAt:
+                      type: string
+                      format: date-time
+                      description: |
+                        Precondition for an update: the `updatedAt` the schedule carried
+                        when it was last read. When it no longer equals the stored
+                        `updatedAt` the update is refused with 412 and nothing is
+                        written. Ignored on create.
+                      x-oapi-codegen-extra-tags:
+                        json: expectedUpdatedAt,omitempty
+                    enabled:
+                      type: boolean
+                      description: Whether the schedule is eligible to run.
+                      default: true
+                    runAt:
+                      type: string
+                      format: date-time
+                      description: Time the schedule first becomes due.
+                      nullable: true
+                      x-go-type: core.NullTime
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/core
+                        name: core
+                    nextRunAt:
+                      type: string
+                      format: date-time
+                      description: >-
+                        Next time the schedule becomes due. Omitted on create, it defaults to `runAt`; omitted on
+                        update, it is kept. Send null for never due again.
+                      nullable: true
+                      x-go-type: core.NullTime
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/core
+                        name: core
+                    recurrence:
+                      type: string
+                      description: |
+                        How the schedule repeats once it has run. Empty, `once` and `none`
+                        mean run once. `hourly` repeats every hour; `daily`, `weekly` and
+                        `monthly` repeat at the same wall-clock time one calendar day, week
+                        or month later in the schedule's `timezone`, so a daily schedule
+                        keeps its local time across daylight-saving changes. `every:<n>`
+                        repeats every `n` minutes (1 to 999999). Occurrences are counted
+                        from `runAt` (else from the current `nextRunAt`); the next due time
+                        is the first occurrence after the run is released, so missed runs
+                        are not replayed.
+                      pattern: ^(|once|none|hourly|daily|weekly|monthly|every:[1-9][0-9]{0,5})$
+                      maxLength: 255
+                      default: ''
+                    timezone:
+                      type: string
+                      description: |
+                        IANA time zone name (for example `UTC` or `America/Chicago`) in which
+                        `daily`, `weekly` and `monthly` recurrences keep their wall-clock
+                        time. Instants (`runAt`, `nextRunAt`) are always absolute. The server
+                        refuses a name it does not know with 400.
+                      minLength: 1
+                      maxLength: 64
+                      pattern: ^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$
+                      default: UTC
+                    status:
+                      type: string
+                      description: |
+                        The statuses a client may write. `pending` and `scheduled` arm the
+                        schedule; `cancelled` ends it without deleting it (moving a schedule
+                        into `cancelled` needs the Cancel schedule key). Every other
+                        `ScheduleStatus` value is set by the server as the schedule is
+                        claimed and released.
+                      enum:
+                        - pending
+                        - scheduled
+                        - cancelled
+                      x-enum-varnames:
+                        - ScheduleWritableStatusPending
+                        - ScheduleWritableStatusScheduled
+                        - ScheduleWritableStatusCancelled
+                    retryCount:
+                      type: integer
+                      description: >-
+                        Retries used so far for the current run, for example 0 to re-arm a schedule. Omitted on update,
+                        it is kept.
+                      minimum: 0
+                    maxRetries:
+                      type: integer
+                      description: Maximum retries before the run is marked failed.
+                      minimum: 0
+                      default: 0
+                    retryDelayMinutes:
+                      type: integer
+                      description: Minutes to wait before a retry becomes due.
+                      minimum: 0
+                      default: 0
+                    paused:
+                      type: boolean
+                      description: |
+                        `true` pauses the schedule so it is never claimed; `false`
+                        resumes it. Omit to leave the pause unchanged. The server records
+                        `pausedAt` and `pausedBy`.
+                    pauseReason:
+                      type: string
+                      description: Reason for pausing; stored only while `paused` is true and cleared on resume.
+                      maxLength: 1000
+                    posture:
+                      x-go-type: '*posturev1beta3.Posture'
+                      x-go-type-import:
+                        path: github.com/meshery/schemas/models/v1beta3/posture
+                        name: posturev1beta3
+                      description: |
+                        Optional Posture this schedule runs under, resolved above
+                        the profile x platform resolution and below an explicit per-run
+                        flag. Omit to inherit: the schedule then runs under whatever
+                        profile x platform, configuration, environment, account or
+                        default resolves to, exactly as before.
+                      x-oapi-codegen-extra-tags:
+                        json: posture,omitempty
+                      $schema: http://json-schema.org/draft-07/schema#
+                      title: Posture Schema
+                      type: string
+                      enum:
+                        - cautious
+                        - standard
+                        - brisk
+                    visibility:
+                      description: |
+                        Visibility of the schedule: `public`, `org`, or `private`.
+                        Defaults to `public` on creation. Omitted on update, the existing
+                        visibility is preserved.
+                      x-oapi-codegen-extra-tags:
+                        json: visibility,omitempty
+                      type: string
+                      enum:
+                        - public
+                        - org
+                        - private
+                      x-enum-varnames:
+                        - ScheduleVisibilityPublic
+                        - ScheduleVisibilityOrg
+                        - ScheduleVisibilityPrivate
+                connectionId:
+                  type: string
+                  format: uuid
+                  description: >-
+                    A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                    definition is used across different schemas.
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
+                  x-go-name: ConnectionID
+                  x-go-type-skip-optional-pointer: true
+                durationMinutes:
+                  type: integer
+                  description: >-
+                    Requested claim duration in minutes; the server applies its default (30) when omitted and may cap
+                    it.
+                  minimum: 1
+                  maximum: 1440
+      responses:
+        '201':
+          description: Schedule created and claimed
+          headers:
+            ETag:
+              description: >-
+                Strong entity tag of the schedule. It changes whenever the schedule changes; send it back as `If-Match`
+                to make updateSchedule conditional.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >
+                  A schedule created and claimed in one call: the schedule as `getScheduleById` answers it (`status`
+                  `running`, its live claim in `claim`) and the claim as `createClaim` answers it.
+                required:
+                  - schedule
+                  - claim
+                additionalProperties: false
+                properties:
+                  schedule:
+                    $schema: http://json-schema.org/draft-07/schema#
+                    title: Schedule Schema
+                    description: >
+                      Server-returned schedule. A schedule is a job: an action to run, what it
+
+                      acts on (`targetType`, `targetId`) and its parameters, when it is due
+
+                      (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
+                      its outcome. Schedules belong to an organization and may be linked to a
+
+                      workspace. A worker takes a schedule through the generic `claim`
+
+                      construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                      and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no
+                      other worker
+
+                      can take the schedule, and a claim past its `expiresAt` is stale so the
+
+                      schedule is claimable again. Releasing the claim records the run's
+
+                      outcome on the schedule in the same transaction (see `status`,
+
+                      `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
+                      values `assigned`, `claimed` and `running` are server-managed; taking the
+
+                      claim sets `running`. Pausing is data, not an operation: a client sets
+
+                      `paused` (and optionally `pauseReason`) on create or update, and the
+
+                      server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
+                      client sets `status` `cancelled`, and the schedule is never claimed
+
+                      again until it is re-armed. Server-managed fields are absent from
+
+                      SchedulePayload, so a write that carries one is refused
+
+                      (docs/schedule-contract.md).
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - id
+                      - organizationId
+                      - name
+                      - action
+                      - enabled
+                      - timezone
+                      - status
+                      - retryCount
+                      - maxRetries
+                      - visibility
+                      - createdAt
+                      - updatedAt
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        readOnly: true
+                        x-order: 1
+                      organizationId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        readOnly: true
+                        x-go-name: OrganizationID
+                        x-oapi-codegen-extra-tags:
+                          db: organization_id
+                        x-order: 2
+                      workspaceId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-oapi-codegen-extra-tags:
+                          db: workspace_id
+                          json: workspaceId,omitempty
+                        x-order: 3
+                      createdBy:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        readOnly: true
+                        x-go-name: CreatedBy
+                        x-oapi-codegen-extra-tags:
+                          db: owner
+                        x-order: 4
+                      name:
+                        type: string
+                        description: Human-readable name for the schedule.
+                        minLength: 1
+                        maxLength: 255
+                        x-oapi-codegen-extra-tags:
+                          db: name
+                        x-order: 5
+                      action:
+                        type: string
+                        description: >
+                          The command the posting client runs when it holds the schedule's claim, one of
+                          `ScheduleAction` (a write refuses any other). A schedule stored before writes were checked may
+                          carry another value; the posting client skips such a schedule as invalid.
+                        minLength: 1
+                        maxLength: 255
+                        x-oapi-codegen-extra-tags:
+                          db: action
+                        x-order: 6
+                      targetType:
+                        x-oapi-codegen-extra-tags:
+                          db: target_type
+                          json: targetType,omitempty
+                        x-order: 7
+                        type: string
+                        description: |
+                          Type of the resource the schedule acts on, named the way a claim's
+                          `resourceType` is (lowercase snake_case construct name, for example
+                          `content_item` or `profile`). A server verifies the target types it
+                          serves and refuses others with 400. Set together with `targetId` or
+                          not at all.
+                        pattern: ^[a-z][a-z0-9_]*$
+                        minLength: 1
+                        maxLength: 64
+                      targetId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: TargetID
+                        x-oapi-codegen-extra-tags:
+                          db: target_id
+                          json: targetId,omitempty
+                        x-order: 8
+                      params:
+                        description: >
+                          The action's parameters in the typed layout of `ScheduleParams`: the server-assigned
+                          `rowNumber`, the `profile`, `platform`, `driverMode`, and the action's own `args`. Stored as
+                          one JSON document, so the Go type stays a map. What the schedule acts on belongs in
+                          `targetType` and `targetId`, not here.
+                        x-go-type: core.Map
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-go-type-skip-optional-pointer: true
+                        x-oapi-codegen-extra-tags:
+                          db: params
+                        x-order: 9
+                        type: object
+                        required:
+                          - rowNumber
+                        properties:
+                          rowNumber:
+                            type: integer
+                            format: int64
+                            minimum: 1
+                            description: |
+                              The schedule's activity number: assigned by the server in the
+                              create transaction (one more than the highest number the
+                              organization's schedules have used, soft-deleted ones included)
+                              and unique among the live schedules of the organization. Never
+                              client-settable and never changed by an update.
+                            x-order: 1
+                          profile:
+                            type: string
+                            description: Name of the publishing profile the action runs as.
+                            minLength: 1
+                            maxLength: 255
+                            x-order: 2
+                          platform:
+                            x-order: 3
+                            type: string
+                            description: |
+                              The platform a schedule's action runs on. `all` runs it on every
+                              platform the action supports; an omitted `params.platform` reads as
+                              `all`. `tiktok` is accepted for `post` only. Which platforms each
+                              action accepts is the `x-platforms` map on `ScheduleAction`.
+                            enum:
+                              - all
+                              - bluesky
+                              - github
+                              - hn
+                              - layer5
+                              - linkedin
+                              - meshery
+                              - reddit
+                              - slack
+                              - x
+                              - youtube
+                              - tiktok
+                            x-enum-varnames:
+                              - SchedulePlatformAll
+                              - SchedulePlatformBluesky
+                              - SchedulePlatformGithub
+                              - SchedulePlatformHn
+                              - SchedulePlatformLayer5
+                              - SchedulePlatformLinkedin
+                              - SchedulePlatformMeshery
+                              - SchedulePlatformReddit
+                              - SchedulePlatformSlack
+                              - SchedulePlatformX
+                              - SchedulePlatformYoutube
+                              - SchedulePlatformTiktok
+                          driverMode:
+                            x-order: 4
+                            type: string
+                            description: |
+                              How the desktop app drives the browser for the run. `default` (the
+                              value an omitted `params.driverMode` reads as) lets the app choose.
+                            enum:
+                              - default
+                              - extension
+                              - extension-classic
+                              - extension-background
+                              - cdp
+                              - persistent
+                            x-enum-varnames:
+                              - ScheduleDriverModeDefault
+                              - ScheduleDriverModeExtension
+                              - ScheduleDriverModeExtensionClassic
+                              - ScheduleDriverModeExtensionBackground
+                              - ScheduleDriverModeCdp
+                              - ScheduleDriverModePersistent
+                          args:
+                            x-order: 5
+                            type: object
+                            additionalProperties: false
+                            description: |
+                              The action's own options, in camelCase; the posting client maps
+                              each key to its command's flag (`olderThan` to `--older-than`).
+                              This schema is the union of every action's keys; the keys one
+                              action accepts, and the ones it requires, are the component
+                              `x-args-schema` names for it on `ScheduleAction`, and a server
+                              refuses a key the action does not accept with 400. The run's Posture
+                              and visibility are not arguments: they are the schedule's `posture`
+                              and `visibility`.
+                            properties:
+                              target:
+                                type: string
+                                description: >-
+                                  What the action acts on - a channel or thread for `post`, the accounts for `follow`, a
+                                  post URL for `comment`.
+                                minLength: 1
+                                maxLength: 2048
+                              amplify:
+                                type: string
+                                description: A URL `post` amplifies instead of posting the queue. Makes the schedule ad-hoc.
+                                minLength: 1
+                                maxLength: 2048
+                              message:
+                                type: string
+                                description: >-
+                                  The text `comment` posts on `target` instead of the queued comment. Makes the schedule
+                                  ad-hoc.
+                                minLength: 1
+                                maxLength: 10000
+                              page:
+                                type: string
+                                description: The page `invite` invites connections to follow.
+                                minLength: 1
+                                maxLength: 2048
+                              source:
+                                type: string
+                                description: Where `invite` finds the people to invite. The client's default is `scrape`.
+                                minLength: 1
+                                maxLength: 255
+                              limit:
+                                type: integer
+                                description: >-
+                                  The most people, accounts or results one run acts on. For `follow`, 0 follows the
+                                  target alone; for `watch`, it is the most results each platform reads, 1 to 100.
+                                minimum: 0
+                              olderThan:
+                                type: integer
+                                description: For `withdraw`, the age in days an invitation must exceed.
+                                minimum: 0
+                              lookback:
+                                type: integer
+                                description: For `analytics`, how many days back to collect.
+                                minimum: 0
+                              sample:
+                                type: integer
+                                description: How many roster entries `connect` or `reconcile` samples.
+                                minimum: 0
+                              apply:
+                                type: boolean
+                                description: For `withdraw`, `reconcile` and `connect`, act instead of previewing.
+                              reconcile:
+                                type: boolean
+                                description: For `connect`, reconcile the roster first.
+                              connections:
+                                type: string
+                                description: |
+                                  File name of a connections export in the desktop app's own data
+                                  folder, where the app resolves it. A name only: a path (a `/` or
+                                  `\`, or a leading `.`) is refused, so a write cannot point the app
+                                  at any other file on the computer that runs the schedule.
+                                minLength: 1
+                                maxLength: 255
+                                pattern: ^[^/\\.][^/\\]*$
+                              exclude:
+                                type: string
+                                description: Comma-separated accounts or items the run leaves alone.
+                                minLength: 1
+                                maxLength: 2048
+                              headless:
+                                type: boolean
+                                description: >-
+                                  Run the browser without a window (true) or with one (false). Omitted lets the app
+                                  choose.
+                              verbose:
+                                type: boolean
+                                description: Write a detailed run log.
+                              query:
+                                type: string
+                                description: The words `watch` searches for. The posting client accepts Lucene syntax.
+                                minLength: 1
+                                maxLength: 2048
+                              subreddit:
+                                type: string
+                                description: >-
+                                  For `watch` with `platform` `reddit`, the one subreddit to search, named without the
+                                  `r/` prefix. A write that sets it with any other platform, or with none, is refused
+                                  with 400.
+                                minLength: 1
+                                maxLength: 255
+                              sort:
+                                type: string
+                                description: |
+                                  The order a `watch` ranks results in. The posting client reads `top`
+                                  or `latest` on every platform, and `latest` when it is left out; its
+                                  Reddit and GitHub searches refuse any other value.
+                                enum:
+                                  - top
+                                  - latest
+                                x-enum-varnames:
+                                  - ScheduleWatchSortTop
+                                  - ScheduleWatchSortLatest
+                              window:
+                                type: string
+                                description: |
+                                  The time window of a `watch` on `platform` `reddit` that sorts by
+                                  `top`. A write that sets it with any other platform, or without
+                                  `sort` `top`, is refused with 400.
+                                enum:
+                                  - hour
+                                  - day
+                                  - week
+                                  - month
+                                  - year
+                                  - all
+                                x-enum-varnames:
+                                  - ScheduleWatchWindowHour
+                                  - ScheduleWatchWindowDay
+                                  - ScheduleWatchWindowWeek
+                                  - ScheduleWatchWindowMonth
+                                  - ScheduleWatchWindowYear
+                                  - ScheduleWatchWindowAll
+                              redditConsent:
+                                type: boolean
+                                deprecated: true
+                                description: |
+                                  Deprecated and ignored: it grants nothing and withholds nothing.
+                                  Still accepted so existing clients are not refused, and slated
+                                  for removal in a later API version. Whether Reddit is read is
+                                  decided by the Read Reddit permission key (scope `platforms:read`)
+                                  alone; see docs/schedule-contract.md.
+                          heldMaxRetries:
+                            type: integer
+                            minimum: 0
+                            description: Bookkeeping of the posting client while it raised `maxRetries` for one granted retry.
+                            x-order: 6
+                      enabled:
+                        type: boolean
+                        description: Whether the schedule is eligible to run. A disabled schedule is never claimed.
+                        default: true
+                        x-oapi-codegen-extra-tags:
+                          db: enabled
+                        x-order: 10
+                      runAt:
+                        type: string
+                        format: date-time
+                        description: Time the schedule first becomes due.
+                        nullable: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: run_at
+                        x-order: 11
+                      nextRunAt:
+                        type: string
+                        format: date-time
+                        description: Next time the schedule becomes due. Null when it is never due again.
+                        nullable: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: next_run
+                        x-order: 12
+                      recurrence:
+                        x-oapi-codegen-extra-tags:
+                          db: recurrence
+                        x-order: 13
+                        type: string
+                        description: |
+                          How the schedule repeats once it has run. Empty, `once` and `none`
+                          mean run once. `hourly` repeats every hour; `daily`, `weekly` and
+                          `monthly` repeat at the same wall-clock time one calendar day, week
+                          or month later in the schedule's `timezone`, so a daily schedule
+                          keeps its local time across daylight-saving changes. `every:<n>`
+                          repeats every `n` minutes (1 to 999999). Occurrences are counted
+                          from `runAt` (else from the current `nextRunAt`); the next due time
+                          is the first occurrence after the run is released, so missed runs
+                          are not replayed.
+                        pattern: ^(|once|none|hourly|daily|weekly|monthly|every:[1-9][0-9]{0,5})$
+                        maxLength: 255
+                        default: ''
+                      timezone:
+                        x-oapi-codegen-extra-tags:
+                          db: timezone
+                        x-order: 14
+                        type: string
+                        description: |
+                          IANA time zone name (for example `UTC` or `America/Chicago`) in which
+                          `daily`, `weekly` and `monthly` recurrences keep their wall-clock
+                          time. Instants (`runAt`, `nextRunAt`) are always absolute. The server
+                          refuses a name it does not know with 400.
+                        minLength: 1
+                        maxLength: 64
+                        pattern: ^[A-Za-z][A-Za-z0-9_+-]*(/[A-Za-z0-9_+-]+)*$
+                        default: UTC
+                      status:
+                        type: string
+                        description: |
+                          Lifecycle status of a schedule. `pending`: created, not yet
+                          due-scheduled. `scheduled`: waiting for its due time. `assigned`:
+                          designated for a particular worker but not yet claimed. `claimed`: a
+                          worker holds the claim and has not started. `running`: a worker
+                          took the claim (the claim sets it) and has not released it; once
+                          that claim is stale the schedule is claimable again whatever its
+                          stored `running`. `retrying`: the last attempt failed and
+                          another is due. `completed` and `failed` are terminal for a run-once
+                          schedule; a recurring schedule returns to `scheduled` when its claim
+                          is released. `cancelled` is set by a client (it needs the Cancel
+                          schedule key) or by a run-once release with a `cancelled` outcome; a
+                          cancelled schedule is never claimed until a client re-arms it with
+                          `scheduled`.
+                        enum:
+                          - pending
+                          - scheduled
+                          - assigned
+                          - claimed
+                          - running
+                          - retrying
+                          - completed
+                          - failed
+                          - cancelled
+                        x-enum-varnames:
+                          - Pending
+                          - Scheduled
+                          - Assigned
+                          - Claimed
+                          - Running
+                          - Retrying
+                          - Completed
+                          - Failed
+                          - Cancelled
+                        x-oapi-codegen-extra-tags:
+                          db: status
+                        x-order: 15
+                      retryCount:
+                        type: integer
+                        description: Attempts already retried for the current run.
+                        minimum: 0
+                        default: 0
+                        x-oapi-codegen-extra-tags:
+                          db: retry_count
+                        x-order: 16
+                      maxRetries:
+                        type: integer
+                        description: Maximum retries before the run is marked failed.
+                        minimum: 0
+                        default: 0
+                        x-oapi-codegen-extra-tags:
+                          db: max_retries
+                        x-order: 17
+                      retryDelayMinutes:
+                        type: integer
+                        description: Minutes to wait before a retry becomes due.
+                        minimum: 0
+                        default: 0
+                        x-oapi-codegen-extra-tags:
+                          db: retry_delay_minutes
+                        x-order: 18
+                      lastRunAt:
+                        type: string
+                        format: date-time
+                        description: Time the most recent attempt ended (the release time of its claim). Server-managed.
+                        nullable: true
+                        readOnly: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: last_run
+                        x-order: 19
+                      lastError:
+                        type: string
+                        description: Error reported by the most recent attempt; empty after a successful one. Server-managed.
+                        maxLength: 5000
+                        readOnly: true
+                        x-oapi-codegen-extra-tags:
+                          db: last_error
+                        x-order: 20
+                      claim:
+                        x-go-type: '*claimv1beta3.Claim'
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/v1beta3/claim
+                          name: claimv1beta3
+                        description: >-
+                          The schedule's live claim, when one is held. A read-only view of the claim construct; omitted
+                          when the schedule is unclaimed.
+                        readOnly: true
+                        x-oapi-codegen-extra-tags:
+                          db: '-'
+                          json: claim,omitempty
+                        x-order: 21
+                        $schema: http://json-schema.org/draft-07/schema#
+                        title: Claim Schema
+                        type: object
+                        additionalProperties: false
+                        required:
+                          - id
+                          - organizationId
+                          - resourceType
+                          - resourceId
+                          - status
+                          - claimedAt
+                          - expiresAt
+                          - createdAt
+                          - updatedAt
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-order: 1
+                          organizationId:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            x-oapi-codegen-extra-tags:
+                              db: organization_id
+                            x-order: 2
+                          resourceType:
+                            type: string
+                            description: >-
+                              Type of the claimed resource, the construct name in snake_case, for example `content_item`
+                              or `schedule`.
+                            minLength: 1
+                            maxLength: 64
+                            x-oapi-codegen-extra-tags:
+                              db: resource_type
+                            x-order: 3
+                          resourceId:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-oapi-codegen-extra-tags:
+                              db: resource_id
+                            x-order: 4
+                          claimantConnectionId:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: ClaimantConnectionID
+                            x-oapi-codegen-extra-tags:
+                              db: claimant_connection_id
+                              json: claimantConnectionId,omitempty
+                            x-order: 5
+                          claimantUserId:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: ClaimantUserID
+                            x-oapi-codegen-extra-tags:
+                              db: claimant_user_id
+                              json: claimantUserId,omitempty
+                            x-order: 6
+                          status:
+                            type: string
+                            description: >
+                              Lifecycle of the claim. `active` while held, `released` once the holder (or a member
+                              allowed to release it) lets it go, `expired` once `expiresAt` passed without a renewal or
+                              the holding connection was deleted. Expiry is evaluated when the claim is read, so a claim
+                              never reads `active` past its `expiresAt`.
+                            enum:
+                              - active
+                              - released
+                              - expired
+                            x-oapi-codegen-extra-tags:
+                              db: status
+                            x-order: 7
+                          claimedAt:
+                            description: Time the claim was taken.
+                            x-oapi-codegen-extra-tags:
+                              db: claimed_at
+                            x-order: 8
+                            type: string
+                            format: date-time
+                            x-go-type-skip-optional-pointer: true
+                          expiresAt:
+                            description: >-
+                              Time the claim lapses unless the holder renews it. Always set by the server; a claim past
+                              this time is stale.
+                            x-oapi-codegen-extra-tags:
+                              db: expires_at
+                            x-order: 9
+                            type: string
+                            format: date-time
+                            x-go-type-skip-optional-pointer: true
+                          renewedAt:
+                            type: string
+                            format: date-time
+                            description: Time of the last renewal. Null until the claim is first renewed.
+                            nullable: true
+                            x-go-type: core.NullTime
+                            x-go-type-import:
+                              path: github.com/meshery/schemas/models/core
+                              name: core
+                            x-oapi-codegen-extra-tags:
+                              db: renewed_at
+                            x-order: 10
+                          releasedAt:
+                            type: string
+                            format: date-time
+                            description: Time the claim was released. Null while the claim is active or after it expired.
+                            nullable: true
+                            x-go-type: core.NullTime
+                            x-go-type-import:
+                              path: github.com/meshery/schemas/models/core
+                              name: core
+                            x-oapi-codegen-extra-tags:
+                              db: released_at
+                            x-order: 11
+                          outcome:
+                            type: string
+                            description: >
+                              What the releaser reported when the claim was released: `completed` when the work behind
+                              it finished, `failed` when it was attempted and did not succeed, `cancelled` when it was
+                              let go without the work being done (including a release by another member). Omitted while
+                              the claim is active and on an expired claim.
+                            enum:
+                              - completed
+                              - failed
+                              - cancelled
+                            x-oapi-codegen-extra-tags:
+                              db: outcome
+                              json: outcome,omitempty
+                            x-order: 12
+                          outcomeError:
+                            type: string
+                            description: Error reported with a `failed` outcome. Omitted otherwise.
+                            maxLength: 5000
+                            x-oapi-codegen-extra-tags:
+                              db: outcome_error
+                              json: outcomeError,omitempty
+                            x-order: 13
+                          outcomeEventId:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OutcomeEventID
+                            x-oapi-codegen-extra-tags:
+                              db: outcome_event_id
+                              json: outcomeEventId,omitempty
+                            x-order: 14
+                          releasedBy:
+                            type: string
+                            format: uuid
+                            description: >-
+                              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID
+                              core definition is used across different schemas.
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: ReleasedBy
+                            x-oapi-codegen-extra-tags:
+                              db: released_by
+                              json: releasedBy,omitempty
+                            x-order: 15
+                          createdAt:
+                            description: Timestamp of claim creation.
+                            x-oapi-codegen-extra-tags:
+                              db: created_at
+                            x-order: 16
+                            type: string
+                            format: date-time
+                            x-go-type-skip-optional-pointer: true
+                          updatedAt:
+                            description: Timestamp of last claim modification.
+                            x-oapi-codegen-extra-tags:
+                              db: updated_at
+                            x-order: 17
+                            type: string
+                            format: date-time
+                            x-go-type-skip-optional-pointer: true
+                      pausedAt:
+                        type: string
+                        format: date-time
+                        description: Time the schedule was paused. Null when the schedule is not paused. Server-managed.
+                        nullable: true
+                        readOnly: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: paused_at
+                        x-order: 22
+                      pausedBy:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        readOnly: true
+                        x-oapi-codegen-extra-tags:
+                          db: paused_by
+                          json: pausedBy,omitempty
+                        x-order: 23
+                      pauseReason:
+                        type: string
+                        description: >-
+                          Reason given for pausing the schedule, set with `paused` on create or update. Empty when not
+                          paused.
+                        maxLength: 1000
+                        x-oapi-codegen-extra-tags:
+                          db: pause_reason
+                        x-order: 24
+                      createdAt:
+                        description: Timestamp of schedule creation.
+                        readOnly: true
+                        x-oapi-codegen-extra-tags:
+                          db: created_at
+                        x-order: 25
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+                      updatedAt:
+                        description: Timestamp of last schedule modification.
+                        readOnly: true
+                        x-oapi-codegen-extra-tags:
+                          db: updated_at
+                        x-order: 26
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+                      deletedAt:
+                        type: string
+                        format: date-time
+                        description: Timestamp when the schedule was soft-deleted. Null while live.
+                        nullable: true
+                        readOnly: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: deleted_at
+                        x-order: 27
+                      posture:
+                        x-go-type: '*posturev1beta3.Posture'
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/v1beta3/posture
+                          name: posturev1beta3
+                        description: |
+                          Optional Posture this schedule runs under, resolved above the
+                          profile x platform resolution and below an explicit per-run flag.
+                          Omitted when the schedule has no override: it then runs under whatever
+                          profile x platform, configuration, environment, account or default
+                          resolves to, exactly as before. Any value outside the Posture
+                          enum is refused with 400.
+                        x-oapi-codegen-extra-tags:
+                          db: posture
+                          json: posture,omitempty
+                        x-order: 28
+                        $schema: http://json-schema.org/draft-07/schema#
+                        title: Posture Schema
+                        type: string
+                        enum:
+                          - cautious
+                          - standard
+                          - brisk
+                      visibility:
+                        description: |
+                          Visibility of the schedule: `public` (the default) allows completed runs
+                          to appear on the unauthenticated public activity feed (subject to user
+                          preferences), `org` restricts visibility to members of the schedule's
+                          organization, and `private` restricts it to the schedule owner.
+                        default: public
+                        x-oapi-codegen-extra-tags:
+                          db: visibility
+                        x-order: 29
+                        type: string
+                        enum:
+                          - public
+                          - org
+                          - private
+                        x-enum-varnames:
+                          - ScheduleVisibilityPublic
+                          - ScheduleVisibilityOrg
+                          - ScheduleVisibilityPrivate
+                      dryRun:
+                        type: boolean
+                        description: >
+                          Whether every run is a rehearsal: the posting client walks the action without acting on any
+                          platform and records nothing as done, then releases the claim with the rehearsal's outcome and
+                          event. A client that runs schedules and cannot rehearse the action never claims a dry-run
+                          schedule.
+                        default: false
+                        x-oapi-codegen-extra-tags:
+                          db: dry_run
+                        x-order: 30
+                      createdByClient:
+                        type: string
+                        description: >
+                          OAuth client ID of the access token that created the schedule. Provenance only: no approval
+                          rule, limit or permission reads it. Server-set from the access token, never client-settable,
+                          and never changed by an update. Empty or omitted on a schedule created without an OAuth
+                          client.
+                        maxLength: 255
+                        x-oapi-codegen-extra-tags:
+                          db: created_by_client
+                          json: createdByClient,omitempty
+                        x-order: 31
+                      lastOutcome:
+                        type: string
+                        description: >
+                          The `outcome` of the claim release that recorded the most recent attempt: `completed`,
+                          `failed` or `cancelled`. Kept across a recurring schedule's return to `scheduled`, so it says
+                          how the last run went. Omitted before the first release. Server-managed.
+                        enum:
+                          - completed
+                          - failed
+                          - cancelled
+                        x-enum-varnames:
+                          - ScheduleLastOutcomeCompleted
+                          - ScheduleLastOutcomeFailed
+                          - ScheduleLastOutcomeCancelled
+                        x-oapi-codegen-extra-tags:
+                          db: last_outcome
+                          json: lastOutcome,omitempty
+                        x-order: 32
+                      lastOutcomeEventId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: LastOutcomeEventID
+                        x-oapi-codegen-extra-tags:
+                          db: last_outcome_event_id
+                          json: lastOutcomeEventId,omitempty
+                        x-order: 33
+                  claim:
+                    x-go-type: claimv1beta3.Claim
+                    x-go-type-import:
+                      path: github.com/meshery/schemas/models/v1beta3/claim
+                      name: claimv1beta3
+                    x-go-type-skip-optional-pointer: true
+                    description: The active claim the connection holds on the schedule.
+                    $schema: http://json-schema.org/draft-07/schema#
+                    title: Claim Schema
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - id
+                      - organizationId
+                      - resourceType
+                      - resourceId
+                      - status
+                      - claimedAt
+                      - expiresAt
+                      - createdAt
+                      - updatedAt
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-order: 1
+                      organizationId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        x-oapi-codegen-extra-tags:
+                          db: organization_id
+                        x-order: 2
+                      resourceType:
+                        type: string
+                        description: >-
+                          Type of the claimed resource, the construct name in snake_case, for example `content_item` or
+                          `schedule`.
+                        minLength: 1
+                        maxLength: 64
+                        x-oapi-codegen-extra-tags:
+                          db: resource_type
+                        x-order: 3
+                      resourceId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-oapi-codegen-extra-tags:
+                          db: resource_id
+                        x-order: 4
+                      claimantConnectionId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: ClaimantConnectionID
+                        x-oapi-codegen-extra-tags:
+                          db: claimant_connection_id
+                          json: claimantConnectionId,omitempty
+                        x-order: 5
+                      claimantUserId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: ClaimantUserID
+                        x-oapi-codegen-extra-tags:
+                          db: claimant_user_id
+                          json: claimantUserId,omitempty
+                        x-order: 6
+                      status:
+                        type: string
+                        description: >
+                          Lifecycle of the claim. `active` while held, `released` once the holder (or a member allowed
+                          to release it) lets it go, `expired` once `expiresAt` passed without a renewal or the holding
+                          connection was deleted. Expiry is evaluated when the claim is read, so a claim never reads
+                          `active` past its `expiresAt`.
+                        enum:
+                          - active
+                          - released
+                          - expired
+                        x-oapi-codegen-extra-tags:
+                          db: status
+                        x-order: 7
+                      claimedAt:
+                        description: Time the claim was taken.
+                        x-oapi-codegen-extra-tags:
+                          db: claimed_at
+                        x-order: 8
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+                      expiresAt:
+                        description: >-
+                          Time the claim lapses unless the holder renews it. Always set by the server; a claim past this
+                          time is stale.
+                        x-oapi-codegen-extra-tags:
+                          db: expires_at
+                        x-order: 9
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+                      renewedAt:
+                        type: string
+                        format: date-time
+                        description: Time of the last renewal. Null until the claim is first renewed.
+                        nullable: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: renewed_at
+                        x-order: 10
+                      releasedAt:
+                        type: string
+                        format: date-time
+                        description: Time the claim was released. Null while the claim is active or after it expired.
+                        nullable: true
+                        x-go-type: core.NullTime
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/core
+                          name: core
+                        x-oapi-codegen-extra-tags:
+                          db: released_at
+                        x-order: 11
+                      outcome:
+                        type: string
+                        description: >
+                          What the releaser reported when the claim was released: `completed` when the work behind it
+                          finished, `failed` when it was attempted and did not succeed, `cancelled` when it was let go
+                          without the work being done (including a release by another member). Omitted while the claim
+                          is active and on an expired claim.
+                        enum:
+                          - completed
+                          - failed
+                          - cancelled
+                        x-oapi-codegen-extra-tags:
+                          db: outcome
+                          json: outcome,omitempty
+                        x-order: 12
+                      outcomeError:
+                        type: string
+                        description: Error reported with a `failed` outcome. Omitted otherwise.
+                        maxLength: 5000
+                        x-oapi-codegen-extra-tags:
+                          db: outcome_error
+                          json: outcomeError,omitempty
+                        x-order: 13
+                      outcomeEventId:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OutcomeEventID
+                        x-oapi-codegen-extra-tags:
+                          db: outcome_event_id
+                          json: outcomeEventId,omitempty
+                        x-order: 14
+                      releasedBy:
+                        type: string
+                        format: uuid
+                        description: >-
+                          A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
+                          definition is used across different schemas.
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: ReleasedBy
+                        x-oapi-codegen-extra-tags:
+                          db: released_by
+                          json: releasedBy,omitempty
+                        x-order: 15
+                      createdAt:
+                        description: Timestamp of claim creation.
+                        x-oapi-codegen-extra-tags:
+                          db: created_at
+                        x-order: 16
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+                      updatedAt:
+                        description: Timestamp of last claim modification.
+                        x-oapi-codegen-extra-tags:
+                          db: updated_at
+                        x-order: 17
+                        type: string
+                        format: date-time
+                        x-go-type-skip-optional-pointer: true
+        '400':
+          description: Invalid request body or request param
+          content:
+            text/plain:
+              schema:
+                type: string
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '403':
+          description: >-
+            Forbidden - the caller lacks the Create schedule or Take and renew claims key; or the plan has publish
+            approval and the write arms a live ad-hoc engagement schedule for a caller without the Decide Content Item
+            Approvals key; or a `watch` on `reddit`, `all` or no platform needs the Read Reddit key the caller lacks.
+            Nothing is stored. A plan without `SchedulesPerDay` is a plan miss whose body carries `planRequirement`.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Result not found
+          content:
+            text/plain:
+              schema:
+                type: string
+        '409':
+          description: >
+            Conflict on create-and-claim. The new schedule may not be taken now (created disabled, paused or
+            `cancelled`, or the organization's schedule pause or stop is in force), which the claim construct's refusal
+            answers as a `MeshkitError` or plain text; or the body's `code` is `idempotency_key_in_flight` (a retry
+            whose first request with the same Idempotency-Key is still being processed) or
+            `organization_selection_required` (the call needs an organization, none was named, and more than one of the
+            caller's organizations qualifies: repeat the call with one of `choices[].id` as `X-Current-Orgid`). Nothing
+            is stored in any case.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: >-
+                      A retry whose Idempotency-Key is still in flight. Nothing was created by this request. Once the
+                      first request has finished without a 5xx, a retry receives the stored response; after a 5xx, a
+                      retry is processed as new.
+                    required:
+                      - code
+                      - message
+                    additionalProperties: false
+                    properties:
+                      code:
+                        type: string
+                        description: Machine-readable reason. Always `idempotency_key_in_flight` for this body.
+                        enum:
+                          - idempotency_key_in_flight
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                  - type: object
+                    description: >-
+                      The call needs an acting organization, the caller named none, and more than one of the caller's
+                      live organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices`
+                      as `X-Current-Orgid` (the `organizationId` tool argument).
+                    required:
+                      - code
+                      - message
+                      - choices
+                    additionalProperties: false
+                    properties:
+                      code:
+                        type: string
+                        description: Machine-readable reason. Always `organization_selection_required` for this body.
+                        enum:
+                          - organization_selection_required
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      choices:
+                        type: array
+                        minItems: 2
+                        description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                        items:
+                          type: object
+                          description: An organization the call could act in. Same fields as AvailableOrganization.
+                          required:
+                            - id
+                            - name
+                            - description
+                          additionalProperties: false
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                              x-go-type: uuid.UUID
+                              x-go-type-import:
+                                path: github.com/gofrs/uuid
+                              description: Organization ID.
+                              x-go-name: ID
+                            name:
+                              type: string
+                              description: Name of the organization.
+                            description:
+                              type: string
+                              description: Description of the organization.
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+            text/plain:
+              schema:
+                type: string
+        '422':
+          description: Unprocessable - the Idempotency-Key was already used with a different request body
+          content:
+            text/plain:
+              schema:
+                type: string
+        '429':
+          description: >-
+            Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
+            number of seconds in `Retry-After` before retrying.
+          headers:
+            Retry-After:
+              description: Number of seconds the caller must wait before retrying.
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            text/plain:
+              schema:
+                type: string
   /api/schedules/{scheduleId}:
     get:
       x-internal:
@@ -164248,25 +167369,44 @@ paths:
               schema:
                 $schema: http://json-schema.org/draft-07/schema#
                 title: Schedule Schema
-                description: |
+                description: >
                   Server-returned schedule. A schedule is a job: an action to run, what it
+
                   acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                   (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                   its outcome. Schedules belong to an organization and may be linked to a
+
                   workspace. A worker takes a schedule through the generic `claim`
-                  construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                  no schedule-specific claim route. While the claim is live no other worker
+
+                  construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                  and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no other
+                  worker
+
                   can take the schedule, and a claim past its `expiresAt` is stale so the
+
                   schedule is claimable again. Releasing the claim records the run's
+
                   outcome on the schedule in the same transaction (see `status`,
+
                   `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                   values `assigned`, `claimed` and `running` are server-managed; taking the
+
                   claim sets `running`. Pausing is data, not an operation: a client sets
+
                   `paused` (and optionally `pauseReason`) on create or update, and the
+
                   server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                   client sets `status` `cancelled`, and the schedule is never claimed
+
                   again until it is re-armed. Server-managed fields are absent from
+
                   SchedulePayload, so a write that carries one is refused
+
                   (docs/schedule-contract.md).
                 type: object
                 additionalProperties: false
@@ -166194,25 +169334,44 @@ paths:
               schema:
                 $schema: http://json-schema.org/draft-07/schema#
                 title: Schedule Schema
-                description: |
+                description: >
                   Server-returned schedule. A schedule is a job: an action to run, what it
+
                   acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                   (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                   its outcome. Schedules belong to an organization and may be linked to a
+
                   workspace. A worker takes a schedule through the generic `claim`
-                  construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                  no schedule-specific claim route. While the claim is live no other worker
+
+                  construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                  and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no other
+                  worker
+
                   can take the schedule, and a claim past its `expiresAt` is stale so the
+
                   schedule is claimable again. Releasing the claim records the run's
+
                   outcome on the schedule in the same transaction (see `status`,
+
                   `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                   values `assigned`, `claimed` and `running` are server-managed; taking the
+
                   claim sets `running`. Pausing is data, not an operation: a client sets
+
                   `paused` (and optionally `pauseReason`) on create or update, and the
+
                   server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                   client sets `status` `cancelled`, and the schedule is never claimed
+
                   again until it is re-armed. Server-managed fields are absent from
+
                   SchedulePayload, so a write that carries one is refused
+
                   (docs/schedule-contract.md).
                 type: object
                 additionalProperties: false
@@ -167798,25 +170957,44 @@ paths:
                       x-go-type: Schedule
                       $schema: http://json-schema.org/draft-07/schema#
                       title: Schedule Schema
-                      description: |
+                      description: >
                         Server-returned schedule. A schedule is a job: an action to run, what it
+
                         acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                         (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                         its outcome. Schedules belong to an organization and may be linked to a
+
                         workspace. A worker takes a schedule through the generic `claim`
-                        construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                        no schedule-specific claim route. While the claim is live no other worker
+
+                        construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                        and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no
+                        other worker
+
                         can take the schedule, and a claim past its `expiresAt` is stale so the
+
                         schedule is claimable again. Releasing the claim records the run's
+
                         outcome on the schedule in the same transaction (see `status`,
+
                         `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                         values `assigned`, `claimed` and `running` are server-managed; taking the
+
                         claim sets `running`. Pausing is data, not an operation: a client sets
+
                         `paused` (and optionally `pauseReason`) on create or update, and the
+
                         server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                         client sets `status` `cancelled`, and the schedule is never claimed
+
                         again until it is re-armed. Server-managed fields are absent from
+
                         SchedulePayload, so a write that carries one is refused
+
                         (docs/schedule-contract.md).
                       type: object
                       additionalProperties: false
@@ -169008,25 +172186,44 @@ paths:
               schema:
                 $schema: http://json-schema.org/draft-07/schema#
                 title: Schedule Schema
-                description: |
+                description: >
                   Server-returned schedule. A schedule is a job: an action to run, what it
+
                   acts on (`targetType`, `targetId`) and its parameters, when it is due
+
                   (`runAt`, `nextRunAt`, `recurrence` in `timezone`), its retry budget and
+
                   its outcome. Schedules belong to an organization and may be linked to a
+
                   workspace. A worker takes a schedule through the generic `claim`
-                  construct (`POST /api/claims` with `resourceType` `schedule`); there is
-                  no schedule-specific claim route. While the claim is live no other worker
+
+                  construct (`POST /api/claims` with `resourceType` `schedule`), or creates
+
+                  and claims one in a single call with `POST /api/schedules/claims`. While the claim is live no other
+                  worker
+
                   can take the schedule, and a claim past its `expiresAt` is stale so the
+
                   schedule is claimable again. Releasing the claim records the run's
+
                   outcome on the schedule in the same transaction (see `status`,
+
                   `lastOutcome` and `lastOutcomeEventId`). The `claim` and the status
+
                   values `assigned`, `claimed` and `running` are server-managed; taking the
+
                   claim sets `running`. Pausing is data, not an operation: a client sets
+
                   `paused` (and optionally `pauseReason`) on create or update, and the
+
                   server records `pausedAt` and `pausedBy`. Cancelling is data too: a
+
                   client sets `status` `cancelled`, and the schedule is never claimed
+
                   again until it is re-armed. Server-managed fields are absent from
+
                   SchedulePayload, so a write that carries one is refused
+
                   (docs/schedule-contract.md).
                 type: object
                 additionalProperties: false
@@ -194016,6 +197213,14 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    Usage_clientKey:
+      type: apiKey
+      in: header
+      name: X-Client-Key
+      description: >-
+        Per-client-kind, per-release-channel pre-shared key, of the form `<key id>.<secret>`. At least two keys are
+        valid at any time so rotation never breaks old builds. The key ships in the app, so it is a speed bump plus a
+        revocation handle, not a strong secret.
     Organization_jwt:
       type: http
       scheme: bearer
