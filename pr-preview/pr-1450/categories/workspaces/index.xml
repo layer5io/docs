@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Workspaces on Layer5 Documentation</title><link>/pr-preview/pr-1450/categories/workspaces/</link><description>Recent content in Workspaces on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/pr-preview/pr-1450/categories/workspaces/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Actions</title><link>/pr-preview/pr-1450/cloud/guides/integrations/github-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/pr-preview/pr-1450/cloud/guides/integrations/github-actions/</guid><description>&lt;p&gt;GitHub Actions is how Layer5 Cloud meets your pull-request workflow. The Kanvas Snapshot action renders the infrastructure file in a pull request as a Kanvas design and posts the picture as a comment, so reviewers see the resources and their connections before they read the YAML. It runs on GitHub-hosted runners and never touches your cluster.&lt;/p&gt;
+&lt;p&gt;The action reference, including inputs, the workflow the wizard installs, token handling, and troubleshooting, lives in one place: &lt;a href="/pr-preview/pr-1450/kanvas/concepts/kanvas-snapshot/"&gt;Kanvas Snapshot&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Integrations</title><link>/pr-preview/pr-1450/cloud/guides/integrations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/pr-preview/pr-1450/cloud/guides/integrations/</guid><description>&lt;p&gt;Integrations connect Layer5 Cloud to systems outside it. Today that means GitHub, for importing infrastructure files and posting pull-request snapshots, Google Drive, for using files you choose, AI models, for generating text through your own provider account, and the infrastructure connections that Meshery Servers register.&lt;/p&gt;
+
+&lt;h2 id="integration-matrix" class="heading-link"&gt;
+ Integration matrix
+ &lt;a href="#integration-matrix" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Integration&lt;/th&gt;
+ &lt;th&gt;What it does&lt;/th&gt;
+ &lt;th&gt;Where to start&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;GitHub (Layer5 GitHub App)&lt;/td&gt;
+ &lt;td&gt;Reads the repositories you grant, imports Kubernetes manifests, Helm charts, Docker Compose files, and Meshery designs as private designs, and can commit a snapshot workflow to a repository.&lt;/td&gt;
+ &lt;td&gt;&lt;a href="/pr-preview/pr-1450/cloud/getting-started/github-integration/"&gt;Integrating GitHub with Meshery&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;GitHub Actions (Kanvas Snapshot)&lt;/td&gt;
+ &lt;td&gt;Posts a picture of your infrastructure on every pull request.&lt;/td&gt;
+ &lt;td&gt;&lt;a href="/pr-preview/pr-1450/cloud/guides/integrations/github-actions/"&gt;GitHub Actions&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Google Drive&lt;/td&gt;
+ &lt;td&gt;Lets Cloud use the files you choose in a connected Google account&amp;rsquo;s Drive.&lt;/td&gt;
+ &lt;td&gt;&lt;a href="/pr-preview/pr-1450/cloud/guides/integrations/google-drive/"&gt;Google Drive&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;AI models&lt;/td&gt;
+ &lt;td&gt;Lets your organization generate text through its own account with a model provider.&lt;/td&gt;
+ &lt;td&gt;&lt;a href="/pr-preview/pr-1450/cloud/guides/integrations/ai-models/"&gt;AI models&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Meshery Server&lt;/td&gt;
+ &lt;td&gt;Registers each Meshery Server as a connection.&lt;/td&gt;
+ &lt;td&gt;Listed under Meshery on the Integrations tab.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Kubernetes&lt;/td&gt;
+ &lt;td&gt;Lists the clusters your Meshery Servers manage, so you can assign them to environments.&lt;/td&gt;
+ &lt;td&gt;&lt;a href="/pr-preview/pr-1450/cloud/guides/workspaces/managing-environments/"&gt;Managing Environments&lt;/a&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Prometheus&lt;/td&gt;
+ &lt;td&gt;Lists Prometheus connections that Meshery Servers report.&lt;/td&gt;
+ &lt;td&gt;Listed under Prometheus on the Integrations tab.&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Meshery Servers register Meshery, Kubernetes, and Prometheus connections. Layer5 Cloud has no setup wizard for them. The Integrations tab shows what the servers in your organization registered, and you assign those connections to environments to decide which teams can read them.&lt;/p&gt;</description></item><item><title>AI models</title><link>/pr-preview/pr-1450/cloud/guides/integrations/ai-models/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/pr-preview/pr-1450/cloud/guides/integrations/ai-models/</guid><description>&lt;p&gt;Connect your organization&amp;rsquo;s own account with a model provider, and apps that work with your Layer5 Cloud organization can generate text through it. Cloud keeps the API key and calls the provider for you, so members never see or handle the key. The provider bills your account for what you generate.&lt;/p&gt;
+&lt;p&gt;A model connection belongs to an organization, not to the person who added it. An organization can have several.&lt;/p&gt;</description></item><item><title>Google Drive</title><link>/pr-preview/pr-1450/cloud/guides/integrations/google-drive/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/pr-preview/pr-1450/cloud/guides/integrations/google-drive/</guid><description>&lt;p&gt;Connect a Google account so Layer5 Cloud can use files in your Google Drive, from the Integrations page or from the Blowhorn desktop app. You can connect more than one account. Each connection is personal and belongs to the organization you connected it in.&lt;/p&gt;
+
+&lt;h2 id="what-cloud-can-access" class="heading-link"&gt;
+ What Cloud can access
+ &lt;a href="#what-cloud-can-access" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Cloud asks for the &lt;code&gt;drive.file&lt;/code&gt; permission, which limits it to the files you select or create through the integration. It cannot see the rest of your Drive. Cloud also reads the account&amp;rsquo;s email address, which becomes the connection&amp;rsquo;s name.&lt;/p&gt;</description></item></channel></rss>
