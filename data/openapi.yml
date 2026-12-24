@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.168
+  version: v1.3.169
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -9862,6 +9862,548 @@ paths:
               schema:
                 type: integer
                 minimum: 1
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+  /api/usage/link-clicks/totals:
+    get:
+      x-internal:
+        - cloud
+      tags:
+        - Usage_Usage
+      summary: Read link click totals
+      description: >-
+        Returns the stored link click counts summed over a range of UTC days: the overall number of clicks and of
+        distinct computers (install ids), and the same two figures for each link. Provider administrators only: a caller
+        who is not a provider administrator gets a 404 exactly like an unknown route, so the route's existence is not
+        disclosed. The overall `computers` figure counts each install once across the whole range and every link
+        (COUNT(DISTINCT install_id)); it is not the sum of the per-link figures, because one computer that opened two
+        links is in both. The read never returns an install id, an organization or an account. See
+        docs/usage-link-clicks-contract.md.
+      operationId: getLinkClickTotals
+      security:
+        - Usage_jwt: []
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: >-
+            First UTC day of the range, `YYYY-MM-DD`, inclusive. When absent the range starts at the earliest stored
+            day. A `from` later than `to` is a 400.
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: false
+          description: Last UTC day of the range, `YYYY-MM-DD`, inclusive. When absent the range ends at today (UTC).
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Link click totals for the range
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  Link click counts summed over a range of UTC days. A response, not a request body: nothing in it is
+                  client-settable, and it carries no install id, organization or account.
+                additionalProperties: false
+                required:
+                  - from
+                  - to
+                  - clicks
+                  - computers
+                  - links
+                properties:
+                  from:
+                    type: string
+                    title: From
+                    format: date
+                    description: The first UTC day the totals cover, inclusive, as resolved by the server.
+                  to:
+                    type: string
+                    title: To
+                    format: date
+                    description: The last UTC day the totals cover, inclusive, as resolved by the server.
+                  clicks:
+                    type: integer
+                    title: Clicks
+                    minimum: 0
+                    description: Total clicks over the range, across every link and surface.
+                  computers:
+                    type: integer
+                    title: Computers
+                    minimum: 0
+                    description: >-
+                      Distinct installs that clicked anything in the range, that is COUNT(DISTINCT install_id) over all
+                      links. Not the sum of the per-link `computers` figures, which would count an install once per link
+                      it opened.
+                  links:
+                    type: array
+                    title: Links
+                    description: One entry per link with at least one click in the range.
+                    items:
+                      type: object
+                      description: Link click totals for one link over the range.
+                      additionalProperties: false
+                      required:
+                        - linkId
+                        - clicks
+                        - computers
+                      properties:
+                        linkId:
+                          type: string
+                          title: Link ID
+                          x-id-format: external
+                          pattern: ^(docs:[A-Za-z0-9][A-Za-z0-9._-]*|host:[A-Za-z0-9][A-Za-z0-9.-]*)$
+                          maxLength: 200
+                          description: Coarse id of the link, as in LinkClickCount.linkId.
+                        clicks:
+                          type: integer
+                          title: Clicks
+                          minimum: 0
+                          description: Clicks on this link over the range, across surfaces.
+                        computers:
+                          type: integer
+                          title: Computers
+                          minimum: 0
+                          description: Distinct installs that clicked this link in the range.
+        '400':
+          description: Invalid request body or request param
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '401':
+          description: Expired or missing session, or insufficient privilege
+          content:
+            application/json:
+              schema:
+                type: object
+                description: >-
+                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
+                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
+                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
+                  responses for an operation whose server answers its refusals this way.
+                required:
+                  - error
+                additionalProperties: false
+                properties:
+                  error:
+                    type: string
+                    minLength: 1
+                    description: The sentence the caller is shown.
+                  code:
+                    type: string
+                    minLength: 1
+                    description: >-
+                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
+                      not a MeshKit error.
+                  severity:
+                    type: string
+                    description: MeshKit severity name. Omitted when MeshKit reports none.
+                    enum:
+                      - emergency
+                      - alert
+                      - critical
+                      - fatal
+                  probableCause:
+                    type: array
+                    description: MeshKit's probable causes of the error.
+                    items:
+                      type: string
+                  suggestedRemediation:
+                    type: array
+                    description: MeshKit's suggested remediations for the error.
+                    items:
+                      type: string
+                  planRequirement:
+                    type: object
+                    description: >-
+                      The call needs a feature or a plan that the acting organization's subscription does not include.
+                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
+                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                    required:
+                      - organizationId
+                      - currentPlans
+                      - eligiblePlans
+                      - upgradeRoles
+                    additionalProperties: false
+                    properties:
+                      organizationId:
+                        type: string
+                        format: uuid
+                        x-go-type: uuid.UUID
+                        x-go-type-import:
+                          path: github.com/gofrs/uuid
+                        x-go-name: OrganizationID
+                        description: The organization whose plan was checked, the acting organization of the call.
+                      feature:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                          needs a plan by name rather than a feature.
+                      featureTitle:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
+                          person reads. Present exactly when `feature` is.
+                      currentPlans:
+                        type: array
+                        description: >-
+                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
+                          the organization has no such subscription.
+                        items:
+                          type: string
+                          minLength: 1
+                      eligiblePlans:
+                        type: array
+                        description: >-
+                          The names of the plans that include what the call needs. Empty when no plan offered today
+                          includes it.
+                        items:
+                          type: string
+                          minLength: 1
+                      upgradeUrl:
+                        type: string
+                        format: uri
+                        description: >-
+                          Where a person changes the organization's plan: the provider's plans page, taken from the
+                          provider's configuration and never built from the request's host. Absent when the provider
+                          configures none.
+                      upgradeRoles:
+                        type: array
+                        minItems: 1
+                        description: >-
+                          The organization roles whose members may change the plan, for example `Organization Admin`. A
+                          caller in none of them asks a person who is.
+                        items:
+                          type: string
+                          minLength: 1
+        '404':
+          description: Result not found
           content:
             application/json:
               schema:
@@ -197502,6 +198044,10 @@ components:
         Per-client-kind, per-release-channel pre-shared key, of the form `<key id>.<secret>`. At least two keys are
         valid at any time so rotation never breaks old builds. The key ships in the app, so it is a speed bump plus a
         revocation handle, not a strong secret.
+    Usage_jwt:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
     Organization_jwt:
       type: http
       scheme: bearer
