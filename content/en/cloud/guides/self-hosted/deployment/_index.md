@@ -126,7 +126,7 @@ helm install layer5-cloud layer5/layer5-cloud \
 kubectl -n layer5-cloud rollout status deploy/meshery-cloud
 ```
 
-After the first install, run `kubectl -n layer5-cloud get svc` and correct `env.kratospublic`, `env.kratosadmin`, and `env.hydraadmin` if the service names differ, then upgrade.
+After the first install, run `kubectl -n layer5-cloud get svc` and correct `env.kratospublic`, `env.kratosadmin`, and `env.hydraadmin` if the service names differ, then [upgrade](#upgrade).
 
 ##### 3. Create an OAuth 2.0 client
 
@@ -154,7 +154,7 @@ The command uses the flag names of the Hydra version in the chart's subchart. If
 4. Send a test email. See [Email / SMTP Troubleshooting]({{< ref "cloud/guides/self-hosted/operating/smtp.md#send-a-test-email" >}}).
 5. If you registered Google or GitHub, sign in with each.
 
-Once sign-in works, remove `env.initConfig` from your values file and run `helm upgrade`, so the initial password does not stay in the release history and logs.
+Once sign-in works, remove `env.initConfig` from your values file and [upgrade the release](#upgrade), so the initial password does not stay in the release history and logs.
 
 ## Connect a Meshery Server
 
@@ -163,6 +163,8 @@ Meshery Server is a separate deployment. Install it from the [Meshery documentat
 ## Upgrade
 
 Run `helm upgrade` with the new chart version and your values file. The server applies pending database migrations when it starts, and exits if one fails. Take a database backup first.
+
+If your deployment uses a GitHub App, add `--set-file env.githubAppPrivateKey=<path to the PEM file>` to every `helm upgrade`. When you pass a values file, Helm does not carry over values from the previous release, so an upgrade without the flag clears the key. See `githubAppPrivateKey` in [Helm Chart Values]({{< ref "cloud/guides/self-hosted/deployment/helm-chart-values.md" >}}).
 
 ## Provider initialization {#provider-initialization}
 
@@ -197,4 +199,4 @@ After the organization exists, the server also seeds the deployment's default Go
 
 ### Handling the password
 
-The initial password is stored in the Helm release, in the pod environment, and in the server log, because the server logs the configuration it reads. Treat all three as secret. After you have signed in and changed the password, remove `env.initConfig` and run `helm upgrade`. The administrator account is unaffected.
+The initial password is stored in the Helm release, in the pod environment, and in the server log, because the server logs the configuration it reads. Treat all three as secret. After you have signed in and changed the password, remove `env.initConfig` and [upgrade the release](#upgrade). The administrator account is unaffected.

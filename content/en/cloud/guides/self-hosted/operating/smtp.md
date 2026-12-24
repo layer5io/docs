@@ -28,7 +28,7 @@ and says so at startup. See
 
 ## Debug Log Levels
 
-To enable email debugging, set `env.loglevel` in your Helm values to `5` (debug) or `6` (trace) and upgrade. The chart default is `4` (info). Return it to `4` when you finish, because debug logs record more detail.
+To enable email debugging, set `env.loglevel` in your Helm values to `5` (debug) or `6` (trace) and [upgrade the release]({{< ref "cloud/guides/self-hosted/deployment/_index.md#upgrade" >}}). The chart default is `4` (info). Return it to `4` when you finish, because debug logs record more detail.
 
 ```yaml
 env:
