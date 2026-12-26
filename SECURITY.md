@@ -3,8 +3,8 @@ We are very grateful to the security researchers and users who report
 Layer5 project security vulnerabilities. We investigate every report thoroughly.
 
 ## Reporting a vulnerability
-To make a report, send an email to the private
-[security@layer5.io](mailto:security@layer5.io)
+To make a report, use the repository's private vulnerability report form or
+send an email to the private [security@layer5.io](mailto:security@layer5.io)
 mailing list with the vulnerability details. For normal product bugs
 unrelated to latent security vulnerabilities, please head to
 the appropriate repository and submit a [new issue](../../issues/new/choose).
