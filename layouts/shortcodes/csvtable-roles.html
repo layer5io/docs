@@ -14,7 +14,7 @@
   {{ $stopAddingCategories := false }} 
 
   {{ range $i, $header := index $data 1 }} 
-    {{ if gt $i 3 }} 
+    {{ if gt $i 2 }} 
       {{ if eq $header "Keychain ID" }} 
         {{ $stopAddingCategories = true }} 
       {{ end }} 
@@ -39,6 +39,8 @@
         {{ $urlPath = "roles/organization-roles" }}
       {{ else if hasPrefix $sectionName "provider" }}
         {{ $urlPath = "roles/#provider-admin-role" }}
+      {{ else if hasPrefix $sectionName "user" }}
+        {{ $urlPath = "roles/user-role" }}
       {{ else if hasPrefix $sectionName "academy" }}
         {{ $urlPath = "roles/academy-roles" }}
       {{ else if or (hasPrefix $sectionName "learner") (hasPrefix $sectionName "leaner") }}
