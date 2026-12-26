@@ -121,7 +121,7 @@ A single semantic component will be visually represented differently depending o
 
 1. **Deployment component with its distinctive shape and badge:**
 
-<img src="./images/deployment-shape.png" alt="Deployment Component Shape" style="width:30%; height:auto;" />
+{{< image src="./images/deployment-shape.png" alt="Deployment Component Shape" style="width:30%; height:auto;" >}}
 
 2. **Deployment icon as it appears in a component selection panel:**
 

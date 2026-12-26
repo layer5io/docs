@@ -72,7 +72,7 @@ Square logo (mark): 32 width x 32 height pixels
 
 When users register through the [Open Organization Invitation Link](https://docs.layer5.io/cloud/guides/organizations/org-management/#using-the-open-organization-invitation-link), they will see the full-sized logo.
 
-<img src="./images/full-size-logo.png" alt="Full-sized Logo" style="width:50%; height:auto;" />
+{{< image src="./images/full-size-logo.png" alt="Full-sized Logo" style="width:50%; height:auto;" >}}
 
 {{< /tab >}}
 
@@ -80,7 +80,7 @@ When users register through the [Open Organization Invitation Link](https://docs
 
 When logging into Layer5 Cloud on mobile devices, the small logo mark will be displayed.
 
-<img src="./images/logo-mark.png" alt="Logo Mark" style="width:50%; height:auto;" />
+{{< image src="./images/logo-mark.png" alt="Logo Mark" style="width:50%; height:auto;" >}}
 
 {{< /tab >}}
 

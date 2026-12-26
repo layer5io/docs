@@ -40,7 +40,7 @@ Each card provides key information at a glance:
 - **Metrics:** A row of icons at the bottom displays key usage statistics (Opens, Downloads, Deploys, Clones, Shares)
 - **Detailed Information (on hover):** When you hover over a card, it flips to reveal more details, including the author, design version, technologies used, and the last updated time
 
-<img src="images/card-view.png" alt="Card View" style="width: 40%" />
+{{< image src="images/card-view.png" alt="Card View" style="width: 40%" >}}
 
 {{< alert type="info" title="Understanding Design Metrics" >}}
 To better understand what these Metrics represent, you can learn more about [design metrics]({{< ref "cloud/concepts/catalog/metrics/index.md" >}}).

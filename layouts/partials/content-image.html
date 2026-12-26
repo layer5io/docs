@@ -1,0 +1,55 @@
+{{/*
+  Renders an image and, for PNG/JPEG files under content/, offers a WebP copy
+  through <picture> with the original as fallback.
+
+  Used by layouts/_default/_markup/render-image.html and the "image" shortcode,
+  so Markdown images, shortcodes and migrated raw tags share one pipeline.
+
+  Params (dict):
+    Page    Page context, used to resolve relative paths
+    Src     Image path or URL
+    Alt     Alternative text
+    Class   Extra CSS class(es) for the <img>
+    Style   Inline style for the <img>
+    Width   Explicit width attribute (defaults to the image's intrinsic width)
+    Height  Explicit height attribute (defaults to the image's intrinsic height)
+    Modal   Set to false to omit the onclick modal handler (default: true)
+*/}}
+{{- $page := .Page -}}
+{{- $src := .Src -}}
+{{- $alt := .Alt | default "" -}}
+{{- $style := .Style | default "" -}}
+{{- $width := .Width | default "" -}}
+{{- $height := .Height | default "" -}}
+{{- $class := "md-image-responsive" -}}
+{{- with .Class }}{{ $class = printf "md-image-responsive %s" . }}{{ end -}}
+{{- $modal := true -}}
+{{- if isset . "Modal" -}}{{- $modal = .Modal -}}{{- end -}}
+
+{{- $img := "" -}}
+{{- $ext := lower (path.Ext $src) -}}
+{{- if and (in (slice ".png" ".jpg" ".jpeg") $ext) (not (urls.Parse $src).Scheme) (not (hasPrefix $src "//")) -}}
+  {{- if hasPrefix $src "/" -}}
+    {{- $img = resources.Get (path.Join "contentimg" $src) -}}
+  {{- else -}}
+    {{- /* Resolve like the browser does: relative to the page URL first, then the file directory. */ -}}
+    {{- $bases := slice (strings.TrimPrefix "/" $page.RelPermalink) -}}
+    {{- with $page.File -}}{{- $bases = $bases | append (replace .Dir "\\" "/") -}}{{- end -}}
+    {{- range $bases -}}
+      {{- if not $img -}}
+        {{- $img = resources.Get (path.Join "contentimg" (path.Join . $src)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $img -}}{{- $img = resources.Get $src -}}{{- end -}}
+{{- end -}}
+
+{{- with $img }}
+  {{- $webp := .Process "webp q85" }}
+  <picture>
+    <source srcset="{{ $webp.RelPermalink }}" type="image/webp" width="{{ .Width }}" height="{{ .Height }}">
+    <img src="{{ $src | safeURL }}"{{ if $modal }} onclick="openModal(this)"{{ end }} alt="{{ $alt }}" width="{{ $width | default .Width }}" height="{{ $height | default .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }} class="{{ $class }}" />
+  </picture>
+{{- else }}
+  <img src="{{ $src | safeURL }}"{{ if $modal }} onclick="openModal(this)"{{ end }} alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }} class="{{ $class }}" />
+{{- end -}}
