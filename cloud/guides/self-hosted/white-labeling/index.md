@@ -301,9 +301,9 @@ Layer5 Cloud supports customizing dashboard layouts on a per organization basis.
 
 <div class="md__image">
   <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-2_hu_a81fc168aea8a9c1.webp" type="image/webp" width="1918" height="957">
+    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-2_hu_ad7d659fcef829e2.webp" type="image/webp" width="1940" height="1026">
     <img src="./images/custom-dashboard-2.png" onclick="openModal(this)" alt="custom-dashboard-2.png"
-    width="1918" height="957"
+    width="1940" height="1026"
     class="md-image-responsive" />
   </picture>
 </div>
