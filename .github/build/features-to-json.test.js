@@ -6,6 +6,7 @@ const {
   mergeFeatureEntries,
   reconcileTiers,
   normalizeDocsUrl,
+  validateCsvHeaders,
 } = require("./features-to-json");
 
 test("parseCSV handles quoted embedded newlines and commas", () => {
@@ -116,6 +117,7 @@ test("parseFeatureRows and mergeFeatureEntries preserve undocumented rows, exact
   assert.equal(merged[0].subscriptionTier, "Free|TeamDesigner|TeamOperator|Enterprise");
   assert.equal(merged[1].function, "Layers");
   assert.equal(merged[1].tech, "Kanvas");
+  assert.equal(merged[1].docs, "");
 
   const secondaryExports = merged.filter(x => x.category === "Catalog" && x.function === "Export");
   assert.equal(secondaryExports.length, 3);
@@ -123,4 +125,65 @@ test("parseFeatureRows and mergeFeatureEntries preserve undocumented rows, exact
   assert.ok(secondaryExports.some(x => x.feature === "Export OCI"));
   assert.ok(merged.some(x => x.function === "Snapshots" && x.tech === "Kanvas"));
   assert.ok(merged.some(x => x.function === "Lock components" && x.subscriptionTier === "TeamDesigner|Enterprise"));
+});
+
+test("parseCSV rejects input ending inside an unclosed quoted field", () => {
+  assert.throws(
+    () => parseCSV('Category,Function,Feature\nDesigns,Export,"unclosed field\nmore text'),
+    /Unclosed quoted field/
+  );
+  assert.throws(
+    () => parseCSV('Category,Function,Feature\n"'),
+    /Unclosed quoted field/
+  );
+});
+
+test("mergeFeatureEntries keeps distinct secondary rows sharing category and function with primary", () => {
+  const primaryCsv = [
+    "Category,Function,Feature,Subscription Tier,Free,Team Designer,Team Operator,Enterprise,Docs",
+    "Designs,Export,Export YAML,,x,x,x,x,https://docs.layer5.io/yaml/",
+  ].join("\n");
+
+  const permissionsCsv = [
+    "Category,Function,Feature,Subscription Tier,Free Comparison Tier,TeamDesigner Comparison Tier,TeamOperator Comparison Tier,Enterprise Comparison Tier,Tech,Documented?",
+    "Designs,Export,Export YAML,Free,x,x,x,x,Kanvas,https://docs.layer5.io/yaml/",
+    "Designs,Export,Export OCI,TeamDesigner,,x,,x,Kanvas,https://docs.layer5.io/oci/",
+  ].join("\n");
+
+  const merged = mergeFeatureEntries(
+    parseFeatureRows(primaryCsv),
+    parseFeatureRows(permissionsCsv)
+  );
+
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].feature, "Export YAML");
+  assert.equal(merged[0].tech, "Kanvas");
+  assert.equal(merged[1].feature, "Export OCI");
+  assert.equal(merged[1].docs, "https://docs.layer5.io/oci/");
+});
+
+test("validateCsvHeaders accepts multiline headers and HTML text in cells while rejecting HTML pages and substring header matches", () => {
+  const validCsv = [
+    'Theme,"Category\nOrder",Category,Function,Feature,Subscription Tier,Tech',
+    'UI,1,Designs,Export,"Render <html> preview",Free,Kanvas',
+  ].join("\n");
+
+  assert.doesNotThrow(() =>
+    validateCsvHeaders(validCsv, ["category", "function", "feature", "subscription tier"])
+  );
+  assert.doesNotThrow(() =>
+    validateCsvHeaders(validCsv, ["category", "function", "feature", "tech"])
+  );
+
+  const htmlWithLeadingBlankLine = "\n<!DOCTYPE html>\n<html><body><table><tr><th>Category</th><th>Function</th><th>Feature</th><th>Subscription Tier</th></tr></table></body></html>";
+  assert.throws(
+    () => validateCsvHeaders(htmlWithLeadingBlankLine, ["category", "function", "feature", "subscription tier"]),
+    /Could not locate header row/
+  );
+
+  const techSubstringCsv = "Category,Function,Feature,Technology\nDesigns,Export,Export YAML,Kanvas";
+  assert.throws(
+    () => validateCsvHeaders(techSubstringCsv, ["category", "function", "feature", "tech"]),
+    /Could not locate header row/
+  );
 });

@@ -1,4 +1,24 @@
 #!/usr/bin/env node
+/**
+ * Builds data/feature_data.json from two published Google Sheets CSV exports:
+ *   1. Published Features (gid=1153419764) — primary/authoritative catalog
+ *      rows (theme, ordering, category, function, feature, tiers, docs URL).
+ *   2. Features & Permissions (gid=829069645) — secondary export used to
+ *      enrich primary rows with `tech` and append distinct rows missing from
+ *      the primary export (including undocumented rows).
+ *
+ * Merge precedence: primary entries keep their own fields and gain `tech`
+ * from unambiguous secondary matches; secondary entries are appended unless
+ * their full (category, function, feature, exact docs URL) key already exists.
+ *
+ * Tier reconciliation: when any comparisonTiers flag (`x`) is present, those
+ * flags are authoritative and `subscriptionTier` is derived canonically from
+ * them (e.g., "Free|TeamDesigner|TeamOperator|Enterprise"). Otherwise,
+ * `subscriptionTier` shorthand is expanded via TIER_IMPLICATIONS and
+ * re-encoded canonically.
+ *
+ * Tests: node --test .github/build/features-to-json.test.js
+ */
 const fs = require("fs").promises;
 const path = require("path");
 
@@ -66,6 +86,10 @@ function parseCSV(text) {
     } else {
       field += ch;
     }
+  }
+
+  if (inQuotes) {
+    throw new Error("Unclosed quoted field in CSV input");
   }
 
   if (field.length > 0 || row.length > 0) {
@@ -218,14 +242,29 @@ function buildColumnMap(headerRow) {
   };
 }
 
-function findHeaderRowIndex(rows) {
+function findHeaderRowIndex(rows, requiredHeaders = ["category", "function", "feature"]) {
+  const required = requiredHeaders.map(normalizeHeader);
   for (let i = 0; i < Math.min(rows.length, 10); i++) {
     const norm = rows[i].map(normalizeHeader);
-    if (norm.includes("category") && norm.includes("function") && norm.includes("feature")) {
+    if (required.every(header => norm.includes(header))) {
       return i;
     }
   }
   return -1;
+}
+
+/**
+ * Parse CSV text and verify that a header row within the first 10 rows
+ * contains every required normalized header name (exact match, not substring).
+ * Throws on unclosed quotes, non-CSV/HTML payloads, or missing headers.
+ */
+function validateCsvHeaders(csvText, requiredHeaders = ["category", "function", "feature"]) {
+  const rows = parseCSV(csvText);
+  const headerIdx = findHeaderRowIndex(rows, requiredHeaders);
+  if (headerIdx === -1) {
+    throw new Error(`Could not locate header row with columns: ${requiredHeaders.join(", ")}`);
+  }
+  return { rows, headerIdx };
 }
 
 function parseFeatureRows(csvText) {
@@ -309,14 +348,12 @@ function mergeFeatureEntries(primaryEntries, secondaryEntries) {
     addLookup(techByDocs, docsKey, item.tech);
   }
 
-  const seenCatFn = new Set();
   const seenKeys = new Set();
   const merged = primaryEntries.map(item => {
     const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
     const fnKey = item.function.toLowerCase();
     const exactDocsKey = normalizeExactUrlKey(item.docs);
     const docsKey = normalizeUrlKey(item.docs);
-    seenCatFn.add(catFnKey);
     seenKeys.add(buildFeatureKey(item));
 
     const tech =
@@ -342,9 +379,8 @@ function mergeFeatureEntries(primaryEntries, secondaryEntries) {
   });
 
   for (const item of secondaryEntries) {
-    const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
     const key = buildFeatureKey(item);
-    if (seenKeys.has(key) || (item.function && seenCatFn.has(catFnKey))) {
+    if (seenKeys.has(key)) {
       continue;
     }
     seenKeys.add(key);
@@ -383,6 +419,9 @@ async function processCSV() {
       console.log("Reading tech & permissions features from: " + permissionsCsvPath);
       const secondaryCsvText = await fs.readFile(permissionsCsvPath, "utf8");
       secondaryEntries = parseFeatureRows(secondaryCsvText);
+      if (secondaryEntries.length === 0) {
+        throw new Error(`Permissions CSV contained no feature rows: ${permissionsCsvPath}`);
+      }
     }
 
     const mergedData = mergeFeatureEntries(primaryEntries, secondaryEntries);
@@ -406,4 +445,5 @@ module.exports = {
   mergeFeatureEntries,
   reconcileTiers,
   normalizeDocsUrl,
+  validateCsvHeaders,
 };

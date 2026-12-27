@@ -19,21 +19,31 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 1
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
       - name: Set spreadsheet_uri as environment variable
+        env:
+          INPUT_SPREADSHEET_URI: ${{ inputs.spreadsheet_uri }}
         run: |
-          if [ -n "${{ inputs.spreadsheet_uri }}" ]; then
-            echo "spreadsheet_uri=${{ inputs.spreadsheet_uri }}" >> $GITHUB_ENV
+          if [ -n "$INPUT_SPREADSHEET_URI" ]; then
+            echo "spreadsheet_uri=$INPUT_SPREADSHEET_URI" >> "$GITHUB_ENV"
           else
-            echo "spreadsheet_uri=https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv" >> $GITHUB_ENV
+            echo "spreadsheet_uri=https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv" >> "$GITHUB_ENV"
           fi
 
       - name: Dump pricing list from the spreadsheet
         run: |
           curl -f -L "$spreadsheet_uri" -o "./pricing-list.csv"
-          if head -n 1 "./pricing-list.csv" | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Subscription Tier" "./pricing-list.csv"; then
-            echo "Error: Downloaded pricing-list.csv is invalid or corrupted."
-            exit 1
-          fi
+          node -e '
+            const fs = require("fs");
+            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
+            validateCsvHeaders(
+              fs.readFileSync("./pricing-list.csv", "utf8"),
+              ["category", "function", "feature", "subscription tier"]
+            );
+          '
       - name: Create data folder
         run: |
           [ ! -d "./static/data/csv" ] && mkdir -p "./static/data/csv"

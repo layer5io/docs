@@ -32,16 +32,24 @@ jobs:
       - name: Fetch spreadsheets and process updates
         run: |
           curl -f -L "$SPREADSHEET_URL" -o .github/build/spreadsheet.csv
-          if head -n 1 .github/build/spreadsheet.csv | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Category" .github/build/spreadsheet.csv; then
-            echo "Error: Downloaded spreadsheet.csv is invalid or not CSV."
-            exit 1
-          fi
+          node -e '
+            const fs = require("fs");
+            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
+            validateCsvHeaders(
+              fs.readFileSync(".github/build/spreadsheet.csv", "utf8"),
+              ["category", "function", "feature", "subscription tier"]
+            );
+          '
 
           curl -f -L "$PERMISSIONS_SPREADSHEET_URL" -o .github/build/features-permissions.csv
-          if head -n 1 .github/build/features-permissions.csv | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Tech" .github/build/features-permissions.csv; then
-            echo "Error: Downloaded features-permissions.csv is invalid or not CSV."
-            exit 1
-          fi
+          node -e '
+            const fs = require("fs");
+            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
+            validateCsvHeaders(
+              fs.readFileSync(".github/build/features-permissions.csv", "utf8"),
+              ["category", "function", "feature", "tech"]
+            );
+          '
 
           node .github/build/features-to-json.js .github/build/spreadsheet.csv "$FEATURES_FILE" .github/build/features-permissions.csv
 
