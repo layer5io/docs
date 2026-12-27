@@ -80,8 +80,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/default.gif" onclick="openModal(this)" alt="Click"
+  <img src="images/default.gif" alt="Click"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Click"></button>
 </div>
 </td>
       </tr>
@@ -95,8 +96,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/click_and_drag.gif" onclick="openModal(this)" alt="Click and drag"
+  <img src="images/click_and_drag.gif" alt="Click and drag"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Click and drag"></button>
 </div>
 </td>
       </tr>
@@ -110,12 +112,13 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/click_hu_e81bf5123ff045fd.webp" type="image/webp" width="1126" height="462">
-    <img src="images/click.png" onclick="openModal(this)" alt="Click"
-    width="1126" height="462"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/click_hu_e81bf5123ff045fd.webp" type="image/webp" width="1126" height="462">
+      <img src="images/click.png" alt="Click"
+      width="1126" height="462"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Click"></button>
 </div>
 </td>
       </tr>
@@ -129,12 +132,13 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/double_click_hu_83b454c3a6721403.webp" type="image/webp" width="1286" height="1120">
-    <img src="images/double_click.png" onclick="openModal(this)" alt="Double-click component"
-    width="1286" height="1120"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/double_click_hu_83b454c3a6721403.webp" type="image/webp" width="1286" height="1120">
+      <img src="images/double_click.png" alt="Double-click component"
+      width="1286" height="1120"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Double-click component"></button>
 </div>
 </td>
       </tr>
@@ -148,8 +152,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/text-box-double-click.gif" onclick="openModal(this)" alt="Double-click textbox"
+  <img src="images/text-box-double-click.gif" alt="Double-click textbox"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Double-click textbox"></button>
 </div>
 </td>
       </tr>
@@ -163,12 +168,13 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/right_click_hu_bc3b42b8509b13b4.webp" type="image/webp" width="743" height="702">
-    <img src="images/right_click.png" onclick="openModal(this)" alt="Right-click"
-    width="743" height="702"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/right_click_hu_bc3b42b8509b13b4.webp" type="image/webp" width="743" height="702">
+      <img src="images/right_click.png" alt="Right-click"
+      width="743" height="702"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Right-click"></button>
 </div>
 </td>
       </tr>
@@ -182,8 +188,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/select.gif" onclick="openModal(this)" alt="Box selection"
+  <img src="images/select.gif" alt="Box selection"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Box selection"></button>
 </div>
 </td>
       </tr>
@@ -197,8 +204,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/scroll_up_down.gif" onclick="openModal(this)" alt="Scroll"
+  <img src="images/scroll_up_down.gif" alt="Scroll"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Scroll"></button>
 </div>
 </td>
       </tr>
@@ -212,8 +220,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/zoom_in_out.gif" onclick="openModal(this)" alt="Zoom"
+  <img src="images/zoom_in_out.gif" alt="Zoom"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Zoom"></button>
 </div>
 </td>
       </tr>
@@ -227,8 +236,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/scroll_left_right.gif" onclick="openModal(this)" alt="Scroll left/right"
+  <img src="images/scroll_left_right.gif" alt="Scroll left/right"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Scroll left/right"></button>
 </div>
 </td>
       </tr>
@@ -259,8 +269,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/pencil_hover.gif" onclick="openModal(this)" alt="Pencil hover"
+  <img src="images/pencil_hover.gif" alt="Pencil hover"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Pencil hover"></button>
 </div>
 </td>
       </tr>
@@ -274,8 +285,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/pencil.gif" onclick="openModal(this)" alt="Freeform line"
+  <img src="images/pencil.gif" alt="Freeform line"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Freeform line"></button>
 </div>
 </td>
       </tr>
@@ -289,8 +301,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/mouse_down_plus_shift.gif" onclick="openModal(this)" alt="Straight line"
+  <img src="images/mouse_down_plus_shift.gif" alt="Straight line"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Straight line"></button>
 </div>
 </td>
       </tr>
@@ -304,8 +317,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/mouse_up.gif" onclick="openModal(this)" alt="Mouse up"
+  <img src="images/mouse_up.gif" alt="Mouse up"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Mouse up"></button>
 </div>
 </td>
       </tr>
@@ -319,8 +333,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/pencil_ink.gif" onclick="openModal(this)" alt="Ink"
+  <img src="images/pencil_ink.gif" alt="Ink"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Ink"></button>
 </div>
 </td>
       </tr>
@@ -334,8 +349,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/mouse_down.gif" onclick="openModal(this)" alt="Mouse down"
+  <img src="images/mouse_down.gif" alt="Mouse down"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Mouse down"></button>
 </div>
 </td>
       </tr>
@@ -349,8 +365,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/zoom_in_out.gif" onclick="openModal(this)" alt="Zoom"
+  <img src="images/zoom_in_out.gif" alt="Zoom"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Zoom"></button>
 </div>
 </td>
       </tr>
@@ -394,8 +411,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/click_release_ptm.gif" onclick="openModal(this)" alt="Phase 1"
+  <img src="images/click_release_ptm.gif" alt="Phase 1"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Phase 1"></button>
 </div>
 </td>
       </tr>
@@ -409,8 +427,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/click_move_ptm.gif" onclick="openModal(this)" alt="Phase 2"
+  <img src="images/click_move_ptm.gif" alt="Phase 2"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Phase 2"></button>
 </div>
 </td>
       </tr>
@@ -424,8 +443,9 @@ You can switch between mouse modes using hotkeys or tool selection. Here are hot
 
 
 <div class="md__image">
-  <img src="images/click_while_connecting_ptm.gif" onclick="openModal(this)" alt="Phase 3"
+  <img src="images/click_while_connecting_ptm.gif" alt="Phase 3"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Phase 3"></button>
 </div>
 </td>
       </tr>

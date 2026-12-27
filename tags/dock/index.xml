@@ -90,8 +90,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/default.gif" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/default.gif" alt="Click"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -105,8 +106,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/click_and_drag.gif" onclick="openModal(this)" alt="Click and drag"
+ &lt;img src="images/click_and_drag.gif" alt="Click and drag"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click and drag"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -122,10 +124,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/click_hu_e81bf5123ff045fd.webp" type="image/webp" width="1126" height="462"&gt;
- &lt;img src="images/click.png" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/click.png" alt="Click"
  width="1126" height="462"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -141,10 +144,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/double_click_hu_83b454c3a6721403.webp" type="image/webp" width="1286" height="1120"&gt;
- &lt;img src="images/double_click.png" onclick="openModal(this)" alt="Double-click component"
+ &lt;img src="images/double_click.png" alt="Double-click component"
  width="1286" height="1120"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click component"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -158,8 +162,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/text-box-double-click.gif" onclick="openModal(this)" alt="Double-click textbox"
+ &lt;img src="images/text-box-double-click.gif" alt="Double-click textbox"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click textbox"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -175,10 +180,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/right_click_hu_bc3b42b8509b13b4.webp" type="image/webp" width="743" height="702"&gt;
- &lt;img src="images/right_click.png" onclick="openModal(this)" alt="Right-click"
+ &lt;img src="images/right_click.png" alt="Right-click"
  width="743" height="702"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Right-click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -192,8 +198,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/select.gif" onclick="openModal(this)" alt="Box selection"
+ &lt;img src="images/select.gif" alt="Box selection"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Box selection"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -207,8 +214,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_up_down.gif" onclick="openModal(this)" alt="Scroll"
+ &lt;img src="images/scroll_up_down.gif" alt="Scroll"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -222,8 +230,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/zoom_in_out.gif" onclick="openModal(this)" alt="Zoom"
+ &lt;img src="images/zoom_in_out.gif" alt="Zoom"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Zoom"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -237,8 +246,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_left_right.gif" onclick="openModal(this)" alt="Scroll left/right"
+ &lt;img src="images/scroll_left_right.gif" alt="Scroll left/right"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll left/right"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -278,10 +288,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/pin-model-to-dock/images/pin-to-dock_hu_c3c62d21f63f4f37.webp" type="image/webp" width="1646" height="758"&gt;
- &lt;img src="images/pin-to-dock.png" onclick="openModal(this)" alt="Pin To Dock action"
+ &lt;img src="images/pin-to-dock.png" alt="Pin To Dock action"
  width="1646" height="758"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Pin To Dock action"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Pinning Models to Dock</title><link>/videos/getting-started/basics/pinning-models-to-dock/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/videos/getting-started/basics/pinning-models-to-dock/</guid><description>&lt;div class="yt-embed-container"&gt;
  &lt;iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/8lQ6ed_1Tss?autoplay=0&amp;amp;controls=1&amp;amp;end=0&amp;amp;loop=0&amp;amp;mute=0&amp;amp;start=0" title="YouTube video"&gt;&lt;/iframe&gt;

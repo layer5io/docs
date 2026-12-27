@@ -12,8 +12,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/leaderboard-page.gif" onclick="openModal(this)" alt="Leaderboard page overview"
+ &lt;img src="images/leaderboard-page.gif" alt="Leaderboard page overview"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Leaderboard page overview"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
@@ -33,8 +34,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/catalog-view.gif" onclick="openModal(this)" alt="Catalog main page view"
+ &lt;img src="images/catalog-view.gif" alt="Catalog main page view"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Catalog main page view"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -58,8 +60,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="../../images/Slide51.svg" onclick="openModal(this)" alt="Flow for sharing design"
+ &lt;img src="../../images/Slide51.svg" alt="Flow for sharing design"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Flow for sharing design"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 

@@ -17,8 +17,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/style-edge.gif" onclick="openModal(this)" alt="Examples of changing edge styles in Kanvas"
+ &lt;img src="images/style-edge.gif" alt="Examples of changing edge styles in Kanvas"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Examples of changing edge styles in Kanvas"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -26,13 +27,7 @@
  Understanding Edge Types
  &lt;a href="#understanding-edge-types" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;In Kanvas, there are two main types of edges, each serving a different purpose:&lt;/p&gt;
-
-&lt;h3 id="semantic-edges-representing-real-infrastructure" class="heading-link"&gt;
- Semantic Edges: Representing Real Infrastructure
- &lt;a href="#semantic-edges-representing-real-infrastructure" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
-&lt;/h3&gt;
-&lt;p&gt;These edges represent real infrastructure relationships that Kanvas can understand and manage. For example:&lt;/p&gt;</description></item><item><title>Interpreting Component Badges</title><link>/kanvas/designer/interpreting-component-badges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/interpreting-component-badges/</guid><description>&lt;p&gt;Ever wondered what those little icons in the corners of your components are? Think of them as your component&amp;rsquo;s real-time status display. These indicators, called &lt;strong&gt;badges&lt;/strong&gt;, give you at-a-glance information about everything from configuration errors to live performance.&lt;/p&gt;
+&lt;p&gt;In Kanvas, there are two main types of edges, each serving a different purpose:&lt;/p&gt;</description></item><item><title>Interpreting Component Badges</title><link>/kanvas/designer/interpreting-component-badges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/interpreting-component-badges/</guid><description>&lt;p&gt;Ever wondered what those little icons in the corners of your components are? Think of them as your component&amp;rsquo;s real-time status display. These indicators, called &lt;strong&gt;badges&lt;/strong&gt;, give you at-a-glance information about everything from configuration errors to live performance.&lt;/p&gt;
 &lt;p&gt;
 
 
@@ -41,10 +36,11 @@
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/interpreting-component-badges/images/example_hu_89a7072c2a03db4b.webp" type="image/webp" width="1531" height="801"&gt;
- &lt;img src="images/example.png" onclick="openModal(this)" alt="Example"
+ &lt;img src="images/example.png" alt="Example"
  width="1531" height="801"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Example"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
@@ -149,8 +145,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/default.gif" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/default.gif" alt="Click"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -164,8 +161,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/click_and_drag.gif" onclick="openModal(this)" alt="Click and drag"
+ &lt;img src="images/click_and_drag.gif" alt="Click and drag"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click and drag"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -181,10 +179,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/click_hu_e81bf5123ff045fd.webp" type="image/webp" width="1126" height="462"&gt;
- &lt;img src="images/click.png" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/click.png" alt="Click"
  width="1126" height="462"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -200,10 +199,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/double_click_hu_83b454c3a6721403.webp" type="image/webp" width="1286" height="1120"&gt;
- &lt;img src="images/double_click.png" onclick="openModal(this)" alt="Double-click component"
+ &lt;img src="images/double_click.png" alt="Double-click component"
  width="1286" height="1120"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click component"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -217,8 +217,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/text-box-double-click.gif" onclick="openModal(this)" alt="Double-click textbox"
+ &lt;img src="images/text-box-double-click.gif" alt="Double-click textbox"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click textbox"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -234,10 +235,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/right_click_hu_bc3b42b8509b13b4.webp" type="image/webp" width="743" height="702"&gt;
- &lt;img src="images/right_click.png" onclick="openModal(this)" alt="Right-click"
+ &lt;img src="images/right_click.png" alt="Right-click"
  width="743" height="702"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Right-click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -251,8 +253,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/select.gif" onclick="openModal(this)" alt="Box selection"
+ &lt;img src="images/select.gif" alt="Box selection"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Box selection"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -266,8 +269,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_up_down.gif" onclick="openModal(this)" alt="Scroll"
+ &lt;img src="images/scroll_up_down.gif" alt="Scroll"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -281,8 +285,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/zoom_in_out.gif" onclick="openModal(this)" alt="Zoom"
+ &lt;img src="images/zoom_in_out.gif" alt="Zoom"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Zoom"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -296,8 +301,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_left_right.gif" onclick="openModal(this)" alt="Scroll left/right"
+ &lt;img src="images/scroll_left_right.gif" alt="Scroll left/right"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll left/right"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -389,8 +395,9 @@ Choose the option that matches your workflow (see table below).&lt;/li&gt;
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/export-modal.gif" onclick="openModal(this)" alt="Export Icon"
+ &lt;img src="images/export-modal.gif" alt="Export Icon"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Export Icon"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Publishing Designs</title><link>/kanvas/designer/publishing-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/publishing-designs/</guid><description>&lt;p&gt;Publishing a design makes it visible to all Meshery Cloud users and anonymous visitors. This guide explains the publishing workflow, state management, permissions, and operational constraints.&lt;/p&gt;
 
@@ -439,10 +446,11 @@ Choose the option that matches your workflow (see table below).&lt;/li&gt;
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/pin-model-to-dock/images/pin-to-dock_hu_c3c62d21f63f4f37.webp" type="image/webp" width="1646" height="758"&gt;
- &lt;img src="images/pin-to-dock.png" onclick="openModal(this)" alt="Pin To Dock action"
+ &lt;img src="images/pin-to-dock.png" alt="Pin To Dock action"
  width="1646" height="758"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Pin To Dock action"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Policy Engine</title><link>/kanvas/designer/relationship-evaluation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/relationship-evaluation/</guid><description>&lt;p&gt;As you build a design, Kanvas continuously evaluates the
 &lt;a href="/kanvas/concepts/relationships/"&gt;relationships&lt;/a&gt; between your components — to

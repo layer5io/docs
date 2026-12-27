@@ -23,8 +23,9 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 
 
 <div class="md__image">
-  <img src="images/role-provider-admin.svg" onclick="openModal(this)" alt="role-provider"
+  <img src="images/role-provider-admin.svg" alt="role-provider"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: role-provider"></button>
 </div>
 </p>
 </p>
@@ -79,8 +80,9 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 
 
 <div class="md__image">
-  <img src="images/organization-roles.svg" onclick="openModal(this)" alt="organization-administrator and manager"
+  <img src="images/organization-roles.svg" alt="organization-administrator and manager"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: organization-administrator and manager"></button>
 </div>
 </p>
 </p>
@@ -153,8 +155,9 @@ Layer5 Cloud has no Organization Billing Manager role. Organization-scoped roles
 
 
 <div class="md__image">
-  <img src="images/workspace-roles.svg" onclick="openModal(this)" alt="workspace-administrator"
+  <img src="images/workspace-roles.svg" alt="workspace-administrator"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: workspace-administrator"></button>
 </div>
 </p>
 </p>
@@ -219,8 +222,9 @@ There is no Workspace Owner role, and creating a workspace does not grant a role
 
 
 <div class="md__image">
-  <img src="images/team-roles.svg" onclick="openModal(this)" alt="team-admins-and-manager"
+  <img src="images/team-roles.svg" alt="team-admins-and-manager"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: team-admins-and-manager"></button>
 </div>
 </p>
 </p>

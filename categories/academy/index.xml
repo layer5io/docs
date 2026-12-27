@@ -17,18 +17,13 @@
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/extending-the-academy/images/overview_hu_be86832c49259e3b.webp" type="image/webp" width="1534" height="993"&gt;
- &lt;img src="./images/overview.png" onclick="openModal(this)" alt="Example of Academy"
+ &lt;img src="./images/overview.png" alt="Example of Academy"
  width="1534" height="993"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Example of Academy"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;
-
-&lt;h3 id="who-can-create-content" class="heading-link"&gt;
- Who Can Create Content
- &lt;a href="#who-can-create-content" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
-&lt;/h3&gt;
-&lt;p&gt;The ability to create, manage, and publish content is available to organizations on our &lt;strong&gt;Enterprise Plan&lt;/strong&gt;. This plan includes full support for:&lt;/p&gt;</description></item><item><title>Learner Guide</title><link>/cloud/academy/using-the-academy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/academy/using-the-academy/</guid><description>&lt;p&gt;This guide is designed to be your friendly companion, helping you navigate the platform, understand its features, and make the most of your learning experience.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Learner Guide</title><link>/cloud/academy/using-the-academy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/academy/using-the-academy/</guid><description>&lt;p&gt;This guide is designed to be your friendly companion, helping you navigate the platform, understand its features, and make the most of your learning experience.&lt;/p&gt;
 &lt;p&gt;Here, you can achieve:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;A systematic understanding of complex topics&lt;/li&gt;
@@ -142,10 +137,11 @@
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/building-certifications/images/index-page_hu_68368cf0e80d09b4.webp" type="image/webp" width="1684" height="1384"&gt;
- &lt;img src="./images/index-page.png" onclick="openModal(this)" alt="example image"
+ &lt;img src="./images/index-page.png" alt="example image"
  width="1684" height="1384"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: example image"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -226,10 +222,11 @@ creating learning paths, challenges, and certifications by collecting all necess
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/using-content-template-creator/images/template-creator_hu_7864663dcbca87fe.webp" type="image/webp" width="1674" height="906"&gt;
- &lt;img src="images/template-creator.png" onclick="openModal(this)" alt="Academy Content Template Creator"
+ &lt;img src="images/template-creator.png" alt="Academy Content Template Creator"
  width="1674" height="906"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Academy Content Template Creator"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;ol&gt;

@@ -59,8 +59,9 @@ There are multiple ways to import a design.
 
 
 <div class="md__image">
-  <img src="images/importing-designs/drag-drop.gif" onclick="openModal(this)" alt="Drag and Drop Import"
+  <img src="images/importing-designs/drag-drop.gif" alt="Drag and Drop Import"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Drag and Drop Import"></button>
 </div>
 </p>
 
@@ -74,8 +75,9 @@ There are multiple ways to import a design.
 
 
 <div class="md__image">
-  <img src="images/importing-designs/file-import.gif" onclick="openModal(this)" alt="File Import Process"
+  <img src="images/importing-designs/file-import.gif" alt="File Import Process"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: File Import Process"></button>
 </div>
 </p>
 
@@ -89,8 +91,9 @@ There are multiple ways to import a design.
 
 
 <div class="md__image">
-  <img src="images/importing-designs/cloud-url.gif" onclick="openModal(this)" alt="Cloud Import Process"
+  <img src="images/importing-designs/cloud-url.gif" alt="Cloud Import Process"
   class="md-image-responsive" />
+  <button type="button" class="md__image-trigger" aria-label="Expand image: Cloud Import Process"></button>
 </div>
 </p>
 
@@ -104,12 +107,13 @@ There are multiple ways to import a design.
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/kanvas/getting-started/import-designs/images/importing-from-github/file-menu_hu_463180d1a7d6777f.webp" type="image/webp" width="1440" height="900">
-    <img src="images/importing-from-github/file-menu.png" onclick="openModal(this)" alt="File menu with the Import from GitHub entry under Import"
-    width="1440" height="900"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/kanvas/getting-started/import-designs/images/importing-from-github/file-menu_hu_463180d1a7d6777f.webp" type="image/webp" width="1440" height="900">
+      <img src="images/importing-from-github/file-menu.png" alt="File menu with the Import from GitHub entry under Import"
+      width="1440" height="900"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: File menu with the Import from GitHub entry under Import"></button>
 </div>
 </p>
 <blockquote>

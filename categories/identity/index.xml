@@ -7,10 +7,11 @@
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/guides/organizations/org-management/images/org_overview_hu_652cc5f67369ff4b.webp" type="image/webp" width="2264" height="919"&gt;
- &lt;img src="images/org_overview.png" onclick="openModal(this)" alt="Organization Overview"
+ &lt;img src="images/org_overview.png" alt="Organization Overview"
  width="2264" height="919"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Organization Overview"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
@@ -141,10 +142,11 @@ the map; those are the turn-by-turn directions.&lt;/p&gt;</description></item><i
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/concepts/identity-and-security/users/user-management/images/org_invite_hu_8dc70b7353643a06.webp" type="image/webp" width="2260" height="982"&gt;
- &lt;img src="images/org_invite.png" onclick="openModal(this)" alt="User Management options"
+ &lt;img src="images/org_invite.png" alt="User Management options"
  width="2260" height="982"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: User Management options"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;p&gt;Each action needs a permission in the current organization. The server also checks your role for some actions, so holding the permission through another role is not always enough.&lt;/p&gt;</description></item><item><title>Default User Permissions</title><link>/cloud/concepts/identity-and-security/users/default-permissions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/users/default-permissions/</guid><description>&lt;p&gt;The permissions a user holds are the keys from every role they hold in the selected organization. The full matrix of default roles and permissions is &lt;a href="/cloud/reference/default-permissions/"&gt;Default Permissions&lt;/a&gt;.&lt;/p&gt;

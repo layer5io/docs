@@ -180,8 +180,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/roles-overview.svg" onclick="openModal(this)" alt="roles"
+ &lt;img src="images/roles-overview.svg" alt="roles"
  class="md-image-responsive image-center-no-shadow" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: roles"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -202,8 +203,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/role-provider-admin.svg" onclick="openModal(this)" alt="role-provider"
+ &lt;img src="images/role-provider-admin.svg" alt="role-provider"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: role-provider"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;/p&gt;

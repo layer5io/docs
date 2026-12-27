@@ -24,12 +24,13 @@ The Layer5 Cloud dashboard can be customized with your own branding. An organiza
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-branding-dashboard-cloudfire_hu_3bbc431c46dc731b.webp" type="image/webp" width="2940" height="1570">
-    <img src="./images/custom-branding-dashboard-cloudfire.png" onclick="openModal(this)" alt="custom-branding-dashboard-cloudfire.png "
-    width="2940" height="1570"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-branding-dashboard-cloudfire_hu_3bbc431c46dc731b.webp" type="image/webp" width="2940" height="1570">
+      <img src="./images/custom-branding-dashboard-cloudfire.png" alt="custom-branding-dashboard-cloudfire.png "
+      width="2940" height="1570"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: custom-branding-dashboard-cloudfire.png "></button>
 </div>
 </p>
 </p>
@@ -51,12 +52,13 @@ The Layer5 Cloud dashboard can be customized with your own branding. An organiza
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-branding-dashboard-mobile-cloudfire_hu_c166fc021ac6c579.webp" type="image/webp" width="1148" height="1570">
-    <img src="./images/custom-branding-dashboard-mobile-cloudfire.png" onclick="openModal(this)" alt="custom-branding-dashboard-mobile-cloudfire.png"
-    width="1148" height="1570"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-branding-dashboard-mobile-cloudfire_hu_c166fc021ac6c579.webp" type="image/webp" width="1148" height="1570">
+      <img src="./images/custom-branding-dashboard-mobile-cloudfire.png" alt="custom-branding-dashboard-mobile-cloudfire.png"
+      width="1148" height="1570"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: custom-branding-dashboard-mobile-cloudfire.png"></button>
 </div>
 </p>
 </p>
@@ -78,12 +80,13 @@ The Layer5 Cloud dashboard can be customized with your own branding. An organiza
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/white-label-dashboard-example_hu_e16634db628b1240.webp" type="image/webp" width="2938" height="1676">
-    <img src="./images/white-label-dashboard-example.png" onclick="openModal(this)" alt="white-label-dashboard-example.png"
-    width="2938" height="1676"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/white-label-dashboard-example_hu_e16634db628b1240.webp" type="image/webp" width="2938" height="1676">
+      <img src="./images/white-label-dashboard-example.png" alt="white-label-dashboard-example.png"
+      width="2938" height="1676"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: white-label-dashboard-example.png"></button>
 </div>
 </p>
 </p>
@@ -105,12 +108,13 @@ The Layer5 Cloud dashboard can be customized with your own branding. An organiza
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/white-label-catalog-example_hu_f17eb5c22fa52568.webp" type="image/webp" width="2938" height="1676">
-    <img src="./images/white-label-catalog-example.png" onclick="openModal(this)" alt="white-label-catalog-example.png"
-    width="2938" height="1676"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/white-label-catalog-example_hu_f17eb5c22fa52568.webp" type="image/webp" width="2938" height="1676">
+      <img src="./images/white-label-catalog-example.png" alt="white-label-catalog-example.png"
+      width="2938" height="1676"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: white-label-catalog-example.png"></button>
 </div>
 </p>
 </p>
@@ -274,12 +278,13 @@ Layer5 Cloud supports customizing dashboard layouts on a per organization basis.
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-1_hu_9283f71bb2235f42.webp" type="image/webp" width="1920" height="1080">
-    <img src="./images/custom-dashboard-1.png" onclick="openModal(this)" alt="custom-dashboard-1.png"
-    width="1920" height="1080"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-1_hu_9283f71bb2235f42.webp" type="image/webp" width="1920" height="1080">
+      <img src="./images/custom-dashboard-1.png" alt="custom-dashboard-1.png"
+      width="1920" height="1080"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: custom-dashboard-1.png"></button>
 </div>
 </p>
 </p>
@@ -300,12 +305,13 @@ Layer5 Cloud supports customizing dashboard layouts on a per organization basis.
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-2_hu_ad7d659fcef829e2.webp" type="image/webp" width="1940" height="1026">
-    <img src="./images/custom-dashboard-2.png" onclick="openModal(this)" alt="custom-dashboard-2.png"
-    width="1940" height="1026"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-2_hu_ad7d659fcef829e2.webp" type="image/webp" width="1940" height="1026">
+      <img src="./images/custom-dashboard-2.png" alt="custom-dashboard-2.png"
+      width="1940" height="1026"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: custom-dashboard-2.png"></button>
 </div>
 </p>
 </p>
@@ -326,12 +332,13 @@ Layer5 Cloud supports customizing dashboard layouts on a per organization basis.
 
 
 <div class="md__image">
-  <picture>
-    <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-3_hu_9967bd6a0a2855b8.webp" type="image/webp" width="1455" height="685">
-    <img src="./images/custom-dashboard-3.png" onclick="openModal(this)" alt="custom-dashboard-3.png"
-    width="1455" height="685"
-    class="md-image-responsive" />
-  </picture>
+    <picture>
+      <source srcset="/contentimg/cloud/guides/self-hosted/white-labeling/images/custom-dashboard-3_hu_9967bd6a0a2855b8.webp" type="image/webp" width="1455" height="685">
+      <img src="./images/custom-dashboard-3.png" alt="custom-dashboard-3.png"
+      width="1455" height="685"
+      class="md-image-responsive" />
+    </picture>
+  <button type="button" class="md__image-trigger" aria-label="Expand image: custom-dashboard-3.png"></button>
 </div>
 </p>
 </p>

@@ -206,18 +206,13 @@
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/extending-the-academy/images/overview_hu_be86832c49259e3b.webp" type="image/webp" width="1534" height="993"&gt;
- &lt;img src="./images/overview.png" onclick="openModal(this)" alt="Example of Academy"
+ &lt;img src="./images/overview.png" alt="Example of Academy"
  width="1534" height="993"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Example of Academy"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;
-
-&lt;h3 id="who-can-create-content" class="heading-link"&gt;
- Who Can Create Content
- &lt;a href="#who-can-create-content" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
-&lt;/h3&gt;
-&lt;p&gt;The ability to create, manage, and publish content is available to organizations on our &lt;strong&gt;Enterprise Plan&lt;/strong&gt;. This plan includes full support for:&lt;/p&gt;</description></item><item><title>Integrating GitHub with Meshery</title><link>/cloud/getting-started/github-integration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/getting-started/github-integration/</guid><description>&lt;h2 id="introduction" class="heading-link"&gt;
+&lt;/p&gt;</description></item><item><title>Integrating GitHub with Meshery</title><link>/cloud/getting-started/github-integration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/getting-started/github-integration/</guid><description>&lt;h2 id="introduction" class="heading-link"&gt;
  Introduction
  &lt;a href="#introduction" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
@@ -229,8 +224,9 @@
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/leaderboard-page.gif" onclick="openModal(this)" alt="Leaderboard page overview"
+ &lt;img src="images/leaderboard-page.gif" alt="Leaderboard page overview"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Leaderboard page overview"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
@@ -313,8 +309,9 @@ Think of Designer mode as your blueprint studio. Just like architects use specif
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/style-edge.gif" onclick="openModal(this)" alt="Examples of changing edge styles in Kanvas"
+ &lt;img src="images/style-edge.gif" alt="Examples of changing edge styles in Kanvas"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Examples of changing edge styles in Kanvas"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -322,13 +319,7 @@ Think of Designer mode as your blueprint studio. Just like architects use specif
  Understanding Edge Types
  &lt;a href="#understanding-edge-types" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;In Kanvas, there are two main types of edges, each serving a different purpose:&lt;/p&gt;
-
-&lt;h3 id="semantic-edges-representing-real-infrastructure" class="heading-link"&gt;
- Semantic Edges: Representing Real Infrastructure
- &lt;a href="#semantic-edges-representing-real-infrastructure" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
-&lt;/h3&gt;
-&lt;p&gt;These edges represent real infrastructure relationships that Kanvas can understand and manage. For example:&lt;/p&gt;</description></item><item><title>Validating Designs</title><link>/kanvas/tasks/designs/validating-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/validating-designs/</guid><description>&lt;h2 id="how-validation-works" class="heading-link"&gt;
+&lt;p&gt;In Kanvas, there are two main types of edges, each serving a different purpose:&lt;/p&gt;</description></item><item><title>Validating Designs</title><link>/kanvas/tasks/designs/validating-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/validating-designs/</guid><description>&lt;h2 id="how-validation-works" class="heading-link"&gt;
  How Validation Works
  &lt;a href="#how-validation-works" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
@@ -361,10 +352,11 @@ Think of Designer mode as your blueprint studio. Just like architects use specif
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tasks/designs/validating-designs/images/validating-designs/performing-validation-1_hu_69e1d225111cb837.webp" type="image/webp" width="1338" height="582"&gt;
- &lt;img src="images/validating-designs/performing-validation-1.png" onclick="openModal(this)" alt="Navigate to Actions button"
+ &lt;img src="images/validating-designs/performing-validation-1.png" alt="Navigate to Actions button"
  width="1338" height="582"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Navigate to Actions button"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Whiteboarding</title><link>/kanvas/tasks/whiteboarding/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/whiteboarding/</guid><description>&lt;p&gt;With Kanvas Designer you can draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of your Kubernetes clusters as you see fit. Kanvas supports freestyle design, meaning that you can customize the appearance and layout of your diagrams without any constraints. Kanvas also enables real-time collaboration, meaning that you can invite others to join your sessions and edit the diagrams together.&lt;/p&gt;
 
@@ -487,8 +479,9 @@ tutorial first or
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/catalog-view.gif" onclick="openModal(this)" alt="Catalog main page view"
+ &lt;img src="images/catalog-view.gif" alt="Catalog main page view"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Catalog main page view"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -552,8 +545,9 @@ tutorial first or
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/importing-designs/drag-drop.gif" onclick="openModal(this)" alt="Drag and Drop Import"
+ &lt;img src="images/importing-designs/drag-drop.gif" alt="Drag and Drop Import"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Drag and Drop Import"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Interpreting Component Badges</title><link>/kanvas/designer/interpreting-component-badges/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/designer/interpreting-component-badges/</guid><description>&lt;p&gt;Ever wondered what those little icons in the corners of your components are? Think of them as your component&amp;rsquo;s real-time status display. These indicators, called &lt;strong&gt;badges&lt;/strong&gt;, give you at-a-glance information about everything from configuration errors to live performance.&lt;/p&gt;
 &lt;p&gt;
@@ -564,10 +558,11 @@ tutorial first or
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/interpreting-component-badges/images/example_hu_89a7072c2a03db4b.webp" type="image/webp" width="1531" height="801"&gt;
- &lt;img src="images/example.png" onclick="openModal(this)" alt="Example"
+ &lt;img src="images/example.png" alt="Example"
  width="1531" height="801"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Example"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
@@ -608,10 +603,11 @@ tutorial first or
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tasks/designs/undeploying-designs/images/undeploying-designs/undeploy_hu_ed4a4465979d0499.webp" type="image/webp" width="1276" height="1125"&gt;
- &lt;img src="images/undeploying-designs/undeploy.png" onclick="openModal(this)" alt="undeploying designs"
+ &lt;img src="images/undeploying-designs/undeploy.png" alt="undeploying designs"
  width="1276" height="1125"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: undeploying designs"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;!-- Text can be **bold**, _italic_, or ~~strikethrough~~. [Links](https://gohugo.io) should be blue with no underlines (unless hovered over).
@@ -959,8 +955,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/default.gif" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/default.gif" alt="Click"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -974,8 +971,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/click_and_drag.gif" onclick="openModal(this)" alt="Click and drag"
+ &lt;img src="images/click_and_drag.gif" alt="Click and drag"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click and drag"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -991,10 +989,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/click_hu_e81bf5123ff045fd.webp" type="image/webp" width="1126" height="462"&gt;
- &lt;img src="images/click.png" onclick="openModal(this)" alt="Click"
+ &lt;img src="images/click.png" alt="Click"
  width="1126" height="462"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1010,10 +1009,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/double_click_hu_83b454c3a6721403.webp" type="image/webp" width="1286" height="1120"&gt;
- &lt;img src="images/double_click.png" onclick="openModal(this)" alt="Double-click component"
+ &lt;img src="images/double_click.png" alt="Double-click component"
  width="1286" height="1120"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click component"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1027,8 +1027,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/text-box-double-click.gif" onclick="openModal(this)" alt="Double-click textbox"
+ &lt;img src="images/text-box-double-click.gif" alt="Double-click textbox"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Double-click textbox"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1044,10 +1045,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/understanding-tool-modes/images/right_click_hu_bc3b42b8509b13b4.webp" type="image/webp" width="743" height="702"&gt;
- &lt;img src="images/right_click.png" onclick="openModal(this)" alt="Right-click"
+ &lt;img src="images/right_click.png" alt="Right-click"
  width="743" height="702"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Right-click"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1061,8 +1063,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/select.gif" onclick="openModal(this)" alt="Box selection"
+ &lt;img src="images/select.gif" alt="Box selection"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Box selection"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1076,8 +1079,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_up_down.gif" onclick="openModal(this)" alt="Scroll"
+ &lt;img src="images/scroll_up_down.gif" alt="Scroll"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1091,8 +1095,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/zoom_in_out.gif" onclick="openModal(this)" alt="Zoom"
+ &lt;img src="images/zoom_in_out.gif" alt="Zoom"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Zoom"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1106,8 +1111,9 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/scroll_left_right.gif" onclick="openModal(this)" alt="Scroll left/right"
+ &lt;img src="images/scroll_left_right.gif" alt="Scroll left/right"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Scroll left/right"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/td&gt;
  &lt;/tr&gt;
@@ -1218,10 +1224,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/success-deploy_hu_bcb1f57ed3224ad7.webp" type="image/webp" width="1275" height="1122"&gt;
- &lt;img src="images/deploy-designs/success-deploy.png" onclick="openModal(this)" alt="success-deploy"
+ &lt;img src="images/deploy-designs/success-deploy.png" alt="success-deploy"
  width="1275" height="1122"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: success-deploy"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -1240,10 +1247,11 @@ Kanvas Designer offers three modes: Default, Pencil, and Connector, which behave
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/missing-ns_hu_ce9078de4b895068.webp" type="image/webp" width="1148" height="566"&gt;
- &lt;img src="images/deploy-designs/missing-ns.png" onclick="openModal(this)" alt="missing-ns"
+ &lt;img src="images/deploy-designs/missing-ns.png" alt="missing-ns"
  width="1148" height="566"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: missing-ns"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Integrating Assessments in the Academy</title><link>/cloud/academy/creating-content/integrating-assessments-in-the-academy/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/academy/creating-content/integrating-assessments-in-the-academy/</guid><description>&lt;p&gt;&lt;a href="https://cloud.layer5.io/academy/"&gt;Layer5 Cloud Academy&lt;/a&gt; implements &lt;strong&gt;Learning Paths&lt;/strong&gt;, &lt;strong&gt;Challenges&lt;/strong&gt;, and &lt;strong&gt;Certifications&lt;/strong&gt; to enrich the learner experience. We support multi-level assessments to guide and evaluate progress. The content structure is hierarchical and modular, enabling scalable learning design.&lt;/p&gt;
 &lt;p&gt;Think of it as a &lt;strong&gt;botanical garden&lt;/strong&gt;:&lt;/p&gt;
@@ -1323,10 +1331,11 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/concepts/identity-and-security/users/user-management/images/org_invite_hu_8dc70b7353643a06.webp" type="image/webp" width="2260" height="982"&gt;
- &lt;img src="images/org_invite.png" onclick="openModal(this)" alt="User Management options"
+ &lt;img src="images/org_invite.png" alt="User Management options"
  width="2260" height="982"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: User Management options"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;p&gt;Each action needs a permission in the current organization. The server also checks your role for some actions, so holding the permission through another role is not always enough.&lt;/p&gt;</description></item><item><title>Working with Components</title><link>/kanvas/getting-started/working-with-components/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/getting-started/working-with-components/</guid><description>&lt;h2 id="configuring-components" class="heading-link"&gt;
@@ -1342,10 +1351,11 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/getting-started/working-with-components/images/working-with-components/configuration-panel_hu_fd04d7811b478f64.webp" type="image/webp" width="2940" height="1266"&gt;
- &lt;img src="images/working-with-components/configuration-panel.png" onclick="openModal(this)" alt="configuration-panel"
+ &lt;img src="images/working-with-components/configuration-panel.png" alt="configuration-panel"
  width="2940" height="1266"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: configuration-panel"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Steps to Configure Components:&lt;/strong&gt;&lt;/p&gt;
@@ -1367,10 +1377,11 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/building-certifications/images/index-page_hu_68368cf0e80d09b4.webp" type="image/webp" width="1684" height="1384"&gt;
- &lt;img src="./images/index-page.png" onclick="openModal(this)" alt="example image"
+ &lt;img src="./images/index-page.png" alt="example image"
  width="1684" height="1384"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: example image"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -1446,11 +1457,11 @@ See the badge leaderboard in the [Leaderboard](https://badges.layer5.io/leaderbo
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/deploy-designs/clone-design.gif" onclick="openModal(this)" alt="Copy of a Design"
+ &lt;img src="images/deploy-designs/clone-design.gif" alt="Copy of a Design"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Copy of a Design"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;
-&lt;p&gt;This will create a copy of the catalog item to a new design, now owned by you.&lt;/p&gt;</description></item><item><title>Collaborative Editing</title><link>/kanvas/tutorials/collaborative-editing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tutorials/collaborative-editing/</guid><description>&lt;p&gt;Kanvas Designer supports team collaboration on infrastructure designs: you can share access, control who can open a design, review with inline comments, and work alongside teammates when they join the same design. This tutorial walks through a practical share-and-review flow on &lt;a href="https://kanvas.new"&gt;kanvas.new&lt;/a&gt;.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Collaborative Editing</title><link>/kanvas/tutorials/collaborative-editing/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tutorials/collaborative-editing/</guid><description>&lt;p&gt;Kanvas Designer supports team collaboration on infrastructure designs: you can share access, control who can open a design, review with inline comments, and work alongside teammates when they join the same design. This tutorial walks through a practical share-and-review flow on &lt;a href="https://kanvas.new"&gt;kanvas.new&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;For deeper reference, see &lt;a href="/kanvas/designer/sharing/"&gt;Sharing Designs&lt;/a&gt; and &lt;a href="/kanvas/designer/comments/"&gt;Reviewing Designs&lt;/a&gt;.&lt;/p&gt;
 
 &lt;h2 id="what-you-will-do" class="heading-link"&gt;
@@ -1573,10 +1584,11 @@ creating learning paths, challenges, and certifications by collecting all necess
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/cloud/academy/creating-content/using-content-template-creator/images/template-creator_hu_7864663dcbca87fe.webp" type="image/webp" width="1674" height="906"&gt;
- &lt;img src="images/template-creator.png" onclick="openModal(this)" alt="Academy Content Template Creator"
+ &lt;img src="images/template-creator.png" alt="Academy Content Template Creator"
  width="1674" height="906"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Academy Content Template Creator"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 &lt;ol&gt;
@@ -1635,8 +1647,9 @@ Choose the option that matches your workflow (see table below).&lt;/li&gt;
 
 
 &lt;div class="md__image"&gt;
- &lt;img src="images/export-modal.gif" onclick="openModal(this)" alt="Export Icon"
+ &lt;img src="images/export-modal.gif" alt="Export Icon"
  class="md-image-responsive" /&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Export Icon"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Tokens</title><link>/cloud/concepts/identity-and-security/tokens/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/concepts/identity-and-security/tokens/</guid><description>&lt;h2 id="what-tokens-are" class="heading-link"&gt;
  What tokens are
@@ -1716,10 +1729,11 @@ Choose the option that matches your workflow (see table below).&lt;/li&gt;
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/designer/pin-model-to-dock/images/pin-to-dock_hu_c3c62d21f63f4f37.webp" type="image/webp" width="1646" height="758"&gt;
- &lt;img src="images/pin-to-dock.png" onclick="openModal(this)" alt="Pin To Dock action"
+ &lt;img src="images/pin-to-dock.png" alt="Pin To Dock action"
  width="1646" height="758"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Pin To Dock action"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Public Event Feed</title><link>/cloud/reference/api-reference/public-event-feed/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/reference/api-reference/public-event-feed/</guid><description>&lt;!-- markdownlint-configure-file {
  "MD041": false,
@@ -163536,10 +163550,11 @@ To pin a model to the dock in Layer5 Kanvas, click the pin icon next to the mode
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tutorials/artifacthub/publish-to-artifacthub/images/publish-to-artifacthub/2024-07-30_1_hu_ccf745aaec17101b.webp" type="image/webp" width="538" height="720"&gt;
- &lt;img src="images/publish-to-artifacthub/2024-07-30_1.png" onclick="openModal(this)" alt=""
+ &lt;img src="images/publish-to-artifacthub/2024-07-30_1.png" alt=""
  width="538" height="720"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;
 
@@ -163555,10 +163570,11 @@ To pin a model to the dock in Layer5 Kanvas, click the pin icon next to the mode
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
  &lt;source srcset="/contentimg/kanvas/tutorials/artifacthub/publish-to-artifacthub/images/publish-to-artifacthub/2024-07-30_2_hu_e7606f6d3d3a8159.webp" type="image/webp" width="2940" height="1656"&gt;
- &lt;img src="images/publish-to-artifacthub/2024-07-30_2.png" onclick="openModal(this)" alt=""
+ &lt;img src="images/publish-to-artifacthub/2024-07-30_2.png" alt=""
  width="2940" height="1656"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
+ &lt;button type="button" class="md__image-trigger" aria-label="Expand image"&gt;&lt;/button&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description></item><item><title>Search Results</title><link>/search/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/search/</guid><description/></item><item><title>Troubleshooting Kanvas</title><link>/kanvas/reference/troubleshooting/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/reference/troubleshooting/</guid><description>&lt;div class="alert alert-custom" style="border-color: #3772ff;" role="alert"&gt;
  &lt;h4 class="alert-heading" style="color: #3772ff;"&gt;Asking for help from within Kanvas&lt;/h4&gt;
