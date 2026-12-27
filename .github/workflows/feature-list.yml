@@ -26,16 +26,19 @@ jobs:
         with:
           node-version: 20
 
+      - name: Run feature CSV tests
+        run: node --test .github/build/features-to-json.test.js
+
       - name: Fetch spreadsheets and process updates
         run: |
           curl -f -L "$SPREADSHEET_URL" -o .github/build/spreadsheet.csv
-          if grep -qiE '<(!DOCTYPE|html)' .github/build/spreadsheet.csv || ! grep -q "Category" .github/build/spreadsheet.csv; then
+          if head -n 1 .github/build/spreadsheet.csv | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Category" .github/build/spreadsheet.csv; then
             echo "Error: Downloaded spreadsheet.csv is invalid or not CSV."
             exit 1
           fi
 
           curl -f -L "$PERMISSIONS_SPREADSHEET_URL" -o .github/build/features-permissions.csv
-          if grep -qiE '<(!DOCTYPE|html)' .github/build/features-permissions.csv || ! grep -q "Tech" .github/build/features-permissions.csv; then
+          if head -n 1 .github/build/features-permissions.csv | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Tech" .github/build/features-permissions.csv; then
             echo "Error: Downloaded features-permissions.csv is invalid or not CSV."
             exit 1
           fi

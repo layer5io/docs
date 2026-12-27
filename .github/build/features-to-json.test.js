@@ -21,40 +21,46 @@ test("parseCSV handles quoted embedded newlines and commas", () => {
   assert.equal(rows[2][3], "Create, Edit");
 });
 
-test("reconcileTiers aligns missing tier label with comparisonTiers flags", () => {
-  const res = reconcileTiers("", {
+test("reconcileTiers encodes and decodes tier flags bijectively", () => {
+  const allFour = reconcileTiers("", {
     free: true,
     teamDesigner: true,
     teamOperator: true,
     enterprise: true,
   });
-  assert.equal(res.subscriptionTier, "Free");
-  assert.deepEqual(res.comparisonTiers, {
+  assert.equal(allFour.subscriptionTier, "Free|TeamDesigner|TeamOperator|Enterprise");
+  assert.deepEqual(reconcileTiers(allFour.subscriptionTier, {}), allFour);
+
+  const freeOnly = reconcileTiers("", {
     free: true,
-    teamDesigner: true,
-    teamOperator: true,
-    enterprise: true,
+    teamDesigner: false,
+    teamOperator: false,
+    enterprise: false,
   });
+  assert.equal(freeOnly.subscriptionTier, "Free");
+  assert.deepEqual(reconcileTiers(freeOnly.subscriptionTier, {}), freeOnly);
 });
 
-test("reconcileTiers aligns missing comparisonTiers flags with subscriptionTier", () => {
-  const designer = reconcileTiers("TeamDesigner", {});
-  assert.equal(designer.subscriptionTier, "TeamDesigner");
+test("reconcileTiers expands minimum-plan shorthand when requested", () => {
+  const designer = reconcileTiers("TeamDesigner", {}, { expandTierImplications: true });
+  assert.equal(designer.subscriptionTier, "TeamDesigner|Enterprise");
   assert.deepEqual(designer.comparisonTiers, {
     free: false,
     teamDesigner: true,
     teamOperator: false,
     enterprise: true,
   });
+  assert.deepEqual(reconcileTiers(designer.subscriptionTier, {}), designer);
 
-  const team = reconcileTiers("Team", {});
-  assert.equal(team.subscriptionTier, "TeamDesigner|TeamOperator");
+  const team = reconcileTiers("Team", {}, { expandTierImplications: true });
+  assert.equal(team.subscriptionTier, "TeamDesigner|TeamOperator|Enterprise");
   assert.deepEqual(team.comparisonTiers, {
     free: false,
     teamDesigner: true,
     teamOperator: true,
     enterprise: true,
   });
+  assert.deepEqual(reconcileTiers(team.subscriptionTier, {}), team);
 });
 
 test("reconcileTiers resolves conflicts between subscriptionTier and comparisonTiers", () => {
@@ -64,7 +70,7 @@ test("reconcileTiers resolves conflicts between subscriptionTier and comparisonT
     teamOperator: true,
     enterprise: true,
   });
-  assert.equal(res.subscriptionTier, "TeamOperator");
+  assert.equal(res.subscriptionTier, "TeamOperator|Enterprise");
   assert.deepEqual(res.comparisonTiers, {
     free: false,
     teamDesigner: false,
@@ -82,36 +88,39 @@ test("normalizeDocsUrl handles empty, MISSING, and NEEDS IMPROVEMENT prefixes", 
   );
 });
 
-test("parseFeatureRows and mergeFeatureEntries preserve undocumented rows and tech column", () => {
+test("parseFeatureRows and mergeFeatureEntries preserve undocumented rows, exact Docs tech precedence, and distinct secondary features", () => {
   const primaryCsv = [
     "This sheet is for purposes of classifying features,,,,,,,",
     'Theme,"Category\nOrder",Category,"Function\nOrder",Function,Feature,Subscription Tier,Free,Team Designer,Team Operator,Enterprise,Exclude,Docs',
-    ',0,Configuration Management,2,Export Designs,Export designs,,x,x,x,x,,https://docs.layer5.io/kanvas/designer/export-designs/',
+    ',0,Designs,2,Export,Export designs,,x,x,x,x,,https://docs.layer5.io/kanvas/designer/export-designs/',
     ",1,Kanvas,3,Layers,Manage layers,,x,x,x,x,,",
   ].join("\n");
 
   const permissionsCsv = [
     ",Entitlement,,,,,Authorization",
     "Theme (also: Keychain Name),Category,Function,Feature,Primary Persona,Source,Subscription Tier,Free Comparison Tier,TeamDesigner Comparison Tier,TeamOperator Comparison Tier,Enterprise Comparison Tier,Tech,Released in Version,Pricing page?,Video?,Documented?",
+    "Views,Views,Export,Export views,Operator,Closed,,,x,,x,Server,,,,https://docs.layer5.io/kanvas/operator/views/",
+    "Designs,Catalog,Export,Export YAML,Designer,Closed,,,x,,x,Kanvas,,,,https://docs.layer5.io/kanvas/designer/export-designs/#yaml",
+    "Designs,Catalog,Export,Export OCI,Designer,Closed,,,x,,x,Kanvas,,,,https://docs.layer5.io/kanvas/designer/export-designs/#oci",
+    "Designs,Catalog,Export,Export designs,Designer,Closed,Free,x,x,x,x,Kanvas,,,,https://docs.layer5.io/kanvas/designer/export-designs/",
     "GitOps,Review,Snapshots,GitOps snapshots,Developer,Closed,Enterprise,,,,,Kanvas,,,,",
     "Kanvas,Components,Lock components,Lock canvas components,Designer,Closed,,,x,,x,Kanvas,,,,",
-    "Configuration Management,Configuration Management,Export Designs,Export designs,,,Free,x,x,x,x,Kanvas,,,,https://docs.layer5.io/kanvas/designer/export-designs/",
   ].join("\n");
 
   const primary = parseFeatureRows(primaryCsv);
   const secondary = parseFeatureRows(permissionsCsv);
   const merged = mergeFeatureEntries(primary, secondary);
 
-  assert.equal(merged.length, 4);
-  assert.equal(merged[0].function, "Export Designs");
+  assert.equal(merged[0].function, "Export");
   assert.equal(merged[0].tech, "Kanvas");
-  assert.equal(merged[0].subscriptionTier, "Free");
+  assert.equal(merged[0].subscriptionTier, "Free|TeamDesigner|TeamOperator|Enterprise");
   assert.equal(merged[1].function, "Layers");
-  assert.equal(merged[1].docs, "");
   assert.equal(merged[1].tech, "Kanvas");
-  assert.equal(merged[2].function, "Snapshots");
-  assert.equal(merged[2].tech, "Kanvas");
-  assert.equal(merged[2].comparisonTiers.enterprise, true);
-  assert.equal(merged[3].function, "Lock components");
-  assert.equal(merged[3].subscriptionTier, "TeamDesigner");
+
+  const secondaryExports = merged.filter(x => x.category === "Catalog" && x.function === "Export");
+  assert.equal(secondaryExports.length, 3);
+  assert.ok(secondaryExports.some(x => x.feature === "Export YAML"));
+  assert.ok(secondaryExports.some(x => x.feature === "Export OCI"));
+  assert.ok(merged.some(x => x.function === "Snapshots" && x.tech === "Kanvas"));
+  assert.ok(merged.some(x => x.function === "Lock components" && x.subscriptionTier === "TeamDesigner|Enterprise"));
 });

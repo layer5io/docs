@@ -129,18 +129,12 @@ function parseSubscriptionTokens(rawTier) {
 }
 
 function deriveSubscriptionTier(flags) {
-  const { free, teamDesigner, teamOperator, enterprise } = flags;
-  if (free && teamDesigner && teamOperator && enterprise) return "Free";
-  if (!free && teamDesigner && teamOperator && enterprise) return "TeamDesigner|TeamOperator";
-  if (!free && teamDesigner && !teamOperator && enterprise) return "TeamDesigner";
-  if (!free && !teamDesigner && teamOperator && enterprise) return "TeamOperator";
-  if (!free && !teamDesigner && !teamOperator && enterprise) return "Enterprise";
-
-  const active = TIER_KEYS.filter(key => flags[key]).map(key => TIER_CANONICAL_NAME[key]);
-  return active.join("|");
+  return TIER_KEYS.filter(key => flags[key])
+    .map(key => TIER_CANONICAL_NAME[key])
+    .join("|");
 }
 
-function reconcileTiers(rawTier, rawFlags) {
+function reconcileTiers(rawTier, rawFlags, { expandTierImplications = false } = {}) {
   const hasExplicitFlag = TIER_KEYS.some(key => Boolean(rawFlags[key]));
   if (hasExplicitFlag) {
     const comparisonTiers = {
@@ -175,11 +169,15 @@ function reconcileTiers(rawTier, rawFlags) {
     enterprise: false,
   };
   for (const token of parsedTokens) {
-    const implied = TIER_IMPLICATIONS[token];
-    for (const key of TIER_KEYS) {
-      if (implied[key]) {
-        comparisonTiers[key] = true;
+    if (expandTierImplications) {
+      const implied = TIER_IMPLICATIONS[token];
+      for (const key of TIER_KEYS) {
+        if (implied[key]) {
+          comparisonTiers[key] = true;
+        }
       }
+    } else {
+      comparisonTiers[token] = true;
     }
   }
 
@@ -254,7 +252,8 @@ function parseFeatureRows(csvText) {
         teamDesigner: parseBooleanFlag(cell(row, cols.teamDesigner)),
         teamOperator: parseBooleanFlag(cell(row, cols.teamOperator)),
         enterprise: parseBooleanFlag(cell(row, cols.enterprise)),
-      }
+      },
+      { expandTierImplications: true }
     );
 
     entries.push({
@@ -286,7 +285,7 @@ function pickUniqueTech(set) {
 }
 
 function buildFeatureKey(entry) {
-  return `${entry.category.toLowerCase()}||${entry.function.toLowerCase()}||${normalizeUrlKey(entry.docs)}`;
+  return `${entry.category.toLowerCase()}||${entry.function.toLowerCase()}||${entry.feature.toLowerCase()}||${normalizeExactUrlKey(entry.docs)}`;
 }
 
 function mergeFeatureEntries(primaryEntries, secondaryEntries) {
@@ -323,8 +322,8 @@ function mergeFeatureEntries(primaryEntries, secondaryEntries) {
     const tech =
       item.tech ||
       pickUniqueTech(techByCatFn.get(catFnKey)) ||
-      pickUniqueTech(techByFn.get(fnKey)) ||
       pickUniqueTech(techByExactDocs.get(exactDocsKey)) ||
+      pickUniqueTech(techByFn.get(fnKey)) ||
       pickUniqueTech(techByDocs.get(docsKey)) ||
       (item.category.toLowerCase() === "kanvas" ? "Kanvas" : "");
 

@@ -30,7 +30,7 @@ jobs:
       - name: Dump pricing list from the spreadsheet
         run: |
           curl -f -L "$spreadsheet_uri" -o "./pricing-list.csv"
-          if grep -qiE '<(!DOCTYPE|html)' "./pricing-list.csv" || ! grep -q "Subscription Tier" "./pricing-list.csv"; then
+          if head -n 1 "./pricing-list.csv" | grep -qiE '^[[:space:]]*<(!DOCTYPE|html)' || ! grep -q "Subscription Tier" "./pricing-list.csv"; then
             echo "Error: Downloaded pricing-list.csv is invalid or corrupted."
             exit 1
           fi

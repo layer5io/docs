@@ -7,7 +7,7 @@
     "function": "Infrastructure as Design",
     "feature": "Drag-n-drop cloud native infrastructure designer to configure, model, and deploy your workloads",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -24,7 +24,7 @@
     "function": "Export Designs",
     "feature": "Export a latest version of design in any supported format: Kubernetes Manifest, Helm Chart, Docker Compose, Artifact Hub and as any OCI, YAML, or JSON.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -41,7 +41,7 @@
     "function": "350 Built-in Models",
     "feature": "Thousands of standardized components to represent complex systems, providing logical architecture of your infrastructure.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -58,7 +58,7 @@
     "function": "Custom Models",
     "feature": "Define new components, relationships, and policies as needed. Import/export your custom models as OCI images.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -92,7 +92,7 @@
     "function": "Design Review Notifications",
     "feature": "In-line commenting. Threaded discussions. Notifications w/user mentions. Silence notifications. Resolve and reopen comments. Comment history.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -126,7 +126,7 @@
     "function": "Validate Infrastructure Configuration",
     "feature": "Static validation of configured parameters for design completeness and accuracy.",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -160,7 +160,7 @@
     "function": "Drag-n-drop pattern (merge with existing nodes on canvas)",
     "feature": "Like a Google Doc, Designs are a user's primary tool for collaborative authorship of their infrastructure and services. A Design describes all the resources and their properties that users wants for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to drag and drop a design onto the canvas to merge with exisitng nodes on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -177,7 +177,7 @@
     "function": "Intelligent Inference",
     "feature": "Relationeirarchical relationships",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -194,7 +194,7 @@
     "function": "Change design layout",
     "feature": "Like a Google Doc, Designs are a user's primary tool for collaborative authorship of their infrastructure and services. A Design describes all the resources and their properties that users wants for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to change the layout of the components in the design.",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -245,7 +245,7 @@
     "function": "Create blank designs",
     "feature": "The canvas is where the design and all it's components are displayed and configured. This permission grants the user the ability to remove all current entities from the canvas and create a new one to start from scratch",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -262,7 +262,7 @@
     "function": "Save designs",
     "feature": "Like a Google Doc, Designs are your primary tool for collaborative authorship of your infrastructure and services. A Design describes all the resources and their properties that you want for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to save a design (while logged in)",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -279,7 +279,7 @@
     "function": "Discovery of existing infrastructure",
     "feature": "Discover clusters and/or import existing Kubernetes applications. Visualize their architecture, and gain a clear understanding of how different components interact.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -296,7 +296,7 @@
     "function": "Robust CLI",
     "feature": "Seamlessly manage your configurations, deployments, and interactions through our intuitive and powerful command-line interface: mesheryctl",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -313,7 +313,7 @@
     "function": "Environments, Deployments, & Dry-runs",
     "feature": "Operational control of infrastructure and applications by group. Deploy to multiple Environments. Test and verify configuration changes prior to deployment.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -330,7 +330,7 @@
     "function": "Web-based Terminal",
     "feature": "Direct terminal access to one ore more pods/containers simultaneously. Integrated experience.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -347,7 +347,7 @@
     "function": "Standard Metrics",
     "feature": "Real-time resource metrics for managed workloads.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -364,7 +364,7 @@
     "function": "Assign Views to Workspace",
     "feature": "Add new views to workspace",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -381,7 +381,7 @@
     "function": "Export views",
     "feature": "Export views to JSON format",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -398,7 +398,7 @@
     "function": "Share Views",
     "feature": "Share views with anyone within your organization, and make your design easily accessible to all relevant team members.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -415,7 +415,7 @@
     "function": "Stream Container Logs",
     "feature": "Stream and search logs from one or more pod/container simultaneously to observe application behavior and identify issues in real time.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -432,7 +432,7 @@
     "function": "Deployments and Deployment dry-runs",
     "feature": "Test and verify configuration changes in a separate environment.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -449,7 +449,7 @@
     "function": "Multiple Kubernetes Clusters",
     "feature": "Management and ongoing synchronization of cloud native infrastructure across any number of Clouds and Kubernetes clusters.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -466,7 +466,7 @@
     "function": "Multi-Cloud Integration",
     "feature": "Management and ongoing synchronization of AWS and GCP services, workloads and changes across any number of accounts.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -483,7 +483,7 @@
     "function": "Orchestration: Provisioning / Deprovisioning",
     "feature": "Provision and deprovision cloud native infrastructure using your designs.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -500,7 +500,7 @@
     "function": "Orchestration: Deprovisioning",
     "feature": "Retract all resources used in a Meshery design from the cluster",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -517,7 +517,7 @@
     "function": "Whiteboarding",
     "feature": "Pencil for freeform drawing of any shapes",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -534,7 +534,7 @@
     "function": "500 Built-in Shapes, Pen and Pencil",
     "feature": "Draw shapes, lines, text, customize style, drag and drop images and text files to represent the components and relationships of between your infrastructure components.",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -551,7 +551,7 @@
     "function": "Layers",
     "feature": "Use layers to show, hide, and group objects on the same board—perfect for building detailed diagrams or revealing project phases.",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -568,7 +568,7 @@
     "function": "Load Generation and Performance Testing",
     "feature": "Continuous visibility across all of your clusters and workloads. Single or multiple results in standardized format.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -585,7 +585,7 @@
     "function": "Performance Profiles",
     "feature": "Define, name, and save performance profiles. Share performance profiles and test results with individual users or teams.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -602,7 +602,7 @@
     "function": "Comparative Testing",
     "feature": "Visual comparison of performance test results.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -619,7 +619,7 @@
     "function": "Capacity, soak, and burst testing",
     "feature": "Protocols: HTTP, HTTPS, TCP, gRPC with configuration duration, concurrency",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -653,7 +653,7 @@
     "function": "Scheduling of tests",
     "feature": "Schedule one-time or reoccurring performance tests.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -670,7 +670,7 @@
     "function": "Distributed Load Generator",
     "feature": "Support testing multiple endpoints simultaneously",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -687,7 +687,7 @@
     "function": "Distributed Load Generator",
     "feature": "Multiple Meshery Servers or Meshery Adapters generating load, collecting and coalescing results into a single report.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -704,7 +704,7 @@
     "function": "Team Design Review",
     "feature": "Multiple users to simultaneously edit a document, leave comments directly on specific text sections, and track changes made by others, enabling efficient collaboration and feedback loops during the review process.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -721,7 +721,7 @@
     "function": "Collaborative Infrastructure Design",
     "feature": "Create and collaborate in online designs in real-time.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -738,7 +738,7 @@
     "function": "Public and Private Designs",
     "feature": "Invite any user to collaborate on your public or private designs.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -755,7 +755,7 @@
     "function": "Collaborative Infrastructure Views",
     "feature": "Simultaneously manage your infrastructure using shared views in real-time. See the status of your deployments, monitor performance, and troubleshoot issues. Views provide tools for interacting with your cluster, such as terminal access and log streaming.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -772,7 +772,7 @@
     "function": "Public and Private Views",
     "feature": "Invite any user to collaborate on your public or private views.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -789,7 +789,7 @@
     "function": "Built-in Roles",
     "feature": "Predefined user roles: Organization Admin, Team Admin, Workspace Admin",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -806,7 +806,7 @@
     "function": "Identity through OAuth",
     "feature": "Use third-party identity providers, Google and GitHub, to manage the identities of your organization's members.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -823,7 +823,7 @@
     "function": "Teams",
     "feature": "Establish new team for organizing groups of users and resource access. Single organization, multiple teams.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -840,7 +840,7 @@
     "function": "Custom Roles",
     "feature": "Assign User Roles, Assign Keychains to Roles",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -857,7 +857,7 @@
     "function": "Resource Access Management",
     "feature": "Manage access to designs on a team-by-team, or individual user, basis.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -942,7 +942,7 @@
     "function": "My Workspace",
     "feature": "My Workspace is your always available, primary space for storing designs, views, and models that you own.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -959,7 +959,7 @@
     "function": "GitOps Snapshots",
     "feature": "Visual insights in your pull requests in GitHub. Verify your workload designs and Kubernetes cluster configurations prior to accepting and merging pull requests.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -976,7 +976,7 @@
     "function": "Manage Workspace Team and Environment Access",
     "feature": "Assign designs, views, users, and environments to shared workspaces.",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -993,7 +993,7 @@
     "function": "Shared Workspaces",
     "feature": "Shared Workspaces are collaborative spaces that you can use to store and collaborate on files within and between teams. Easily share files with customizable permissions (edit, comment, view). Create up to 10 shared workspaces per organization.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1027,7 +1027,7 @@
     "function": "Assign Environments to Workspaces",
     "feature": "Grant workspaces access to environments and their resources.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -1061,7 +1061,7 @@
     "function": "Public Catalog: 400 Cloud Native Patterns",
     "feature": "A library of pre-built design patterns and operational templates for common deployment scenarios, simplifying the configuration process and ensuring best practices.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1163,7 +1163,7 @@
     "function": "View Filters",
     "feature": "View all public and published filters of other team members and private of signed-in user",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -1231,7 +1231,7 @@
     "function": "Credentials and Connections",
     "feature": "Assign connections to environment",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -1401,7 +1401,7 @@
     "function": "Community Support",
     "feature": "Get help with most of your questions and issues in our Community Forum.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1418,7 +1418,7 @@
     "function": "Standard Support",
     "feature": "Support can help you troubleshoot issues you run into. Get support via email.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1605,7 +1605,7 @@
     "function": "Install extension",
     "feature": "Install or enable or disabble extensions in Meshery",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1622,7 +1622,7 @@
     "function": "",
     "feature": "Pencil is tool mode that allows users to draw freehand shapes. This permission grants user the ability to use the pencil mode.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1656,7 +1656,7 @@
     "function": "Update User Profile",
     "feature": "Directly create a new user account within a team.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1673,7 +1673,7 @@
     "function": "Invite User to Team",
     "feature": "Send a request for a user to join a team.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1690,7 +1690,7 @@
     "function": "Remove User from Team",
     "feature": "Discontinue user membership of a team and team resources.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1741,7 +1741,7 @@
     "function": "mesheryctl",
     "feature": "Windows, Linux, MacOS",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1758,7 +1758,7 @@
     "function": "Meshery Server",
     "feature": "Minikube, Docker, OpenShift",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1775,7 +1775,7 @@
     "function": "Meshery Server",
     "feature": "EKS, GKE, AKS, OKE",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1826,7 +1826,7 @@
     "function": "Connect your Github Account",
     "feature": "Link your social sign-in with GitHub to your existing user account.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1843,7 +1843,7 @@
     "function": "Connect your Google Account",
     "feature": "Link your social sign-in with Google to your existing user account.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1894,7 +1894,7 @@
     "function": "Webhook",
     "feature": "Signal pass or fail: to proceed or rollback a deployment",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1911,7 +1911,7 @@
     "function": "Assess and Characterize Service Performance",
     "feature": "Signal pass or fail: to proceed or rollback a deployment",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1928,7 +1928,7 @@
     "function": "Verify conformance; return results and green/red light",
     "feature": "",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -1979,7 +1979,7 @@
     "function": "Assign Roles to Team members",
     "feature": "Assign roles to users in a team",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -1996,7 +1996,7 @@
     "function": "Open Team Invite",
     "feature": "This governs the team's invitation permissions, determining whether the team is allowed to extend invitations to new individuals to join through open invite link.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2115,7 +2115,7 @@
     "function": "Roles",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2183,7 +2183,7 @@
     "function": "Connections: Cluster discovery",
     "feature": "Day 2 support for ongoing synchronization of Kubernetes configuration, workloads and service mesh changes.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2200,7 +2200,7 @@
     "function": "Connections: Add cluster",
     "feature": "Add Kubernetes cluster",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2217,7 +2217,7 @@
     "function": "Change connection state",
     "feature": "Change connection state",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2234,7 +2234,7 @@
     "function": "Flush Meshsync data",
     "feature": "Clearing the database by clicking on the `Flush MeshSync`",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2251,7 +2251,7 @@
     "function": "Register discovered Meshsync resource",
     "feature": "Register discovered Meshsync resource to change state to connection",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2268,7 +2268,7 @@
     "function": "Delete a connection",
     "feature": "Delete a connection",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2285,7 +2285,7 @@
     "function": "Facilitate collection of debug for ease of issue reporting.",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2302,7 +2302,7 @@
     "function": "Policy",
     "feature": "Policy Evaluation Mechanism",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2319,7 +2319,7 @@
     "function": "Policy",
     "feature": "Classification of Policy Evaluation into client-side, server-side, and cluster-side moments of evaluation and their distinctions.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2336,7 +2336,7 @@
     "function": "Dynamic Registration",
     "feature": "Server: Support for real-time configuration of multi-cluster Meshery Operation as initiated by hosts registering new models.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2353,7 +2353,7 @@
     "function": "Models",
     "feature": "MeshSync: Configurable and Tiered Discovery",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2370,7 +2370,7 @@
     "function": "MeshSync",
     "feature": "Support for runtime registration of new fingerprints.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2387,7 +2387,7 @@
     "function": "MeshSync",
     "feature": "Support for composite fingerprints where keys span multiple entities (or not just the entity being discovered).",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2404,7 +2404,7 @@
     "function": "Telemetry",
     "feature": "Server/UI: Multiple Telemetry Providers and Custom Boards",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2421,7 +2421,7 @@
     "function": "Telemetry",
     "feature": "Server/UI: User-defined Dashboards and Metrics",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2438,7 +2438,7 @@
     "function": "Static Generation",
     "feature": "Artifact Hub as a Registrant",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2455,7 +2455,7 @@
     "function": "Static Generation",
     "feature": "OperatorHub as a Registrant. Support for OLM format.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2472,7 +2472,7 @@
     "function": "Connections",
     "feature": "Registation of connections and credentials",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2489,7 +2489,7 @@
     "function": "Models/Components",
     "feature": "Connecting to Flux as Connection",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2506,7 +2506,7 @@
     "function": "View Settings",
     "feature": "View settings in Meshery",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2523,7 +2523,7 @@
     "function": "Connect adapter",
     "feature": "Configure and connect to Meshery adapters",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2540,7 +2540,7 @@
     "function": "Connect Metrics",
     "feature": "Configure and connect to metrics like Grafana and Promethues",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2557,7 +2557,7 @@
     "function": "View Metrics",
     "feature": "View already configured metrics",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2574,7 +2574,7 @@
     "function": "View Registry",
     "feature": "Explore entities within capabilities registry",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2591,7 +2591,7 @@
     "function": "Reset Database",
     "feature": "Reset Meshery database",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -2659,7 +2659,7 @@
     "function": "Manage cloud native infrastructure life cycle",
     "feature": "This permission grants the user the ability to manage infrastructure life cycles within meshery. Meshery allows users to visualize, work on and manage various cloud native technologies.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2676,7 +2676,7 @@
     "function": "Manage cloud native infrastructure configuration",
     "feature": "Manage configuration for applications like EmojiVoto, HTTPBin, Image Hub, Istio Book Info",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2693,7 +2693,7 @@
     "function": "Apply cloud native infrastructure configuration",
     "feature": "Configure infrastructure with some predefined options like Automatic Sidecar injection, Envoy Filter, Policy",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2710,7 +2710,7 @@
     "function": "Validate cloud native infrastructure configuration",
     "feature": "Validate cloud native infrastructure  configuration against best practices like Analyze Running Configuration, SMI conformance",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2727,7 +2727,7 @@
     "function": "Apply custom cloud native configuration",
     "feature": "This permission grants the user the ability to apply custom configuration and customize existing configuration of thier cloud native infrastructure",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2744,7 +2744,7 @@
     "function": "Deploy cloud native infrastructure",
     "feature": "This permission grants the user the ability to deploy their infrastructure to a cluster through Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2761,7 +2761,7 @@
     "function": "Undeploy cloud native infrastructure",
     "feature": "This permission grants the user the ability to undeploy their infrastructure from a cluster through Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2778,7 +2778,7 @@
     "function": "View cloud native infrastructure",
     "feature": "This permission grants the user the ability to view all cloud native infrastructure in Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -2880,7 +2880,7 @@
     "function": "Connect your Github Account",
     "feature": "Link your social sign-in with GitHub to your existing user account.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2897,7 +2897,7 @@
     "function": "Connect your Google Account",
     "feature": "Link your social sign-in with Google to your existing user account.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -2982,7 +2982,7 @@
     "function": "Open in Playground",
     "feature": "Opens design in a Kanvas (currently, specifically in the playground.meshery.io Kanvas)",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3016,7 +3016,7 @@
     "function": "View Designs",
     "feature": "View all public and published designs of other team members and private of signed-in user",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3033,7 +3033,7 @@
     "function": "View Filters",
     "feature": "View all public and published filters of other team members and private of signed-in user",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3050,7 +3050,7 @@
     "function": "View Catalog Requests",
     "feature": "View the catalog publication request queue",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3067,7 +3067,7 @@
     "function": "Approve Catalog Request",
     "feature": "Approve catalog publication requests",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3084,7 +3084,7 @@
     "function": "Deny Catalog Request",
     "feature": "Deny catalog publication requests",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3101,7 +3101,7 @@
     "function": "View Private Designs",
     "feature": "View private designs of the org",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3118,7 +3118,7 @@
     "function": "View Public Designs",
     "feature": "View public designs of the org",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3135,7 +3135,7 @@
     "function": "View Published Designs",
     "feature": "View published designs of the org",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3152,7 +3152,7 @@
     "function": "Create new design",
     "feature": "Create new Meshery design",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3169,7 +3169,7 @@
     "function": "Import Design",
     "feature": "Import a design",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3183,10 +3183,180 @@
     "categoryOrder": "",
     "category": "Designs",
     "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Kubernetes Manifest",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Meshery Design (YAML)",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Helm Chart",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Docker Compose",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Meshery Design (OCI Image)",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from Kubernetes Manifest, Helm Chart, or Docker Compose",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from GitHub",
+    "tech": "Cloud",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from GitLab",
+    "tech": "Server",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from BitBucket",
+    "tech": "Server",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Import Design",
+    "feature": "Import a design from your local filesystem",
+    "tech": "Server",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/getting-started/import-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
     "function": "Export Design",
     "feature": "Embed a design in a webpage",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3203,7 +3373,7 @@
     "function": "Export Design",
     "feature": "Export a design in source type format (Kubernetes Manifest, Helm Chart, Docker Compose)",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3217,10 +3387,61 @@
     "categoryOrder": "",
     "category": "Designs",
     "functionOrder": "",
+    "function": "Export Design",
+    "feature": "Export a latest version of design in Meshery Design (YAML format)",
+    "tech": "Server",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
+    "comparisonTiers": {
+      "free": true,
+      "teamDesigner": true,
+      "teamOperator": true,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/designer/export-designs/#exporting-as-a-design-file"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Export Design",
+    "feature": "Export a latest version of design in Meshery Design (OCI format)",
+    "tech": "Server",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/designer/export-designs/#exporting-as-an-oci-image"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
     "function": "Standard Design Export",
     "feature": "Export a latest version of design in Meshery Design (OCI format, YAML format) Export a design in source type format (Kubernetes Manifest, Helm Chart, Docker Compose)",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/designer/export-designs/"
+  },
+  {
+    "theme": "Catalog Management",
+    "categoryOrder": "",
+    "category": "Designs",
+    "functionOrder": "",
+    "function": "Export Design",
+    "feature": "Export a design at a specific version",
+    "tech": "GitHub (OCI)",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3373,7 +3594,7 @@
     "function": "Edit design",
     "feature": "Edit a design",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3390,7 +3611,7 @@
     "function": "Delete a design",
     "feature": "Delete a design",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3407,7 +3628,7 @@
     "function": "Evaluate Relationships",
     "feature": "Evaluate relationships inside a design",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3424,7 +3645,7 @@
     "function": "Download a design",
     "feature": "Download a Meshery design in OCI or YAML format",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3441,7 +3662,7 @@
     "function": "Import Filter",
     "feature": "Import a filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3458,7 +3679,7 @@
     "function": "Publish WASM Filter",
     "feature": "Publish WASM Filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3475,7 +3696,7 @@
     "function": "Unpublish WASM Filter",
     "feature": "Unpublish WASM Filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3492,7 +3713,7 @@
     "function": "Download a WASM filter",
     "feature": "Download a WASM filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3509,7 +3730,7 @@
     "function": "Details of WASM Filter",
     "feature": "Check information or details of a WASM filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3526,7 +3747,7 @@
     "function": "Edit WASM filter",
     "feature": "Edit WASM filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3543,7 +3764,7 @@
     "function": "Clone WASM Filter",
     "feature": "Clone WASM filter from catalog, which allows customizing filter and use it in design",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3560,7 +3781,7 @@
     "function": "Delete WASM Filter",
     "feature": "Delete WASM filter permanently from catalog.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3577,7 +3798,7 @@
     "function": "WASM Filter and filter",
     "feature": "Import, Unpublish, Publish, Download, Edit, Clone, Delete, Details of WASM Filter",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3594,7 +3815,7 @@
     "function": "View Content Items",
     "feature": "View the content items of the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3611,7 +3832,7 @@
     "function": "Create Content Item",
     "feature": "Create a content item in the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3628,7 +3849,7 @@
     "function": "Edit Content Item",
     "feature": "Edit a content item of the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3645,7 +3866,7 @@
     "function": "Delete Content Item",
     "feature": "Delete a content item of the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3662,7 +3883,7 @@
     "function": "Invite any Meshery Cloud user, or all Meshery users",
     "feature": "Invite any Meshery Cloud user, or all Meshery users, to work with you on a public design that control – including making changes and releasing new versions.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3713,7 +3934,7 @@
     "function": "Discuss any design by leaving review comments",
     "feature": "Discuss any design by leaving review comments or notes on a specific design. Control who has access, notify discussion participants with updates, and link from anywhere.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3730,7 +3951,7 @@
     "function": "Manage access to designs",
     "feature": "Manage access to designs on a team-by-team, or individual user, basis.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3747,7 +3968,7 @@
     "function": "Manage access to views",
     "feature": "Create and collaborate in online operational topologies in real-time.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -3764,7 +3985,7 @@
     "function": "Create and collaborate in online designs in real-time.",
     "feature": "Create and collaborate in online designs in real-time.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3781,7 +4002,7 @@
     "function": "Istio: Virtual Service, Destination Rules, ...",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3798,7 +4019,7 @@
     "function": "Consul",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3815,7 +4036,7 @@
     "function": "Kuma",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -3900,7 +4121,7 @@
     "function": "Dynamic Injection via Remote Provider",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3917,7 +4138,7 @@
     "function": "Namespaced custom endpoints",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3934,7 +4155,7 @@
     "function": "Swagger integration",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3951,7 +4172,7 @@
     "function": "Adapters",
     "feature": "Extend Meshery's capabilities behind a gRPC interface for Model registration and operation invocation",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3968,7 +4189,7 @@
     "function": "Load Generators",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -3985,7 +4206,7 @@
     "function": "Authentication",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4002,7 +4223,7 @@
     "function": "Authorization",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4019,7 +4240,7 @@
     "function": "Remote Providers",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4036,7 +4257,7 @@
     "function": "Meshery UI: Collaborators",
     "feature": "Real-time user presence and user profile integration",
     "tech": "ReactJS",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4053,7 +4274,7 @@
     "function": "Meshery UI: Extensible Authorization",
     "feature": "Extensible Permission and Entitlement session-based key verification and enforcement",
     "tech": "ReactJS",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4070,7 +4291,7 @@
     "function": "User Preferences",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4087,7 +4308,7 @@
     "function": "Peer-to-Peer",
     "feature": "Propagate document updates peer-to-peer using WebRTC.",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4104,7 +4325,7 @@
     "function": "Install extension",
     "feature": "Install or enable or disabble extensions in Meshery",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4121,7 +4342,7 @@
     "function": "Uninstall extension",
     "feature": "Uninstall extension from Meshery",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4138,7 +4359,7 @@
     "function": "View Meshery User Preferences",
     "feature": "View all user preferences in Meshery UI",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4155,7 +4376,7 @@
     "function": "View Extensions",
     "feature": "View all extensions on the extension page",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4206,7 +4427,7 @@
     "function": "Snapshots",
     "feature": "Visual insights in your pull requests in GitLab",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4231,6 +4452,91 @@
       "enterprise": true
     },
     "docs": "https://docs.layer5.io/cloud/tutorials/gitops-snapshots/"
+  },
+  {
+    "theme": "GitOps",
+    "categoryOrder": "",
+    "category": "Review",
+    "functionOrder": "",
+    "function": "Snapshots",
+    "feature": "Visual insights in your pull requests in GitHub.com (PAT)",
+    "tech": "Kanvas",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": ""
+  },
+  {
+    "theme": "GitOps",
+    "categoryOrder": "",
+    "category": "Review",
+    "functionOrder": "",
+    "function": "Snapshots",
+    "feature": "Visual insights in your pull requests in GitHub Enterprise (App)",
+    "tech": "Kanvas",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": ""
+  },
+  {
+    "theme": "GitOps",
+    "categoryOrder": "",
+    "category": "Review",
+    "functionOrder": "",
+    "function": "Snapshots",
+    "feature": "Visual insights in your pull requests in Bitbucket",
+    "tech": "Kanvas",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": ""
+  },
+  {
+    "theme": "GitOps",
+    "categoryOrder": "",
+    "category": "Review",
+    "functionOrder": "",
+    "function": "Snapshots",
+    "feature": "Visual insights in your pull requests in ArtifactHub",
+    "tech": "Kanvas",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": ""
+  },
+  {
+    "theme": "GitOps",
+    "categoryOrder": "",
+    "category": "Review",
+    "functionOrder": "",
+    "function": "Snapshots",
+    "feature": "Support for Diffs on Pull Requests",
+    "tech": "Kanvas",
+    "subscriptionTier": "Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": ""
   },
   {
     "theme": "GitOps",
@@ -4325,7 +4631,7 @@
     "function": "Webhook",
     "feature": "Signal pass or fail: to proceed or rollback a deployment",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4342,7 +4648,7 @@
     "function": "Assess and Characterize Service Performance",
     "feature": "Signal pass or fail: to proceed or rollback a deployment",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4359,7 +4665,7 @@
     "function": "Verify conformance; return results and green/red light",
     "feature": "",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4376,7 +4682,7 @@
     "function": "Implicit user; implicit role (admin)",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4393,7 +4699,7 @@
     "function": "Multi-tenancy",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4410,7 +4716,7 @@
     "function": "Allows preferences to be set per user.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4427,7 +4733,7 @@
     "function": "Built-in Roles",
     "feature": "Static - out of the box",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4444,7 +4750,7 @@
     "function": "User-defined Roles",
     "feature": "Customizable roles for specific permission assignments",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4478,7 +4784,7 @@
     "function": "Hierarchical permissioning",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4495,7 +4801,7 @@
     "function": "Authentication: OAuth",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4580,7 +4886,7 @@
     "function": "View User Public Profile",
     "feature": "See public user profile details, public activities and public resources.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4597,7 +4903,7 @@
     "function": "View User Settings",
     "feature": "See private user profile details, private activities and private resources.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4614,7 +4920,7 @@
     "function": "Assign Badges",
     "feature": "Award or withdraw a recognition badge on the profile of another user.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -4631,7 +4937,7 @@
     "function": "Delete User",
     "feature": "Delete a user account",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4648,7 +4954,7 @@
     "function": "Edit User",
     "feature": "Edit user role, name, email etc",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4716,7 +5022,7 @@
     "function": "View Team",
     "feature": "See only teams to which you are a member. See all other members within those teams.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4733,7 +5039,7 @@
     "function": "View Teams",
     "feature": "See all teams of which you are an administrator. See all members of those teams.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4750,7 +5056,7 @@
     "function": "View All Teams",
     "feature": "See all teams within an organization. See all members of all teams.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4767,7 +5073,7 @@
     "function": "Add User to Team",
     "feature": "Directly create a new user account within a team.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4784,7 +5090,7 @@
     "function": "Invite User to Team",
     "feature": "Send a request for a user to join a team.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4801,7 +5107,7 @@
     "function": "Remove User from Team",
     "feature": "Discontinue user membership of a team and team resources.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4818,7 +5124,7 @@
     "function": "Create Team",
     "feature": "Establish new team for organizing groups of users and resource access.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4835,7 +5141,7 @@
     "function": "Delete Team",
     "feature": "Dissolve a team and all user memberships. Leave associated resources intact.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4852,7 +5158,7 @@
     "function": "Edit Team",
     "feature": "Edit a team and add new members to it.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4869,7 +5175,7 @@
     "function": "Remove Roles from Team members",
     "feature": "Remove roles from users in a team.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4886,7 +5192,7 @@
     "function": "Assign Roles to Team members",
     "feature": "Assign roles to users in a team",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -4903,7 +5209,7 @@
     "function": "Open Team Invite",
     "feature": "This governs the team's invitation permissions, determining whether the team is allowed to extend invitations to new individuals to join through open invite link.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5141,7 +5447,7 @@
     "function": "Leave Organization",
     "feature": "Leave an organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5243,7 +5549,7 @@
     "function": "View All Roles",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5260,7 +5566,7 @@
     "function": "Assign User Roles",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5277,7 +5583,7 @@
     "function": "Assign Keychains to Roles",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5413,7 +5719,7 @@
     "function": "Dry-run",
     "feature": "Test and verify configuration changes in a separate environment.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -5430,7 +5736,7 @@
     "function": "Meshery adapters provision, configure, and manage 10 different service meshes.",
     "feature": "Istio, Linkerd, Consul, Kuma, Traefik Mesh, AWS App Mesh, NGINX Service Mesh, Network Service Mesh, Cilium Service Mesh, VMware Tanzu Service Mesh",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5447,7 +5753,7 @@
     "function": "Provisioning, Deprovisioning",
     "feature": "",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5464,7 +5770,7 @@
     "function": "Simple Configuration",
     "feature": "MeshOpsv1",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5481,7 +5787,7 @@
     "function": "Advanced Configuration",
     "feature": "MeshOpsv2",
     "tech": "Server UI",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5515,7 +5821,7 @@
     "function": "Ad-hoc: add or remove",
     "feature": "",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5532,7 +5838,7 @@
     "function": "Parse logs",
     "feature": "",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5549,7 +5855,7 @@
     "function": "Exec Shell",
     "feature": "",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5566,7 +5872,7 @@
     "function": "Dynamic load / unload",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5583,7 +5889,7 @@
     "function": "Cluster discovery",
     "feature": "Day 2 support for ongoing synchronization of Kubernetes configuration, workloads and service mesh changes.",
     "tech": "MeshSync",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -5600,7 +5906,7 @@
     "function": "Multiple Kubernetes Clusters",
     "feature": "Ongoing synchronization of Kubernetes configuration, workloads and service mesh changes across any number of Kubernetes clusters.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -5617,7 +5923,7 @@
     "function": "Environments",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -5634,7 +5940,7 @@
     "function": "Announcement and synchronization",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5651,7 +5957,7 @@
     "function": "Organizational permissioning",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -5668,7 +5974,7 @@
     "function": "Add cluster",
     "feature": "Add Kubernetes cluster",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5702,7 +6008,7 @@
     "function": "Streamlined CI",
     "feature": "",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5719,7 +6025,7 @@
     "function": "Integration tests",
     "feature": "",
     "tech": "Cypress",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5736,7 +6042,7 @@
     "function": "Release channels: stable and edge",
     "feature": "",
     "tech": "GitHub Action",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5753,7 +6059,7 @@
     "function": "Time to value; easy setup of Meshery",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5770,7 +6076,7 @@
     "function": "MeshSync",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5787,7 +6093,7 @@
     "function": "script, homebrew, scoop",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5804,7 +6110,7 @@
     "function": "Each component",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5821,7 +6127,7 @@
     "function": "CLI",
     "feature": "Seamlessly manage your configurations, deployments, and interactions through our intuitive and powerful command-line interface: mesheryctl",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5838,7 +6144,7 @@
     "function": "Database Driver",
     "feature": "Support for Postgresql",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5855,7 +6161,7 @@
     "function": "Model Import/Export",
     "feature": "Import of Model package as OCI image",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5872,7 +6178,7 @@
     "function": "Registration",
     "feature": "Registation of connections and credentials",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -5991,7 +6297,7 @@
     "function": "Representation of infrastructure configuration and services",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -6008,7 +6314,7 @@
     "function": "Service Performance",
     "feature": "Continuous visibility across all of your clusters and workloads.",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -6025,7 +6331,7 @@
     "function": "Drag-n-drop pattern (merge with existing nodes on canvas)",
     "feature": "Like a Google Doc, Designs are a user's primary tool for collaborative authorship of their infrastructure and services. A Design describes all the resources and their properties that users wants for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to drag and drop a design onto the canvas to merge with exisitng nodes on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6042,7 +6348,7 @@
     "function": "Load design pattern (displace current nodes on canvas)",
     "feature": "Like a Google Doc, Designs are a user's primary tool for collaborative authorship of their infrastructure and services. A Design describes all the resources and their properties that users wants for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to drag and drop a design onto the canvas to displace the exisitng nodes on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6059,7 +6365,7 @@
     "function": "Edit Component configuration (RJSF Tooltips)",
     "feature": "In Meshery, a Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to configure a component currently present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6076,7 +6382,7 @@
     "function": "Configure fieldrefs",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6093,7 +6399,7 @@
     "function": "Delete components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to delete a component from canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6110,7 +6416,7 @@
     "function": "Clone components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to clone a component, along with it's configuration, on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6127,7 +6433,7 @@
     "function": "Copy components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to clone a component, along with it's configuration, on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6144,7 +6450,7 @@
     "function": "Lock components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to lock a component's state present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6161,7 +6467,7 @@
     "function": "Add components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to copy a component present on canvas. The canvas is where the design and all it's components are displayed and configured. This permission grants the user the ability to cofigure/edit/update a design by adding new components to the canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6178,7 +6484,7 @@
     "function": "Configure component styles",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to configure the style of a component.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6195,7 +6501,7 @@
     "function": "Reset component styles",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to reset a component to it's initial style.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6212,7 +6518,7 @@
     "function": "Resize components",
     "feature": "A Component is a fundamental building block used to represent and define the infrastructure under management. Each component provides granular and specific support for your infrastructure and applications. This permission grants the user the ability to reset a component to it's initial style.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6229,7 +6535,24 @@
     "function": "Delete shapes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to delete a section from canvas.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/designer/canvas-objects/#deleting"
+  },
+  {
+    "theme": "Kanvas",
+    "categoryOrder": "",
+    "category": "Shapes",
+    "functionOrder": "",
+    "function": "Delete shapes",
+    "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to delete a shape from canvas.",
+    "tech": "Kanvas",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6246,7 +6569,7 @@
     "function": "Clone shapes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a shape  on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6263,7 +6586,7 @@
     "function": "Copy shapes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a shape on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6280,7 +6603,7 @@
     "function": "Lock shapes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to lock a shape on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6297,7 +6620,7 @@
     "function": "Add shapes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to add new shapes on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6314,7 +6637,7 @@
     "function": "Configure shape styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to configure the styles of shapes present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6331,7 +6654,7 @@
     "function": "Reset shape styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to reset the styles of shapes present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6348,7 +6671,7 @@
     "function": "Delete textboxes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to delete a textbox from canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6365,7 +6688,7 @@
     "function": "Clone textboxes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a textbox on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6382,7 +6705,7 @@
     "function": "Copy textboxes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a textbox on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6399,7 +6722,7 @@
     "function": "Lock textboxes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to lock a textbox on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6416,7 +6739,7 @@
     "function": "Add textboxes",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to add new textboxes on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6433,7 +6756,7 @@
     "function": "Configure textbox styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to configure the styles of textboxes present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6450,7 +6773,7 @@
     "function": "Reset textbox styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to reset the styles of textboxes present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6467,7 +6790,7 @@
     "function": "Delete sections",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to delete a section from canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6484,7 +6807,7 @@
     "function": "Clone sections",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a section on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6501,7 +6824,7 @@
     "function": "Copy sections",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to clone a section on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6518,7 +6841,7 @@
     "function": "Lock sections",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to lock a section on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6535,7 +6858,7 @@
     "function": "Add sections",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to add new sections on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6552,7 +6875,7 @@
     "function": "Configure section styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to configure the styles of sections present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6569,7 +6892,7 @@
     "function": "Reset section styles",
     "feature": "Kanvas Designer allows users to draw shapes, lines, text, add custom styles, images and icons to represent the components and relationships of Kubernetes clusters as they see fit. This permission grants the user the ability to reset the styles of sections present on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6802,6 +7125,23 @@
   {
     "theme": "Kanvas",
     "categoryOrder": "",
+    "category": "Meshery Model",
+    "functionOrder": "",
+    "function": "Models",
+    "feature": "Generator for AWS via K8s CRDs",
+    "tech": "Server",
+    "subscriptionTier": "Free|TeamDesigner",
+    "comparisonTiers": {
+      "free": true,
+      "teamDesigner": true,
+      "teamOperator": false,
+      "enterprise": false
+    },
+    "docs": "https://docs.meshery.io/concepts/logical/models"
+  },
+  {
+    "theme": "Kanvas",
+    "categoryOrder": "",
     "category": "Design Actions",
     "functionOrder": "",
     "function": "View help center",
@@ -6858,7 +7198,7 @@
     "function": "Create blank design in Kanvas",
     "feature": "The canvas is where the design and all it's components are displayed and configured. This permission grants the user the ability to remove all current entities from the canvas and create a new one to start from scratch",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6875,7 +7215,7 @@
     "function": "Save design in Kanvas",
     "feature": "Like a Google Doc, Designs are your primary tool for collaborative authorship of your infrastructure and services. A Design describes all the resources and their properties that you want for a single deployment based on Meshery’s declarative syntax. This permission grants the user the ability to save a design (while logged in)",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6892,7 +7232,7 @@
     "function": "Collaborative Design Review",
     "feature": "In-line commenting. Threaded discussions. Notifications w/user mentions. Silence notifications. Resolve and reopen comments. Comment history.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6909,7 +7249,7 @@
     "function": "View comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to view comments in a design on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6926,7 +7266,7 @@
     "function": "Resolve a comment",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to resolve a comment thread in a design on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6943,7 +7283,7 @@
     "function": "Delete comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to delete a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6960,7 +7300,7 @@
     "function": "Clone comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to clone a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6977,7 +7317,7 @@
     "function": "Copy comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to copy a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -6994,7 +7334,7 @@
     "function": "Lock comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to lock a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7011,7 +7351,7 @@
     "function": "Add comments",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to add a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7028,7 +7368,7 @@
     "function": "Configure comment styles",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to configure the styles of a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7045,7 +7385,7 @@
     "function": "Reset comment styles",
     "feature": "Kanvas’s Designer enables users to place comments “inline” within designs. Comments can be used to offer feedback to team members, take detailed design notes, capture helpful tips for team members, and include justification as to infrastructure and application configuration decisions. This permission grants the user the ability to reset the styles of a comment on canvas.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7057,12 +7397,29 @@
   {
     "theme": "Kanvas",
     "categoryOrder": "",
+    "category": "Meshery Model",
+    "functionOrder": "",
+    "function": "Models",
+    "feature": "Generator for Azure via K8s CRDs",
+    "tech": "Server",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
+    "comparisonTiers": {
+      "free": true,
+      "teamDesigner": true,
+      "teamOperator": true,
+      "enterprise": true
+    },
+    "docs": "https://docs.meshery.io/concepts/logical/models"
+  },
+  {
+    "theme": "Kanvas",
+    "categoryOrder": "",
     "category": "Operator",
     "functionOrder": "",
     "function": "View Views",
     "feature": "See all views within a workspace",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7079,7 +7436,7 @@
     "function": "Create View",
     "feature": "Create a new view",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7096,7 +7453,7 @@
     "function": "Delete View",
     "feature": "Dissolve environment and all connection memberships. Leave associated resources intact.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7113,7 +7470,7 @@
     "function": "Edit View",
     "feature": "Edit environment and it connection membership",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7130,7 +7487,7 @@
     "function": "Assign Views to Workspace",
     "feature": "Add new views to workspace",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7147,7 +7504,7 @@
     "function": "Unassign Views from Workspace",
     "feature": "Remove views from workspace",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7164,7 +7521,7 @@
     "function": "Export views",
     "feature": "Export views to JSON format",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7181,7 +7538,7 @@
     "function": "View view component details",
     "feature": "View detailed information about a view and it's comopnent",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7198,7 +7555,7 @@
     "function": "Open view",
     "feature": "Open a pre-existing view",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7215,7 +7572,7 @@
     "function": "Save Views",
     "feature": "Saved view",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7232,7 +7589,7 @@
     "function": "Share Views",
     "feature": "Share Views",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7249,7 +7606,7 @@
     "function": "Clone Views",
     "feature": "Clone Views",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7266,7 +7623,7 @@
     "function": "View Interactive Terminal",
     "feature": "Direct terminal access to one or more pods/containers simultaneously. Integrated experience.",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7283,7 +7640,7 @@
     "function": "Stream container logs",
     "feature": "Stream and search logs from one or more pod/container simultaneously to observe application behavior and identify issues in real time.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7297,10 +7654,27 @@
     "categoryOrder": "",
     "category": "Operator",
     "functionOrder": "",
+    "function": "View Interactive Terminal",
+    "feature": "View Interactive Terminal",
+    "tech": "Kanvas",
+    "subscriptionTier": "TeamOperator",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": true,
+      "enterprise": false
+    },
+    "docs": "https://docs.layer5.io/kanvas/operator/interactive-terminal/"
+  },
+  {
+    "theme": "Kanvas",
+    "categoryOrder": "",
+    "category": "Operator",
+    "functionOrder": "",
     "function": "Standard Events and Metrics",
     "feature": "Real-time resource metrics.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7317,7 +7691,7 @@
     "function": "View Component Details",
     "feature": "View managed infrastructure resources details in Kanvas Operator",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7334,7 +7708,7 @@
     "function": "View metrics in visualizer",
     "feature": "View real-time resource metrics in Kanvas Operator",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7348,10 +7722,27 @@
     "categoryOrder": "",
     "category": "Operator",
     "functionOrder": "",
+    "function": "Stream container logs",
+    "feature": "Stream container logs in Kanvas Operator",
+    "tech": "Kanvas",
+    "subscriptionTier": "TeamOperator|Enterprise",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": true,
+      "enterprise": true
+    },
+    "docs": "https://docs.layer5.io/kanvas/operator/log-streaming/"
+  },
+  {
+    "theme": "Kanvas",
+    "categoryOrder": "",
+    "category": "Operator",
+    "functionOrder": "",
     "function": "Perform performance test in visualizer",
     "feature": "Perform performance test in Kanvas Operator",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7368,7 +7759,7 @@
     "function": "Select performance profile in visualizer",
     "feature": "Select a performance profile to run tests using",
     "tech": "Kanvas",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7395,6 +7786,40 @@
     "docs": "https://docs.layer5.io/cloud/self-hosted/"
   },
   {
+    "theme": "Offer Management",
+    "categoryOrder": "",
+    "category": "On-premise Deployments",
+    "functionOrder": "",
+    "function": "Helm-based",
+    "feature": "Postgres",
+    "tech": "Helm",
+    "subscriptionTier": "",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": false
+    },
+    "docs": "https://docs.layer5.io/cloud/self-hosted/"
+  },
+  {
+    "theme": "Offer Management",
+    "categoryOrder": "",
+    "category": "On-premise Deployments",
+    "functionOrder": "",
+    "function": "Helm-based",
+    "feature": "Hydra",
+    "tech": "Helm",
+    "subscriptionTier": "",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": false
+    },
+    "docs": "https://docs.layer5.io/cloud/self-hosted/"
+  },
+  {
     "theme": "Performance Management",
     "categoryOrder": "",
     "category": "Performance Tests",
@@ -7402,7 +7827,7 @@
     "function": "SMP Compatible Import / Export",
     "feature": "",
     "tech": "SMP",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7419,7 +7844,7 @@
     "function": "Persistence of test results",
     "feature": "Baseline and track your service mesh performance from release to release.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7436,7 +7861,7 @@
     "function": "Load Generator Interface: Common interface used as an extension point for supporting different types of load generators",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7453,7 +7878,7 @@
     "function": "Load Generation",
     "feature": "Single Load Generator: Support testing multiple endpoints simultaneously.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7470,7 +7895,7 @@
     "function": "Distributed Load Generator",
     "feature": "Multiple Meshery Servers or Meshery Adapters generating load, collecting and coalescing results into a single report.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -7487,7 +7912,7 @@
     "function": "Define, name, and save performance profiles.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7504,7 +7929,7 @@
     "function": "Integrate performance analysis as a gate in your GitOps pipeline, using performance profiles to run repeatable tests and avoid regression issues before they start. Configure this action to trigger with each of your releases, on every pull request. or any GitHub workflow trigger event",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7521,7 +7946,7 @@
     "function": "Using Meshery as the offical SMI Conformance validation tool, configure this action to trigger with each of your releases, on every pull request. or any GitHub workflow trigger event.",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7538,7 +7963,7 @@
     "function": "Performance Profiles",
     "feature": "Share performance profiles and test results with individual users or teams.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7555,9 +7980,26 @@
     "function": "Comparative Testing",
     "feature": "Historical views: Infrastructure-centric",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
+      "teamDesigner": true,
+      "teamOperator": true,
+      "enterprise": true
+    },
+    "docs": ""
+  },
+  {
+    "theme": "Performance Management",
+    "categoryOrder": "",
+    "category": "Comparative Testing",
+    "functionOrder": "",
+    "function": "Comparative Testing",
+    "feature": "Detect real-time anomalies.",
+    "tech": "Cloud",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
+    "comparisonTiers": {
+      "free": false,
       "teamDesigner": true,
       "teamOperator": true,
       "enterprise": true
@@ -7572,7 +8014,7 @@
     "function": "Exportable Report",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7589,7 +8031,7 @@
     "function": "Social Share",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7606,7 +8048,7 @@
     "function": "Continuous Quality of Service Monitoring",
     "feature": "Experience uninterrupted oversight of your service quality with our Continuous Quality of Service Monitoring.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7657,7 +8099,7 @@
     "function": "Scheduling of tests",
     "feature": "Schedule one-time or reoccurring performance tests.",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7674,7 +8116,7 @@
     "function": "Sophisticated, recurring schedules of performance tests, of configuration analyzers",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7725,7 +8167,7 @@
     "function": "Formula and measurement scale used to gauge service mesh performance in context of the value it’s providing, the environment and workloads it's running.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7742,7 +8184,7 @@
     "function": "Ability to monitor signals defined in SMP and generate a MeshMark in real-time.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7759,7 +8201,7 @@
     "function": "MeshMark",
     "feature": "Identify the cost of a specific network function.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7776,7 +8218,7 @@
     "function": "Protocols: HTTP",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7793,7 +8235,7 @@
     "function": "Protocols: gRPC",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7810,7 +8252,7 @@
     "function": "Protocols: TCP",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7827,7 +8269,7 @@
     "function": "Duration",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7844,7 +8286,7 @@
     "function": "Multiple threads",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7861,7 +8303,7 @@
     "function": "Default profiles to facilitate capacity, soak and other testing.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7878,7 +8320,7 @@
     "function": "Comparison of two or more reports.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7895,7 +8337,7 @@
     "function": "Persist in SMP format.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7912,7 +8354,7 @@
     "function": "Export single or multiple results in SMP format.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7929,7 +8371,7 @@
     "function": "Historical view.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7946,7 +8388,7 @@
     "function": "Analysis: latency, throughput.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7963,7 +8405,7 @@
     "function": "Analysis: Threshold Settings - for pass/fail when integrated into CI pipelines.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -7980,7 +8422,7 @@
     "function": "Analysis: identification of opportunities to improve.",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -7997,7 +8439,7 @@
     "function": "Analysis: Trend",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8014,7 +8456,7 @@
     "function": "Analysis: Anomaly detection",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8031,7 +8473,7 @@
     "function": "Analysis",
     "feature": "Automatically suggest timeout settings for a given service.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8048,7 +8490,7 @@
     "function": "Analysis",
     "feature": "Automatically suggest retry settings for a given service.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8065,7 +8507,7 @@
     "function": "Meshery Adapter for Nighthawk",
     "feature": "Creation of Meshery Nighthawk Adapter. Refactoring of Nighhawk and decoupling it from Meshery container. Lifecycle management of adapter. Definition and registration of adapter capabilities.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8082,7 +8524,7 @@
     "function": "Distributed Tests",
     "feature": "Allow users to identity Kubernetes clusters",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8099,7 +8541,7 @@
     "function": "Performance Profiles",
     "feature": "Storage of n result sets in Provider for a given Performance Profile.",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8116,7 +8558,7 @@
     "function": "Support for injecting custom controllers",
     "feature": "",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8133,7 +8575,7 @@
     "function": "Support for multi SUT endpoint + mutli load generator",
     "feature": "",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8150,7 +8592,7 @@
     "function": "Coalesce of test results into central data sink",
     "feature": "",
     "tech": "GetNighthawk",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8167,7 +8609,7 @@
     "function": "Add performace profile",
     "feature": "Add a new performace profile",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8184,7 +8626,7 @@
     "function": "Run test",
     "feature": "Run a test on performance profile",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8201,7 +8643,7 @@
     "function": "View Results",
     "feature": "View results of performance tests",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8218,7 +8660,7 @@
     "function": "Edit performance test",
     "feature": "Edit performance test",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8235,7 +8677,7 @@
     "function": "Delete performance test",
     "feature": "Delete performance test",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8252,7 +8694,7 @@
     "function": "View performance profiles",
     "feature": "View all performance profiles",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8269,7 +8711,7 @@
     "function": "Notification Suppression",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8286,7 +8728,7 @@
     "function": "Notification Correlation",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8303,7 +8745,7 @@
     "function": "Versioned",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8320,7 +8762,7 @@
     "function": "Log of all actions invoked by users",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8337,7 +8779,7 @@
     "function": "Notification of attempts to invoke unauthorized actions",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8354,7 +8796,7 @@
     "function": "Admission control for specific workloads on the mesh",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8371,7 +8813,7 @@
     "function": "Service request authorization with JWT",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8388,7 +8830,7 @@
     "function": "Performance Budget support in Patterns",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8405,7 +8847,7 @@
     "function": "View Overview",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8422,7 +8864,7 @@
     "function": "View Credentials",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8439,7 +8881,7 @@
     "function": "Create Credential",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8456,7 +8898,7 @@
     "function": "Edit Credential",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8473,7 +8915,7 @@
     "function": "Delete Credential",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8490,7 +8932,7 @@
     "function": "View Sessions",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8507,7 +8949,7 @@
     "function": "Logout from a Session",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8728,7 +9170,7 @@
     "function": "User View",
     "feature": "Default keychain for individual users",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8745,7 +9187,7 @@
     "function": "User Management",
     "feature": "Default keychain for management of users and their roles.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8762,7 +9204,7 @@
     "function": "Team View",
     "feature": "Default keychain for management of teams and user membership.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8779,7 +9221,7 @@
     "function": "Team Management",
     "feature": "Default keychain for management of teams and user membership.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8796,7 +9238,7 @@
     "function": "Organization Management",
     "feature": "Default keychain for management of orgs, teams, and their users.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8813,7 +9255,7 @@
     "function": "Event Management",
     "feature": "Default keychain for event management (stats, audit, summary)",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8830,7 +9272,7 @@
     "function": "Security Management",
     "feature": "Default keychain for security management (keys, keychains, credentials, tokens)",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8847,7 +9289,7 @@
     "function": "View Keys",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -8915,7 +9357,7 @@
     "function": "Manage cloud native infrastructure life cycle",
     "feature": "This permission grants the user the ability to manage infrastructure life cycles within meshery. Meshery allows users to visualize, work on and manage various cloud native technologies.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -8932,7 +9374,7 @@
     "function": "Manage cloud native infrastructure configuration",
     "feature": "Manage configuration for applications like EmojiVoto, HTTPBin, Image Hub, Istio Book Info",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8949,7 +9391,7 @@
     "function": "Apply cloud native infrastructure configuration",
     "feature": "Configure infrastructure with some predefined options like Automatic Sidecar injection, Envoy Filter, Policy",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8966,7 +9408,7 @@
     "function": "Validate cloud native infrastructure configuration",
     "feature": "Validate cloud native infrastructure  configuration against best practices like Analyze Running Configuration, SMI conformance",
     "tech": "Server",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -8983,7 +9425,7 @@
     "function": "Apply custom cloud native configuration",
     "feature": "This permission grants the user the ability to apply custom configuration and customize existing configuration of thier cloud native infrastructure",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9000,7 +9442,7 @@
     "function": "Deploy cloud native infrastructure",
     "feature": "This permission grants the user the ability to deploy their infrastructure to a cluster through Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9017,7 +9459,7 @@
     "function": "Undeploy cloud native infrastructure",
     "feature": "This permission grants the user the ability to undeploy their infrastructure from a cluster through Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9034,7 +9476,7 @@
     "function": "View cloud native infrastructure",
     "feature": "This permission grants the user the ability to view all cloud native infrastructure in Meshery. Meshery allows users to visualize, work on and manage various cloud native technologies.",
     "tech": "Server",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9051,7 +9493,7 @@
     "function": "View Workspace",
     "feature": "See all workspaces within an organization",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9068,7 +9510,7 @@
     "function": "Delete Workspace",
     "feature": "Dissolve workspace and all team and environment memberships. Leave associated resources intact",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9085,7 +9527,7 @@
     "function": "Edit Workspace",
     "feature": "Edit workspace and it's team and environment membership",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9102,7 +9544,7 @@
     "function": "Create Workspace",
     "feature": "Create new workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9119,7 +9561,7 @@
     "function": "Assign team to workspace",
     "feature": "Add new team to workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9136,7 +9578,7 @@
     "function": "Remove team from workspace",
     "feature": "Remove team from workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9153,7 +9595,7 @@
     "function": "Assign environment to workspace",
     "feature": "Add new environment to workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9170,7 +9612,7 @@
     "function": "Remove environment from workspace",
     "feature": "Remove environment from workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9187,7 +9629,7 @@
     "function": "Assign Designs to Workspaces",
     "feature": "Assign designs to workspaces",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9204,7 +9646,7 @@
     "function": "Remove Designs from Workspaces",
     "feature": "Remove designs from workspaces",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9221,7 +9663,7 @@
     "function": "Assign profile to workspace",
     "feature": "Add a profile to a workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9238,7 +9680,7 @@
     "function": "Remove profile from workspace",
     "feature": "Remove a profile from a workspace",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9255,7 +9697,7 @@
     "function": "Connect Google Account to Workspace",
     "feature": "",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9284,6 +9726,23 @@
   {
     "theme": "Workspace Management",
     "categoryOrder": "",
+    "category": "Workspace",
+    "functionOrder": "",
+    "function": "Connect Google Account to Workspace",
+    "feature": "Connect Google Account to Workspace",
+    "tech": "",
+    "subscriptionTier": "",
+    "comparisonTiers": {
+      "free": false,
+      "teamDesigner": false,
+      "teamOperator": false,
+      "enterprise": false
+    },
+    "docs": ""
+  },
+  {
+    "theme": "Workspace Management",
+    "categoryOrder": "",
     "category": "Connections",
     "functionOrder": "",
     "function": "View Connections",
@@ -9306,7 +9765,7 @@
     "function": "View Environment",
     "feature": "See all environments within an workspace.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9323,7 +9782,7 @@
     "function": "Create Environment",
     "feature": "Create a new environment",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9340,7 +9799,7 @@
     "function": "Delete Environment",
     "feature": "Dissolve environment and all connection memberships. Leave associated resources intact.",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9357,7 +9816,7 @@
     "function": "Edit Environment",
     "feature": "Edit environment and it connection membership",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9374,7 +9833,7 @@
     "function": "Assign connections to environment",
     "feature": "Add new connections to environments",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9391,7 +9850,7 @@
     "function": "Remove connections from environment",
     "feature": "Remove connections from environment,",
     "tech": "",
-    "subscriptionTier": "TeamOperator",
+    "subscriptionTier": "TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": false,
@@ -9408,7 +9867,7 @@
     "function": "View Profiles",
     "feature": "See profiles assigned to your workspaces. Org admins see every profile in the organization.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9425,7 +9884,7 @@
     "function": "Create Profile",
     "feature": "Create a new profile",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9442,7 +9901,7 @@
     "function": "Delete Profile",
     "feature": "Delete a profile and its workspace and connection memberships. Leave associated connections intact.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9459,7 +9918,7 @@
     "function": "Edit Profile",
     "feature": "Edit a profile, transfer its owner, and link or unlink its connections",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -9493,7 +9952,7 @@
     "function": "View Catalog",
     "feature": "View all items in catalog",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10037,7 +10496,7 @@
     "function": "Community Support",
     "feature": "Get help with most of your Meshery questions and issues in our Community Forum.",
     "tech": "",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10054,7 +10513,7 @@
     "function": "Standard Support",
     "feature": "Support can help you troubleshoot issues you run into while using Meshery. Get support via the web.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -10105,7 +10564,7 @@
     "function": "Phone Support",
     "feature": "Support can help you troubleshoot issues you run into while using Meshery. Get support via phone.",
     "tech": "",
-    "subscriptionTier": "TeamDesigner",
+    "subscriptionTier": "TeamDesigner|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -10139,7 +10598,7 @@
     "function": "Facilitate a network tap of any request traffic.",
     "feature": "",
     "tech": "Rust",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10156,7 +10615,7 @@
     "function": "Visual definitions of traffic rules",
     "feature": "",
     "tech": "Kanvas",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10173,7 +10632,7 @@
     "function": "Dynamic load / unload of wasm filters",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10190,7 +10649,7 @@
     "function": "Configuration of wasm filters",
     "feature": "",
     "tech": "Rust",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10224,7 +10683,7 @@
     "function": "Flagger integration",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10241,7 +10700,7 @@
     "function": "Argo integration",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10326,7 +10785,7 @@
     "function": "Open list of best practices for Istio",
     "feature": "Open list of best practices for Istio",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10343,7 +10802,7 @@
     "function": "Proprietary list of best practices for Istio",
     "feature": "Proprietary list of best practices for Istio",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -10360,7 +10819,7 @@
     "function": "VirtualService",
     "feature": "VirtualService",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10377,7 +10836,7 @@
     "function": "DestinationRule",
     "feature": "DestinationRule",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10394,7 +10853,7 @@
     "function": "mTLS (PeerAuthentication)",
     "feature": "mTLS (PeerAuthentication)",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10411,7 +10870,7 @@
     "function": "Automatic Sidecar Injection on a Namespace",
     "feature": "Automatic Sidecar Injection on a Namespace",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10428,7 +10887,7 @@
     "function": "Sidecars",
     "feature": "Sidecars",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10445,7 +10904,7 @@
     "function": "AuthorizationPolicy",
     "feature": "AuthorizationPolicy",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10462,7 +10921,7 @@
     "function": "EnvoyFilters",
     "feature": "EnvoyFilters",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10479,7 +10938,7 @@
     "function": "PeerAuthentication",
     "feature": "PeerAuthentication",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10496,7 +10955,7 @@
     "function": "Istio Operator",
     "feature": "Istio Operator",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10513,7 +10972,7 @@
     "function": "Ingress Gateway (Gateways)",
     "feature": "Ingress Gateway (Gateways)",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10530,7 +10989,7 @@
     "function": "Egress Gateway (Gateways)",
     "feature": "Egress Gateway (Gateways)",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10547,7 +11006,7 @@
     "function": "Add-on: Prometheus",
     "feature": "Add-on: Prometheus",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10564,7 +11023,7 @@
     "function": "Add-on: Kiali",
     "feature": "Add-on: Kiali",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10581,7 +11040,7 @@
     "function": "Add-on: Grafana",
     "feature": "Add-on: Grafana",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10598,7 +11057,7 @@
     "function": "Add-on: Zipkin",
     "feature": "Add-on: Zipkin",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10615,7 +11074,7 @@
     "function": "Add-on: Jaeger",
     "feature": "Add-on: Jaeger",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10632,7 +11091,7 @@
     "function": "Custom Configuration",
     "feature": "Custom Configuration",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10649,7 +11108,7 @@
     "function": "Ingress",
     "feature": "Ingress",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10666,7 +11125,7 @@
     "function": "Canary Rollout",
     "feature": "Canary Rollout",
     "tech": "Adapter",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10683,7 +11142,7 @@
     "function": "Single and multiple approvers",
     "feature": "",
     "tech": "Cloud",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -10700,7 +11159,7 @@
     "function": "View Claims",
     "feature": "See the claims in your organization, active and past, and which connection and member holds each.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10717,7 +11176,7 @@
     "function": "Take and renew claims",
     "feature": "Take a claim on a resource of your organization with one of your own connections, and renew it.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10734,7 +11193,7 @@
     "function": "Release claim",
     "feature": "Release a claim you hold and record its outcome.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10751,7 +11210,7 @@
     "function": "Release claims of other members",
     "feature": "Release a claim another member of your organization holds, for example a hold left by a computer that went offline.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10768,7 +11227,7 @@
     "function": "View Schedules",
     "feature": "View the schedules of the organization, when each runs next and which connection holds each one",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10785,7 +11244,7 @@
     "function": "Create schedule",
     "feature": "Create a schedule in the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10802,7 +11261,7 @@
     "function": "Edit schedule",
     "feature": "Change a schedule of the organization, including pausing and resuming it",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10819,7 +11278,7 @@
     "function": "Delete schedule",
     "feature": "Delete a schedule of the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10836,7 +11295,7 @@
     "function": "Assign schedules to workspaces",
     "feature": "Link a schedule of the organization to a workspace, or remove the link",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10921,7 +11380,7 @@
     "function": "Simple",
     "feature": "",
     "tech": "WASM",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10938,7 +11397,7 @@
     "function": "Advanced",
     "feature": "",
     "tech": "WASM",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10955,7 +11414,7 @@
     "function": "Screenshots",
     "feature": "Capture and share visual snapshots of your work with ease using our Screenshots feature.",
     "tech": "WASM",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10972,7 +11431,7 @@
     "function": "Events: Reporting of asynchronous events.",
     "feature": "",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -10989,7 +11448,7 @@
     "function": "Notification Center",
     "feature": "Consolidate all important updates, alerts, and messages in one centralized hub, ensuring you never miss a critical communication or task.",
     "tech": "Server",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11023,7 +11482,7 @@
     "function": "Alert Generation",
     "feature": "Dismiss individual; Dismiss bulk.",
     "tech": "Server UI",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11040,7 +11499,7 @@
     "function": "Policy-based",
     "feature": "",
     "tech": "Workflow Engine",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11074,7 +11533,7 @@
     "function": "Policy-based",
     "feature": "",
     "tech": "Policy-based",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11091,7 +11550,7 @@
     "function": "Meshery Cloud Native",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11108,7 +11567,7 @@
     "function": "Integration w/GSuite",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -11125,7 +11584,7 @@
     "function": "Integration w/Microsoft Outlook",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -11142,7 +11601,7 @@
     "function": "Calendaring",
     "feature": "Get integration with GSuite and integration with Microsoft Outlook.",
     "tech": "Golang",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -11159,7 +11618,7 @@
     "function": "DataDog",
     "feature": "",
     "tech": "Golang",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11176,7 +11635,7 @@
     "function": "Event recording",
     "feature": "",
     "tech": "WASM",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -11193,7 +11652,7 @@
     "function": "Event replay",
     "feature": "",
     "tech": "WASM",
-    "subscriptionTier": "TeamDesigner|TeamOperator",
+    "subscriptionTier": "TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": false,
       "teamDesigner": true,
@@ -11261,7 +11720,7 @@
     "function": "Library of experiments",
     "feature": "",
     "tech": "Server UI",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11397,7 +11856,7 @@
     "function": "Content View",
     "feature": "Default keychain for the OAuth scope content:read. Read the content items of the organization.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11414,7 +11873,7 @@
     "function": "Content Edit",
     "feature": "Default keychain for the OAuth scope content:write. Create and edit content items of the organization, and take a queued item back out of the queue; never approve or delete them.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11431,7 +11890,7 @@
     "function": "Schedule View",
     "feature": "Default keychain for the OAuth scope schedule:read. Read the schedules of the organization.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11448,7 +11907,7 @@
     "function": "Schedule Edit",
     "feature": "Default keychain for the OAuth scope schedule:write. Create, change and cancel schedules of the organization; never delete them.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11465,7 +11924,7 @@
     "function": "Connection View",
     "feature": "Default keychain for the OAuth scope connections:read. Read the connections of the organization.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11482,7 +11941,7 @@
     "function": "Event View",
     "feature": "Default keychain for the OAuth scope events:read. Read the events of the organization.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11499,7 +11958,7 @@
     "function": "Account View",
     "feature": "Default keychain for the OAuth scope account:read. Read the signed-in account and the plan features of the organization.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11516,7 +11975,7 @@
     "function": "Pause schedules",
     "feature": "Set or lift the organization-wide schedule pause, and nothing else about the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11533,7 +11992,7 @@
     "function": "View Requests",
     "feature": "See the requests of the organization, such as AI app writes waiting for approval, and who decided each",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11550,7 +12009,7 @@
     "function": "Decide Content Item Approvals",
     "feature": "Approve or deny held content items, and arm live engagement schedules where the plan has publish approval",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11567,7 +12026,7 @@
     "function": "Change Event Read Status",
     "feature": "Mark your own events read or unread, one at a time or all at once. Changes only the read status; never deletes an event or alters what it records.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11584,7 +12043,7 @@
     "function": "Tenant Transactional Email",
     "feature": "Default keychain for sending tenant transactional email. Holds only the Send Tenant Transactional Email key; a token scoped to it and bound to one organization is the credential of an organization's sending worker.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11601,7 +12060,7 @@
     "function": "Send Tenant Transactional Email",
     "feature": "Render and send one of the organization's registered email templates to one recipient, through the organization's mail relay. Held through a token scoped to the Tenant Transactional Email keychain; granted to Organization Admins so they can mint that token.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11618,7 +12077,7 @@
     "function": "Profile View",
     "feature": "Default keychain for the OAuth scope profiles:read. Read the publishing profiles of the organization and the accounts linked to them.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11635,7 +12094,7 @@
     "function": "Profile Edit",
     "feature": "Default keychain for the OAuth scope profiles:write. Create and edit the publishing profiles of the organization; never delete them.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11652,7 +12111,7 @@
     "function": "Request View",
     "feature": "Default keychain for the OAuth scope approvals:read. Read the approval requests of the organization; never decide them.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11669,7 +12128,7 @@
     "function": "Analytics View",
     "feature": "Default keychain for the OAuth scope analytics:read. Read the analytics the organization recorded.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11686,7 +12145,7 @@
     "function": "Control Edit",
     "feature": "Default keychain for the OAuth scope controls:write. Pause or stop all scheduled work of the organization, and lift the pause or stop.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11703,7 +12162,7 @@
     "function": "Retract Content Item",
     "feature": "Take a queued content item of the organization back out of the posting queue without deleting it",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11720,7 +12179,7 @@
     "function": "Cancel schedule",
     "feature": "Cancel a schedule of the organization so it never runs again, without deleting it",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11737,7 +12196,7 @@
     "function": "Stop schedules",
     "feature": "Set or lift the organization-wide schedule stop, and nothing else about the organization",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11754,7 +12213,7 @@
     "function": "View Ledger Entries",
     "feature": "Read the ledger entries of the organization, such as recorded analytics",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11771,7 +12230,7 @@
     "function": "Platform Read",
     "feature": "Default keychain for the OAuth scope platforms:read. Read Reddit through the signed-in browser of the person.",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
@@ -11788,7 +12247,7 @@
     "function": "Read Reddit",
     "feature": "Read Reddit through the signed-in browser of the person, for example when a keyword watch runs",
     "tech": "Cloud",
-    "subscriptionTier": "Free",
+    "subscriptionTier": "Free|TeamDesigner|TeamOperator|Enterprise",
     "comparisonTiers": {
       "free": true,
       "teamDesigner": true,
