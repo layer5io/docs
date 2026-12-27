@@ -114,7 +114,9 @@ If another administrator deletes an invitation while your edit dialog is open, s
 
 The **Quota** column in the invitations table always shows the number of users who have accepted an invitation alongside the configured limit, for example `2 / 5` if a quota is set, or `2 / Unlimited` if no quota is configured. This lets you monitor uptake at a glance. Disabling or deleting an invitation never removes people who already accepted. Delete has no confirmation step. Expiry stops new people only.
 
-To see the individual users who are now members of the organization, navigate to the [User Management]({{< ref "cloud/concepts/identity-and-security/users/user-management/index.md" >}}) page. Members who joined via invitation appear there alongside their assigned roles.
+Click the figure in the **Quota** column to open the list of users who joined through that invitation. Each user is shown with their avatar, name, and email address, ten at a time. An invitation nobody has used yet reads `No one has joined through this invitation yet.` A user whose account has since been removed reads `This account is no longer available.`
+
+To see all the users who are now members of the organization, navigate to the [User Management]({{< ref "cloud/concepts/identity-and-security/users/user-management/index.md" >}}) page. Members who joined via invitation appear there alongside their assigned roles.
 
 ### What happens when a user accepts an invitation
 
