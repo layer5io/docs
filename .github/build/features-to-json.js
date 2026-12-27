@@ -1,87 +1,410 @@
 #!/usr/bin/env node
 const fs = require("fs").promises;
-const csv = require("csvtojson");
+const path = require("path");
 
-const headers = [
-  "Theme",
-  "Category Order",
-  "Category",
-  "Function Order", 
-  "Function",
-  "Feature",
-  "Subscription Tier",
-  "Free",
-  "Team Designer",
-  "Team Operator",
-  "Enterprise",
-  "Exclude",
-  "Docs",
-];
+const TIER_KEYS = ["free", "teamDesigner", "teamOperator", "enterprise"];
+
+const TIER_CANONICAL_NAME = {
+  free: "Free",
+  teamDesigner: "TeamDesigner",
+  teamOperator: "TeamOperator",
+  enterprise: "Enterprise",
+};
+
+const TIER_IMPLICATIONS = {
+  free: { free: true, teamDesigner: true, teamOperator: true, enterprise: true },
+  teamDesigner: { free: false, teamDesigner: true, teamOperator: false, enterprise: true },
+  teamOperator: { free: false, teamDesigner: false, teamOperator: true, enterprise: true },
+  enterprise: { free: false, teamDesigner: false, teamOperator: false, enterprise: true },
+};
+
+/**
+ * Parse RFC-4180 CSV text into a 2D array of trimmed/raw cell strings,
+ * preserving quoted embedded newlines such as "Category\nOrder".
+ */
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  const input = text.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\r") {
+      if (input[i + 1] === "\n") {
+        i++;
+      }
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function normalizeHeader(value) {
+  return (value || "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function cleanText(value) {
+  return (value || "").trim();
+}
+
+function normalizeDocsUrl(rawValue) {
+  const text = cleanText(rawValue);
+  if (!text) return "";
+  const match = text.match(/https?:\/\/\S+/i);
+  if (!match) return "";
+  return match[0].replace(/[),.;]+$/, "");
+}
+
+function normalizeExactUrlKey(url) {
+  return cleanText(url).replace(/\/+$/, "").toLowerCase();
+}
+
+function normalizeUrlKey(url) {
+  return cleanText(url).split("#")[0].replace(/\/+$/, "").toLowerCase();
+}
+
+function parseBooleanFlag(value) {
+  return cleanText(value).toLowerCase() === "x";
+}
+
+function parseSubscriptionTokens(rawTier) {
+  const tokens = cleanText(rawTier)
+    .split(/[|,]/)
+    .map(part => part.trim())
+    .filter(Boolean);
+
+  const resolved = new Set();
+  for (const token of tokens) {
+    const lower = token.toLowerCase().replace(/\s+/g, "");
+    if (lower === "free" || lower === "open") {
+      resolved.add("free");
+    } else if (lower === "teamdesigner") {
+      resolved.add("teamDesigner");
+    } else if (lower === "teamoperator") {
+      resolved.add("teamOperator");
+    } else if (lower === "team") {
+      resolved.add("teamDesigner");
+      resolved.add("teamOperator");
+    } else if (lower === "enterprise") {
+      resolved.add("enterprise");
+    }
+  }
+  return [...resolved];
+}
+
+function deriveSubscriptionTier(flags) {
+  const { free, teamDesigner, teamOperator, enterprise } = flags;
+  if (free && teamDesigner && teamOperator && enterprise) return "Free";
+  if (!free && teamDesigner && teamOperator && enterprise) return "TeamDesigner|TeamOperator";
+  if (!free && teamDesigner && !teamOperator && enterprise) return "TeamDesigner";
+  if (!free && !teamDesigner && teamOperator && enterprise) return "TeamOperator";
+  if (!free && !teamDesigner && !teamOperator && enterprise) return "Enterprise";
+
+  const active = TIER_KEYS.filter(key => flags[key]).map(key => TIER_CANONICAL_NAME[key]);
+  return active.join("|");
+}
+
+function reconcileTiers(rawTier, rawFlags) {
+  const hasExplicitFlag = TIER_KEYS.some(key => Boolean(rawFlags[key]));
+  if (hasExplicitFlag) {
+    const comparisonTiers = {
+      free: Boolean(rawFlags.free),
+      teamDesigner: Boolean(rawFlags.teamDesigner),
+      teamOperator: Boolean(rawFlags.teamOperator),
+      enterprise: Boolean(rawFlags.enterprise),
+    };
+    return {
+      subscriptionTier: deriveSubscriptionTier(comparisonTiers),
+      comparisonTiers,
+    };
+  }
+
+  const parsedTokens = parseSubscriptionTokens(rawTier);
+  if (parsedTokens.length === 0) {
+    return {
+      subscriptionTier: "",
+      comparisonTiers: {
+        free: false,
+        teamDesigner: false,
+        teamOperator: false,
+        enterprise: false,
+      },
+    };
+  }
+
+  const comparisonTiers = {
+    free: false,
+    teamDesigner: false,
+    teamOperator: false,
+    enterprise: false,
+  };
+  for (const token of parsedTokens) {
+    const implied = TIER_IMPLICATIONS[token];
+    for (const key of TIER_KEYS) {
+      if (implied[key]) {
+        comparisonTiers[key] = true;
+      }
+    }
+  }
+
+  return {
+    subscriptionTier: deriveSubscriptionTier(comparisonTiers),
+    comparisonTiers,
+  };
+}
+
+function findColumnIndex(normalizedHeaders, candidates) {
+  for (const candidate of candidates) {
+    const exact = normalizedHeaders.indexOf(candidate);
+    if (exact !== -1) return exact;
+  }
+  for (const candidate of candidates) {
+    const prefix = normalizedHeaders.findIndex(h => h.startsWith(candidate));
+    if (prefix !== -1) return prefix;
+  }
+  return -1;
+}
+
+function buildColumnMap(headerRow) {
+  const norm = headerRow.map(normalizeHeader);
+  return {
+    theme: findColumnIndex(norm, ["theme", "theme (also: keychain name)"]),
+    categoryOrder: findColumnIndex(norm, ["category order"]),
+    category: findColumnIndex(norm, ["category"]),
+    functionOrder: findColumnIndex(norm, ["function order"]),
+    function: findColumnIndex(norm, ["function"]),
+    feature: findColumnIndex(norm, ["feature"]),
+    subscriptionTier: findColumnIndex(norm, ["subscription tier"]),
+    free: findColumnIndex(norm, ["free", "free comparison tier"]),
+    teamDesigner: findColumnIndex(norm, ["team designer", "teamdesigner comparison tier"]),
+    teamOperator: findColumnIndex(norm, ["team operator", "teamoperator comparison tier"]),
+    enterprise: findColumnIndex(norm, ["enterprise", "enterprise comparison tier"]),
+    tech: findColumnIndex(norm, ["tech"]),
+    docs: findColumnIndex(norm, ["docs", "documented?"]),
+  };
+}
+
+function findHeaderRowIndex(rows) {
+  for (let i = 0; i < Math.min(rows.length, 10); i++) {
+    const norm = rows[i].map(normalizeHeader);
+    if (norm.includes("category") && norm.includes("function") && norm.includes("feature")) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function parseFeatureRows(csvText) {
+  const rows = parseCSV(csvText);
+  const headerIdx = findHeaderRowIndex(rows);
+  if (headerIdx === -1) {
+    throw new Error("Could not locate header row with Category, Function, and Feature columns");
+  }
+
+  const cols = buildColumnMap(rows[headerIdx]);
+  const cell = (row, idx) => (idx >= 0 && idx < row.length ? cleanText(row[idx]) : "");
+  const entries = [];
+
+  for (let i = headerIdx + 1; i < rows.length; i++) {
+    const row = rows[i];
+    const fn = cell(row, cols.function);
+    const feature = cell(row, cols.feature);
+    if (!fn && !feature) continue;
+
+    const { subscriptionTier, comparisonTiers } = reconcileTiers(
+      cell(row, cols.subscriptionTier),
+      {
+        free: parseBooleanFlag(cell(row, cols.free)),
+        teamDesigner: parseBooleanFlag(cell(row, cols.teamDesigner)),
+        teamOperator: parseBooleanFlag(cell(row, cols.teamOperator)),
+        enterprise: parseBooleanFlag(cell(row, cols.enterprise)),
+      }
+    );
+
+    entries.push({
+      theme: cell(row, cols.theme),
+      categoryOrder: cell(row, cols.categoryOrder),
+      category: cell(row, cols.category),
+      functionOrder: cell(row, cols.functionOrder),
+      function: fn,
+      feature,
+      tech: cell(row, cols.tech),
+      subscriptionTier,
+      comparisonTiers,
+      docs: normalizeDocsUrl(cell(row, cols.docs)),
+    });
+  }
+
+  return entries;
+}
+
+function addLookup(map, key, tech) {
+  if (!key || !tech) return;
+  if (!map.has(key)) map.set(key, new Set());
+  map.get(key).add(tech);
+}
+
+function pickUniqueTech(set) {
+  if (!set || set.size !== 1) return "";
+  return [...set][0];
+}
+
+function buildFeatureKey(entry) {
+  return `${entry.category.toLowerCase()}||${entry.function.toLowerCase()}||${normalizeUrlKey(entry.docs)}`;
+}
+
+function mergeFeatureEntries(primaryEntries, secondaryEntries) {
+  if (!secondaryEntries || secondaryEntries.length === 0) {
+    return primaryEntries;
+  }
+
+  const techByCatFn = new Map();
+  const techByFn = new Map();
+  const techByExactDocs = new Map();
+  const techByDocs = new Map();
+
+  for (const item of secondaryEntries) {
+    const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
+    const fnKey = item.function.toLowerCase();
+    const exactDocsKey = normalizeExactUrlKey(item.docs);
+    const docsKey = normalizeUrlKey(item.docs);
+    addLookup(techByCatFn, catFnKey, item.tech);
+    addLookup(techByFn, fnKey, item.tech);
+    addLookup(techByExactDocs, exactDocsKey, item.tech);
+    addLookup(techByDocs, docsKey, item.tech);
+  }
+
+  const seenCatFn = new Set();
+  const seenKeys = new Set();
+  const merged = primaryEntries.map(item => {
+    const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
+    const fnKey = item.function.toLowerCase();
+    const exactDocsKey = normalizeExactUrlKey(item.docs);
+    const docsKey = normalizeUrlKey(item.docs);
+    seenCatFn.add(catFnKey);
+    seenKeys.add(buildFeatureKey(item));
+
+    const tech =
+      item.tech ||
+      pickUniqueTech(techByCatFn.get(catFnKey)) ||
+      pickUniqueTech(techByFn.get(fnKey)) ||
+      pickUniqueTech(techByExactDocs.get(exactDocsKey)) ||
+      pickUniqueTech(techByDocs.get(docsKey)) ||
+      (item.category.toLowerCase() === "kanvas" ? "Kanvas" : "");
+
+    return {
+      theme: item.theme,
+      categoryOrder: item.categoryOrder,
+      category: item.category,
+      functionOrder: item.functionOrder,
+      function: item.function,
+      feature: item.feature,
+      tech,
+      subscriptionTier: item.subscriptionTier,
+      comparisonTiers: item.comparisonTiers,
+      docs: item.docs,
+    };
+  });
+
+  for (const item of secondaryEntries) {
+    const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
+    const key = buildFeatureKey(item);
+    if (seenKeys.has(key) || (item.function && seenCatFn.has(catFnKey))) {
+      continue;
+    }
+    seenKeys.add(key);
+    merged.push(item);
+  }
+
+  return merged;
+}
 
 async function processCSV() {
   try {
-    // Default paths, can be overridden by command line arguments
     const csvFilePath = process.argv[2] || ".github/build/spreadsheet.csv";
     const featuresFile = process.argv[3] || "data/feature_data.json";
+    const permissionsCsvPathArg = process.argv[4];
+    const defaultPermissionsPath = ".github/build/features-permissions.csv";
 
-    // Log file paths if custom paths are provided
     if (process.argv[2]) {
-      console.log("Reading features from: " + process.argv[2]);
+      console.log("Reading features from: " + csvFilePath);
     }
     if (process.argv[3]) {
-      console.log("Outputting JSON to: " + process.argv[3]);
+      console.log("Outputting JSON to: " + featuresFile);
     }
 
-    // Read CSV and parse
-    const rows = await csv({
-      noheader: true,
-      headers: headers,
-      output: "json",
-    }).fromFile(csvFilePath);
+    const primaryCsvText = await fs.readFile(csvFilePath, "utf8");
+    const primaryEntries = parseFeatureRows(primaryCsvText);
 
-    // Filter and transform rows
-    const filteredData = rows
-      .filter(row => {
-        // Only include rows with a non-empty docs column
-        const docsValue = row["Docs"]?.trim();
-        return docsValue && docsValue !== "";
-      })
-      .map(row => {
-        // Transform row to desired structure
-        return {
-          theme: row["Theme"]?.trim(),
-          categoryOrder: row["Category Order"]?.trim(),
-          category: row["Category"]?.trim(),
-          functionOrder: row["Function Order"]?.trim(),
-          function: row["Function"]?.trim(),
-          feature: row["Feature"]?.trim(),
-          subscriptionTier: row["Subscription Tier"]?.trim(),
-          comparisonTiers: {
-            free: row["Free"]?.trim().toLowerCase() === 'x',
-            teamDesigner: row["Team Designer"]?.trim().toLowerCase() === 'x',
-            teamOperator: row["Team Operator"]?.trim().toLowerCase() === 'x',
-            enterprise: row["Enterprise"]?.trim().toLowerCase() === 'x'
-          },
-          docs: row["Docs"]?.trim()
-        };
-      });
+    let secondaryEntries = [];
+    const permissionsCsvPath =
+      permissionsCsvPathArg ||
+      (await fs
+        .access(defaultPermissionsPath)
+        .then(() => defaultPermissionsPath)
+        .catch(() => null));
 
-    // Write filtered data to JSON file
-    try {
-      await fs.writeFile(
-        featuresFile, 
-        JSON.stringify(filteredData, null, 2)
-      );
-      console.log(`Successfully wrote ${filteredData.length} features to ${featuresFile}`);
-    } catch (error) {
-      console.error("Error writing to features JSON file:", error);
-      process.exit(1);
+    if (permissionsCsvPath) {
+      console.log("Reading tech & permissions features from: " + permissionsCsvPath);
+      const secondaryCsvText = await fs.readFile(permissionsCsvPath, "utf8");
+      secondaryEntries = parseFeatureRows(secondaryCsvText);
     }
 
+    const mergedData = mergeFeatureEntries(primaryEntries, secondaryEntries);
+
+    await fs.mkdir(path.dirname(featuresFile), { recursive: true });
+    await fs.writeFile(featuresFile, JSON.stringify(mergedData, null, 2) + "\n");
+    console.log(`Successfully wrote ${mergedData.length} features to ${featuresFile}`);
   } catch (error) {
     console.error("Error processing CSV:", error);
     process.exit(1);
   }
 }
 
-processCSV();
+if (require.main === module) {
+  processCSV();
+}
+
+module.exports = {
+  parseCSV,
+  parseFeatureRows,
+  mergeFeatureEntries,
+  reconcileTiers,
+  normalizeDocsUrl,
+};
