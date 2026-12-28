@@ -1,4 +1,76 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/cloud/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/cloud/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.426</title><link>/cloud/reference/releases/v1.0.426/</link><pubDate>Sat, 19 Dec 2026 10:55:27 +0000</pubDate><guid>/cloud/reference/releases/v1.0.426/</guid><description>&lt;ul&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/cloud/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/cloud/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.431</title><link>/cloud/reference/releases/v1.0.431/</link><pubDate>Mon, 28 Dec 2026 17:46:42 +0000</pubDate><guid>/cloud/reference/releases/v1.0.431/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;feat(usage): serve the link click totals read by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6853"&gt;https://github.com/layer5io/meshery-cloud/pull/6853&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;ops: email production alerts to support; never buy Actions minutes by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6390"&gt;https://github.com/layer5io/meshery-cloud/pull/6390&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(invitations): list who joined through an invitation from the Quota column by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6865"&gt;https://github.com/layer5io/meshery-cloud/pull/6865&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;chore(db): refresh the cloud schema dump after the analytics and diagnostics migrations by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6861"&gt;https://github.com/layer5io/meshery-cloud/pull/6861&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;chore(install): remove retired Kratos cookie secret from production values by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6840"&gt;https://github.com/layer5io/meshery-cloud/pull/6840&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(credentials): turn on platform credential sealing in production by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6855"&gt;https://github.com/layer5io/meshery-cloud/pull/6855&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(mcp): serve cursor paging on five dual-mode list routes by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6852"&gt;https://github.com/layer5io/meshery-cloud/pull/6852&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(router): enforce token create and delete permission keys by @NSTKrishna in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6262"&gt;https://github.com/layer5io/meshery-cloud/pull/6262&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;refactor(handlers): share awardBadge helpers for automatic badge awards by @Maanvi212006 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6351"&gt;https://github.com/layer5io/meshery-cloud/pull/6351&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(handlers): add admin-gated Community Guide candidates endpoint by @Maanvi212006 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6477"&gt;https://github.com/layer5io/meshery-cloud/pull/6477&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(collaboration): require edit access for a design or view live session by @rahmanaisha in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6830"&gt;https://github.com/layer5io/meshery-cloud/pull/6830&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(server): add optional keyset cursor pagination to list routes by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6843"&gt;https://github.com/layer5io/meshery-cloud/pull/6843&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(handlers): award first-deployment badge on pattern deploy events by @Maanvi212006 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6353"&gt;https://github.com/layer5io/meshery-cloud/pull/6353&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(analytics): add daily figure write and seed 1.3.172 figure rows by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6863"&gt;https://github.com/layer5io/meshery-cloud/pull/6863&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix: allow tokenless public unsubscribe, rate-limited by @hortison in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6592"&gt;https://github.com/layer5io/meshery-cloud/pull/6592&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;chore(mcp): bump meshery/schemas to v1.3.174 and clean hosted MCP tool schema descriptions by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6866"&gt;https://github.com/layer5io/meshery-cloud/pull/6866&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="new-contributors" class="heading-link"&gt;
+ New Contributors
+ &lt;a href="#new-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@rahmanaisha made their first contribution in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6830"&gt;https://github.com/layer5io/meshery-cloud/pull/6830&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/layer5io/meshery-cloud/compare/v1.0.430...v1.0.431"&gt;https://github.com/layer5io/meshery-cloud/compare/v1.0.430...v1.0.431&lt;/a&gt;&lt;/p&gt;</description></item><item><title>v1.0.430</title><link>/cloud/reference/releases/v1.0.430/</link><pubDate>Thu, 24 Dec 2026 23:03:37 +0000</pubDate><guid>/cloud/reference/releases/v1.0.430/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(ui): use the generated identity-provider hooks by @leecalcote in PR#6849&lt;/li&gt;
+&lt;li&gt;fix(dao): serve each linked connection&amp;rsquo;s organizationId by @leecalcote in PR#6851&lt;/li&gt;
+&lt;li&gt;feat(schedule): create a schedule and claim it in one call (createScheduleClaim) by @leecalcote in PR#6847&lt;/li&gt;
+&lt;li&gt;feat(usage): serve anonymous link click counts behind a client key by @leecalcote in PR#6848&lt;/li&gt;
+&lt;li&gt;feat(analytics): store Blowhorn analytics in the history tables by @leecalcote in PR#6857&lt;/li&gt;
+&lt;li&gt;feat(diagnostics): accept the widened failure report and its repeats by @leecalcote in PR#6854&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/layer5io/meshery-cloud/compare/v1.0.429...v1.0.430"&gt;https://github.com/layer5io/meshery-cloud/compare/v1.0.429...v1.0.430&lt;/a&gt;&lt;/p&gt;</description></item><item><title>v1.0.429</title><link>/cloud/reference/releases/v1.0.429/</link><pubDate>Wed, 23 Dec 2026 05:24:21 +0000</pubDate><guid>/cloud/reference/releases/v1.0.429/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;chore(database): refresh cloud-schema.sql from production by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6842"&gt;https://github.com/layer5io/meshery-cloud/pull/6842&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(analytics): add run summary and run kinds reads, bound activity results by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6841"&gt;https://github.com/layer5io/meshery-cloud/pull/6841&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(credentials): seal platform credentials at rest by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6846"&gt;https://github.com/layer5io/meshery-cloud/pull/6846&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/layer5io/meshery-cloud/compare/v1.0.428...v1.0.429"&gt;https://github.com/layer5io/meshery-cloud/compare/v1.0.428...v1.0.429&lt;/a&gt;&lt;/p&gt;</description></item><item><title>v1.0.428</title><link>/cloud/reference/releases/v1.0.428/</link><pubDate>Mon, 21 Dec 2026 16:49:34 +0000</pubDate><guid>/cloud/reference/releases/v1.0.428/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;feat(support): accept appVersion on support cases through the generated schemas type in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6833"&gt;https://github.com/layer5io/meshery-cloud/pull/6833&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(connections): keep a sign-in&amp;rsquo;s expiry on its connection records and in the desktop shell in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6836"&gt;https://github.com/layer5io/meshery-cloud/pull/6836&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(make): remove a container&amp;rsquo;s anonymous volumes with it in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6838"&gt;https://github.com/layer5io/meshery-cloud/pull/6838&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/layer5io/meshery-cloud/compare/v1.0.427...v1.0.428"&gt;https://github.com/layer5io/meshery-cloud/compare/v1.0.427...v1.0.428&lt;/a&gt;&lt;/p&gt;</description></item><item><title>v1.0.427</title><link>/cloud/reference/releases/v1.0.427/</link><pubDate>Sun, 20 Dec 2026 01:18:11 +0000</pubDate><guid>/cloud/reference/releases/v1.0.427/</guid><description>&lt;h2 id="whats-changed" class="heading-link"&gt;
+ What&amp;rsquo;s Changed
+ &lt;a href="#whats-changed" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(auth): show the code-sent hint as an info alert, not a success by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6829"&gt;https://github.com/layer5io/meshery-cloud/pull/6829&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(credentials): refuse a credential write whose expected fingerprint is stale by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6832"&gt;https://github.com/layer5io/meshery-cloud/pull/6832&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(ui): load Stripe only when checkout renders with a publishable key by @leecalcote in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6834"&gt;https://github.com/layer5io/meshery-cloud/pull/6834&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(server): deep-link design, user and workspace in workspace activity rows by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6632"&gt;https://github.com/layer5io/meshery-cloud/pull/6632&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;feat(server): serve Google Drive Picker sessions and imports for media assets by @yi-nuo426 in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6831"&gt;https://github.com/layer5io/meshery-cloud/pull/6831&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;fix(analytics): carry the run note through the record listRuns answers by @pontusringblom in &lt;a href="https://github.com/layer5io/meshery-cloud/pull/6645"&gt;https://github.com/layer5io/meshery-cloud/pull/6645&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/layer5io/meshery-cloud/compare/v1.0.426...v1.0.427"&gt;https://github.com/layer5io/meshery-cloud/compare/v1.0.426...v1.0.427&lt;/a&gt;&lt;/p&gt;</description></item><item><title>v1.0.426</title><link>/cloud/reference/releases/v1.0.426/</link><pubDate>Sat, 19 Dec 2026 10:55:27 +0000</pubDate><guid>/cloud/reference/releases/v1.0.426/</guid><description>&lt;ul&gt;
 &lt;li&gt;fix(auth): mail a command-line signup its code with no link @leecalcote (#6828)&lt;/li&gt;
 &lt;li&gt;fix(content-items): normalize data.platform on write and migrate stored rows @leecalcote (#6827)&lt;/li&gt;
 &lt;li&gt;fix(entitlement): limit the Blowhorn service organization by no plan @leecalcote (#6825)&lt;/li&gt;
