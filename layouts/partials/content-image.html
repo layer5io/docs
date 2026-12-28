@@ -58,7 +58,7 @@
     <img src="{{ $src | safeURL }}" alt="{{ $alt }}" width="{{ $width | default .Width }}" height="{{ $height | default .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
   </picture>
   {{- else }}
-  <img src="{{ $src | safeURL }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}" width="{{ $width | default .Width }}" height="{{ $height | default .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
   {{- end }}
 {{- else }}
   <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
