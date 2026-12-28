@@ -88,6 +88,10 @@ validates it against the API before commenting; `label-commenter.yml` handles is
 A `workflow_run` workflow runs the default branch's copy, so a change to one only takes
 effect, and can only be observed, after it merges.
 
+`ubuntu-22.04` runners ship jq 1.6, which rejects jq keywords such as `label`, `if` or `end`
+as `$variable` names or bare object keys (`jq-1.7` accepts them, so a local test can pass).
+Test workflow jq filters with a jq 1.6 binary.
+
 ## Worktrees and landing a change
 
 - **Work in a treehouse worktree, never in the main clone.** Other agent sessions and the
