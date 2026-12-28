@@ -1,4 +1,44 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/kanvas/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/kanvas/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.88-1</title><link>/kanvas/reference/releases/v1.0.88-1/</link><pubDate>Tue, 15 Dec 2026 00:14:36 +0000</pubDate><guid>/kanvas/reference/releases/v1.0.88-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Releases on Layer5 Documentation</title><link>/kanvas/reference/releases/</link><description>Recent content in Releases on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/kanvas/reference/releases/index.xml" rel="self" type="application/rss+xml"/><item><title>v1.0.88-2</title><link>/kanvas/reference/releases/v1.0.88-2/</link><pubDate>Mon, 28 Dec 2026 21:08:01 +0000</pubDate><guid>/kanvas/reference/releases/v1.0.88-2/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
+ What&amp;rsquo;s New
+ &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+
+&lt;h2 id="-general" class="heading-link"&gt;
+ 🔤 General
+ &lt;a href="#-general" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;fix(editor): keep empty-canvas hints hidden until a dock drop lands @yi-nuo426 (#4527)&lt;/li&gt;
+&lt;li&gt;fix(editor): bind the cut shortcut and drop unbound hotkeys @yi-nuo426 (#4530)&lt;/li&gt;
+&lt;li&gt;fix(kanvas): restore the kanvas.new root redirect and restricted navigator @yi-nuo426 (#4528)&lt;/li&gt;
+&lt;li&gt;fix(designer): bypass cached empty pen component answer on retry @yi-nuo426 (#4529)&lt;/li&gt;
+&lt;li&gt;fix(designer): stop mouse moves writing actor context and starting timers @aabidsofi19 (#4526)&lt;/li&gt;
+&lt;li&gt;fix(renderer): stop resizing the badge overlay on every element add @aabidsofi19 (#4524)&lt;/li&gt;
+&lt;li&gt;fix(editor): cap autosave retry backoff at 60s and stop after 10 attempts @aabidsofi19 (#4523)&lt;/li&gt;
+&lt;li&gt;fix(editor): make the empty-state selector pure and track dock drags in dragAndDropActor @aabidsofi19 (#4520)&lt;/li&gt;
+&lt;li&gt;chore(editor): remove dead feature gates @aabidsofi19 (#4521)&lt;/li&gt;
+&lt;li&gt;fix(designer): fail the pen component load when no definition comes back @aabidsofi19 (#4519)&lt;/li&gt;
+&lt;li&gt;[Chore]: Update to Sistent v0.25.2 @l5io (#4516)&lt;/li&gt;
+&lt;li&gt;feat(github-import): import designs from a GitHub repository @leecalcote (#4514)&lt;/li&gt;
+&lt;li&gt;[Chore]: Update to Sistent v0.25.1 @l5io (#4515)&lt;/li&gt;
+&lt;li&gt;test(ui): keep the dispatch hook spec off the real curl @leecalcote (#4513)&lt;/li&gt;
+&lt;li&gt;chore: narrow the no-AI-attribution guard to git and GitHub text @leecalcote (#4512)&lt;/li&gt;
+&lt;li&gt;fix(editor): honor the abort signal in design and resource saves @leecalcote (#4511)&lt;/li&gt;
+&lt;li&gt;fix(kanvas): stop the root orchestrator actor when Kanvas unmounts @aabidsofi19 (#4501)&lt;/li&gt;
+&lt;li&gt;fix(designer): let penActor recover from a failed pen component fetch @aabidsofi19 (#4499)&lt;/li&gt;
+&lt;li&gt;fix(sweettea): cap and delay actor restarts and re-send APP_MOUNTED after a restart @aabidsofi19 (#4500)&lt;/li&gt;
+&lt;li&gt;fix(designer): drop the pending dock-drag add listener when a drag ends without a drop @aabidsofi19 (#4498)&lt;/li&gt;
+&lt;li&gt;fix(collab): let initializingSession be cancelled, restarted and timed out @aabidsofi19 (#4497)&lt;/li&gt;
+&lt;li&gt;fix(designer): treat failed clone, delete and deploy requests as failures @aabidsofi19 (#4502)&lt;/li&gt;
+&lt;li&gt;fix(operator): render selected filters and resource counts in the filter panel @aabidsofi19 (#4460)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id="-contributors" class="heading-link"&gt;
+ 👨🏽‍💻 Contributors
+ &lt;a href="#-contributors" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
+&lt;/h2&gt;
+&lt;p&gt;Thank you to our contributors for making this release possible:
+@aabidsofi19, @alexquincy, @carlosriosilva, @github-merge-queue[bot], @hortison, @l5io, @leecalcote, @miacycle, @pontusringblom, @ritzorama and @yi-nuo426&lt;/p&gt;</description></item><item><title>v1.0.88-1</title><link>/kanvas/reference/releases/v1.0.88-1/</link><pubDate>Tue, 15 Dec 2026 00:14:36 +0000</pubDate><guid>/kanvas/reference/releases/v1.0.88-1/</guid><description>&lt;h2 id="whats-new" class="heading-link"&gt;
  What&amp;rsquo;s New
  &lt;a href="#whats-new" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
