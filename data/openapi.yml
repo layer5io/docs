@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.174
+  version: v1.3.175
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -7027,6 +7027,23 @@ paths:
                   title: Consent time
                   format: date-time
                   description: When the person agreed to share it, RFC 3339.
+                kind:
+                  type: string
+                  title: Case kind
+                  enum:
+                    - user
+                    - platform-drift
+                  default: user
+                  description: >-
+                    Distinguishes user-submitted support requests (`user`, the default when omitted) from automated
+                    platform-drift diagnostic cases (`platform-drift`).
+                driftFingerprint:
+                  type: string
+                  title: Drift fingerprint
+                  pattern: ^[0-9a-f]{64}$
+                  description: >-
+                    Lowercase hex SHA-256 fingerprint identifying a platform-drift incident for issue deduplication.
+                    Used when `kind` is `platform-drift`.
       responses:
         '200':
           description: >-
@@ -32260,7 +32277,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -32925,6 +32943,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -51483,7 +51502,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -53028,7 +53048,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -53706,7 +53727,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -55986,7 +56008,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -56544,7 +56567,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -59426,7 +59450,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -64954,7 +64979,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -66084,6 +66110,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -81508,7 +81535,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -82102,6 +82130,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -88637,7 +88666,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -111435,6 +111465,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -113565,7 +113596,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -113950,6 +113982,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -118232,7 +118265,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -118785,7 +118819,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -130377,7 +130412,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -130541,6 +130577,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -142071,7 +142108,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -143614,7 +143652,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -144296,7 +144335,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -145687,7 +145727,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -147331,7 +147372,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -166157,7 +166199,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -166388,6 +166431,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -169685,6 +169729,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -173565,7 +173610,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -175427,7 +175473,8 @@ paths:
           required: false
           description: >-
             Most rows a cursor-paged list returns in one page, 1 to 500; 100 when omitted. A page can hold fewer rows
-            than the limit and still have a `nextCursor`; only a null `nextCursor` ends the list.
+            than the limit and still have a `nextCursor`; only a null `nextCursor`, or an omitted one on a route that
+            also pages by offset, ends the list.
           schema:
             type: integer
             minimum: 1
@@ -176460,6 +176507,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -185917,6 +185965,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
@@ -209655,6 +209704,7 @@ paths:
                   nextCursor:
                     type: string
                     nullable: true
+                    x-omitempty: true
                     maxLength: 512
                     description: >-
                       Opaque keyset cursor for the next page when paged with `cursor` or `limit`. Send it back unchanged
