@@ -74,6 +74,18 @@ authentication middleware answers the MeshKit JSON body, `error` with `code` and
 which echo serializes as `{"message": ...}`. Document what the handler sends and flag the
 specification.
 
+## GitHub Actions workflows
+
+GitHub blocks the `pull_request_target` event in public repositories unless an Actions policy
+allows it, and this repository has none. A workflow that uses it ends as `startup_failure` with
+zero jobs on every pull request. The API gives no reason for a startup failure; the run's web
+page shows it as an annotation. Do not add the event back. To act on a pull request with a
+write token, follow the labeler: `labeler-trigger.yml` runs on `pull_request` with no
+permissions, and `labeler.yml` follows on `workflow_run`, finds the pull request through the
+API and never checks out its code. A `workflow_run` workflow runs the default branch's copy,
+so a change to one only takes effect, and can only be observed, after it merges.
+`label-commenter.yml` still lists the blocked event for pull requests.
+
 ## Worktrees and landing a change
 
 - **Work in a treehouse worktree, never in the main clone.** Other agent sessions and the
