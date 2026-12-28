@@ -49,6 +49,7 @@
   </div> 
 
   <div class="container-fluid video-main-wrapper">
+    {{ partial "video-category-navigation.html" . }}
     {{ partial "video-landing-page.html" . }}
     {{ partial "footer.html" . }}
   </div>
@@ -67,6 +68,7 @@ window.onscroll = function() {
   }
 }
 
+{{ if .Params.featured_video }}
 document.addEventListener('DOMContentLoaded', function() {
     const videoContainer = document.getElementById('videoContainer');
     const videoOverlay = videoContainer.querySelector('.video-overlay');
@@ -82,6 +84,7 @@ document.addEventListener('DOMContentLoaded', function() {
       iframeContainer.style.display = 'block';
     });
   });
+{{ end }}
 </script>
  
 </body>
