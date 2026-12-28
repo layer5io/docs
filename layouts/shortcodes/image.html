@@ -18,7 +18,10 @@
 {{- $style := .Get "style" | default "" -}}
 {{- $width := .Get "width" | default "" -}}
 {{- $height := .Get "height" | default "" -}}
-{{- $modal := ne (lower (.Get "modal" | default "true")) "false" -}}
+{{- /* Accept both the unquoted boolean and the quoted string form of modal. */ -}}
+{{- $modal := true -}}
+{{- $raw := printf "%v" (.Get "modal") -}}
+{{- if ne $raw "<nil>" -}}{{- $modal = ne (lower $raw) "false" -}}{{- end -}}
 {{- $img := partial "content-image.html" (dict "Page" .Page "Src" $src "Alt" $alt "Class" $class "Style" $style "Width" $width "Height" $height "Modal" $modal) -}}
 {{- if $caption -}}
 <figure>
