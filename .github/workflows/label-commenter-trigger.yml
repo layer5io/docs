@@ -1,0 +1,38 @@
+# First half of the pull request label commenter. See pr-label-commenter.yml
+# for the second half, and label-commenter.yml for issues.
+#
+# Since 2026-12-02 GitHub blocks pull_request_target in public repositories
+# unless an Actions event policy allows it. This workflow runs on pull_request
+# with no permissions and records which label was added to which pull request.
+# Its completion triggers pr-label-commenter.yml through workflow_run, which
+# runs from the default branch with a write token and posts the comment.
+name: Label Commenter Trigger
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  record:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Record the pull request and label
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          LABEL_NAME: ${{ github.event.label.name }}
+        run: |
+          set -euo pipefail
+          mkdir -p label-event
+          jq -n --argjson number "$PR_NUMBER" --arg label "$LABEL_NAME" \
+            '{number: $number, label: $label}' > label-event/event.json
+          cat label-event/event.json
+
+      - name: Hand the event to the Pull Request Label Commenter workflow
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: label-event
+          path: label-event/event.json
+          retention-days: 1
+          if-no-files-found: error

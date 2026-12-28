@@ -1,3 +1,11 @@
+# Comments on issues when a configured label is added, following
+# .github/label-commenter-config.yml.
+#
+# Pull requests are handled by label-commenter-trigger.yml and
+# pr-label-commenter.yml instead: since 2026-12-02 GitHub blocks
+# pull_request_target in public repositories unless an Actions event policy
+# allows it, and this workflow ended in startup_failure whenever a pull request
+# was labeled while it listed that event.
 name: Label Commenter
 
 on:
@@ -5,14 +13,9 @@ on:
     types:
       - labeled
 
-  pull_request_target:
-    types:
-      - labeled
-
 permissions:
   contents: read
   issues: write
-  pull-requests: write
 
 jobs:
   comment:
