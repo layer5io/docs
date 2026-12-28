@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.173
+  version: v1.3.174
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -34749,11 +34749,9 @@ paths:
                     (including absent) resolves by the organization's plan (to required when the plan has publish
                     approval and the writer lacks Decide Content Item Approvals, narrowed by the token's scopes; to
                     not_required otherwise), and this field is stored but not consulted by approval resolution (see
-                    Preference.agentsActWithoutApproval; the hierarchy proposal is
-                    https://github.com/layer5io/meshery-cloud/issues/6365). Target model, once the hierarchy places the
-                    profile level: one profile-level source for agent writes, consulted only for an AI-app activity
-                    whose approvalPolicy is inherit or absent, and only when no higher-level setting (hierarchy defined
-                    in https://github.com/layer5io/meshery-cloud/issues/6365) has decided (see
+                    Preference.agentsActWithoutApproval). Target model, once the hierarchy places the profile level: one
+                    profile-level source for agent writes, consulted only for an AI-app activity whose approvalPolicy is
+                    inherit or absent, and only when no higher-level setting has decided (see
                     Preference.agentsActWithoutApproval): true means not_required, false means required, and absent sets
                     nothing. Three states on write: true or false stores that value; null clears the stored value back
                     to absent (inherit); omitted keeps the stored value. No schema default is declared. An API token, of
@@ -59915,8 +59913,7 @@ paths:
                               description: >
                                 The item's own approval policy. Absent means inherit. An explicit `required` or
                                 `not_required` wins over every higher-level setting; `inherit` or absent inherits from
-                                higher-level settings (platform, workspace, profile), hierarchy defined in
-                                https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream
+                                higher-level settings (platform, workspace, profile). Interim: until the upstream
                                 policies exist, `inherit` or absent resolves by the organization's plan: to `required`
                                 when the plan has publish approval and the writer lacks Decide Content Item Approvals
                                 (narrowed by the token's scopes), and to `not_required` otherwise. Only a person with
@@ -59947,9 +59944,8 @@ paths:
                               description: >
                                 Server-computed and read-only: whether the item needs a person's approval, resolved at
                                 insert, again at each content edit, and again when `approvalPolicy` changes (see
-                                updateContentItem) from its `approvalPolicy` and the higher-level settings (hierarchy
-                                defined in https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the
-                                `approval_required` column. Never in a payload. A change to `approvalPolicy` alone
+                                updateContentItem) from its `approvalPolicy` and the higher-level settings. Stored in
+                                the `approval_required` column. Never in a payload. A change to `approvalPolicy` alone
                                 re-resolves it; a higher-level setting alone does not, and the next content edit
                                 resolves it again. Interim: until the upstream policies exist, an absent or `inherit`
                                 policy resolves with approval source `fallback`, to `true` when the organization's plan
@@ -59968,8 +59964,7 @@ paths:
                                 updateContentItem), stored in the `approval_policy_source` column. `item` when the
                                 item's own `approvalPolicy` was explicit; `fallback` when no level set a value and the
                                 fallback rule decided. The other levels name the higher level that set the value:
-                                `workspace`, `profile`, `organization` and `platform`, listed in their planned order
-                                (the hierarchy is defined in https://github.com/layer5io/meshery-cloud/issues/6365).
+                                `workspace`, `profile`, `organization` and `platform`, listed in their planned order.
                                 Interim: until the upstream policies exist, only `item` and `fallback` are active (an
                                 absent or `inherit` policy resolves to `fallback`). The other four levels become active
                                 as that hierarchy lands. Never in a payload. Absent on items inserted before this field
@@ -81979,8 +81974,7 @@ paths:
                           description: >
                             The item's own approval policy. Absent means inherit. An explicit `required` or
                             `not_required` wins over every higher-level setting; `inherit` or absent inherits from
-                            higher-level settings (platform, workspace, profile), hierarchy defined in
-                            https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies
+                            higher-level settings (platform, workspace, profile). Interim: until the upstream policies
                             exist, `inherit` or absent resolves by the organization's plan: to `required` when the plan
                             has publish approval and the writer lacks Decide Content Item Approvals (narrowed by the
                             token's scopes), and to `not_required` otherwise. Only a person with Decide Content Item
@@ -82010,8 +82004,7 @@ paths:
                           description: >
                             Server-computed and read-only: whether the item needs a person's approval, resolved at
                             insert, again at each content edit, and again when `approvalPolicy` changes (see
-                            updateContentItem) from its `approvalPolicy` and the higher-level settings (hierarchy
-                            defined in https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the
+                            updateContentItem) from its `approvalPolicy` and the higher-level settings. Stored in the
                             `approval_required` column. Never in a payload. A change to `approvalPolicy` alone
                             re-resolves it; a higher-level setting alone does not, and the next content edit resolves it
                             again. Interim: until the upstream policies exist, an absent or `inherit` policy resolves
@@ -82031,8 +82024,7 @@ paths:
                             updateContentItem), stored in the `approval_policy_source` column. `item` when the item's
                             own `approvalPolicy` was explicit; `fallback` when no level set a value and the fallback
                             rule decided. The other levels name the higher level that set the value: `workspace`,
-                            `profile`, `organization` and `platform`, listed in their planned order (the hierarchy is
-                            defined in https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the
+                            `profile`, `organization` and `platform`, listed in their planned order. Interim: until the
                             upstream policies exist, only `item` and `fallback` are active (an absent or `inherit`
                             policy resolves to `fallback`). The other four levels become active as that hierarchy lands.
                             Never in a payload. Absent on items inserted before this field shipped.
@@ -83305,17 +83297,16 @@ paths:
                     description: >
                       The item's own approval policy. Absent means inherit. An explicit `required` or `not_required`
                       wins over every higher-level setting; `inherit` or absent inherits from higher-level settings
-                      (platform, workspace, profile), hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies exist,
-                      `inherit` or absent resolves by the organization's plan: to `required` when the plan has publish
-                      approval and the writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and
-                      to `not_required` otherwise. Only a person with Decide Content Item Approvals may write a value
-                      that changes the stored one; an AI app never can. Changing it alone re-resolves the approval. A
-                      change whose result is required (`required`, or `inherit` or absent when the interim rule resolves
-                      it to required) resets an approved item and opens its request. A change whose result is not
-                      required never changes `approved`, and any change leaves an unapproved item with an open request,
-                      whatever the result (see updateContentItem). Stored in the nullable `approval_policy` column; null
-                      means inherit, and a written `inherit` is stored as null, so reads return it absent.
+                      (platform, workspace, profile). Interim: until the upstream policies exist, `inherit` or absent
+                      resolves by the organization's plan: to `required` when the plan has publish approval and the
+                      writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and to `not_required`
+                      otherwise. Only a person with Decide Content Item Approvals may write a value that changes the
+                      stored one; an AI app never can. Changing it alone re-resolves the approval. A change whose result
+                      is required (`required`, or `inherit` or absent when the interim rule resolves it to required)
+                      resets an approved item and opens its request. A change whose result is not required never changes
+                      `approved`, and any change leaves an unapproved item with an open request, whatever the result
+                      (see updateContentItem). Stored in the nullable `approval_policy` column; null means inherit, and
+                      a written `inherit` is stored as null, so reads return it absent.
                     x-oapi-codegen-extra-tags:
                       db: approval_policy
                       json: approvalPolicy,omitempty
@@ -83335,8 +83326,7 @@ paths:
                     description: >
                       Server-computed and read-only: whether the item needs a person's approval, resolved at insert,
                       again at each content edit, and again when `approvalPolicy` changes (see updateContentItem) from
-                      its `approvalPolicy` and the higher-level settings (hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the `approval_required` column.
+                      its `approvalPolicy` and the higher-level settings. Stored in the `approval_required` column.
                       Never in a payload. A change to `approvalPolicy` alone re-resolves it; a higher-level setting
                       alone does not, and the next content edit resolves it again. Interim: until the upstream policies
                       exist, an absent or `inherit` policy resolves with approval source `fallback`, to `true` when the
@@ -83355,11 +83345,10 @@ paths:
                       stored in the `approval_policy_source` column. `item` when the item's own `approvalPolicy` was
                       explicit; `fallback` when no level set a value and the fallback rule decided. The other levels
                       name the higher level that set the value: `workspace`, `profile`, `organization` and `platform`,
-                      listed in their planned order (the hierarchy is defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the upstream policies
-                      exist, only `item` and `fallback` are active (an absent or `inherit` policy resolves to
-                      `fallback`). The other four levels become active as that hierarchy lands. Never in a payload.
-                      Absent on items inserted before this field shipped.
+                      listed in their planned order. Interim: until the upstream policies exist, only `item` and
+                      `fallback` are active (an absent or `inherit` policy resolves to `fallback`). The other four
+                      levels become active as that hierarchy lands. Never in a payload. Absent on items inserted before
+                      this field shipped.
                     enum:
                       - item
                       - workspace
@@ -84346,17 +84335,16 @@ paths:
                     description: >
                       The item's own approval policy. Absent means inherit. An explicit `required` or `not_required`
                       wins over every higher-level setting; `inherit` or absent inherits from higher-level settings
-                      (platform, workspace, profile), hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies exist,
-                      `inherit` or absent resolves by the organization's plan: to `required` when the plan has publish
-                      approval and the writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and
-                      to `not_required` otherwise. Only a person with Decide Content Item Approvals may write a value
-                      that changes the stored one; an AI app never can. Changing it alone re-resolves the approval. A
-                      change whose result is required (`required`, or `inherit` or absent when the interim rule resolves
-                      it to required) resets an approved item and opens its request. A change whose result is not
-                      required never changes `approved`, and any change leaves an unapproved item with an open request,
-                      whatever the result (see updateContentItem). Stored in the nullable `approval_policy` column; null
-                      means inherit, and a written `inherit` is stored as null, so reads return it absent.
+                      (platform, workspace, profile). Interim: until the upstream policies exist, `inherit` or absent
+                      resolves by the organization's plan: to `required` when the plan has publish approval and the
+                      writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and to `not_required`
+                      otherwise. Only a person with Decide Content Item Approvals may write a value that changes the
+                      stored one; an AI app never can. Changing it alone re-resolves the approval. A change whose result
+                      is required (`required`, or `inherit` or absent when the interim rule resolves it to required)
+                      resets an approved item and opens its request. A change whose result is not required never changes
+                      `approved`, and any change leaves an unapproved item with an open request, whatever the result
+                      (see updateContentItem). Stored in the nullable `approval_policy` column; null means inherit, and
+                      a written `inherit` is stored as null, so reads return it absent.
                     x-oapi-codegen-extra-tags:
                       db: approval_policy
                       json: approvalPolicy,omitempty
@@ -84376,8 +84364,7 @@ paths:
                     description: >
                       Server-computed and read-only: whether the item needs a person's approval, resolved at insert,
                       again at each content edit, and again when `approvalPolicy` changes (see updateContentItem) from
-                      its `approvalPolicy` and the higher-level settings (hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the `approval_required` column.
+                      its `approvalPolicy` and the higher-level settings. Stored in the `approval_required` column.
                       Never in a payload. A change to `approvalPolicy` alone re-resolves it; a higher-level setting
                       alone does not, and the next content edit resolves it again. Interim: until the upstream policies
                       exist, an absent or `inherit` policy resolves with approval source `fallback`, to `true` when the
@@ -84396,11 +84383,10 @@ paths:
                       stored in the `approval_policy_source` column. `item` when the item's own `approvalPolicy` was
                       explicit; `fallback` when no level set a value and the fallback rule decided. The other levels
                       name the higher level that set the value: `workspace`, `profile`, `organization` and `platform`,
-                      listed in their planned order (the hierarchy is defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the upstream policies
-                      exist, only `item` and `fallback` are active (an absent or `inherit` policy resolves to
-                      `fallback`). The other four levels become active as that hierarchy lands. Never in a payload.
-                      Absent on items inserted before this field shipped.
+                      listed in their planned order. Interim: until the upstream policies exist, only `item` and
+                      `fallback` are active (an absent or `inherit` policy resolves to `fallback`). The other four
+                      levels become active as that hierarchy lands. Never in a payload. Absent on items inserted before
+                      this field shipped.
                     enum:
                       - item
                       - workspace
@@ -85650,17 +85636,16 @@ paths:
                     description: >
                       The item's own approval policy. Absent means inherit. An explicit `required` or `not_required`
                       wins over every higher-level setting; `inherit` or absent inherits from higher-level settings
-                      (platform, workspace, profile), hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies exist,
-                      `inherit` or absent resolves by the organization's plan: to `required` when the plan has publish
-                      approval and the writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and
-                      to `not_required` otherwise. Only a person with Decide Content Item Approvals may write a value
-                      that changes the stored one; an AI app never can. Changing it alone re-resolves the approval. A
-                      change whose result is required (`required`, or `inherit` or absent when the interim rule resolves
-                      it to required) resets an approved item and opens its request. A change whose result is not
-                      required never changes `approved`, and any change leaves an unapproved item with an open request,
-                      whatever the result (see updateContentItem). Stored in the nullable `approval_policy` column; null
-                      means inherit, and a written `inherit` is stored as null, so reads return it absent.
+                      (platform, workspace, profile). Interim: until the upstream policies exist, `inherit` or absent
+                      resolves by the organization's plan: to `required` when the plan has publish approval and the
+                      writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and to `not_required`
+                      otherwise. Only a person with Decide Content Item Approvals may write a value that changes the
+                      stored one; an AI app never can. Changing it alone re-resolves the approval. A change whose result
+                      is required (`required`, or `inherit` or absent when the interim rule resolves it to required)
+                      resets an approved item and opens its request. A change whose result is not required never changes
+                      `approved`, and any change leaves an unapproved item with an open request, whatever the result
+                      (see updateContentItem). Stored in the nullable `approval_policy` column; null means inherit, and
+                      a written `inherit` is stored as null, so reads return it absent.
                     x-oapi-codegen-extra-tags:
                       db: approval_policy
                       json: approvalPolicy,omitempty
@@ -85680,8 +85665,7 @@ paths:
                     description: >
                       Server-computed and read-only: whether the item needs a person's approval, resolved at insert,
                       again at each content edit, and again when `approvalPolicy` changes (see updateContentItem) from
-                      its `approvalPolicy` and the higher-level settings (hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the `approval_required` column.
+                      its `approvalPolicy` and the higher-level settings. Stored in the `approval_required` column.
                       Never in a payload. A change to `approvalPolicy` alone re-resolves it; a higher-level setting
                       alone does not, and the next content edit resolves it again. Interim: until the upstream policies
                       exist, an absent or `inherit` policy resolves with approval source `fallback`, to `true` when the
@@ -85700,11 +85684,10 @@ paths:
                       stored in the `approval_policy_source` column. `item` when the item's own `approvalPolicy` was
                       explicit; `fallback` when no level set a value and the fallback rule decided. The other levels
                       name the higher level that set the value: `workspace`, `profile`, `organization` and `platform`,
-                      listed in their planned order (the hierarchy is defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the upstream policies
-                      exist, only `item` and `fallback` are active (an absent or `inherit` policy resolves to
-                      `fallback`). The other four levels become active as that hierarchy lands. Never in a payload.
-                      Absent on items inserted before this field shipped.
+                      listed in their planned order. Interim: until the upstream policies exist, only `item` and
+                      `fallback` are active (an absent or `inherit` policy resolves to `fallback`). The other four
+                      levels become active as that hierarchy lands. Never in a payload. Absent on items inserted before
+                      this field shipped.
                     enum:
                       - item
                       - workspace
@@ -87169,17 +87152,16 @@ paths:
                     description: >
                       The item's own approval policy. Absent means inherit. An explicit `required` or `not_required`
                       wins over every higher-level setting; `inherit` or absent inherits from higher-level settings
-                      (platform, workspace, profile), hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies exist,
-                      `inherit` or absent resolves by the organization's plan: to `required` when the plan has publish
-                      approval and the writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and
-                      to `not_required` otherwise. Only a person with Decide Content Item Approvals may write a value
-                      that changes the stored one; an AI app never can. Changing it alone re-resolves the approval. A
-                      change whose result is required (`required`, or `inherit` or absent when the interim rule resolves
-                      it to required) resets an approved item and opens its request. A change whose result is not
-                      required never changes `approved`, and any change leaves an unapproved item with an open request,
-                      whatever the result (see updateContentItem). Stored in the nullable `approval_policy` column; null
-                      means inherit, and a written `inherit` is stored as null, so reads return it absent.
+                      (platform, workspace, profile). Interim: until the upstream policies exist, `inherit` or absent
+                      resolves by the organization's plan: to `required` when the plan has publish approval and the
+                      writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and to `not_required`
+                      otherwise. Only a person with Decide Content Item Approvals may write a value that changes the
+                      stored one; an AI app never can. Changing it alone re-resolves the approval. A change whose result
+                      is required (`required`, or `inherit` or absent when the interim rule resolves it to required)
+                      resets an approved item and opens its request. A change whose result is not required never changes
+                      `approved`, and any change leaves an unapproved item with an open request, whatever the result
+                      (see updateContentItem). Stored in the nullable `approval_policy` column; null means inherit, and
+                      a written `inherit` is stored as null, so reads return it absent.
                     x-oapi-codegen-extra-tags:
                       db: approval_policy
                       json: approvalPolicy,omitempty
@@ -87199,8 +87181,7 @@ paths:
                     description: >
                       Server-computed and read-only: whether the item needs a person's approval, resolved at insert,
                       again at each content edit, and again when `approvalPolicy` changes (see updateContentItem) from
-                      its `approvalPolicy` and the higher-level settings (hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the `approval_required` column.
+                      its `approvalPolicy` and the higher-level settings. Stored in the `approval_required` column.
                       Never in a payload. A change to `approvalPolicy` alone re-resolves it; a higher-level setting
                       alone does not, and the next content edit resolves it again. Interim: until the upstream policies
                       exist, an absent or `inherit` policy resolves with approval source `fallback`, to `true` when the
@@ -87219,11 +87200,10 @@ paths:
                       stored in the `approval_policy_source` column. `item` when the item's own `approvalPolicy` was
                       explicit; `fallback` when no level set a value and the fallback rule decided. The other levels
                       name the higher level that set the value: `workspace`, `profile`, `organization` and `platform`,
-                      listed in their planned order (the hierarchy is defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the upstream policies
-                      exist, only `item` and `fallback` are active (an absent or `inherit` policy resolves to
-                      `fallback`). The other four levels become active as that hierarchy lands. Never in a payload.
-                      Absent on items inserted before this field shipped.
+                      listed in their planned order. Interim: until the upstream policies exist, only `item` and
+                      `fallback` are active (an absent or `inherit` policy resolves to `fallback`). The other four
+                      levels become active as that hierarchy lands. Never in a payload. Absent on items inserted before
+                      this field shipped.
                     enum:
                       - item
                       - workspace
@@ -88129,17 +88109,16 @@ paths:
                     description: >
                       The item's own approval policy. Absent means inherit. An explicit `required` or `not_required`
                       wins over every higher-level setting; `inherit` or absent inherits from higher-level settings
-                      (platform, workspace, profile), hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365. Interim: until the upstream policies exist,
-                      `inherit` or absent resolves by the organization's plan: to `required` when the plan has publish
-                      approval and the writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and
-                      to `not_required` otherwise. Only a person with Decide Content Item Approvals may write a value
-                      that changes the stored one; an AI app never can. Changing it alone re-resolves the approval. A
-                      change whose result is required (`required`, or `inherit` or absent when the interim rule resolves
-                      it to required) resets an approved item and opens its request. A change whose result is not
-                      required never changes `approved`, and any change leaves an unapproved item with an open request,
-                      whatever the result (see updateContentItem). Stored in the nullable `approval_policy` column; null
-                      means inherit, and a written `inherit` is stored as null, so reads return it absent.
+                      (platform, workspace, profile). Interim: until the upstream policies exist, `inherit` or absent
+                      resolves by the organization's plan: to `required` when the plan has publish approval and the
+                      writer lacks Decide Content Item Approvals (narrowed by the token's scopes), and to `not_required`
+                      otherwise. Only a person with Decide Content Item Approvals may write a value that changes the
+                      stored one; an AI app never can. Changing it alone re-resolves the approval. A change whose result
+                      is required (`required`, or `inherit` or absent when the interim rule resolves it to required)
+                      resets an approved item and opens its request. A change whose result is not required never changes
+                      `approved`, and any change leaves an unapproved item with an open request, whatever the result
+                      (see updateContentItem). Stored in the nullable `approval_policy` column; null means inherit, and
+                      a written `inherit` is stored as null, so reads return it absent.
                     x-oapi-codegen-extra-tags:
                       db: approval_policy
                       json: approvalPolicy,omitempty
@@ -88159,8 +88138,7 @@ paths:
                     description: >
                       Server-computed and read-only: whether the item needs a person's approval, resolved at insert,
                       again at each content edit, and again when `approvalPolicy` changes (see updateContentItem) from
-                      its `approvalPolicy` and the higher-level settings (hierarchy defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Stored in the `approval_required` column.
+                      its `approvalPolicy` and the higher-level settings. Stored in the `approval_required` column.
                       Never in a payload. A change to `approvalPolicy` alone re-resolves it; a higher-level setting
                       alone does not, and the next content edit resolves it again. Interim: until the upstream policies
                       exist, an absent or `inherit` policy resolves with approval source `fallback`, to `true` when the
@@ -88179,11 +88157,10 @@ paths:
                       stored in the `approval_policy_source` column. `item` when the item's own `approvalPolicy` was
                       explicit; `fallback` when no level set a value and the fallback rule decided. The other levels
                       name the higher level that set the value: `workspace`, `profile`, `organization` and `platform`,
-                      listed in their planned order (the hierarchy is defined in
-                      https://github.com/layer5io/meshery-cloud/issues/6365). Interim: until the upstream policies
-                      exist, only `item` and `fallback` are active (an absent or `inherit` policy resolves to
-                      `fallback`). The other four levels become active as that hierarchy lands. Never in a payload.
-                      Absent on items inserted before this field shipped.
+                      listed in their planned order. Interim: until the upstream policies exist, only `item` and
+                      `fallback` are active (an absent or `inherit` policy resolves to `fallback`). The other four
+                      levels become active as that hierarchy lands. Never in a payload. Absent on items inserted before
+                      this field shipped.
                     enum:
                       - item
                       - workspace
@@ -111166,9 +111143,9 @@ paths:
                         visibility:
                           type: string
                           description: >-
-                            Who can see the event. `private` (the default, set by Layer5 Cloud) means visible only
-                            inside the event's organization. `public` means the event may appear on the unauthenticated
-                            event feed, subject to the owner's `shareActivityPublicly` preference at read time.
+                            Who can see the event. `private` (the default) means visible only inside the event's
+                            organization. `public` means the event may appear on the unauthenticated event feed, subject
+                            to the owner's `shareActivityPublicly` preference at read time.
                           enum:
                             - private
                             - public
@@ -113610,8 +113587,7 @@ paths:
           description: >-
             JSON-encoded filter string for getEvents; see EventsFilter for the shape. `createdAfter` and `createdBefore`
             bound `createdAt`, so a client can page one time window instead of the whole history, once the server
-            applies them (meshery/schemas#1397). Until then the bounds are accepted and ignored. Unknown fields are
-            ignored.
+            applies them. Until then the bounds are accepted and ignored. Unknown fields are ignored.
           schema:
             type: string
         - name: scope
@@ -113682,9 +113658,9 @@ paths:
                         visibility:
                           type: string
                           description: >-
-                            Who can see the event. `private` (the default, set by Layer5 Cloud) means visible only
-                            inside the event's organization. `public` means the event may appear on the unauthenticated
-                            event feed, subject to the owner's `shareActivityPublicly` preference at read time.
+                            Who can see the event. `private` (the default) means visible only inside the event's
+                            organization. `public` means the event may appear on the unauthenticated event feed, subject
+                            to the owner's `shareActivityPublicly` preference at read time.
                           enum:
                             - private
                             - public
