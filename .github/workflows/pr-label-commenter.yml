@@ -1,0 +1,126 @@
+# Second half of the pull request label commenter. See
+# label-commenter-trigger.yml for the first half, and label-commenter.yml for
+# issues.
+#
+# Since 2026-12-02 GitHub blocks pull_request_target in public repositories
+# unless an Actions event policy allows it, so the pull request half of the
+# label commenter ended in startup_failure. This workflow runs on workflow_run
+# after "Label Commenter Trigger" completes. workflow_run always runs the
+# default branch's copy of this file, so it gets a write token without running
+# pull request code.
+#
+# It checks out nothing. It reads the label and pull request number the trigger
+# recorded, checks them against the API, and posts the labeled.pr comment from
+# the default branch's .github/label-commenter-config.yml, in the same shape as
+# peaceiris/actions-label-commenter: header, body and footer separated by blank
+# lines, then the action (open or close) and locking (lock or unlock).
+# Mustache templates such as {{ sender.login }} are not rendered here.
+name: Pull Request Label Commenter
+
+on:
+  workflow_run:
+    workflows: ["Label Commenter Trigger"]
+    types: [completed]
+
+permissions:
+  actions: read           # download the trigger run's artifact
+  contents: read          # read .github/label-commenter-config.yml
+  issues: write           # comment, reopen or close, lock or unlock
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-22.04
+    steps:
+      # The recorded event comes from a run of pull request code, so it is
+      # untrusted: every value is validated and checked against the API, and
+      # reaches the shell only via env or files.
+      - name: Comment on the labeled pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CONFIG_PATH: .github/label-commenter-config.yml
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/label-commenter"
+          mkdir -p "$work"
+
+          if [[ -z "$HEAD_REPO" ]]; then
+            echo "::notice::No head repository in the workflow_run event; nothing to comment on."
+            exit 0
+          fi
+
+          gh run download "$RUN_ID" --repo "$REPO" --name label-event --dir "$work/event"
+          event="$work/event/event.json"
+          if ! jq -e '(.number | type == "number") and (.label | type == "string")' "$event" > /dev/null; then
+            echo "::error::The recorded label event is malformed."
+            exit 1
+          fi
+          number=$(jq -r '.number' "$event")
+          if ! [[ "$number" =~ ^[0-9]+$ ]]; then
+            echo "::error::Unexpected pull request number '$number'."
+            exit 1
+          fi
+          export LABEL
+          LABEL=$(jq -r '.label' "$event")
+
+          # A trigger run only names pull requests from its own head branch.
+          gh api "repos/$REPO/pulls/$number" > "$work/pr.json"
+          if ! jq -e --arg repo "$HEAD_REPO" --arg branch "$HEAD_BRANCH" \
+              '.head.repo.full_name == $repo and .head.ref == $branch' "$work/pr.json" > /dev/null; then
+            echo "::error::Pull request #$number does not have head $HEAD_REPO:$HEAD_BRANCH."
+            exit 1
+          fi
+          if ! jq -e '[.labels[].name] | index(env.LABEL)' "$work/pr.json" > /dev/null; then
+            echo "::notice::Pull request #$number no longer has the label; nothing to comment."
+            exit 0
+          fi
+
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/$REPO/contents/$CONFIG_PATH?ref=$GITHUB_SHA" > "$work/config.yml"
+          # The first entry with this name wins, as in peaceiris/actions-label-commenter.
+          yq -o=json '[.labels[] | select(.name == strenv(LABEL))][0].labeled.pr // {}' \
+            "$work/config.yml" > "$work/rule.json"
+          if jq -e '. == {}' "$work/rule.json" > /dev/null; then
+            echo "::notice::No labeled.pr entry for this label in $CONFIG_PATH; nothing to comment."
+            exit 0
+          fi
+          main=$(jq -r '.body // ""' "$work/rule.json")
+          action=$(jq -r '.action // ""' "$work/rule.json")
+          locking=$(jq -r '.locking // ""' "$work/rule.json")
+          lock_reason=$(jq -r '.lock_reason // "resolved"' "$work/rule.json")
+          case "$action" in open|close|"") ;; *) echo "::error::Invalid action '$action' for this label in $CONFIG_PATH."; exit 1 ;; esac
+          case "$locking" in lock|unlock|"") ;; *) echo "::error::Invalid locking '$locking' for this label in $CONFIG_PATH."; exit 1 ;; esac
+          case "$lock_reason" in off-topic|"too heated"|resolved|spam) ;; *) lock_reason=resolved ;; esac
+
+          echo "Label '$LABEL' on pull request #$number."
+          locked=$(jq -r '.locked' "$work/pr.json")
+          if [[ "$locking" == "unlock" ]]; then
+            gh api --method DELETE "repos/$REPO/issues/$number/lock"
+            locked=false
+          fi
+
+          if [[ -n "$main" && "$locked" != "true" ]]; then
+            header=$(yq '.comment.header // ""' "$work/config.yml")
+            footer=$(yq '.comment.footer // ""' "$work/config.yml")
+            jq -n --arg header "$header" --arg main "$main" --arg footer "$footer" \
+              '{body: ($header + "\n\n" + $main + "\n\n" + $footer)}' > "$work/comment.json"
+            gh api --method POST "repos/$REPO/issues/$number/comments" \
+              --input "$work/comment.json" --jq '"Commented: " + .html_url'
+          fi
+
+          state=$(jq -r '.state' "$work/pr.json")
+          merged=$(jq -r '.merged' "$work/pr.json")
+          if [[ "$action" == "open" && "$state" == "closed" && "$merged" != "true" ]]; then
+            gh api --method PATCH "repos/$REPO/pulls/$number" -f state=open --jq '"Reopened #" + (.number | tostring)'
+          elif [[ "$action" == "close" && "$state" == "open" ]]; then
+            gh api --method PATCH "repos/$REPO/pulls/$number" -f state=closed --jq '"Closed #" + (.number | tostring)'
+          fi
+
+          if [[ "$locking" == "lock" ]]; then
+            gh api --method PUT "repos/$REPO/issues/$number/lock" -f lock_reason="$lock_reason"
+          fi

@@ -82,9 +82,11 @@ zero jobs on every pull request. The API gives no reason for a startup failure; 
 page shows it as an annotation. Do not add the event back. To act on a pull request with a
 write token, follow the labeler: `labeler-trigger.yml` runs on `pull_request` with no
 permissions, and `labeler.yml` follows on `workflow_run`, finds the pull request through the
-API and never checks out its code. A `workflow_run` workflow runs the default branch's copy,
-so a change to one only takes effect, and can only be observed, after it merges.
-`label-commenter.yml` still lists the blocked event for pull requests.
+API and never checks out its code. The label commenter does the same for pull requests:
+`label-commenter-trigger.yml` records the added label in an artifact and `pr-label-commenter.yml`
+validates it against the API before commenting; `label-commenter.yml` handles issues only.
+A `workflow_run` workflow runs the default branch's copy, so a change to one only takes
+effect, and can only be observed, after it merges.
 
 ## Worktrees and landing a change
 
