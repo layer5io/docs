@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       # workflow_run.pull_requests is empty for pull requests from forks, so
-      # find the open pull request by its head repository, branch and commit.
+      # find the open pull requests by their head repository, branch and commit.
       # Branch names are untrusted input: they reach the shell only via env.
       - name: Resolve the pull request
         id: pr
@@ -47,25 +47,34 @@ jobs:
             echo "::notice::No head repository in the workflow_run event; nothing to label."
             exit 0
           fi
-          number=$(gh api --method GET "repos/$REPO/pulls" \
+          # Two open pull requests can share a head branch and commit while
+          # targeting different base branches, so label every match.
+          numbers=$(gh api --method GET "repos/$REPO/pulls" \
             -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" -f per_page=100 \
-            --jq "map(select(.head.sha == \"$HEAD_SHA\"))[0].number // empty")
-          if [[ -z "$number" ]]; then
+            --jq "map(select(.head.sha == \"$HEAD_SHA\")) | .[].number")
+          if [[ -z "$numbers" ]]; then
             # The pull request was closed, or a newer push superseded this
             # commit; the run for that newer commit applies the labels.
             echo "::notice::No open pull request has head $HEAD_OWNER:$HEAD_BRANCH at $HEAD_SHA; nothing to label."
             exit 0
           fi
-          if ! [[ "$number" =~ ^[0-9]+$ ]]; then
-            echo "::error::Unexpected pull request number '$number'."
-            exit 1
-          fi
-          echo "Labeling pull request #$number."
-          echo "number=$number" >> "$GITHUB_OUTPUT"
+          while IFS= read -r number; do
+            if ! [[ "$number" =~ ^[0-9]+$ ]]; then
+              echo "::error::Unexpected pull request number '$number'."
+              exit 1
+            fi
+            echo "Labeling pull request #$number."
+          done <<< "$numbers"
+          # actions/labeler reads one pull request number per line.
+          {
+            echo "numbers<<PR_NUMBERS"
+            echo "$numbers"
+            echo "PR_NUMBERS"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Label PR based on changed paths
-        if: steps.pr.outputs.number != ''
+        if: steps.pr.outputs.numbers != ''
         uses: actions/labeler@b8dd2d9be0f68b860e7dae5dae7d772984eacd6d # v6.2.0
         with:
           repo-token: ${{ github.token }}
-          pr-number: ${{ steps.pr.outputs.number }}
+          pr-number: ${{ steps.pr.outputs.numbers }}
