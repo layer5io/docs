@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html itemscope itemtype="http://schema.org/WebPage" lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction }}" class="no-js">
+<html itemscope itemtype="http://schema.org/WebPage" lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction }}" class="no-js" data-theme="dark" data-bs-theme="dark">
 
 <head>
   {{ partial "head.html" . }}
@@ -43,6 +43,7 @@
   </div>
   {{ partial "scripts.html" . }}
   {{ partialCached "resizable-script.html" . }}
+  {{ partialCached "docs-toc-scrollspy-script.html" . }}
   {{ partial "image-modal.html" . }}
 </body>
 

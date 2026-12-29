@@ -49,6 +49,8 @@ jobs:
           node-version: "20"
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Test theme controller
+        run: npm run test:theme
       # WebP versions of content images (render-image.html), so a build only
       # encodes images it hasn't seen. Hugo names each file after its source and
       # its processing options, so a fallback restore never serves a stale image,

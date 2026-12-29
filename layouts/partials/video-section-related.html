@@ -37,9 +37,11 @@
     {{ $sortedVideos := sort $matchingVideos "score" "desc" }}
 
     {{ if gt (len $sortedVideos) 0 }}
+    {{ $hasMultipleSlides := gt (len $sortedVideos) 2 }}
     <div class="related-videos">
         <h2>Related Videos</h2>
-        <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+        <div id="videoCarousel" class="carousel slide"{{ if $hasMultipleSlides }} data-bs-ride="carousel" data-bs-interval="4000"{{ end }}>
+            {{ if $hasMultipleSlides }}
             <div class="carousel-indicators">
                 {{ range $index, $_ := $sortedVideos }}
                 {{ if modBool $index 2 }}
@@ -49,6 +51,7 @@
                 {{ end }}
                 {{ end }}
             </div>
+            {{ end }}
 
             <div class="carousel-inner">
                 {{ range $index, $video := $sortedVideos }}
@@ -115,6 +118,7 @@
                 {{ end }}
             </div>
 
+            {{ if $hasMultipleSlides }}
             <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Previous</span>
@@ -123,6 +127,7 @@
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Next</span>
             </button>
+            {{ end }}
         </div>
     </div>
     {{ end }}

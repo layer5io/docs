@@ -41,7 +41,7 @@ Voice of reason. Has a calendar block called "Preventing Five from touching prod
 
 Your user account can own resources such as designs, connections, credentials, and API tokens. Any time you take an action on Layer5 Cloud, such as creating a design or changing a member's roles, the action is attributed to your user account and written as an audit event that names that account.
 
-A user account carries a profile: first and last name, email address, avatar, tagline, country, region, and social links. The username shown on the profile is the account's identifier. It cannot be edited by the person or by an administrator. A person who needs a different sign-in address changes their email address instead, and the new address must be verified before it becomes active.
+A user account carries a profile: first and last name, email address, avatar, tagline, country, region, and [social links](#social-links). The username shown on the profile is the account's identifier. It cannot be edited by the person or by an administrator. A person who needs a different sign-in address changes their email address instead, and the new address must be verified before it becomes active.
 
 Layer5 Cloud enforces no limit on the number of users, seats, or organizations when people are created, added, or invited. Seats are a billing concept: a subscription's billable user count is derived from the organization's active members, and the count adjusts the subscription quantity without blocking anyone from joining. Members whose only role is Academy Learner are excluded from that count. A member added with no role is not counted. The count never falls below the plan's minimum.
 
@@ -62,6 +62,29 @@ Users of one organization may be granted access to resources (for example worksp
 {{< alert type="info" >}}
 Creating user accounts requires Create User, which Organization Admin and Provider Admin hold by default. Team Admins manage membership of their own team. They do not create user accounts. See [User Management]({{< ref "cloud/concepts/identity-and-security/users/user-management/index.md" >}}).
 {{< /alert >}}
+
+## Social Links
+
+Your profile can list links to your accounts elsewhere. Each link has a type. The supported types are:
+
+| Type | What to enter | Saved as |
+| --- | --- | --- |
+| GitHub | Your username or profile URL | `https://github.com/<username>` |
+| LinkedIn | Your public profile name or profile URL | `https://www.linkedin.com/in/<name>` |
+| X | Your handle or profile URL. Twitter URLs are accepted. | `https://x.com/<handle>` |
+| Bluesky | Your handle or profile URL. A name without a domain gets `.bsky.social`. | `https://bsky.app/profile/<handle>` |
+| Reddit | Your username, `u/<username>`, or profile URL | `https://www.reddit.com/user/<username>` |
+| YouTube | Your channel handle or channel URL | `https://www.youtube.com/@<handle>` |
+| Instagram | Your username or profile URL | `https://www.instagram.com/<username>` |
+| Facebook | Your username or profile URL | `https://www.facebook.com/<username>` |
+| TikTok | Your username or profile URL | `https://www.tiktok.com/@<username>` |
+| WhatsApp | Your phone number in international format, or a `wa.me` link | `https://wa.me/<number>` |
+| Company website | Any web address | The address, with `https://` added if you leave it out |
+| Personal website | Any web address | The address, with `https://` added if you leave it out |
+
+You don't have to type the full URL. For example, for X you can enter `hortison`, `@hortison`, or `https://x.com/hortison`, and Layer5 Cloud saves `https://x.com/hortison` in each case. Your public profile shows the saved address.
+
+A link is refused when its address belongs to a different site than its type, for example a YouTube link that points at `x.com`, or when the handle is not valid for the site. The profile page shows the reason, and none of the changes in that save are applied. Links you saved before these checks existed are kept as they are.
 
 ## Account Linking
 
@@ -126,16 +149,16 @@ Every account has one status. The status decides whether the account appears in 
 | --- | --- |
 | `active` | A working account. Only active accounts appear in member lists by default, in the public user directory, and in the billable user count. |
 | `pending` | An account that has been created or invited but has not yet signed in, or a password registration whose email address is not yet verified. Pending accounts are hidden from member lists until an administrator applies a filter. |
-| `inactive` | A deleted account. It cannot sign in, its public profile is no longer served, and API requests made with its tokens fail. |
+| `inactive` | A deleted account. It cannot sign in, its public profile is no longer served, and API requests made with its tokens fail. Directories hide it: the public user directory never lists an account marked deleted. |
 | `anonymous` | An anonymous account. It never appears in member lists, user search, or the active users list, and it sees only the public portion of other users' profiles. |
 
 ## What others can see
 
 Every account has a public profile. Display name, avatar, tagline, country, region, social links, join date, badges, and public activity are visible to anyone, including people who are not signed in. Email address, role names, teams, and organizations are hidden from signed-out and anonymous viewers and visible to signed-in viewers.
 
-The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
+The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. Accounts marked deleted are hidden from it. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
 
-Badges are public claims about a person. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
+Badges are public claims about a person. Only a Provider Admin can award a badge by hand, and only a Provider Admin can withdraw one. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
 
 **Active users** are accounts that signed in within the last 24 hours. The list does not reflect a live connection. The **Last Active** time on the Users page is the most recent sign-in.
 

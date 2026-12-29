@@ -90,4 +90,38 @@
         opacity: 1;
         width: 35px;
     }
+
+    @media (max-width: 991.98px) {
+        .carousel-item {
+            padding: 1rem 3rem;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 2.75rem;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .carousel-item {
+            padding: 1rem 2.5rem;
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 2.25rem;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
 }

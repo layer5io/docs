@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="td-content" data-bs-theme="dark">
+<div class="td-content">
    <h1>{{ .Title }}</h1>
    {{ with .Params.description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
 
@@ -9,10 +9,6 @@
          {{ partial "reading-time.html" . -}}
       {{ end -}}
    </header>
-
-   {{ with .Params.plan }}
-      {{ partial "plan-info.html" (dict "plan" .) }}
-   {{ end }}
 
    {{ .Content }}
    {{ partial "section-index.html" . -}}

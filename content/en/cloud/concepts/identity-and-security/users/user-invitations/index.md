@@ -93,7 +93,7 @@ After an invitation is created, a notification email is sent only to addresses l
 
 ### Managing existing invitations
 
-All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status.
+All existing invitations are displayed in a table showing key details for each invitation: its name and description, a copyable acceptance link, the owner, expiration date, quota usage, assigned roles and teams, and current status. An invitation with no roles or no teams shows **None** in that column.
 
 ![Invitations Overview Table](./images/overview.png)
 
@@ -108,13 +108,15 @@ From the table you can perform the following management actions on each invitati
 * **Edit Invitation**: Click the pencil icon to open the edit dialog and modify any invitation properties.
 * **Delete Invitation**: Click the trash icon to permanently remove the invitation. This action cannot be undone.
 
-If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an edit cannot be saved, the dialog reports the specific reason it was refused.
+If another administrator deletes an invitation while your edit dialog is open, saving reports that the invitation was not found rather than reporting success. Close the dialog and reload the invitations table to see the current list. Whenever an invitation cannot be saved, whether you are creating or editing it, the dialog stays open with everything you entered and reports the reason, so you can correct it and try again. The dialog closes only after the invitation is saved.
 
 ### Tracking who has accepted an invitation
 
 The **Quota** column in the invitations table always shows the number of users who have accepted an invitation alongside the configured limit, for example `2 / 5` if a quota is set, or `2 / Unlimited` if no quota is configured. This lets you monitor uptake at a glance. Disabling or deleting an invitation never removes people who already accepted. Delete has no confirmation step. Expiry stops new people only.
 
-To see the individual users who are now members of the organization, navigate to the [User Management]({{< ref "cloud/concepts/identity-and-security/users/user-management/index.md" >}}) page. Members who joined via invitation appear there alongside their assigned roles.
+Click the figure in the **Quota** column to open the list of users who joined through that invitation. Each user is shown with their avatar, name, and email address, ten at a time. An invitation nobody has used yet reads `No one has joined through this invitation yet.` A user whose account has since been removed reads `This account is no longer available.`
+
+To see all the users who are now members of the organization, navigate to the [User Management]({{< ref "cloud/concepts/identity-and-security/users/user-management/index.md" >}}) page. Members who joined via invitation appear there alongside their assigned roles.
 
 ### What happens when a user accepts an invitation
 
@@ -281,14 +283,14 @@ The User Requests page lists ID, name, last name, email, occupation, organizatio
 
 Approval acts only on a request whose status is pending. Layer5 Cloud then:
 
-1. Looks for an existing account with the request's email address.
-2. If an account exists, adds the `meshmap` role to it. Roles the account already holds stay in place. The person receives a role-change email.
-3. If no account exists, creates one with the request's name and email, marks the email verified, and sets the account up so the person can sign in.
+1. Looks for an active account whose email address equals the request's address. The whole address must match, ignoring letter case: `Al@Example.com` matches `al@example.com`, but `sal@example.com` does not. An address the account keeps from [account consolidation]({{< ref "cloud/concepts/identity-and-security/users/account-consolidation.md#your-email-addresses" >}}) also matches. An account marked deleted does not count, and neither does one that is not active, such as an account whose sign-up is still pending.
+2. If an active account matches, adds the `meshmap` role to it. Roles the account already holds stay in place. The account's primary email address receives a role-change email listing the roles the account now holds.
+3. If no active account matches, creates one with the request's name and email, marks the email verified, and sets the account up so the person can sign in.
 4. Saves the status as approved.
 5. Sends the request to the deployment's signup-request webhook, which notifies the requester and updates the request's tracking task.
 6. Records an event: `<admin email> approved signup request for <email>`.
 
-Approval has no confirmation step. If the webhook call fails, the status stays saved and you see the failure, so the request does not return to pending. A request with form type `epsma-book` skips steps 1 to 3: approval only records the status and sends the notification.
+Approval has no confirmation step. If step 2 or 3 fails, the request stays pending: the status is not saved, the webhook is not called, and no event is recorded. This happens when the account cannot be created, the role cannot be granted, or the role-change email cannot be sent. You see the failure and can approve the request again. When only the email failed, the role is already granted; approving again keeps it and sends the email again. If the webhook call fails, the status stays saved and you see the failure, so the request does not return to pending. A request with form type `epsma-book` grants no role and creates no account: approval only records the status and sends the notification.
 
 ### Deny a request
 
@@ -303,7 +305,9 @@ Notification links open the decision directly. The link requires a Provider Admi
 | The request is not pending | `signup request for <email> previously processed`. Nothing changes. |
 | The request id is unknown | `unable to get signup request`. |
 | The caller is not a Provider Admin | `Forbidden`. |
-| Approval cannot create the account | `cannot create account at the moment`, with the cause from the identity provider. |
+| Approval cannot create the account | `cannot create account at the moment`, with the cause from the identity provider. The request stays pending. |
+| Approval cannot grant the role | `The signup request could not be approved: the role was not granted`. The request stays pending. |
+| The role-change email cannot be sent | The mail error's short description, or `The role was granted, but the role-change email could not be sent` when it has none. The role stays granted and the request stays pending. |
 | The webhook call fails | An error is shown and an alert event is recorded. The status is already saved. |
 
 Statuses are `pending`, `approved`, and `denied`. A processed request cannot be decided again. Catalog publishing uses a separate approval queue.

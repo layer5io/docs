@@ -29,7 +29,7 @@ Each action needs a permission in the current organization. The server also chec
 
 Provider roles are deployment-wide. Only a Provider Admin can grant or clear them. Add User to Organization adds an existing account. It does not create one.
 
-The Users page shows people with a live membership in the selected organization, 10 to a page by default and at most 100. A Provider Admin can switch the scope to every organization. The default list is active accounts only. Pending and deactivated accounts stay hidden until you apply a filter. The default order is most recent sign-in first. Search is a case-insensitive substring match on email, first name, and last name. You can filter by role and by deleted or not deleted. Last active is the time of the most recent sign-in, not a live connection.
+The Users page shows people with a live membership in the selected organization, 10 to a page by default and at most 100. A Provider Admin can switch the scope to every organization. The default list is active accounts only. Pending accounts and accounts marked deleted stay hidden until you apply a filter. The default order is most recent sign-in first. Search is a case-insensitive substring match on email, first name, and last name. You can filter by role and by deleted or not deleted. Last active is the time of the most recent sign-in, not a live connection.
 
 ## Create User Account
 
@@ -57,13 +57,20 @@ This section explains how to add existing Layer5 Cloud users to one of your orga
 
 ### Adding a User to an Organization
 
-If someone already has a Layer5 Cloud account but is not part of your organization, you can add them. Search for the person, then choose the organization, and optionally the teams and organization roles. The search covers every active, non-anonymous account on the deployment, not only your organization, and an empty search returns nothing.
+If someone already has a Layer5 Cloud account but is not part of your organization, you can add them. Choose the organization, find the person, and optionally choose teams.
+
+The search finds two kinds of account:
+
+* **Someone outside the organization:** type their full email address. The search matches the whole address, ignoring case, and returns that one account if it is active and not deleted. Part of an address, a name, or a mail domain finds nobody outside the organization. The result shows the person's display name, picture, and the address you typed, but not their first or last name.
+* **A member of the organization:** type part of their name, username, or email address. The match ignores case.
+
+Accounts that are pending verification or deactivated are not found, members included. An empty search returns nothing. Finding someone outside the organization by full email address needs Layer5 Cloud v1.0.422 or later. In v1.0.421 and earlier the search finds members only, so a person outside the organization cannot be found by any search.
 
 1. Go to the Users tab in the Identity section.
-2. Click the **Add User** button.
-3. Select the organization to which you want to add the user.
-4. Select the user from the list of available users.
-5. Roles and teams, if you choose them, run as separate steps after the membership is created.
+2. Click the **Add Existing User** button.
+3. Select the organization to which you want to add the user. The search and the addition both use this organization.
+4. In **Full email address or member name**, type the person's full email address, or part of a member's name, and select them from the results.
+5. Optionally, select teams. Teams are offered only when the selected organization is the one the Users page is showing. Roles and teams run as separate steps after the membership is created.
 
 ![Add User to Organization](images/add-user.gif)
 
@@ -148,7 +155,7 @@ Organization Admins can edit the profile of members of their organizations. Prov
 
 A Provider Admin can change the email address. An Organization Admin who submits a different email is refused with `user is not authorized to change the e-mail address of this account`. Changing an email address marks the new address unverified and sends a verification message. The person signs in with the new address once it is verified.
 
-Granting badges is covered in [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
+Editing a profile does not let an Organization Admin award or withdraw badges. Only a Provider Admin can, as covered in [Recognizing User and Contributor Milestones]({{< ref "cloud/guides/tutorials/assigning-user-badges/index.md" >}}).
 
 ## Change a member's roles {#change-a-members-roles}
 

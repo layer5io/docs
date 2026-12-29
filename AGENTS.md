@@ -61,10 +61,36 @@ version instead (`v1.0.253`), which an operator can check against their own depl
 the pull-request reference in the commit message and the docs pull request, where the audience
 can open it.
 
+Kanvas's **Import from GitHub** dialog (the GitHub section of
+`content/en/kanvas/getting-started/import-designs/index.md`) is built in `meshery-extensions`, also
+private. Its on-screen strings and step rules are in `ui/src/modules/githubImport/`:
+`wizardView.ts`, `connectHandoffView.ts` and `copy.ts` for the words, `githubImportWizard.ts` for
+what each step allows. Re-read them before changing that section.
+
 Behavior can also disagree with `data/openapi.yml`. The server is the arbiter for what a
-response looks like: that file declares `401` as `text/plain` on every route, while any handler
-behind `AuthorizationMiddlewareForAdmin` answers `echo.NewHTTPError`, which echo serializes as
-JSON. Document what the handler sends and flag the specification.
+response looks like: that file declares `401` as `text/plain` on most routes, while the
+authentication middleware answers the MeshKit JSON body, `error` with `code` and `severity`. Its
+`403` still goes through `echo.NewHTTPError` in places, such as `AuthorizationMiddlewareForAdmin`,
+which echo serializes as `{"message": ...}`. Document what the handler sends and flag the
+specification.
+
+## GitHub Actions workflows
+
+GitHub blocks the `pull_request_target` event in public repositories unless an Actions policy
+allows it, and this repository has none. A workflow that uses it ends as `startup_failure` with
+zero jobs on every pull request. The API gives no reason for a startup failure; the run's web
+page shows it as an annotation. Do not add the event back. To act on a pull request with a
+write token, follow the labeler: `labeler-trigger.yml` runs on `pull_request` with no
+permissions, and `labeler.yml` follows on `workflow_run`, finds the pull request through the
+API and never checks out its code. The label commenter does the same for pull requests:
+`label-commenter-trigger.yml` records the added label in an artifact and `pr-label-commenter.yml`
+validates it against the API before commenting; `label-commenter.yml` handles issues only.
+A `workflow_run` workflow runs the default branch's copy, so a change to one only takes
+effect, and can only be observed, after it merges.
+
+`ubuntu-22.04` runners ship jq 1.6, which rejects jq keywords such as `label`, `if` or `end`
+as `$variable` names or bare object keys (`jq-1.7` accepts them, so a local test can pass).
+Test workflow jq filters with a jq 1.6 binary.
 
 ## Worktrees and landing a change
 

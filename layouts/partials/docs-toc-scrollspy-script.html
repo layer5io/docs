@@ -1,0 +1,8 @@
+{{ with resources.Get "js/docs-toc-scrollspy.js" }}
+  {{ if hugo.IsProduction }}
+    {{ $js := . | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{ else }}
+    <script src="{{ .RelPermalink }}" defer></script>
+  {{ end }}
+{{ end }}

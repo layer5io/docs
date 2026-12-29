@@ -1,4 +1,4 @@
-<div class="td-content" data-bs-theme="dark">
+<div class="td-content">
 	<h1>{{ .Title }}</h1>
 	{{ with .Params.description }}<div class="lead">{{ . | markdownify }}</div>{{ end }}
 	<header class="article-meta{{ if or .Params.categories .Params.tags }} article-meta-bg{{ end }}">
@@ -7,9 +7,6 @@
 			{{ partial "reading-time.html" . -}}
 		{{ end -}}
 	</header>
-	{{ with .Params.plan }}
-        {{ partial "plan-info.html" (dict "plan" .) }}
-    {{ end }}
 	{{ .Content }}
 	{{ if (.Site.Config.Services.Disqus.Shortname) -}}
 		<br />

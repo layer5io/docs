@@ -12,6 +12,8 @@ The GitHub integration connects your GitHub account to Layer5 Cloud through the 
 
 Use it when your infrastructure already lives in Git. For a one-off file, [import it directly]({{< ref "kanvas/getting-started/import-designs/index.md" >}}) instead.
 
+You can also connect and import without leaving Kanvas, from **Import from GitHub** in its File menu. See [Importing from GitHub]({{< ref "kanvas/getting-started/import-designs/index.md#import-from-github" >}}).
+
 You need:
 
 - A Layer5 Cloud account.
@@ -29,7 +31,7 @@ The wizard has seven stages.
 | Stage | What happens | Required |
 | --- | --- | --- |
 | Connect GitHub App | GitHub asks you to install the App and to choose repository access. | Yes |
-| Select Repositories | Lists the repositories the App can reach. **Add Repository** reopens the GitHub installation page. | Yes |
+| Select Repositories | Lists the repositories your GitHub account can reach through the App's installations. **Add Repository** reopens the GitHub installation page. | Yes |
 | Import Designs | Lists the files in the chosen repositories. You select files or whole directories and import them. | Yes |
 | Select a design for snapshots | Chooses one file per repository for pull-request snapshots. | Optional |
 | Configure Secrets | Generates an API token that you add to the repository as a secret. | Optional |
@@ -77,7 +79,20 @@ These steps are optional. They commit a workflow so pull requests can show a Kan
 1. **Configure Secrets**. Copy the **API TOKEN** and add it to the repository secrets. Tick the checkbox to confirm.
 1. **Add workflows**. The workflow runs when a pull request is opened, synchronized, or reopened. See [Kanvas Snapshot]({{< ref "kanvas/concepts/kanvas-snapshot/index.md" >}}).
 
-If the workflow file is already present, GitHub refuses the write with `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml`. Delete that file first. The wizard does not overwrite it.
+#### If the repository already has a snapshot workflow {#existing-snapshot-workflow}
+
+The wizard replaces an existing `.github/workflows/kanvas.yml`, including any changes you made to it. The earlier version stays in the repository's Git history.
+
+**Select Designs** checks each repository you imported from. A repository that already has the file, or could not be checked, shows a warning beside its name. The warning stays visible when the repository is collapsed. It reads:
+
+| Warning | Meaning |
+| --- | --- |
+| `Workflow already exists in OWNER/REPO at .github/workflows/kanvas.yml` | The file is there. Adding the workflow overwrites it. The path links to the file on GitHub. |
+| `OWNER/REPO could not be checked for an existing workflow.` | The check failed, so the file may or may not be there. The reason follows the message. Adding the workflow may overwrite the file. |
+
+The stage starts with a design selected in each of those repositories. To keep the workflow a repository has, clear its design before you click **Next**. To add no workflows at all, click **Skip**.
+
+Releases after Layer5 Cloud v1.0.421 report a failed check. In v1.0.421 and earlier, a repository shows no warning when GitHub does not answer, so look for the file on GitHub before you continue.
 
 ### Finish Setup
 
@@ -104,12 +119,14 @@ You connect a GitHub account, import files as private designs, and optionally ad
 ## How the connection works
 
 - **The connection belongs to you, not to your organization.** Each user has at most one GitHub connection.
-- **GitHub confirms which installations are yours.** This check ships in Layer5 Cloud v1.0.287.
-- **The App sees only what you grant.** Layer5 Cloud lists exactly those repositories.
+- **GitHub confirms which installations and repositories are yours.** Cloud checks which installations your GitHub account can access, and which repositories in each of them it can reach.
+- **The App sees only what you grant.** Layer5 Cloud lists only the repositories your GitHub account can reach through those installations.
 - **Cloud reads the default branch.**
 - **Import is read-only.** Importing creates designs. It never writes to your repository.
 
 Layer5 Cloud verifies that the App installation the wizard opens on still exists. If you uninstalled the App from that account, Cloud removes only that installation from the connection and opens the wizard on the next installation your connection holds. Cloud deletes the connection only once none of its installations remain.
+
+Each visit to the wizard goes through GitHub to refresh the installations and repositories your GitHub account reaches, unless the wizard already did so in the last 5 minutes. If that trip does not confirm the connection, the wizard shows a **Re-authorize** button. Re-authorizing keeps your repository settings.
 
 ## What an import produces
 
@@ -155,6 +172,21 @@ From Layer5 Cloud v1.0.291, your GitHub connection lists every design you have i
 
 The list shows only your own designs, and only you can see it on your connection. It includes every design you imported from GitHub, whatever its workspace, so designs imported before Layer5 Cloud v1.0.291 are listed here until you move them to a workspace. When you have not imported any designs yet, it reads "No imported designs yet" and offers **Import designs**. If the list cannot be loaded, it reads "Imported designs could not be loaded"; click **Try again**.
 
+### Branch moved badge {#branch-moved-badge}
+
+A design shows a **Branch moved** badge when the branch it tracks has a newer commit than the one the design was imported or last refreshed from. Layer5 Cloud compares the design's recorded commit with the latest commit on that branch. The branch is the one shown in its Source, or the repository's default branch when the design follows it.
+
+The badge says that the branch moved, not that the design's file changed. The file may be the same as before. A refresh replaces the design's content with the file's current content, so edits made to the design since its last import or refresh are lost.
+
+The badge appears in two places:
+
+- The **Source** column of **Imported designs**, beside the repository and file path.
+- The **Source** section of the design's details page. This section shows the badge to the design's owner only.
+
+Hover over the badge to see both commits: the one the design was imported from and the current head of its branch. In the **Imported designs** table, the tooltip names **Refresh from source** only if your role allows a refresh. From the **Source** section, the tooltip points you to **Imported designs** on your connection, where the refresh action is.
+
+The badge is silent when Layer5 Cloud cannot tell whether the branch has moved. It does not appear when the design has no recorded commit, when its branch is not among the branches Layer5 Cloud can read, which includes tags and branches beyond the first 1,000, or when GitHub does not answer for the repository. A missing badge therefore does not prove that the design matches its source. Check the file on GitHub when you need to be sure.
+
 ## Refresh a design from its source
 
 When a file changes in its repository, refresh the design instead of importing the file again:
@@ -166,7 +198,7 @@ The refresh updates the same design, so it keeps its ID, owner, visibility, cata
 
 ## Re-authorize an existing connection
 
-A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
+A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-authorize your GitHub connection**, and its repositories cannot be used until GitHub confirms which installations and repositories your GitHub account can access. Click **Re-authorize**. GitHub returns you to the wizard, without asking again if you have already authorized the App, and your repository settings are kept.
 
 ## Self-hosted GitHub App requirements {#self-hosted-github-app-requirements}
 
@@ -183,21 +215,23 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 
 | You see | Cause | What to do |
 | --- | --- | --- |
-| A repository is missing from the list | The App is not installed on it. | Use **Add Repository** and grant access in GitHub. |
+| A repository is missing from the list | The App is not installed on it, or your GitHub account cannot reach it through the App's installations. | Use **Add Repository** and grant access in GitHub. If the App is already installed on it, sign in to GitHub with an account that can access it, or ask an owner of the repository for access, then connect GitHub again. |
 | `invalid or unsupported file` for a file | The extension or content is not an importable type. | Check the file against the table above. |
 | A partial file list | GitHub truncated the tree of a large repository. | Select the directory you need, or import the file directly. |
 | `GitHub did not confirm that your GitHub account can access that installation, so it was not connected.` | The GitHub account you are signed in with cannot access the installation you chose. | Sign in to GitHub with an account that can access it, then connect GitHub again. |
+| `Repository "owner/repo" is not available through your GitHub App installations.` | The App reaches the repository, but your GitHub account does not, so Cloud does not connect it. In the picker, that repository is missing. | Sign in to GitHub with an account that can access the repository, or ask an owner of the repository for access, then connect GitHub again. |
 | `Your GitHub account cannot access any installation of the GitHub App. Install the app on your account or organization to connect a repository.` | GitHub reports no installation of the App that your GitHub account can access. | Install the App on your account or organization, then connect GitHub again. |
 | `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support]({{< ref "cloud/getting-started/support.md" >}}). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
 | Connect, **Add Repository** or **Re-authorize** ends anywhere other than the wizard, or shows `GitHub authorization could not be completed, so GitHub was not connected. Please connect GitHub again.` or `This GitHub connection was not started from this session, took too long, or was already used, so GitHub was not connected. Please connect GitHub again.` | You declined the authorization on GitHub, took more than five minutes on GitHub, reused a return page, or are signed in to Layer5 Cloud as a different user than the one who started. Changing repository access from GitHub's own settings, instead of the wizard, returns you without the request the wizard started. On a self-hosted deployment, the GitHub App can also miss one of its requirements. | Connect GitHub again from the wizard, approve the authorization, and finish on GitHub within five minutes. Change repository access with **Add Repository**. On a self-hosted deployment, check [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements). |
-| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation confirmation. | Click **Re-authorize**. |
+| The wizard shows **Re-authorize your GitHub connection** | The connection predates installation and repository confirmation. | Click **Re-authorize**. |
 | The connection vanished | The App was uninstalled from every account it was connected through. | Run the wizard again. |
 | `unable to create JWT for GitHub integration, please uninstall app and try again` | The deployment cannot sign requests as the GitHub App. | On the hosted service, uninstall and reinstall the App. On a self-hosted deployment, check the GitHub App credentials. |
 | **Refresh from source** fails because the source file no longer exists | The file was moved, renamed or deleted in its repository. | Import the file from its new location. |
 | **Refresh from source** fails because the file is not importable | The file is no longer a valid Helm chart, Kubernetes manifest, Docker Compose file or Meshery design. | Fix the file in its repository and refresh again. |
 | **Refresh from source** fails because the App cannot reach the repository | The GitHub App no longer has access to the repository. | Reconfigure the connection with **Add Repository**. |
 | **Refresh from source** fails because GitHub could not be reached | GitHub was unreachable, rate-limited the request or rejected the App's credentials. | Retry in a few minutes, and reconfigure the connection if the problem persists. |
-| `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml` | GitHub refused to write the snapshot workflow. | See [Kanvas Snapshot]({{< ref "kanvas/concepts/kanvas-snapshot/index.md" >}}). |
+| `This repository could not be checked for an existing workflow.` in **Select Designs** | The check for the snapshot workflow failed. When the reason starts with `GitHub could not be reached`, GitHub was unavailable, rate-limited the App, or answered with an unexpected status. | Wait a few minutes, then click **Back** and **Next** to check again. If you go on without a check, look for the file on GitHub first, because [the wizard may overwrite it](#existing-snapshot-workflow). For any other reason, such as a repository the App cannot access, fix that first. |
+| `Workflow already exists, try deleting it first at ./.github/workflows/kanvas.yml` in **Finish** | The file exists, but Layer5 Cloud could not read it just before the write, so GitHub refused to overwrite it. Nothing was changed. | To replace the file, click **Retry**. If the message returns, delete the file on GitHub and click **Retry** again. To keep the file, do nothing. |
 
 ## Permissions
 

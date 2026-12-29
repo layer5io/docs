@@ -277,11 +277,6 @@ th {
   box-shadow: inset 0 0 0 9999px rgba(0, 0, 0, 0.05);
 }
 
-.table-container {
-  overflow-x: auto;
-  max-width: 100%;
-}
-
 .td-content .permissions-tabpane {
   max-width: 100%;
   width: 100%;
@@ -377,4 +372,68 @@ th {
 .pageinfo:has(.hidden-highlight-box:focus) .highlight-box,
 .pageinfo:has(.hidden-highlight-box:focus-visible) .highlight-box {
   box-shadow: none;
+}
+
+// docs-table shortcode (layouts/shortcodes/docs-table.html).
+// Docsy makes every content table `display: block`, scrollable and striped
+// (`.td-content table:not(.td-initial)` extends `.td-table`). Inside the wrapper the
+// table goes back to `display: table` so it fills the box, and the wrapper alone
+// scrolls. Striping reuses Bootstrap's odd-row shading through its custom property,
+// so `striped="false"` can turn it off.
+.td-content .docs-table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  > table:not(.td-initial) {
+    display: table;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: visible;
+    border-collapse: collapse;
+    font-size: 0.925rem;
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: transparent;
+
+    > caption {
+      caption-side: top;
+      padding: 0.65rem 1rem;
+      color: inherit;
+      font-size: 0.875rem;
+      font-weight: $font-weight-bold;
+      text-align: left;
+      border-bottom: 1px solid $border-color;
+    }
+
+    > :not(caption) > * > * {
+      padding: 0.65rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid $border-color;
+    }
+
+    > tbody > tr:last-child > * {
+      border-bottom-width: 0;
+    }
+
+    > thead > tr > th {
+      font-weight: $font-weight-bold;
+      background-color: rgba($primary, 0.12);
+    }
+  }
+
+  &.docs-table--striped > table:not(.td-initial) {
+    --bs-table-striped-bg: #{rgba($white, 0.04)};
+  }
+
+  &.docs-table--compact > table:not(.td-initial) > :not(caption) > * > * {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
 }
