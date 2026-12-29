@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.178
+  version: v1.3.179
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -1385,6 +1385,8 @@ paths:
                         - BlowhornAnalyticsHistoryDays
                         - BlowhornAnalyticsReports
                         - BlowhornAnalyticsRollup
+                        - BlowhornVoices
+                        - BlowhornPublishApproval
                       x-enumDescriptions:
                         ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                         RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -1422,6 +1424,12 @@ paths:
                         BlowhornAnalyticsRollup: >-
                           The client may read analytics totals across every seat of the workspace; granted when quantity
                           is greater than 0.
+                        BlowhornVoices: >-
+                          Maximum number of voices, meaning v1beta3 profiles, the organization may run; 999999999999 is
+                          unlimited. Profiles past the count sit out, the ones added last first.
+                        BlowhornPublishApproval: >-
+                          The client may require approval before publishing (the Team plan); granted when quantity is
+                          greater than 0.
                       x-enumTitles:
                         ComponentsInDesign: Components per design
                         RelationshipsInDesign: Relationships per design
@@ -1447,6 +1455,8 @@ paths:
                         BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
                         BlowhornAnalyticsReports: Blowhorn analytics reports
                         BlowhornAnalyticsRollup: Blowhorn workspace analytics
+                        BlowhornVoices: Blowhorn voices
+                        BlowhornPublishApproval: Blowhorn approval before publishing
                     quantity:
                       type: number
                       format: double
@@ -1834,6 +1844,8 @@ paths:
                         - BlowhornAnalyticsHistoryDays
                         - BlowhornAnalyticsReports
                         - BlowhornAnalyticsRollup
+                        - BlowhornVoices
+                        - BlowhornPublishApproval
                       x-enumDescriptions:
                         ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                         RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -1871,6 +1883,12 @@ paths:
                         BlowhornAnalyticsRollup: >-
                           The client may read analytics totals across every seat of the workspace; granted when quantity
                           is greater than 0.
+                        BlowhornVoices: >-
+                          Maximum number of voices, meaning v1beta3 profiles, the organization may run; 999999999999 is
+                          unlimited. Profiles past the count sit out, the ones added last first.
+                        BlowhornPublishApproval: >-
+                          The client may require approval before publishing (the Team plan); granted when quantity is
+                          greater than 0.
                       x-enumTitles:
                         ComponentsInDesign: Components per design
                         RelationshipsInDesign: Relationships per design
@@ -1896,6 +1914,8 @@ paths:
                         BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
                         BlowhornAnalyticsReports: Blowhorn analytics reports
                         BlowhornAnalyticsRollup: Blowhorn workspace analytics
+                        BlowhornVoices: Blowhorn voices
+                        BlowhornPublishApproval: Blowhorn approval before publishing
                     quantity:
                       type: number
                       format: double
@@ -167973,9 +167993,13 @@ paths:
           approval, so an item written by a caller without the Decide Content Item Approvals permission lands held until
           a person approves it in the app, while a caller holding it is not held when the item inherits the
           organization's approval policy (an explicit `approvalPolicy: required` still holds it); false means a ready
-          item posts at the next posting run. `profiles` is the posting profile cap and how many exist; `devicesPerSeat`
-          the computers each seat may publish from. `contentItemsPerDay` is how many content items the organization may
-          create per UTC day, how many it created today (whoever made them) and when the count resets.
+          item posts at the next posting run. `voices` is how many voices (profiles) the plan includes (`included`, null
+          for no cap), how many the organization has (`counted`) and the ids of the profiles that sit out because they
+          are past the included count and that the caller can see (`sittingOutProfileIds`); on a plan that grants
+          voices, `voices` is the limit, so do not read `profiles` or `devicesPerSeat` as limits there, whatever they
+          read (0 when the plan does not list those features). `profiles` is the posting profile cap and how many exist;
+          `devicesPerSeat` the computers each seat may publish from. `contentItemsPerDay` is how many content items the
+          organization may create per UTC day, how many it created today (whoever made them) and when the count resets.
           `mediaPendingPerMember` is the plan's cap on unfinished media uploads per member and how many the caller has,
           whichever caller started them. A null `limit` means no cap. A caller without the View Plans permission gets
           403. An `X-Current-Orgid` that is not a UUID answers 400.
@@ -168043,6 +168067,7 @@ paths:
                   - devicesPerSeat
                   - contentItemsPerDay
                   - mediaPendingPerMember
+                  - voices
                 properties:
                   organizationId:
                     type: string
@@ -168153,30 +168178,36 @@ paths:
                       policy by a writer without Decide Content Item Approvals lands held, with a pending request a
                       person decides in the app. A plan fact only, not accounting for the caller's key, so a caller
                       holding Decide Content Item Approvals can read true and still not be held under an inherited
-                      policy, while an explicit approvalPolicy of required still holds it. False until a plan grants
-                      publish approval.
+                      policy, while an explicit approvalPolicy of required still holds it. True when the plan grants
+                      `BlowhornPublishApproval` (quantity above 0); false until a plan does.
                   profiles:
-                    type: object
-                    description: A cap and how much of it is in use.
-                    additionalProperties: false
-                    required:
-                      - limit
-                      - used
-                    properties:
-                      limit:
-                        type: integer
-                        nullable: true
-                        minimum: 0
-                        description: The cap; null when there is no cap, 0 when nothing is granted.
-                      used:
-                        type: integer
-                        minimum: 0
-                        description: How much is in use now. It can exceed `limit` when the cap was lowered.
+                    allOf:
+                      - type: object
+                        description: A cap and how much of it is in use.
+                        additionalProperties: false
+                        required:
+                          - limit
+                          - used
+                        properties:
+                          limit:
+                            type: integer
+                            nullable: true
+                            minimum: 0
+                            description: The cap; null when there is no cap, 0 when nothing is granted.
+                          used:
+                            type: integer
+                            minimum: 0
+                            description: How much is in use now. It can exceed `limit` when the cap was lowered.
+                    description: >-
+                      The plan's `BlowhornProfiles` quantity and how many profiles the organization holds. Not a limit
+                      on a plan that grants `BlowhornVoices`; `voices` is the count a client enforces there.
                   devicesPerSeat:
                     type: integer
                     nullable: true
                     minimum: 0
-                    description: Computers each seat may publish from; null when the plan sets no cap, 0 when it grants none.
+                    description: >-
+                      Computers each seat may publish from; null when the plan sets no cap, 0 when it grants none. Not a
+                      limit on a plan that grants `BlowhornVoices`, which does not count computers.
                   contentItemsPerDay:
                     allOf:
                       - type: object
@@ -168224,6 +168255,41 @@ paths:
                     description: >-
                       The plan's `PendingMediaUploadsPerMember` quantity, and how many unfinished (`pending`) media
                       uploads the calling member holds in the organization, whichever caller started them.
+                  voices:
+                    type: object
+                    description: >-
+                      The voices the plan includes and how many the organization uses. A voice is a v1beta3 profile.
+                      Profiles past the included count sit out, the ones added last first.
+                    additionalProperties: false
+                    required:
+                      - included
+                      - counted
+                      - sittingOutProfileIds
+                    properties:
+                      included:
+                        type: integer
+                        nullable: true
+                        minimum: 0
+                        description: >-
+                          The plan's `BlowhornVoices` quantity; the unlimited sentinel quantity (999999999999) is served
+                          as null, never as the number, and 0 means none is granted.
+                      counted:
+                        type: integer
+                        minimum: 0
+                        description: How many voices the organization has, one per v1beta3 profile.
+                      sittingOutProfileIds:
+                        type: array
+                        description: >-
+                          The ids of the profiles that sit out because they are past `included`, limited to profiles the
+                          caller can see (the ones `getProfiles` returns to them), so a hidden profile's id is never
+                          listed. `counted` is still the organization's total. Empty when every voice fits.
+                        uniqueItems: true
+                        items:
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
         '400':
           description: Invalid request body or request param
           content:
@@ -174143,6 +174209,8 @@ paths:
                                 - BlowhornAnalyticsHistoryDays
                                 - BlowhornAnalyticsReports
                                 - BlowhornAnalyticsRollup
+                                - BlowhornVoices
+                                - BlowhornPublishApproval
                               x-enumDescriptions:
                                 ComponentsInDesign: Maximum number of components in a single design; 999999999999 is unlimited.
                                 RelationshipsInDesign: Maximum number of relationships in a single design; 999999999999 is unlimited.
@@ -174187,6 +174255,12 @@ paths:
                                 BlowhornAnalyticsRollup: >-
                                   The client may read analytics totals across every seat of the workspace; granted when
                                   quantity is greater than 0.
+                                BlowhornVoices: >-
+                                  Maximum number of voices, meaning v1beta3 profiles, the organization may run;
+                                  999999999999 is unlimited. Profiles past the count sit out, the ones added last first.
+                                BlowhornPublishApproval: >-
+                                  The client may require approval before publishing (the Team plan); granted when
+                                  quantity is greater than 0.
                               x-enumTitles:
                                 ComponentsInDesign: Components per design
                                 RelationshipsInDesign: Relationships per design
@@ -174212,6 +174286,8 @@ paths:
                                 BlowhornAnalyticsHistoryDays: Blowhorn analytics history days
                                 BlowhornAnalyticsReports: Blowhorn analytics reports
                                 BlowhornAnalyticsRollup: Blowhorn workspace analytics
+                                BlowhornVoices: Blowhorn voices
+                                BlowhornPublishApproval: Blowhorn approval before publishing
                             quantity:
                               type: number
                               format: double
