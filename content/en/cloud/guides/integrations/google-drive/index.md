@@ -120,7 +120,7 @@ Each organization chooses what happens to a content item's media once the item i
 | --- | --- |
 | Right after posting | Cloud removes the media as soon as the item is posted. |
 | After 30 days | Cloud removes the media 30 days after the item is posted. This is the default. |
-| Never | Cloud keeps the media until you delete it. |
+| Never | Posting does not remove the media. The other removal moments above, such as deleting the asset or retracting the item, still apply. |
 
 Media that another unposted content item still uses is kept. Only an organization owner or administrator can change it.
 
