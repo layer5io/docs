@@ -105,7 +105,7 @@ Files you upload through Cloud go in the same folders.
 Cloud moves Blowhorn's copy to the Drive trash, and never your original file, when:
 
 - You delete the media asset.
-- A content item stops using the file and you can delete content items. Without that permission, the copy moves back to `Blowhorn/drafts/` and is removed after the default retention period, 30 days unless your installation sets another.
+- A content item stops using the file and you can delete content items. Without that permission, the copy moves back to `Blowhorn/drafts/` and is removed after the default retention period, 30 days unless your installation sets another, or later if the asset was given a later retention date.
 - A file in `Blowhorn/drafts/` reaches the end of its retention period.
 - The content item is posted, according to the organization's remove-media-after-posting setting (below).
 - A posted content item is retracted. Its media is removed after the default retention period, or later if the asset was given a later retention date.
