@@ -108,9 +108,9 @@ Cloud moves Blowhorn's copy to the Drive trash, and never your original file, wh
 - A content item stops using the file and you can delete content items. Without that permission, the copy moves back to `Blowhorn/drafts/` and is removed after the default retention period, 30 days unless your installation sets another.
 - A file in `Blowhorn/drafts/` reaches the end of its retention period.
 - The content item is posted, according to the organization's remove-media-after-posting setting (below).
-- A posted content item is retracted. Its media is removed after the default retention period.
+- A posted content item is retracted. Its media is removed after the default retention period, or later if the asset was given a later retention date.
 
-A file stays as long as a content item that is not yet posted still uses it. Cloud checks for files due for removal every 15 minutes.
+Unless you delete the media asset, a file stays as long as a content item that is not yet posted still uses it. Cloud checks for files due for removal every 15 minutes.
 
 ### Remove media after posting
 
@@ -122,7 +122,7 @@ Each organization chooses what happens to a content item's media once the item i
 | After 30 days | Cloud removes the media 30 days after the item is posted. This is the default. |
 | Never | Posting does not remove the media. The other removal moments above, such as deleting the asset or retracting the item, still apply. |
 
-Media that another unposted content item still uses is kept. Only an organization owner or administrator can change it.
+Media that another unposted content item still uses is kept. A change to the setting applies to items posted afterward; media already scheduled for removal keeps its date. Only an organization owner or administrator who can edit content items can change the setting.
 
 ## Set up the Picker on a self-hosted installation
 
