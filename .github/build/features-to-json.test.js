@@ -1,5 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const os = require("node:os");
+const path = require("node:path");
 const {
   parseCSV,
   parseFeatureRows,
@@ -7,6 +10,8 @@ const {
   reconcileTiers,
   normalizeDocsUrl,
   validateCsvHeaders,
+  validateExportCsv,
+  generateFeatureData,
 } = require("./features-to-json");
 
 test("parseCSV handles quoted embedded newlines and commas", () => {
@@ -186,4 +191,71 @@ test("validateCsvHeaders accepts multiline headers and HTML text in cells while 
     () => validateCsvHeaders(techSubstringCsv, ["category", "function", "feature", "tech"]),
     /Could not locate header row/
   );
+});
+
+test("validateExportCsv requires comparison-tier columns and non-empty feature rows", () => {
+  const missingTiers = "Category,Function,Feature,Subscription Tier\nDesigns,Export,Export YAML,Free";
+  assert.throws(
+    () =>
+      validateExportCsv(
+        missingTiers,
+        ["category", "function", "feature", "subscription tier", "free", "team designer", "team operator", "enterprise"],
+        "Pricing CSV"
+      ),
+    /Could not locate header row/
+  );
+
+  const headerOnly = [
+    "This sheet is for purposes of classifying features,,,,,,,",
+    "Category,Function,Feature,Subscription Tier,Free,Team Designer,Team Operator,Enterprise",
+    " , , , , , , , ",
+  ].join("\n");
+  assert.throws(
+    () =>
+      validateExportCsv(
+        headerOnly,
+        ["category", "function", "feature", "subscription tier", "free", "team designer", "team operator", "enterprise"],
+        "Pricing CSV"
+      ),
+    /contained no feature rows/
+  );
+});
+
+test("buildFeatureKey keeps case-sensitive docs path/fragment and infers Kanvas tech for documented Kanvas guides", () => {
+  const primaryCsv = [
+    "Category,Function,Feature,Subscription Tier,Free,Team Designer,Team Operator,Enterprise,Docs",
+    "Configuration Management,Infrastructure as Design,Visual designer,Free,x,x,x,x,https://docs.layer5.io/kanvas/#what-is-kanvas",
+    "Collaboration,Collaborative Infrastructure Design,Real-time collab,TeamDesigner,,x,,x,https://docs.layer5.io/kanvas/designer/sharing/",
+    "CaseCheck,DocsCase,Same feature,Free,x,x,x,x,https://docs.layer5.io/kanvas/Page#YAML",
+  ].join("\n");
+
+  const permissionsCsv = [
+    "Category,Function,Feature,Subscription Tier,Free Comparison Tier,TeamDesigner Comparison Tier,TeamOperator Comparison Tier,Enterprise Comparison Tier,Tech,Documented?",
+    "CaseCheck,DocsCase,Same feature,Free,x,x,x,x,Kanvas,https://docs.layer5.io/kanvas/page#yaml",
+  ].join("\n");
+
+  const merged = mergeFeatureEntries(parseFeatureRows(primaryCsv), parseFeatureRows(permissionsCsv));
+  assert.equal(merged[0].tech, "Kanvas");
+  assert.equal(merged[1].tech, "Kanvas");
+  assert.equal(merged.length, 4);
+  assert.equal(merged[2].docs, "https://docs.layer5.io/kanvas/Page#YAML");
+  assert.equal(merged[3].docs, "https://docs.layer5.io/kanvas/page#yaml");
+});
+
+test("generateFeatureData rejects an empty primary CSV without overwriting output", async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "features-to-json-"));
+  const primaryPath = path.join(tmpDir, "primary.csv");
+  const permissionsPath = path.join(tmpDir, "permissions.csv");
+  const outPath = path.join(tmpDir, "feature_data.json");
+
+  await fs.writeFile(primaryPath, "Category,Function,Feature,Subscription Tier\n");
+  await fs.writeFile(permissionsPath, "Category,Function,Feature,Tech\nDesigns,Export,Export YAML,Kanvas\n");
+  await fs.writeFile(outPath, '[{"keep":"existing"}]\n');
+
+  await assert.rejects(
+    () => generateFeatureData({ csvFilePath: primaryPath, featuresFile: outPath, permissionsCsvPathArg: permissionsPath }),
+    /Primary features CSV contained no feature rows/
+  );
+  assert.equal(await fs.readFile(outPath, "utf8"), '[{"keep":"existing"}]\n');
+  await fs.rm(tmpDir, { recursive: true, force: true });
 });

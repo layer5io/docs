@@ -267,6 +267,20 @@ function validateCsvHeaders(csvText, requiredHeaders = ["category", "function", 
   return { rows, headerIdx };
 }
 
+/**
+ * Parse CSV text, verify that a header row within the first 10 rows
+ * contains every required normalized header name (exact match, not substring),
+ * and ensure at least one non-empty feature row exists after the header.
+ */
+function validateExportCsv(csvText, requiredHeaders = ["category", "function", "feature"], label = "CSV") {
+  const { rows, headerIdx } = validateCsvHeaders(csvText, requiredHeaders);
+  const featureRows = parseFeatureRows(csvText);
+  if (featureRows.length === 0) {
+    throw new Error(`${label} contained no feature rows`);
+  }
+  return { rows, headerIdx, featureRows };
+}
+
 function parseFeatureRows(csvText) {
   const rows = parseCSV(csvText);
   const headerIdx = findHeaderRowIndex(rows);
@@ -323,29 +337,38 @@ function pickUniqueTech(set) {
   return [...set][0];
 }
 
+function inferFallbackTech(entry) {
+  if (entry.category.toLowerCase() === "kanvas") {
+    return "Kanvas";
+  }
+  if (/^https?:\/\/docs\.layer5\.io\/kanvas(?:\/|#|$)/i.test(cleanText(entry.docs))) {
+    return "Kanvas";
+  }
+  return "";
+}
+
 function buildFeatureKey(entry) {
-  return `${entry.category.toLowerCase()}||${entry.function.toLowerCase()}||${entry.feature.toLowerCase()}||${normalizeExactUrlKey(entry.docs)}`;
+  return `${entry.category.toLowerCase()}||${entry.function.toLowerCase()}||${entry.feature.toLowerCase()}||${cleanText(entry.docs)}`;
 }
 
 function mergeFeatureEntries(primaryEntries, secondaryEntries) {
-  if (!secondaryEntries || secondaryEntries.length === 0) {
-    return primaryEntries;
-  }
-
+  const hasSecondary = Array.isArray(secondaryEntries) && secondaryEntries.length > 0;
   const techByCatFn = new Map();
   const techByFn = new Map();
   const techByExactDocs = new Map();
   const techByDocs = new Map();
 
-  for (const item of secondaryEntries) {
-    const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
-    const fnKey = item.function.toLowerCase();
-    const exactDocsKey = normalizeExactUrlKey(item.docs);
-    const docsKey = normalizeUrlKey(item.docs);
-    addLookup(techByCatFn, catFnKey, item.tech);
-    addLookup(techByFn, fnKey, item.tech);
-    addLookup(techByExactDocs, exactDocsKey, item.tech);
-    addLookup(techByDocs, docsKey, item.tech);
+  if (hasSecondary) {
+    for (const item of secondaryEntries) {
+      const catFnKey = `${item.category.toLowerCase()}||${item.function.toLowerCase()}`;
+      const fnKey = item.function.toLowerCase();
+      const exactDocsKey = normalizeExactUrlKey(item.docs);
+      const docsKey = normalizeUrlKey(item.docs);
+      addLookup(techByCatFn, catFnKey, item.tech);
+      addLookup(techByFn, fnKey, item.tech);
+      addLookup(techByExactDocs, exactDocsKey, item.tech);
+      addLookup(techByDocs, docsKey, item.tech);
+    }
   }
 
   const seenKeys = new Set();
@@ -362,7 +385,7 @@ function mergeFeatureEntries(primaryEntries, secondaryEntries) {
       pickUniqueTech(techByExactDocs.get(exactDocsKey)) ||
       pickUniqueTech(techByFn.get(fnKey)) ||
       pickUniqueTech(techByDocs.get(docsKey)) ||
-      (item.category.toLowerCase() === "kanvas" ? "Kanvas" : "");
+      inferFallbackTech(item);
 
     return {
       theme: item.theme,
@@ -378,16 +401,59 @@ function mergeFeatureEntries(primaryEntries, secondaryEntries) {
     };
   });
 
+  if (!hasSecondary) {
+    return merged;
+  }
+
   for (const item of secondaryEntries) {
     const key = buildFeatureKey(item);
     if (seenKeys.has(key)) {
       continue;
     }
     seenKeys.add(key);
-    merged.push(item);
+    const tech = item.tech || inferFallbackTech(item);
+    merged.push(tech === item.tech ? item : { ...item, tech });
   }
 
   return merged;
+}
+
+async function generateFeatureData({
+  csvFilePath = ".github/build/spreadsheet.csv",
+  featuresFile = "data/feature_data.json",
+  permissionsCsvPathArg,
+} = {}) {
+  const defaultPermissionsPath = ".github/build/features-permissions.csv";
+
+  const primaryCsvText = await fs.readFile(csvFilePath, "utf8");
+  const primaryEntries = parseFeatureRows(primaryCsvText);
+  if (primaryEntries.length === 0) {
+    throw new Error(`Primary features CSV contained no feature rows: ${csvFilePath}`);
+  }
+
+  let secondaryEntries = [];
+  const permissionsCsvPath =
+    permissionsCsvPathArg ||
+    (await fs
+      .access(defaultPermissionsPath)
+      .then(() => defaultPermissionsPath)
+      .catch(() => null));
+
+  if (permissionsCsvPath) {
+    console.log("Reading tech & permissions features from: " + permissionsCsvPath);
+    const secondaryCsvText = await fs.readFile(permissionsCsvPath, "utf8");
+    secondaryEntries = parseFeatureRows(secondaryCsvText);
+    if (secondaryEntries.length === 0) {
+      throw new Error(`Permissions CSV contained no feature rows: ${permissionsCsvPath}`);
+    }
+  }
+
+  const mergedData = mergeFeatureEntries(primaryEntries, secondaryEntries);
+
+  await fs.mkdir(path.dirname(featuresFile), { recursive: true });
+  await fs.writeFile(featuresFile, JSON.stringify(mergedData, null, 2) + "\n");
+  console.log(`Successfully wrote ${mergedData.length} features to ${featuresFile}`);
+  return mergedData;
 }
 
 async function processCSV() {
@@ -395,7 +461,6 @@ async function processCSV() {
     const csvFilePath = process.argv[2] || ".github/build/spreadsheet.csv";
     const featuresFile = process.argv[3] || "data/feature_data.json";
     const permissionsCsvPathArg = process.argv[4];
-    const defaultPermissionsPath = ".github/build/features-permissions.csv";
 
     if (process.argv[2]) {
       console.log("Reading features from: " + csvFilePath);
@@ -404,31 +469,7 @@ async function processCSV() {
       console.log("Outputting JSON to: " + featuresFile);
     }
 
-    const primaryCsvText = await fs.readFile(csvFilePath, "utf8");
-    const primaryEntries = parseFeatureRows(primaryCsvText);
-
-    let secondaryEntries = [];
-    const permissionsCsvPath =
-      permissionsCsvPathArg ||
-      (await fs
-        .access(defaultPermissionsPath)
-        .then(() => defaultPermissionsPath)
-        .catch(() => null));
-
-    if (permissionsCsvPath) {
-      console.log("Reading tech & permissions features from: " + permissionsCsvPath);
-      const secondaryCsvText = await fs.readFile(permissionsCsvPath, "utf8");
-      secondaryEntries = parseFeatureRows(secondaryCsvText);
-      if (secondaryEntries.length === 0) {
-        throw new Error(`Permissions CSV contained no feature rows: ${permissionsCsvPath}`);
-      }
-    }
-
-    const mergedData = mergeFeatureEntries(primaryEntries, secondaryEntries);
-
-    await fs.mkdir(path.dirname(featuresFile), { recursive: true });
-    await fs.writeFile(featuresFile, JSON.stringify(mergedData, null, 2) + "\n");
-    console.log(`Successfully wrote ${mergedData.length} features to ${featuresFile}`);
+    await generateFeatureData({ csvFilePath, featuresFile, permissionsCsvPathArg });
   } catch (error) {
     console.error("Error processing CSV:", error);
     process.exit(1);
@@ -446,4 +487,7 @@ module.exports = {
   reconcileTiers,
   normalizeDocsUrl,
   validateCsvHeaders,
+  validateExportCsv,
+  generateFeatureData,
+  processCSV,
 };

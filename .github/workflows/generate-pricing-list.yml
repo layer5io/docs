@@ -28,6 +28,9 @@ jobs:
           INPUT_SPREADSHEET_URI: ${{ inputs.spreadsheet_uri }}
         run: |
           if [ -n "$INPUT_SPREADSHEET_URI" ]; then
+            case "$INPUT_SPREADSHEET_URI" in
+              *$'\n'*|*$'\r'*) echo "Error: spreadsheet_uri must be a single line."; exit 1 ;;
+            esac
             echo "spreadsheet_uri=$INPUT_SPREADSHEET_URI" >> "$GITHUB_ENV"
           else
             echo "spreadsheet_uri=https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv" >> "$GITHUB_ENV"
@@ -38,10 +41,20 @@ jobs:
           curl -f -L "$spreadsheet_uri" -o "./pricing-list.csv"
           node -e '
             const fs = require("fs");
-            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
-            validateCsvHeaders(
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
               fs.readFileSync("./pricing-list.csv", "utf8"),
-              ["category", "function", "feature", "subscription tier"]
+              [
+                "category",
+                "function",
+                "feature",
+                "subscription tier",
+                "free",
+                "team designer",
+                "team operator",
+                "enterprise",
+              ],
+              "Pricing CSV"
             );
           '
       - name: Create data folder

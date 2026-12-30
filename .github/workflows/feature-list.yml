@@ -34,20 +34,41 @@ jobs:
           curl -f -L "$SPREADSHEET_URL" -o .github/build/spreadsheet.csv
           node -e '
             const fs = require("fs");
-            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
-            validateCsvHeaders(
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
               fs.readFileSync(".github/build/spreadsheet.csv", "utf8"),
-              ["category", "function", "feature", "subscription tier"]
+              [
+                "category",
+                "function",
+                "feature",
+                "subscription tier",
+                "free",
+                "team designer",
+                "team operator",
+                "enterprise",
+              ],
+              "Published Features CSV"
             );
           '
 
           curl -f -L "$PERMISSIONS_SPREADSHEET_URL" -o .github/build/features-permissions.csv
           node -e '
             const fs = require("fs");
-            const { validateCsvHeaders } = require("./.github/build/features-to-json.js");
-            validateCsvHeaders(
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
               fs.readFileSync(".github/build/features-permissions.csv", "utf8"),
-              ["category", "function", "feature", "tech"]
+              [
+                "category",
+                "function",
+                "feature",
+                "tech",
+                "subscription tier",
+                "free comparison tier",
+                "teamdesigner comparison tier",
+                "teamoperator comparison tier",
+                "enterprise comparison tier",
+              ],
+              "Features & Permissions CSV"
             );
           '
 
