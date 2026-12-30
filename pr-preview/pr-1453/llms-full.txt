@@ -308,13 +308,13 @@ description: Kanvas delivers a collaborative experience for engineers similar to
 </h2>
 <a class="highlight-box" style="display:flex; gap:1.5rem; text-decoration:none; color:inherit;">
   <span style="min-width:50px; align-self:center; line-height:1.85rem;"><img src="/pr-preview/pr-1453/images/logos/kanvas-icon-color.svg" alt="Kanvas logo" style="height:65px; width:65px; border:0; background:transparent;"></span>
-  <span style="margin:auto; color:#ccc; line-height:1.85rem;">
+  <span style="margin:auto; line-height:1.85rem;">
     <strong>Kanvas</strong> delivers a collaborative experience similar to how Google Workspace transforms the digital work environment and how Figma democratizes UX design tooling. Kanvas simplifies the complexity of Kubernetes and multi-cloud infrastructure management accessible to all. Kanvas provides a visual, multi-player experience that allows you to create, configure, deploy, and manage modern infrastructure with confidence.
   </span>
 </a>
 <a href="/pr-preview/pr-1453/cloud/" class="hidden-highlight-box" style="display:flex; gap:1.5rem; text-decoration:none; color:inherit;">
   <span style="min-width:50px; align-self:center; line-height:1.85rem;"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141.73 141.73"><title>5-light-bg</title><rect id="_Path_" data-name="&lt;Path&gt;" x="79.63" y="23.97" width="36.93" height="17.79" style="fill:#00b39f"/><path id="_Path_2" data-name="&lt;Path&gt;" d="M119.92,83.9V76.53c0-8.49-7.14-15.37-15.94-15.37H44.38V56.31H22.56v21H98.1V83.9Z" style="fill:#00b39f"/><polygon id="_Path_3" data-name="&lt;Path&gt;" points="44.38 50.5 44.38 41.76 73.6 41.76 73.6 23.97 22.56 23.97 22.56 50.5 44.38 50.5" style="fill:#00d3a9"/><path id="_Path_4" data-name="&lt;Path&gt;" d="M98.1,89.62V100H68.88v17.79h36a14.77,14.77,0,0,0,15-14.49V89.62Z" style="fill:#00d3a9"/><path id="_Path_5" data-name="&lt;Path&gt;" d="M42.63,90.58V100H62.85v17.79h-26a14.77,14.77,0,0,1-15-14.49V90.58Z" style="fill:#00b39f"/></svg></span>
-  <span style="margin:auto; color:#ccc; line-height:1.85rem;">
+  <span style="margin:auto; line-height:1.85rem;">
     <strong>Layer5 Cloud</strong> is an identity provider and global console for deployments with an extensible and highly flexible authorization framework, tenant entitlement services, service provider-grade organizational hierarchy, team workspace management and a content catalog for public and private hosting of cloud native architectures. Layer5 Cloud is available as a service or self-hosted.
   </span>
 </a>
@@ -323,7 +323,7 @@ description: Kanvas delivers a collaborative experience for engineers similar to
 
 ## What is Kanvas?
 
-<p style="display:flex;text-align:center;margin:1rem auto;color:white;"><i>Kanvas is like Google Workspace for DevOps, as it allows you to create, test, and deploy cloud native architectures collaboratively and easily.</i></p>
+<p style="display:flex;text-align:center;margin:1rem auto;color:var(--docs-kanvas-intro, white);"><i>Kanvas is like Google Workspace for DevOps, as it allows you to create, test, and deploy cloud native architectures collaboratively and easily.</i></p>
 
 Kanvas is a web-based application that allows you to create and share orchestratable diagrams of cloud native infrastructure for Kubernetes and public cloud services. You can draw shapes, lines, text, and icons to represent your infrastructure components and their relationships. Kanvas also supports freestyle design, meaning that you can customize the appearance and layout of your diagrams without any constraints. Kanvas enables real-time collaboration, meaning that you can invite others to join your sessions and edit the diagrams together. Kanvas is a simple and intuitive tool for designing and communicating cloud native infrastructure for Kubernetes and multi-cloud services.
 
@@ -7924,6 +7924,60 @@ The Help Center is a dialog with eight entries. Open it from the canvas context 
 | Support | Opens the support form. |
 
 The Help Center footer shows the installed Kanvas version and links to that version's release notes. Every plan includes community support. Standard and Premium support add direct contact with the Layer5 team. The channels are listed in [Layer5 Cloud support](/pr-preview/pr-1453/cloud/getting-started/support/).
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.88-3"
+url: /pr-preview/pr-1453/kanvas/reference/releases/v1.0.88-3/index.md
+date: "2026-12-29"
+--------------------------------------------------------------------------------
+
+## What's New
+## 🔤 General
+* No changes
+
+## 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+No contributors
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.88-2"
+url: /pr-preview/pr-1453/kanvas/reference/releases/v1.0.88-2/index.md
+date: "2026-12-28"
+--------------------------------------------------------------------------------
+
+## What's New
+## 🔤 General
+- fix(editor): keep empty-canvas hints hidden until a dock drop lands @yi-nuo426 (#4527)
+- fix(editor): bind the cut shortcut and drop unbound hotkeys @yi-nuo426 (#4530)
+- fix(kanvas): restore the kanvas.new root redirect and restricted navigator @yi-nuo426 (#4528)
+- fix(designer): bypass cached empty pen component answer on retry @yi-nuo426 (#4529)
+- fix(designer): stop mouse moves writing actor context and starting timers @aabidsofi19 (#4526)
+- fix(renderer): stop resizing the badge overlay on every element add @aabidsofi19 (#4524)
+- fix(editor): cap autosave retry backoff at 60s and stop after 10 attempts @aabidsofi19 (#4523)
+- fix(editor): make the empty-state selector pure and track dock drags in dragAndDropActor @aabidsofi19 (#4520)
+- chore(editor): remove dead feature gates @aabidsofi19 (#4521)
+- fix(designer): fail the pen component load when no definition comes back @aabidsofi19 (#4519)
+- [Chore]: Update to Sistent v0.25.2 @l5io (#4516)
+- feat(github-import): import designs from a GitHub repository @leecalcote (#4514)
+- [Chore]: Update to Sistent v0.25.1 @l5io (#4515)
+- test(ui): keep the dispatch hook spec off the real curl @leecalcote (#4513)
+- chore: narrow the no-AI-attribution guard to git and GitHub text @leecalcote (#4512)
+- fix(editor): honor the abort signal in design and resource saves @leecalcote (#4511)
+- fix(kanvas): stop the root orchestrator actor when Kanvas unmounts @aabidsofi19 (#4501)
+- fix(designer): let penActor recover from a failed pen component fetch @aabidsofi19 (#4499)
+- fix(sweettea): cap and delay actor restarts and re-send APP\_MOUNTED after a restart @aabidsofi19 (#4500)
+- fix(designer): drop the pending dock-drag add listener when a drag ends without a drop @aabidsofi19 (#4498)
+- fix(collab): let initializingSession be cancelled, restarted and timed out @aabidsofi19 (#4497)
+- fix(designer): treat failed clone, delete and deploy requests as failures @aabidsofi19 (#4502)
+- fix(operator): render selected filters and resource counts in the filter panel @aabidsofi19 (#4460)
+
+## 👨🏽‍💻 Contributors
+
+Thank you to our contributors for making this release possible:
+@aabidsofi19, @alexquincy, @carlosriosilva, @github-merge-queue[bot], @hortison, @l5io, @leecalcote, @miacycle, @pontusringblom, @ritzorama and @yi-nuo426
 
 
 --------------------------------------------------------------------------------
@@ -19865,13 +19919,13 @@ description: Layer5 Cloud provides a powerful platform for managing and deployin
 </h2>
 <a class="highlight-box" style="display:flex; gap:1.5rem; text-decoration:none; color:inherit;">
   <span style="min-width:50px; align-self:center; line-height:1.85rem;"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141.73 141.73"><title>5-light-bg</title><rect id="_Path_" data-name="&lt;Path&gt;" x="79.63" y="23.97" width="36.93" height="17.79" style="fill:#00b39f"/><path id="_Path_2" data-name="&lt;Path&gt;" d="M119.92,83.9V76.53c0-8.49-7.14-15.37-15.94-15.37H44.38V56.31H22.56v21H98.1V83.9Z" style="fill:#00b39f"/><polygon id="_Path_3" data-name="&lt;Path&gt;" points="44.38 50.5 44.38 41.76 73.6 41.76 73.6 23.97 22.56 23.97 22.56 50.5 44.38 50.5" style="fill:#00d3a9"/><path id="_Path_4" data-name="&lt;Path&gt;" d="M98.1,89.62V100H68.88v17.79h36a14.77,14.77,0,0,0,15-14.49V89.62Z" style="fill:#00d3a9"/><path id="_Path_5" data-name="&lt;Path&gt;" d="M42.63,90.58V100H62.85v17.79h-26a14.77,14.77,0,0,1-15-14.49V90.58Z" style="fill:#00b39f"/></svg></span>
-  <span style="margin:auto; color:#ccc; line-height:1.85rem;">
+  <span style="margin:auto; line-height:1.85rem;">
     <strong>Layer5 Cloud</strong> is the identity provider and remote provider for Kanvas and Meshery. It owns accounts, organizations, teams, workspaces, roles, and the catalog, and it stores every design and design version. It is available as a hosted service or self-hosted.
   </span>
 </a>
 <a href="/pr-preview/pr-1453/kanvas/" class="hidden-highlight-box" style="display:flex; gap:1.5rem; text-decoration:none; color:inherit;">
   <span style="min-width:50px; align-self:center; line-height:1.85rem;"><img src="/pr-preview/pr-1453/images/logos/kanvas-icon-color.svg" alt="Kanvas logo" style="height:65px; width:65px; border:0; background:transparent;"></span>
-  <span style="margin:auto; color:#ccc; line-height:1.85rem;">
+  <span style="margin:auto; line-height:1.85rem;">
     <strong>Kanvas</strong> is a visual designer and operator for Kubernetes and multi-cloud infrastructure. It runs as an extension inside Meshery and uses Layer5 Cloud to store, share, and publish designs.
   </span>
 </a>
@@ -29050,6 +29104,101 @@ There is no separate Approval Requests category, and there is no single switch t
 - If saving fails, the page shows the reason, and your previous setting stays in force.
 
 Who receives comment email is described in [Managing comment notifications](/pr-preview/pr-1453/kanvas/designer/comments/#managing-comment-notifications). Profile and sign-in settings are on [Setting up a Layer5 account](/pr-preview/pr-1453/cloud/getting-started/getting-started-with-layer5-account/).
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.431"
+url: /pr-preview/pr-1453/cloud/reference/releases/v1.0.431/index.md
+date: "2026-12-28"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* feat(usage): serve the link click totals read by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6853
+* ops: email production alerts to support; never buy Actions minutes by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6390
+* feat(invitations): list who joined through an invitation from the Quota column by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6865
+* chore(db): refresh the cloud schema dump after the analytics and diagnostics migrations by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6861
+* chore(install): remove retired Kratos cookie secret from production values by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6840
+* feat(credentials): turn on platform credential sealing in production by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6855
+* feat(mcp): serve cursor paging on five dual-mode list routes by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6852
+* fix(router): enforce token create and delete permission keys by @NSTKrishna in https://github.com/layer5io/meshery-cloud/pull/6262
+* refactor(handlers): share awardBadge helpers for automatic badge awards by @Maanvi212006 in https://github.com/layer5io/meshery-cloud/pull/6351
+* feat(handlers): add admin-gated Community Guide candidates endpoint by @Maanvi212006 in https://github.com/layer5io/meshery-cloud/pull/6477
+* fix(collaboration): require edit access for a design or view live session by @rahmanaisha in https://github.com/layer5io/meshery-cloud/pull/6830
+* feat(server): add optional keyset cursor pagination to list routes by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6843
+* feat(handlers): award first-deployment badge on pattern deploy events by @Maanvi212006 in https://github.com/layer5io/meshery-cloud/pull/6353
+* feat(analytics): add daily figure write and seed 1.3.172 figure rows by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6863
+* fix: allow tokenless public unsubscribe, rate-limited by @hortison in https://github.com/layer5io/meshery-cloud/pull/6592
+* chore(mcp): bump meshery/schemas to v1.3.174 and clean hosted MCP tool schema descriptions by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6866
+
+## New Contributors
+* @rahmanaisha made their first contribution in https://github.com/layer5io/meshery-cloud/pull/6830
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.430...v1.0.431
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.430"
+url: /pr-preview/pr-1453/cloud/reference/releases/v1.0.430/index.md
+date: "2026-12-24"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* fix(ui): use the generated identity-provider hooks by @leecalcote in PR#6849
+* fix(dao): serve each linked connection's organizationId by @leecalcote in PR#6851
+* feat(schedule): create a schedule and claim it in one call (createScheduleClaim) by @leecalcote in PR#6847
+* feat(usage): serve anonymous link click counts behind a client key by @leecalcote in PR#6848
+* feat(analytics): store Blowhorn analytics in the history tables by @leecalcote in PR#6857
+* feat(diagnostics): accept the widened failure report and its repeats by @leecalcote in PR#6854
+
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.429...v1.0.430
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.429"
+url: /pr-preview/pr-1453/cloud/reference/releases/v1.0.429/index.md
+date: "2026-12-23"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* chore(database): refresh cloud-schema.sql from production by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6842
+* feat(analytics): add run summary and run kinds reads, bound activity results by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6841
+* feat(credentials): seal platform credentials at rest by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6846
+
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.428...v1.0.429
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.428"
+url: /pr-preview/pr-1453/cloud/reference/releases/v1.0.428/index.md
+date: "2026-12-21"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* feat(support): accept appVersion on support cases through the generated schemas type in https://github.com/layer5io/meshery-cloud/pull/6833
+* feat(connections): keep a sign-in's expiry on its connection records and in the desktop shell in https://github.com/layer5io/meshery-cloud/pull/6836
+* fix(make): remove a container's anonymous volumes with it in https://github.com/layer5io/meshery-cloud/pull/6838
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.427...v1.0.428
+
+
+--------------------------------------------------------------------------------
+title: "v1.0.427"
+url: /pr-preview/pr-1453/cloud/reference/releases/v1.0.427/index.md
+date: "2026-12-20"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* fix(auth): show the code-sent hint as an info alert, not a success by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6829
+* feat(credentials): refuse a credential write whose expected fingerprint is stale by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6832
+* fix(ui): load Stripe only when checkout renders with a publishable key by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6834
+* feat(server): deep-link design, user and workspace in workspace activity rows by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6632
+* feat(server): serve Google Drive Picker sessions and imports for media assets by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6831
+* fix(analytics): carry the run note through the record listRuns answers by @pontusringblom in https://github.com/layer5io/meshery-cloud/pull/6645
+
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.426...v1.0.427
 
 
 --------------------------------------------------------------------------------
@@ -180868,15 +181017,39 @@ Choosing a file never gives Cloud access to the rest of your Drive. The Picker p
 
 ## Where imported files go
 
-Cloud does not use the picked file in place. It copies the file into your own My Drive and uses the copy.
+Cloud does not use the picked file in place. It copies the file into your own My Drive and uses the copy. Blowhorn keeps its own copy of each media file, so removing media never touches your original file.
 
-- The copy goes in `Blowhorn/activity/<content item id>/`. When the file is added without a content item, the copy goes in `Blowhorn/`.
+- While no content item uses the file, the copy goes in `Blowhorn/drafts/`. Once a content item uses it, Cloud moves the copy to `Blowhorn/activity/<content item id>/media/`.
 - Cloud creates these folders when they are missing. If you already have a `Blowhorn` folder, Cloud uses the oldest one.
 - Cloud copies every picked or uploaded file, even a file that is already in that folder. Importing the same file again makes another copy and another media asset. Cloud does not replace the earlier one.
 - Cloud checks the copy, not the original: its type, its size for the kind of media, and its checksum. If any check fails, or the organization is over its storage limit, Cloud moves the copy to the Drive trash. An organization already over its limit is refused before anything is copied.
 - Cloud does not change a file's location metadata. It keeps what the file already had.
 
 Files you upload through Cloud go in the same folders.
+
+## When copies are removed
+
+Cloud moves Blowhorn's copy to the Drive trash, and never your original file, when:
+
+- You delete the media asset.
+- A content item stops using the file and you can delete content items. Without that permission, the copy moves back to `Blowhorn/drafts/` and is removed after the default retention period, 30 days unless your installation sets another, or later if the asset was given a later retention date.
+- A file in `Blowhorn/drafts/` reaches the end of its retention period.
+- The content item is posted, according to the organization's remove-media-after-posting setting (below).
+- A posted content item is retracted. Its media is removed after the default retention period, or later if the asset was given a later retention date.
+
+Unless you delete the media asset, a file stays as long as a content item that is not yet posted still uses it. Cloud checks for files due for removal every 15 minutes.
+
+### Remove media after posting
+
+Each organization chooses what happens to a content item's media once the item is posted:
+
+| Setting | What happens |
+| --- | --- |
+| Right after posting | Cloud removes the media as soon as the item is posted. |
+| After 30 days | Cloud removes the media 30 days after the item is posted. This is the default. |
+| Never | Posting does not remove the media. The other removal moments above, such as deleting the asset or retracting the item, still apply. |
+
+Media that another unposted content item still uses is kept. A change to the setting applies to items posted afterward; media already scheduled for removal keeps its date. Only an organization owner or administrator who can edit content items can change the setting.
 
 ## Set up the Picker on a self-hosted installation
 
