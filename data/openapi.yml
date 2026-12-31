@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.183
+  version: v1.3.184
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -63542,6 +63542,29 @@ paths:
                                     verbose:
                                       type: boolean
                                       description: Write a detailed run log.
+                                    recordProof:
+                                      type: string
+                                      description: |
+                                        Whether a run of a browser action keeps proof: a video of the tab
+                                        the posting client drives, from the run's first action to its end.
+                                        Left out, the client uses the profile's own default; a value here
+                                        wins over that default for this schedule's runs. Accepted by the
+                                        actions that drive a browser to act on a platform (`post`, `invite`,
+                                        `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                        action refuses it with 400. The video stays on the computer that ran
+                                        the schedule.
+                                      enum:
+                                        - never
+                                        - on_failure
+                                        - always
+                                      x-enum-varnames:
+                                        - ScheduleRecordProofNever
+                                        - ScheduleRecordProofOnFailure
+                                        - ScheduleRecordProofAlways
+                                      x-enumDescriptions:
+                                        never: Keep no video.
+                                        on_failure: Keep the video only when the run fails.
+                                        always: Keep the video of every run.
                                     query:
                                       type: string
                                       description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -189699,6 +189722,29 @@ paths:
                                     verbose:
                                       type: boolean
                                       description: Write a detailed run log.
+                                    recordProof:
+                                      type: string
+                                      description: |
+                                        Whether a run of a browser action keeps proof: a video of the tab
+                                        the posting client drives, from the run's first action to its end.
+                                        Left out, the client uses the profile's own default; a value here
+                                        wins over that default for this schedule's runs. Accepted by the
+                                        actions that drive a browser to act on a platform (`post`, `invite`,
+                                        `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                        action refuses it with 400. The video stays on the computer that ran
+                                        the schedule.
+                                      enum:
+                                        - never
+                                        - on_failure
+                                        - always
+                                      x-enum-varnames:
+                                        - ScheduleRecordProofNever
+                                        - ScheduleRecordProofOnFailure
+                                        - ScheduleRecordProofAlways
+                                      x-enumDescriptions:
+                                        never: Keep no video.
+                                        on_failure: Keep the video only when the run fails.
+                                        always: Keep the video of every run.
                                     query:
                                       type: string
                                       description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -191179,6 +191225,29 @@ paths:
                                 verbose:
                                   type: boolean
                                   description: Write a detailed run log.
+                                recordProof:
+                                  type: string
+                                  description: |
+                                    Whether a run of a browser action keeps proof: a video of the tab
+                                    the posting client drives, from the run's first action to its end.
+                                    Left out, the client uses the profile's own default; a value here
+                                    wins over that default for this schedule's runs. Accepted by the
+                                    actions that drive a browser to act on a platform (`post`, `invite`,
+                                    `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                    action refuses it with 400. The video stays on the computer that ran
+                                    the schedule.
+                                  enum:
+                                    - never
+                                    - on_failure
+                                    - always
+                                  x-enum-varnames:
+                                    - ScheduleRecordProofNever
+                                    - ScheduleRecordProofOnFailure
+                                    - ScheduleRecordProofAlways
+                                  x-enumDescriptions:
+                                    never: Keep no video.
+                                    on_failure: Keep the video only when the run fails.
+                                    always: Keep the video of every run.
                                 query:
                                   type: string
                                   description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -192651,6 +192720,29 @@ paths:
                         verbose:
                           type: boolean
                           description: Write a detailed run log.
+                        recordProof:
+                          type: string
+                          description: |
+                            Whether a run of a browser action keeps proof: a video of the tab
+                            the posting client drives, from the run's first action to its end.
+                            Left out, the client uses the profile's own default; a value here
+                            wins over that default for this schedule's runs. Accepted by the
+                            actions that drive a browser to act on a platform (`post`, `invite`,
+                            `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                            action refuses it with 400. The video stays on the computer that ran
+                            the schedule.
+                          enum:
+                            - never
+                            - on_failure
+                            - always
+                          x-enum-varnames:
+                            - ScheduleRecordProofNever
+                            - ScheduleRecordProofOnFailure
+                            - ScheduleRecordProofAlways
+                          x-enumDescriptions:
+                            never: Keep no video.
+                            on_failure: Keep the video only when the run fails.
+                            always: Keep the video of every run.
                         query:
                           type: string
                           description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -193238,6 +193330,29 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          recordProof:
+                            type: string
+                            description: |
+                              Whether a run of a browser action keeps proof: a video of the tab
+                              the posting client drives, from the run's first action to its end.
+                              Left out, the client uses the profile's own default; a value here
+                              wins over that default for this schedule's runs. Accepted by the
+                              actions that drive a browser to act on a platform (`post`, `invite`,
+                              `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                              action refuses it with 400. The video stays on the computer that ran
+                              the schedule.
+                            enum:
+                              - never
+                              - on_failure
+                              - always
+                            x-enum-varnames:
+                              - ScheduleRecordProofNever
+                              - ScheduleRecordProofOnFailure
+                              - ScheduleRecordProofAlways
+                            x-enumDescriptions:
+                              never: Keep no video.
+                              on_failure: Keep the video only when the run fails.
+                              always: Keep the video of every run.
                           query:
                             type: string
                             description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -194830,6 +194945,29 @@ paths:
                             verbose:
                               type: boolean
                               description: Write a detailed run log.
+                            recordProof:
+                              type: string
+                              description: |
+                                Whether a run of a browser action keeps proof: a video of the tab
+                                the posting client drives, from the run's first action to its end.
+                                Left out, the client uses the profile's own default; a value here
+                                wins over that default for this schedule's runs. Accepted by the
+                                actions that drive a browser to act on a platform (`post`, `invite`,
+                                `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                action refuses it with 400. The video stays on the computer that ran
+                                the schedule.
+                              enum:
+                                - never
+                                - on_failure
+                                - always
+                              x-enum-varnames:
+                                - ScheduleRecordProofNever
+                                - ScheduleRecordProofOnFailure
+                                - ScheduleRecordProofAlways
+                              x-enumDescriptions:
+                                never: Keep no video.
+                                on_failure: Keep the video only when the run fails.
+                                always: Keep the video of every run.
                             query:
                               type: string
                               description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -195454,6 +195592,29 @@ paths:
                               verbose:
                                 type: boolean
                                 description: Write a detailed run log.
+                              recordProof:
+                                type: string
+                                description: |
+                                  Whether a run of a browser action keeps proof: a video of the tab
+                                  the posting client drives, from the run's first action to its end.
+                                  Left out, the client uses the profile's own default; a value here
+                                  wins over that default for this schedule's runs. Accepted by the
+                                  actions that drive a browser to act on a platform (`post`, `invite`,
+                                  `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                  action refuses it with 400. The video stays on the computer that ran
+                                  the schedule.
+                                enum:
+                                  - never
+                                  - on_failure
+                                  - always
+                                x-enum-varnames:
+                                  - ScheduleRecordProofNever
+                                  - ScheduleRecordProofOnFailure
+                                  - ScheduleRecordProofAlways
+                                x-enumDescriptions:
+                                  never: Keep no video.
+                                  on_failure: Keep the video only when the run fails.
+                                  always: Keep the video of every run.
                               query:
                                 type: string
                                 description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -197257,6 +197418,29 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          recordProof:
+                            type: string
+                            description: |
+                              Whether a run of a browser action keeps proof: a video of the tab
+                              the posting client drives, from the run's first action to its end.
+                              Left out, the client uses the profile's own default; a value here
+                              wins over that default for this schedule's runs. Accepted by the
+                              actions that drive a browser to act on a platform (`post`, `invite`,
+                              `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                              action refuses it with 400. The video stays on the computer that ran
+                              the schedule.
+                            enum:
+                              - never
+                              - on_failure
+                              - always
+                            x-enum-varnames:
+                              - ScheduleRecordProofNever
+                              - ScheduleRecordProofOnFailure
+                              - ScheduleRecordProofAlways
+                            x-enumDescriptions:
+                              never: Keep no video.
+                              on_failure: Keep the video only when the run fails.
+                              always: Keep the video of every run.
                           query:
                             type: string
                             description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -198713,6 +198897,29 @@ paths:
                         verbose:
                           type: boolean
                           description: Write a detailed run log.
+                        recordProof:
+                          type: string
+                          description: |
+                            Whether a run of a browser action keeps proof: a video of the tab
+                            the posting client drives, from the run's first action to its end.
+                            Left out, the client uses the profile's own default; a value here
+                            wins over that default for this schedule's runs. Accepted by the
+                            actions that drive a browser to act on a platform (`post`, `invite`,
+                            `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                            action refuses it with 400. The video stays on the computer that ran
+                            the schedule.
+                          enum:
+                            - never
+                            - on_failure
+                            - always
+                          x-enum-varnames:
+                            - ScheduleRecordProofNever
+                            - ScheduleRecordProofOnFailure
+                            - ScheduleRecordProofAlways
+                          x-enumDescriptions:
+                            never: Keep no video.
+                            on_failure: Keep the video only when the run fails.
+                            always: Keep the video of every run.
                         query:
                           type: string
                           description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -199300,6 +199507,29 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          recordProof:
+                            type: string
+                            description: |
+                              Whether a run of a browser action keeps proof: a video of the tab
+                              the posting client drives, from the run's first action to its end.
+                              Left out, the client uses the profile's own default; a value here
+                              wins over that default for this schedule's runs. Accepted by the
+                              actions that drive a browser to act on a platform (`post`, `invite`,
+                              `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                              action refuses it with 400. The video stays on the computer that ran
+                              the schedule.
+                            enum:
+                              - never
+                              - on_failure
+                              - always
+                            x-enum-varnames:
+                              - ScheduleRecordProofNever
+                              - ScheduleRecordProofOnFailure
+                              - ScheduleRecordProofAlways
+                            x-enumDescriptions:
+                              never: Keep no video.
+                              on_failure: Keep the video only when the run fails.
+                              always: Keep the video of every run.
                           query:
                             type: string
                             description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -200963,6 +201193,29 @@ paths:
                                 verbose:
                                   type: boolean
                                   description: Write a detailed run log.
+                                recordProof:
+                                  type: string
+                                  description: |
+                                    Whether a run of a browser action keeps proof: a video of the tab
+                                    the posting client drives, from the run's first action to its end.
+                                    Left out, the client uses the profile's own default; a value here
+                                    wins over that default for this schedule's runs. Accepted by the
+                                    actions that drive a browser to act on a platform (`post`, `invite`,
+                                    `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                                    action refuses it with 400. The video stays on the computer that ran
+                                    the schedule.
+                                  enum:
+                                    - never
+                                    - on_failure
+                                    - always
+                                  x-enum-varnames:
+                                    - ScheduleRecordProofNever
+                                    - ScheduleRecordProofOnFailure
+                                    - ScheduleRecordProofAlways
+                                  x-enumDescriptions:
+                                    never: Keep no video.
+                                    on_failure: Keep the video only when the run fails.
+                                    always: Keep the video of every run.
                                 query:
                                   type: string
                                   description: The words `watch` searches for. The posting client accepts Lucene syntax.
@@ -202230,6 +202483,29 @@ paths:
                           verbose:
                             type: boolean
                             description: Write a detailed run log.
+                          recordProof:
+                            type: string
+                            description: |
+                              Whether a run of a browser action keeps proof: a video of the tab
+                              the posting client drives, from the run's first action to its end.
+                              Left out, the client uses the profile's own default; a value here
+                              wins over that default for this schedule's runs. Accepted by the
+                              actions that drive a browser to act on a platform (`post`, `invite`,
+                              `connect`, `accept`, `withdraw`, `follow` and `comment`); any other
+                              action refuses it with 400. The video stays on the computer that ran
+                              the schedule.
+                            enum:
+                              - never
+                              - on_failure
+                              - always
+                            x-enum-varnames:
+                              - ScheduleRecordProofNever
+                              - ScheduleRecordProofOnFailure
+                              - ScheduleRecordProofAlways
+                            x-enumDescriptions:
+                              never: Keep no video.
+                              on_failure: Keep the video only when the run fails.
+                              always: Keep the video of every run.
                           query:
                             type: string
                             description: The words `watch` searches for. The posting client accepts Lucene syntax.
