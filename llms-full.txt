@@ -19795,6 +19795,24 @@ Who receives comment email is described in [Managing comment notifications](/kan
 
 
 --------------------------------------------------------------------------------
+title: "v1.0.433"
+url: /cloud/reference/releases/v1.0.433/index.md
+date: "2026-12-31"
+--------------------------------------------------------------------------------
+
+## What's Changed
+* feat(analytics): apply a plan's history window on every history read by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6872
+* feat(analytics): close stored periods and serve the history reads as MCP tools by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6874
+* feat(media): keep Blowhorn-owned media copies and apply the removal setting by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6880
+* refactor(api): encode cursor page types directly now that schemas omits a nil nextCursor by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6877
+* test(ui): exempt the four new generated mutations from the bridge ratchet by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6883
+* chore(deploy): turn on platform credential sealing in staging and development by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6879
+
+
+**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.432...v1.0.433
+
+
+--------------------------------------------------------------------------------
 title: "v1.0.431"
 url: /cloud/reference/releases/v1.0.431/index.md
 date: "2026-12-28"
@@ -19869,24 +19887,6 @@ date: "2026-12-21"
 * fix(make): remove a container's anonymous volumes with it in https://github.com/layer5io/meshery-cloud/pull/6838
 
 **Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.427...v1.0.428
-
-
---------------------------------------------------------------------------------
-title: "v1.0.427"
-url: /cloud/reference/releases/v1.0.427/index.md
-date: "2026-12-20"
---------------------------------------------------------------------------------
-
-## What's Changed
-* fix(auth): show the code-sent hint as an info alert, not a success by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6829
-* feat(credentials): refuse a credential write whose expected fingerprint is stale by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6832
-* fix(ui): load Stripe only when checkout renders with a publishable key by @leecalcote in https://github.com/layer5io/meshery-cloud/pull/6834
-* feat(server): deep-link design, user and workspace in workspace activity rows by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6632
-* feat(server): serve Google Drive Picker sessions and imports for media assets by @yi-nuo426 in https://github.com/layer5io/meshery-cloud/pull/6831
-* fix(analytics): carry the run note through the record listRuns answers by @pontusringblom in https://github.com/layer5io/meshery-cloud/pull/6645
-
-
-**Full Changelog**: https://github.com/layer5io/meshery-cloud/compare/v1.0.426...v1.0.427
 
 
 --------------------------------------------------------------------------------
