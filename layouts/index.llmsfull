@@ -42,6 +42,15 @@
   {{- end -}}
 {{- end -}}
 
+{{- /* Local override: keep only the newest N pages under each section in params.llms.limit_sections */ -}}
+{{- range $path, $n := $llms.limit_sections | default dict -}}
+  {{- with site.GetPage $path -}}
+    {{- range after $n .RegularPagesRecursive.ByDate.Reverse -}}
+      {{- $excludeList = $excludeList | append .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
 # {{ site.Title }}
 
 > {{ site.Params.metadata.description | default site.Params.description | default site.Title }}
