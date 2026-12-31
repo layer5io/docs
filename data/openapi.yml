@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.182
+  version: v1.3.183
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -59933,8 +59933,8 @@ paths:
                         and by top list: the keys it carries are set and the others are kept. A write whose `readAt` is
                         older
 
-                        than the row's only adds keys the row lacks. `source`, `collector`, `readAt` and `runId` are
-                        those of the latest `readAt` written.
+                        than the row's only adds keys the row lacks. `source`, `collector`, `readWith`, `readAt` and
+                        `runId` are those of the latest `readAt` written.
                       type: object
                       additionalProperties: false
                       required:
@@ -60145,6 +60145,26 @@ paths:
                             db: top_lists
                             json: topLists,omitempty
                           x-order: 11
+                        readWith:
+                          x-go-type: metric_definitionv1beta3.MetricReadWith
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            The kind of credential the row's latest read used; omitted when the subject's platform is
+                            read with one kind of credential. Never a token. Accepted and stored by a provider whose
+                            capabilities `contractVersion` is 1.5 or a later minor of major 1.
+                          x-oapi-codegen-extra-tags:
+                            db: read_with
+                            json: readWith,omitempty
+                          x-order: 12
+                          type: string
+                          enum:
+                            - app
+                            - personal_access_token
+                          x-enum-varnames:
+                            - MetricReadWithApp
+                            - MetricReadWithPersonalAccessToken
                   activities:
                     type: array
                     maxItems: 500
@@ -151186,8 +151206,8 @@ paths:
                         and by top list: the keys it carries are set and the others are kept. A write whose `readAt` is
                         older
 
-                        than the row's only adds keys the row lacks. `source`, `collector`, `readAt` and `runId` are
-                        those of the latest `readAt` written.
+                        than the row's only adds keys the row lacks. `source`, `collector`, `readWith`, `readAt` and
+                        `runId` are those of the latest `readAt` written.
                       type: object
                       additionalProperties: false
                       required:
@@ -151400,6 +151420,26 @@ paths:
                             db: top_lists
                             json: topLists,omitempty
                           x-order: 11
+                        readWith:
+                          x-go-type: metric_definitionv1beta3.MetricReadWith
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            The kind of credential the row's latest read used; omitted when the subject's platform is
+                            read with one kind of credential. Never a token. Accepted and stored by a provider whose
+                            capabilities `contractVersion` is 1.5 or a later minor of major 1.
+                          x-oapi-codegen-extra-tags:
+                            db: read_with
+                            json: readWith,omitempty
+                          x-order: 12
+                          type: string
+                          enum:
+                            - app
+                            - personal_access_token
+                          x-enum-varnames:
+                            - MetricReadWithApp
+                            - MetricReadWithPersonalAccessToken
                   historyWindow:
                     x-go-type: metric_definitionv1beta3.HistoryWindow
                     x-go-type-import:
@@ -151792,7 +151832,11 @@ paths:
         none; a row named twice in one batch answers 400, as does a row whose
         `day` lies outside the provider's write window, which the capabilities
         document advertises as `analyticsWriteWindow`
-        (docs/analytics-history-contract.md, "The write window"). Authorization:
+        (docs/analytics-history-contract.md, "The write window"). A row may
+        carry `readWith` when the capabilities document's `contractVersion` is
+        1.5 or a later minor of major 1; an earlier provider can refuse it with
+        400 (docs/analytics-history-contract.md, "Which credential read a day").
+        Authorization:
         a live member of the session organization, the rule of the ledger writes
         these replace.
       parameters:
@@ -152005,6 +152049,25 @@ paths:
                         x-oapi-codegen-extra-tags:
                           db: run_id
                           json: runId,omitempty
+                      readWith:
+                        x-go-type: metric_definitionv1beta3.MetricReadWith
+                        x-go-type-import:
+                          path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                          name: metric_definitionv1beta3
+                        description: >-
+                          The kind of credential the row's latest read used; omitted when the subject's platform is read
+                          with one kind of credential. Never a token. Accepted and stored by a provider whose
+                          capabilities `contractVersion` is 1.5 or a later minor of major 1.
+                        x-oapi-codegen-extra-tags:
+                          db: read_with
+                          json: readWith,omitempty
+                        type: string
+                        enum:
+                          - app
+                          - personal_access_token
+                        x-enum-varnames:
+                          - MetricReadWithApp
+                          - MetricReadWithPersonalAccessToken
       responses:
         '200':
           description: The stored rows
@@ -152035,8 +152098,8 @@ paths:
                         and by top list: the keys it carries are set and the others are kept. A write whose `readAt` is
                         older
 
-                        than the row's only adds keys the row lacks. `source`, `collector`, `readAt` and `runId` are
-                        those of the latest `readAt` written.
+                        than the row's only adds keys the row lacks. `source`, `collector`, `readWith`, `readAt` and
+                        `runId` are those of the latest `readAt` written.
                       type: object
                       additionalProperties: false
                       required:
@@ -152249,6 +152312,26 @@ paths:
                             db: top_lists
                             json: topLists,omitempty
                           x-order: 11
+                        readWith:
+                          x-go-type: metric_definitionv1beta3.MetricReadWith
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            The kind of credential the row's latest read used; omitted when the subject's platform is
+                            read with one kind of credential. Never a token. Accepted and stored by a provider whose
+                            capabilities `contractVersion` is 1.5 or a later minor of major 1.
+                          x-oapi-codegen-extra-tags:
+                            db: read_with
+                            json: readWith,omitempty
+                          x-order: 12
+                          type: string
+                          enum:
+                            - app
+                            - personal_access_token
+                          x-enum-varnames:
+                            - MetricReadWithApp
+                            - MetricReadWithPersonalAccessToken
         '400':
           description: Invalid request body or request param
           content:
@@ -179890,8 +179973,11 @@ paths:
                   describes the authenticated caller's roles, plan, entitlements and
                   permission keys. New fields arrive only with a new `contractVersion`
                   (1.1 added `compatibility` and `session`; 1.2 added `permissionKeys` to
-                  `session`; 1.3 added `usageEndpoint`; 1.4 adds `analyticsWriteWindow`).
-                  `diagnosticsEndpoint` and `supportEndpoint` are served under 1.2.
+                  `session`; 1.3 added `usageEndpoint`; 1.4 added `analyticsWriteWindow`).
+                  `diagnosticsEndpoint` and `supportEndpoint` are served under 1.2. A minor
+                  version can also announce what a route accepts without adding a field
+                  here: 1.5 says that `upsertMetricDaily` accepts and stores a daily row's
+                  `readWith` and that the daily reads return it.
                 type: object
                 additionalProperties: false
                 required:
@@ -179933,7 +180019,9 @@ paths:
                       Version of the provider's REST contract for native clients, as
                       `MAJOR.MINOR`. A client refuses a provider whose major differs from the
                       one it was built against. A provider that predates this field omits
-                      it, which a client treats as not serving the contract.
+                      it, which a client treats as not serving the contract. A client sends
+                      what a minor version announced only to a provider of the same major
+                      whose minor is that one or later.
                     pattern: ^[0-9]+\.[0-9]+$
                     maxLength: 32
                   membership:
