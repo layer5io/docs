@@ -19,6 +19,7 @@ These pages state facts about Layer5 Cloud: which plan includes a capability, wh
 | [Tokens]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}) | Create, list, rotate, and revoke API tokens. |
 | [Cloud API]({{< ref "cloud/reference/api-reference/_index.md" >}}) | Authenticate, set the organization, page through results, and handle errors. |
 | [Public Event Feed]({{< ref "cloud/reference/api-reference/public-event-feed.md" >}}) | Retrieve publicly shared events and understand visibility, privacy, and sharing preferences. |
+| [Schedules]({{< ref "cloud/reference/schedules.md" >}}) | Read the fields of a schedule, the YouTube subscribe action, and the approval and daily limit rules. |
 | [Rate limits]({{< ref "cloud/reference/api-reference/rate-limits.md" >}}) | Check which API routes are rate limited, the limit for each route family, and how to handle HTTP 429. |
 
 ## Security permission keys {#permission-keys}
