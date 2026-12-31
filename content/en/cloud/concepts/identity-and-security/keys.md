@@ -123,7 +123,7 @@ The Keys tab lists each key with these fields:
 
 The list shows system-owned default keys, plus keys you created. Keys are deployment-wide, not per organization.
 
-When the server refuses a change to a key, it answers HTTP 403 with a JSON error. A caller who lacks the route's key receives code `meshery_cloud-1108`. A caller who holds the key but is not a Provider Admin for the whole deployment receives code `meshery_cloud-3336`, "Only a Provider Admin can change roles, keychains or permission keys".
+When the server refuses a change to a key, it answers HTTP 403 with a JSON error. A caller who lacks the route's key receives code `cloud-1108`. A caller who holds the key but is not a Provider Admin for the whole deployment receives code `cloud-3336`, "Only a Provider Admin can change roles, keychains or permission keys".
 
 ### Tracing a missing permission
 

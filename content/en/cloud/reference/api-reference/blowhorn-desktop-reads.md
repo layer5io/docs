@@ -24,9 +24,9 @@ Send the organization in the `X-Current-Orgid` header. See [Specifying Organizat
 
 | Request | Response |
 |---|---|
-| The header is not an organization ID | HTTP 400 with code `meshery_cloud-3985` |
+| The header is not an organization ID | HTTP 400 with code `cloud-3985` |
 | No header, and you belong to more than one organization | HTTP 409 `organization_selection_required` |
-| An organization you do not belong to, or one that does not exist | HTTP 404 with code `meshery_cloud-3986`. The response is the same in every case. |
+| An organization you do not belong to, or one that does not exist | HTTP 404 with code `cloud-3986`. The response is the same in every case. |
 
 ## Permissions
 
@@ -49,7 +49,7 @@ The activity route needs View Content Items and the plan feature for `view=posts
 | `limit` | Optional, 1 to 500. The default is 100. |
 | `cursor` | The `nextCursor` from the previous page of the same view |
 
-A page that has more after it carries `nextCursor`. Any other value is refused with HTTP 400 and code `meshery_cloud-3985`.
+A page that has more after it carries `nextCursor`. Any other value is refused with HTTP 400 and code `cloud-3985`.
 
 ## Knowing when to refresh
 

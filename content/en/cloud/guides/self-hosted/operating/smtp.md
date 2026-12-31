@@ -78,7 +78,7 @@ on the cause. This one is for a request with no credential. See
 
 ```json
 {
-  "code": "meshery_cloud-1162",
+  "code": "cloud-1162",
   "error": "user must be logged in to perform this operation",
   "severity": "alert"
 }
@@ -209,9 +209,9 @@ stops the deployment:
 
 | At startup | Verdict | What you see |
 | --- | --- | --- |
-| The configuration fails one of the constraints above | **the server exits** | `meshery_cloud-3301` at Error, then exit code 1 |
-| The relay could not be reached at all - DNS did not answer, or the connection did not complete | the server starts | `meshery_cloud-3302` at Error |
-| The relay answered but its certificate did not verify - expired, wrong host name, or an untrusted issuer | the server starts | `meshery_cloud-3304` at Error, naming the relay host |
+| The configuration fails one of the constraints above | **the server exits** | `cloud-3301` at Error, then exit code 1 |
+| The relay could not be reached at all - DNS did not answer, or the connection did not complete | the server starts | `cloud-3302` at Error |
+| The relay answered but its certificate did not verify - expired, wrong host name, or an untrusted issuer | the server starts | `cloud-3304` at Error, naming the relay host |
 | None of the four `SMTP_*` values is set | the server starts | a warning naming the first unset key |
 | The relay answered and the screens passed | the server starts | `INFO The shared mail relay answered on smtp.example.com:587 over starttls` |
 
@@ -289,7 +289,7 @@ INFO Email sent recipients=user@example.com subject="Welcome to Layer5 Cloud"
 A failed send is logged as its structured error, carrying a code:
 
 ```log
-ERROR meshery_cloud-1145: SMTP send mail error
+ERROR cloud-1145: SMTP send mail error
 ```
 
 For a message that belonged to an Organization with its own mail server, the
@@ -336,10 +336,10 @@ them without having configured anything themselves:
 - **The Organization's mail server refused the message and fallback is on.** The
   message is re-sent over the shared mail server, arriving from this
   deployment's address with the Organization's name and a `(via ...)` suffix.
-  Logged as `meshery_cloud-3299`.
+  Logged as `cloud-3299`.
 
 - **The Organization's mail server refused the message and fallback is off.**
-  The message is **dropped**, logged as `meshery_cloud-3300` at Critical. This
+  The message is **dropped**, logged as `cloud-3300` at Critical. This
   is that Organization's own setting working as documented, not a fault in this
   deployment - but a dropped verification or recovery message locks a user out
   of their account, so it is worth alerting on.
@@ -347,14 +347,14 @@ them without having configured anything themselves:
 - **The Organization's mail server took the whole message and never answered.**
   Delivery is unknown, so the message is deliberately **not** re-sent over the
   shared mail server - re-sending it could deliver it twice. Logged as
-  `meshery_cloud-3303` at Critical.
+  `cloud-3303` at Critical.
 
 - **The Organization's stored configuration could not be read** - a database
   read failed, or a stored password would not decrypt, usually after
   `CLOUD_CREDENTIAL_ENCRYPTION_KEY` was rotated. The message takes the shared
   mail server whatever that Organization's fallback setting says, because the
   fault is this deployment's rather than a delivery policy the tenant chose.
-  Logged as `meshery_cloud-3298`.
+  Logged as `cloud-3298`.
 
 The full behavior an Organization administrator sees is documented in
 [Bring Your Own Mail Server]({{< ref "cloud/guides/organizations/org-management/bring-your-own-mail-server.md" >}}).
@@ -412,7 +412,7 @@ problem into a lost message.
 
 ### 5. Network Connectivity Issues
 
-**Issue:** `meshery_cloud-3302` at startup, or `dial tcp: lookup smtp.example.com: no such host`
+**Issue:** `cloud-3302` at startup, or `dial tcp: lookup smtp.example.com: no such host`
 
 **Solution:**
 
@@ -425,21 +425,21 @@ though the deployment started.
 
 ### 6. The Server Will Not Start After an Upgrade
 
-**Issue:** `meshery_cloud-3301` at Error, then exit code 1.
+**Issue:** `cloud-3301` at Error, then exit code 1.
 
 **Solution:** the shared mail server fails one of the
 [constraints](#what-is-refused). The logged cause names which screen refused it:
 
 | Cause code | The screen that refused | What to change |
 | --- | --- | --- |
-| meshery_cloud-3297 | a key is unset, `SMTP_PORT` is not a number, or `SMTP_USERNAME` is not an RFC 5322 address | correct the named key |
-| meshery_cloud-3262 | the host is empty, or carries whitespace or a line break | correct `SMTP_HOST` |
-| meshery_cloud-3263 | the port is not a submission port, or the host resolved into internal address space | correct `SMTP_PORT`, or point `SMTP_HOST` at a publicly routable relay |
-| meshery_cloud-3265 | the relay answered and does not offer STARTTLS. Only reachable on a port other than `465`, which never negotiates STARTTLS | enable STARTTLS on the relay, or move it to `465` for implicit TLS |
+| cloud-3297 | a key is unset, `SMTP_PORT` is not a number, or `SMTP_USERNAME` is not an RFC 5322 address | correct the named key |
+| cloud-3262 | the host is empty, or carries whitespace or a line break | correct `SMTP_HOST` |
+| cloud-3263 | the port is not a submission port, or the host resolved into internal address space | correct `SMTP_PORT`, or point `SMTP_HOST` at a publicly routable relay |
+| cloud-3265 | the relay answered and does not offer STARTTLS. Only reachable on a port other than `465`, which never negotiates STARTTLS | enable STARTTLS on the relay, or move it to `465` for implicit TLS |
 
 ### 7. The Server's Certificate Is Not Trusted
 
-**Issue:** `meshery_cloud-3304` at Error; the deployment starts.
+**Issue:** `cloud-3304` at Error; the deployment starts.
 
 **Solution:** the relay answered, and its certificate did not verify against the
 trusted roots - it has expired, was issued for a different host name, or is
@@ -465,12 +465,12 @@ deployment at a local catch-all mailbox on port `1025` does not work.
 
 | Error Code | Description | Common Causes |
 |------------|-------------|---------------|
-| meshery_cloud-1092 | Failed to send email | Network issues, SMTP server down |
-| meshery_cloud-1144 | SMTP authentication was refused by the mail server | Invalid credentials. The refused identity and the endpoint reach the log only |
-| meshery_cloud-1145 | SMTP send mail error | Server rejection, quota exceeded |
-| meshery_cloud-1146 | SMTP configuration error | Missing environment variables |
-| meshery_cloud-1147 | Email template missing | Template files not found |
-| meshery_cloud-1148 | Email recipient validation failed | Invalid email addresses, an empty recipient list, or an address containing a carriage return or line feed |
+| cloud-1092 | Failed to send email | Network issues, SMTP server down |
+| cloud-1144 | SMTP authentication was refused by the mail server | Invalid credentials. The refused identity and the endpoint reach the log only |
+| cloud-1145 | SMTP send mail error | Server rejection, quota exceeded |
+| cloud-1146 | SMTP configuration error | Missing environment variables |
+| cloud-1147 | Email template missing | Template files not found |
+| cloud-1148 | Email recipient validation failed | Invalid email addresses, an empty recipient list, or an address containing a carriage return or line feed |
 
 ### Mail routing and the shared mail server
 
@@ -481,14 +481,14 @@ this deployment configures.
 
 | Error Code | At startup | Meaning |
 |------------|------------|---------|
-| meshery_cloud-3297 | cause of 3301 | The shared mail server is not usable as configured: a key is unset, `SMTP_PORT` is not a port number, or `SMTP_USERNAME` is not an address. The log names the key, never its value. The same faults are reported under this code by `/api/system/email/test` and by a send |
-| meshery_cloud-3298 | send path | An Organization's mail server configuration could not be read, so the message went over the shared mail server |
-| meshery_cloud-3299 | send path | A delivery over an Organization's own mail server failed. The endpoint is in the log only |
-| meshery_cloud-3300 | send path | Nothing was sent: an Organization's mail server refused the message and its fallback is turned off |
-| meshery_cloud-3301 | **exits** | The shared mail server fails one of the [constraints](#what-is-refused) - port, address, or no STARTTLS. The cause names which screen refused it |
-| meshery_cloud-3302 | starts | DNS or the connection did not complete. Genuine unreachability only; no mail leaves over the shared mail server until it clears |
-| meshery_cloud-3303 | send path | An Organization's mail server took the whole message and never acknowledged it. Recorded as uncertain and **not** re-sent, because re-sending could deliver it twice |
-| meshery_cloud-3304 | starts | The shared mail server's certificate failed verification - expiry, host name or issuer. Check the certificate, not the network |
+| cloud-3297 | cause of 3301 | The shared mail server is not usable as configured: a key is unset, `SMTP_PORT` is not a port number, or `SMTP_USERNAME` is not an address. The log names the key, never its value. The same faults are reported under this code by `/api/system/email/test` and by a send |
+| cloud-3298 | send path | An Organization's mail server configuration could not be read, so the message went over the shared mail server |
+| cloud-3299 | send path | A delivery over an Organization's own mail server failed. The endpoint is in the log only |
+| cloud-3300 | send path | Nothing was sent: an Organization's mail server refused the message and its fallback is turned off |
+| cloud-3301 | **exits** | The shared mail server fails one of the [constraints](#what-is-refused) - port, address, or no STARTTLS. The cause names which screen refused it |
+| cloud-3302 | starts | DNS or the connection did not complete. Genuine unreachability only; no mail leaves over the shared mail server until it clears |
+| cloud-3303 | send path | An Organization's mail server took the whole message and never acknowledged it. Recorded as uncertain and **not** re-sent, because re-sending could deliver it twice |
+| cloud-3304 | starts | The shared mail server's certificate failed verification - expiry, host name or issuer. Check the certificate, not the network |
 
 ## Monitoring and Alerting
 
@@ -513,7 +513,7 @@ Consider setting up monitoring for email-related metrics:
 - [ ] Verify all SMTP environment variables are configured
 - [ ] Confirm `SMTP_PORT` is one of `25`, `465`, `587`, `2525`, and that `SMTP_USERNAME` is a full address
 - [ ] Confirm `SMTP_HOST` resolves only to publicly routable addresses, and that the relay offers STARTTLS (or is on `465`)
-- [ ] Read the startup log for `meshery_cloud-3301`, `-3302` or `-3304` before looking anywhere else
+- [ ] Read the startup log for `cloud-3301`, `-3302` or `-3304` before looking anywhere else
 - [ ] Test email configuration using the provider-admin-only `/api/system/email/test` endpoint, authenticating the request
 - [ ] Check network connectivity to SMTP server
 - [ ] Validate email template files exist and are accessible
