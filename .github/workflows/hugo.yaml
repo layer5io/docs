@@ -58,8 +58,7 @@ jobs:
         run: |
           hugo \
             --gc \
-            --minify \
-            --baseURL "/"
+            --minify
           cp CNAME public/CNAME
           touch public/.nojekyll
       - name: Deploy to GitHub Pages
