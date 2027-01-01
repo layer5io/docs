@@ -749,6 +749,11 @@
       
     
   
+    
+      
+      
+    
+  
 
   
     <h2>Catalog Permissions</h2>
@@ -1429,6 +1434,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -3480,6 +3487,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -4971,6 +4980,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -5488,6 +5499,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -6578,6 +6591,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -7319,6 +7334,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -7765,6 +7782,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -9801,6 +9820,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -11542,6 +11563,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -12584,6 +12607,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -13774,6 +13799,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -14798,6 +14825,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -16256,6 +16285,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -17310,6 +17341,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -18988,6 +19021,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -19443,6 +19478,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -20345,6 +20382,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -20810,6 +20849,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -21327,6 +21368,8 @@
         
           
         
+          
+        
       </tbody>
     </table>
   
@@ -21796,6 +21839,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -22670,6 +22715,8 @@
                 
               
             </tr>
+          
+        
           
         
           
@@ -23675,6 +23722,133 @@
         
           
         
+          
+            <tr>
+              
+                
+                
+              
+                
+                
+                  <td>
+                    
+                      Manage report schedules
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      Create, change or delete a schedule that emails analytics reports to addresses outside the organization
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ❌
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+                  <td>
+                    
+                      
+                        ✅
+                      
+                    
+                  </td>
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+                
+                
+              
+            </tr>
+          
+        
       </tbody>
     </table>
   
@@ -24164,6 +24338,8 @@
                 
               
             </tr>
+          
+        
           
         
       </tbody>
@@ -37769,6 +37945,112 @@
               </tr>
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -51328,6 +51610,122 @@
               
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Manage report schedules </td>
+                <td>Create, change or delete a schedule that emails analytics reports to addresses outside the organization</td>
+              </tr>
+              
+             
           
         </tbody>
       </table>
@@ -64247,6 +64645,112 @@
               
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
+             
           
         </tbody>
       </table>
@@ -64339,6 +64843,112 @@
         </thead>
         <tbody>
            
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
+              
              
            
              
@@ -90925,6 +91535,122 @@
               
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Manage report schedules </td>
+                <td>Create, change or delete a schedule that emails analytics reports to addresses outside the organization</td>
+              </tr>
+              
+             
           
         </tbody>
       </table>
@@ -97118,6 +97844,112 @@
                 <td>View Organizations </td>
                 <td>See all organizations of which you are an administrator. See all members of those organizations.</td>
               </tr>
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+              
+              
+
+              
               
              
            
@@ -118003,6 +118835,122 @@
               </tr>
               
              
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Manage report schedules </td>
+                <td>Create, change or delete a schedule that emails analytics reports to addresses outside the organization</td>
+              </tr>
+              
+             
           
         </tbody>
       </table>
@@ -132100,6 +133048,122 @@
               
 
               
+              
+             
+           
+             
+              
+               
+              
+               
+              
+               
+              
+
+              
+              
+              
+              
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                  
+                
+                
+               
+                
+                
+                
+                
+                  
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                 
+                  
+                  
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+               
+                
+                
+                
+                
+              
+              
+              
+              
+                
+              
+              
+              
+                
+                
+              
+
+              
+              
+              <tr>
+                <td>Manage report schedules </td>
+                <td>Create, change or delete a schedule that emails analytics reports to addresses outside the organization</td>
+              </tr>
               
              
           
