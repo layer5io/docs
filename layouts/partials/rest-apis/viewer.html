@@ -271,7 +271,7 @@
                                     <span class="rest-api-method-badge rest-api-method-badge--{{ .method }}">{{ upper .method }}</span>
                                     <span class="rest-api-nav-link__path">{{ .path }}</span>
                                   </span>
-                                  <span class="rest-api-nav-link__summary">{{ .summary }}</span>
+                                  <span class="rest-api-nav-link__summary">{{ .summary }}{{ partial "rest-apis/deprecated-chip.html" .data }}</span>
                                 </a>
                               </li>
                             {{ end }}
@@ -331,7 +331,7 @@
                                   <span class="rest-api-method-badge rest-api-method-badge--{{ .method }}">{{ upper .method }}</span>
                                   <span class="rest-api-nav-link__path">{{ .path }}</span>
                                 </span>
-                                <span class="rest-api-nav-link__summary">{{ .summary }}</span>
+                                <span class="rest-api-nav-link__summary">{{ .summary }}{{ partial "rest-apis/deprecated-chip.html" .data }}</span>
                               </a>
                             </li>
                           {{ end }}
@@ -376,6 +376,7 @@
               <div class="rest-api-operation__labels">
                 <span class="rest-api-chip">{{ .tagLabel }}</span>
                 <span class="rest-api-method-badge rest-api-method-badge--{{ .method }}">{{ upper .method }}</span>
+                {{ partial "rest-apis/deprecated-chip.html" $operation }}
               </div>
               <h2 class="rest-api-operation__path" id="{{ .id }}">{{ .path }}</h2>
               <p class="rest-api-operation__summary">{{ .summary }}</p>
@@ -439,7 +440,7 @@
                               {{ $parameterSchema := index . "schema" | default dict }}
                               {{ $parameterType := partial "rest-apis/schema-type.html" (dict "schema" $parameterSchema "schemas" $schemas) | strings.TrimSpace }}
                               <tr>
-                                <td><code>{{ .name }}</code></td>
+                                <td><code>{{ .name }}</code>{{ partial "rest-apis/deprecated-chip.html" . }}</td>
                                 <td>{{ $parameterType | default "schema" }}</td>
                                 <td>{{ if .required }}Yes{{ else }}No{{ end }}</td>
                                 <td>
@@ -520,7 +521,7 @@
                           <tbody>
                             {{ range index $fields "rows" }}
                               <tr>
-                                <td><code>{{ .name }}</code></td>
+                                <td><code>{{ .name }}</code>{{ partial "rest-apis/deprecated-chip.html" .schema }}</td>
                                 <td>{{ partial "rest-apis/schema-type.html" (dict "schema" (index . "schema") "schemas" $schemas) | strings.TrimSpace }}</td>
                                 <td>{{ if .required }}Yes{{ else }}No{{ end }}</td>
                                 <td>
@@ -559,7 +560,7 @@
                                   <tbody>
                                     {{ range index $variantFields "rows" }}
                                       <tr>
-                                        <td><code>{{ .name }}</code></td>
+                                        <td><code>{{ .name }}</code>{{ partial "rest-apis/deprecated-chip.html" .schema }}</td>
                                         <td>{{ partial "rest-apis/schema-type.html" (dict "schema" (index . "schema") "schemas" $schemas) | strings.TrimSpace }}</td>
                                         <td>{{ if .required }}Yes{{ else }}No{{ end }}</td>
                                         <td>
@@ -679,7 +680,7 @@
                                 <tbody>
                                   {{ range index $fields "rows" }}
                                     <tr>
-                                      <td><code>{{ .name }}</code></td>
+                                      <td><code>{{ .name }}</code>{{ partial "rest-apis/deprecated-chip.html" .schema }}</td>
                                       <td>{{ partial "rest-apis/schema-type.html" (dict "schema" (index . "schema") "schemas" $schemas) | strings.TrimSpace }}</td>
                                       <td>{{ if .required }}Yes{{ else }}No{{ end }}</td>
                                       <td>
@@ -718,7 +719,7 @@
                                         <tbody>
                                           {{ range index $variantFields "rows" }}
                                             <tr>
-                                              <td><code>{{ .name }}</code></td>
+                                              <td><code>{{ .name }}</code>{{ partial "rest-apis/deprecated-chip.html" .schema }}</td>
                                               <td>{{ partial "rest-apis/schema-type.html" (dict "schema" (index . "schema") "schemas" $schemas) | strings.TrimSpace }}</td>
                                               <td>{{ if .required }}Yes{{ else }}No{{ end }}</td>
                                               <td>

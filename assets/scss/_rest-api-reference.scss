@@ -934,6 +934,13 @@ $method-head: #7d8790;
     color: var(--rest-api-muted);
   }
 
+  .rest-api-chip--deprecated {
+    padding: 0.1rem 0.45rem;
+    border-color: currentColor;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
   .rest-api-method-badge {
     min-width: 4.25rem;
     padding: 0.38rem 0.72rem;
