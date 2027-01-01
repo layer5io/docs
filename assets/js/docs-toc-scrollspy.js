@@ -25,22 +25,17 @@
     });
   }
 
-  var intersecting = new Map();
+  var intersecting = new Set();
 
   var observer = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) intersecting.set(e.target, e);
+        if (e.isIntersecting) intersecting.add(e.target);
         else intersecting.delete(e.target);
       });
-      if (!intersecting.size) return;
-      var visible = Array.from(intersecting.values());
-      visible.sort(function (a, b) {
-        return a.boundingClientRect.top - b.boundingClientRect.top;
-      });
-      var topHeading = visible[0].target;
-      var match = pairs.find(function (p) { return p.heading === topHeading; });
-      if (match) setActive(match.link);
+      // pairs follows document order. Positions saved from earlier entries go stale on scroll.
+      var topmost = pairs.find(function (p) { return intersecting.has(p.heading); });
+      if (topmost) setActive(topmost.link);
     },
     { rootMargin: '-80px 0px -65% 0px', threshold: 0 }
   );
