@@ -270,13 +270,10 @@
 
   setupDropdown("productsDropdown");
   setupDropdown("resourcesDropdown");
-    // console.log(window.location.pathname == "/cloud/");
-    // check if the current page ic cloud
-    let cur;
-    if (window.location.pathname.includes("/cloud/"))
-      cur = document.querySelector("#cloud");
-    else if (window.location.pathname.includes("/kanvas/"))
-      cur = document.querySelector("#kanvas");
+    // check if the current page is in the section that the Cloud or Kanvas link opens
+    const cur = ["#cloud", "#kanvas"]
+      .map((id) => document.querySelector(id))
+      .find((link) => window.location.pathname.startsWith(link.pathname));
     if (cur) {
       cur.classList.add("current");
       cur.style.pointerEvents = "none";
