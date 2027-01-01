@@ -16,6 +16,8 @@ For an unauthenticated endpoint that returns publicly shared events, see the [Pu
 
 For the read-only routes the Blowhorn desktop app uses for its start-up view, its posts and routines, and refreshing, see [Blowhorn desktop reads]({{< ref "cloud/reference/api-reference/blowhorn-desktop-reads.md" >}}).
 
+For the read-only endpoints that return your organization's analytics by day, by post and by period, see [Analytics history]({{< ref "cloud/reference/api-reference/analytics-history.md" >}}).
+
 ## Authenticating with the API
 
 In order to authenticate to Layer5 Cloud's REST API, you need to generate and use a [security token]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}). Visit your [user account's security tokens](https://cloud.layer5.io/security/tokens) and generate a long-lived token. A token created there remains valid until you revoke it, and you can issue as many as you need. A token created through the API can also be given an expiry. See [Limit a token]({{< ref "cloud/concepts/identity-and-security/tokens.md#limit-a-token" >}}).
@@ -292,6 +294,8 @@ List endpoints that paginate accept these query parameters.
 | `search` | None | Filters items by text. |
 
 The response carries the current page, the page size, the total count, and the array of items.
+
+The analytics history endpoints page by `cursor` and `limit` instead. See [Analytics history]({{< ref "cloud/reference/api-reference/analytics-history.md#paging" >}}).
 
 ## Errors
 
