@@ -54,7 +54,7 @@ When nobody has read a profile's analytics for 3 days, the account that owns the
 - **One email per organization.** The profile's owner gets one email for each organization, listing every profile of theirs in it that has gone unread. Each profile has one line with its platform and the date it was last read, followed by one line per date, naming the figures that share it, soonest first. Read the profile again by that date to keep the days you missed.
 - **Sent once.** Nothing more follows while that warning stands, even if another profile goes unread meanwhile. When every profile has been read again, the warning resets, and the next time a profile goes unread you get one new email.
 - **Only figures with a deadline.** Figures a platform keeps without a time limit, or does not keep at all, are never named. A profile that has only such figures sends no email.
-- **Turning it off.** The email follows the `unreadProfileEmail` account preference. It is on until you set it to `false`, and a value that is not `true` or `false` is refused when you save. The Preferences tab does not list this switch yet.
+- **Turning it off.** On the Preferences tab, under **Analytics**, turn off **Email me before figures of a profile nobody has read are lost** in the **Unread profiles** row. The switch saves at once and confirms with "Unread profile email turned off" (or "turned on" when you turn it back on). It is on until you turn it off. If saving fails, the page shows the reason and the switch returns to your saved setting. The switch stores the `unreadProfileEmail` account preference, which you can also set through the API; a value that is not `true` or `false` is refused when you save.
 
 ## Edge cases
 
