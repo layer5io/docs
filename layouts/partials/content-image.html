@@ -1,0 +1,69 @@
+{{/*
+  Renders one image and, for PNG/JPEG files under content/, offers a WebP copy
+  through <picture> with the original as fallback.
+
+  Used by layouts/_default/_markup/render-image.html and the "image" shortcode,
+  so Markdown images, shortcodes and migrated raw tags share one pipeline.
+
+  Params (dict):
+    Page    Page context, used to resolve relative paths
+    Src     Image path or URL
+    Alt     Alternative text
+    Class   Extra CSS class(es) for the <img>
+    Style   Inline style for the <img>
+    Width   Explicit width attribute (defaults to the image's intrinsic width)
+    Height  Explicit height attribute (defaults to the image's intrinsic height)
+    Modal   Set to false to omit the .md__image wrapper and its trigger button
+            (default: true)
+*/}}
+{{- $page := .Page -}}
+{{- $src := .Src -}}
+{{- $alt := .Alt | default "" -}}
+{{- $style := .Style | default "" -}}
+{{- $width := .Width | default "" -}}
+{{- $height := .Height | default "" -}}
+{{- $class := .Class | default "md-image-responsive" -}}
+{{- $modal := true -}}
+{{- if isset . "Modal" -}}{{- $modal = .Modal -}}{{- end -}}
+
+{{- $img := "" -}}
+{{- $ext := lower (path.Ext $src) -}}
+{{- if and (in (slice ".png" ".jpg" ".jpeg") $ext) (not (urls.Parse $src).Scheme) (not (hasPrefix $src "//")) -}}
+  {{- if hasPrefix $src "/" -}}
+    {{- $img = resources.Get (path.Join "contentimg" $src) -}}
+  {{- else -}}
+    {{- /* Resolve the way the browser does: relative to the page URL first, then
+           the file directory. The site root is trimmed instead of "/" so builds
+           with a base path, such as PR previews, still resolve. */ -}}
+    {{- $bases := slice (strings.TrimPrefix site.Home.RelPermalink $page.RelPermalink) -}}
+    {{- with $page.File -}}{{- $bases = $bases | append (replace .Dir "\\" "/") -}}{{- end -}}
+    {{- range $bases -}}
+      {{- if not $img -}}
+        {{- $img = resources.Get (path.Join "contentimg" (path.Join . $src)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $img -}}{{- $img = resources.Get $src -}}{{- end -}}
+  {{- if and (not $img) (not (urls.Parse $src).Scheme) -}}
+    {{- warnf "content-image: no resource found for %q on page %q; rendering without WebP" $src $page.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $modal }}<div class="md__image">{{ end }}
+{{- with $img }}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") }}
+  {{- $webp := .Process "webp q85" }}
+  <picture>
+    <source srcset="{{ $webp.RelPermalink }}" type="image/webp" width="{{ .Width }}" height="{{ .Height }}">
+    <img src="{{ $src | safeURL }}" alt="{{ $alt }}" width="{{ $width | default .Width }}" height="{{ $height | default .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
+  </picture>
+  {{- else }}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}" width="{{ $width | default .Width }}" height="{{ $height | default .Height }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
+  {{- end }}
+{{- else }}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if not $modal }} data-modal="false"{{ end }} class="{{ $class }}" />
+{{- end }}
+{{- if $modal }}
+  <button type="button" class="md__image-trigger" aria-label="Expand image{{ with $alt }}: {{ . }}{{ end }}"></button>
+</div>
+{{ end -}}
