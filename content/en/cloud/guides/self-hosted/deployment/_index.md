@@ -151,7 +151,7 @@ The command uses the flag names of the Hydra version in the chart's subchart. If
 1. `GET https://<host>/readyz` returns `200`.
 2. The server log contains `Server is up and running!` and no `Failed to initialize Provider Admin` line.
 3. You can sign in as the administrator from `env.initConfig`.
-4. Send a test email. See [Email / SMTP Troubleshooting]({{< ref "cloud/guides/self-hosted/operating/smtp.md#send-a-test-email" >}}).
+4. Send a test email. See [Email / SMTP Troubleshooting]({{< ref "cloud/guides/self-hosted/operating/smtp.md#2-authenticated-email-send-test-provider-admin-only" >}}).
 5. If you registered Google or GitHub, sign in with each.
 
 Once sign-in works, remove `env.initConfig` from your values file and run `helm upgrade`, so the initial password does not stay in the release history and logs.

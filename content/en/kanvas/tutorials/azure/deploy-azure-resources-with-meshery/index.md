@@ -39,7 +39,7 @@ Before you begin, ensure you have the following:
    
    * 3.1 [Deploy ASO Operator](#31-deploy-aso-operator)
    * 3.2 [Create Azure Credentials Secret](#32-create-azure-credentials-secret)
-4. [Deploy ASO Operator using Kanvas](#4-deploy-aso-using-kanvas)
+4. [Deploy ASO Operator using Kanvas](#4-deploy-azure-service-operator-using-kanvas)
 5. [Start deploying azure resources in Kanvas](#5-start-deployment-of-azure-resources-using-kanvas)
 6. [Conclusion](#6-conclusion)
 

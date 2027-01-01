@@ -70,4 +70,4 @@ The organization switcher lists only the organizations you are a member of. A pa
 
 An organization that still has child organizations cannot be deleted. The request is refused and nothing is deleted. Delete the children first, starting with the deepest, and then delete the parent. Children are never deleted along with their parent and are never moved to another parent.
 
-Deleting a child removes it as described in [Deleting Your Organization](../#deleting-your-organization).
+Deleting a child removes it as described in [Deleting Your Organization]({{< ref "cloud/guides/organizations/org-management/_index.md#deleting-your-organization" >}}).
