@@ -3,10 +3,10 @@
 {{ $cloudLoginUrl := printf "%s/login" $cloudAppUrl }}
 <header>
   <nav
-    class="td-navbar navbar-dark js-navbar-scroll td-navbar-cover navbar-bg-onscroll--fade"
+    class="td-navbar navbar-dark js-navbar-scroll td-navbar-cover navbar-bg-onscroll--fade header-navbar"
   >
     <div class="container-fluid flex-column flex-md-row">
-      <a class="navbar-brand" href="{{ .Site.Home.RelPermalink }}" aria-label="Home">
+      <a class="navbar-brand header-brand" href="{{ .Site.Home.RelPermalink }}" aria-label="Home">
         <span class="navbar-brand__logo navbar-logo">
           <img class="footer-logo logo-dark" src="{{ "images/logo.svg" | relURL }}" alt="Layer5 Docs Logo" data-modal="false" />
           <img class="footer-logo logo-light" src="{{ "images/logo-light.svg" | relURL }}" alt="Layer5 Docs Logo" data-modal="false" />
@@ -17,31 +17,31 @@
         class="td-navbar-nav-scroll main-nav-items flex-grow-1"
         id="main_navbar" 
       >
-        <ul class="navbar-nav d-flex align-items-center">
+        <ul class="navbar-nav d-flex align-items-center header-nav">
           <!-- <li class="nav-item nav-external">
                         <a class="nav-link nav-link-external" href="https://playground.meshery.io" target="_blank">
                             <span>Playground</span>
                         </a>
                     </li> -->
-                    <div class="d-flex">
-                      <li class="nav-item">
-                        <a id="cloud" class="nav-link" href="{{ "cloud/" | relURL }}"> Cloud</a>
+                    <div class="d-flex header-group">
+                      <li class="nav-item header-item">
+                        <a id="cloud" class="nav-link header-link" href="{{ "cloud/" | relURL }}"> Cloud</a>
                       </li>
-                      <li class="nav-item">
-                        <a id="kanvas" class="nav-link" href="{{ "kanvas/" | relURL }}"> Kanvas</a>
+                      <li class="nav-item header-item">
+                        <a id="kanvas" class="nav-link header-link" href="{{ "kanvas/" | relURL }}"> Kanvas</a>
                       </li>
-                      <li class="nav-item dropdown">
+                      <li class="nav-item dropdown header-item header-dropdown">
                         <div
-                        class="nav-link"
+                        class="nav-link header-link"
                         id="resourcesDropdown"
                         role="button"
                         data-toggle="dropdown"
                         >
                         Resources<span class="down-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 4a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 10.293V4.5A.5.5 0 0 1 8 4"/></svg></span>
                         </div>
-                        <div class="dropdown-menu dropdown-menu--col" aria-labelledby="resourcesDropdown">
+                        <div class="dropdown-menu header-menu header-menu--col" aria-labelledby="resourcesDropdown">
                           <a
-                          class="dropdown-item dropdown-item--row"
+                          class="dropdown-item header-menu-item header-menu-item--row"
                           href="{{ $cloudAcademyUrl }}"
                           target="_blank"
                           aria-label="Academy"
@@ -54,9 +54,9 @@
                             </div>
                             <span>Academy</span>
                           </a>
-                          <div class="dropdown-divider"></div>
+                          <div class="dropdown-divider header-menu-divider"></div>
                           <a
-                          class="dropdown-item dropdown-item--row"
+                          class="dropdown-item header-menu-item header-menu-item--row"
                           href="{{ "videos" | relURL }}"
                           aria-label="Videos"
                           >
@@ -71,10 +71,10 @@
                         </div>
                       </li>
                     </div>
-                    <div class="d-flex ms-auto align-items-center">
+                    <div class="d-flex ms-auto align-items-center header-group">
         
 
-          <li class="d-none d-lg-block nav-item">
+          <li class="d-none d-lg-block nav-item header-item">
             <!-- <div class="td-search">
                             <div class="td-search__icon"></div>
                             <input type="search" class="td-search__input form-control td-search-input" placeholder="Search"
@@ -83,7 +83,7 @@
                                 </div> -->
             {{ partial "search-input-nav.html" . }}
           </li>
-          <li class="nav-item d-flex align-items-center theme-toggle-nav-item" id="theme-toggle-nav-item">
+          <li class="nav-item d-flex align-items-center theme-toggle-nav-item header-item" id="theme-toggle-nav-item">
             <button
               id="theme-toggle"
               class="theme-toggle"
@@ -95,9 +95,9 @@
               <span class="theme-toggle-icon" aria-hidden="true"></span>
             </button>
           </li>
-          <li class="nav-item dropdown apps-dropdown">
+          <li class="nav-item dropdown apps-dropdown header-item header-dropdown">
             <div
-            class="nav-link"
+            class="nav-link header-link"
             id="productsDropdown"
             role="button"
             data-toggle="dropdown"
@@ -106,9 +106,9 @@
             <img width="28px" src="{{ "images/grid-icon.svg" | relURL }}" alt="Products" class="grid-icon" data-modal="false" />
 
           </div>
-          <div class="dropdown-menu" aria-labelledby="productsDropdown">
+          <div class="dropdown-menu header-menu" aria-labelledby="productsDropdown">
             <a
-            class="dropdown-item"
+            class="dropdown-item header-menu-item"
             href="https://docs.meshery.io/"
             aria-label="Meshery Docs"
             target="_blank"
@@ -121,9 +121,9 @@
               </div>
               <span>Meshery</span></a
             >
-              <div class="dropdown-divider"></div>
+              <div class="dropdown-divider header-menu-divider"></div>
               <a
-                class="dropdown-item"
+                class="dropdown-item header-menu-item"
                 href="https://www.kanvas.new"
                 aria-label="Kanvas"
                 target="_blank"
@@ -138,9 +138,9 @@
 
                 <span>Kanvas</span></a
               >
-              <div class="dropdown-divider"></div>
+              <div class="dropdown-divider header-menu-divider"></div>
               <a
-                class="dropdown-item"
+                class="dropdown-item header-menu-item"
                 href="https://layer5.io/cloud-native-management/catalog"
                 aria-label="Catalog"
                 target="_blank"
@@ -154,9 +154,9 @@
 
                 <span>Catalog</span></a
               >
-              <div class="dropdown-divider"></div>
+              <div class="dropdown-divider header-menu-divider"></div>
               <a
-                class="dropdown-item"
+                class="dropdown-item header-menu-item"
                 href="https://smp-spec.io/"
                 aria-label="SMP Spec"
                 target="_blank"
@@ -170,9 +170,9 @@
 
                 <span>CNP</span></a
               >
-              <div class="dropdown-divider"></div>
+              <div class="dropdown-divider header-menu-divider"></div>
               <a
-                class="dropdown-item"
+                class="dropdown-item header-menu-item"
                 href="https://getnighthawk.dev/"
                 aria-label="Nighthawk"
                 target="_blank"
@@ -187,9 +187,9 @@
                 <span>Nighthawk</span></a
               >
 
-              <div class="dropdown-divider"></div>
+              <div class="dropdown-divider header-menu-divider"></div>
               <a
-                class="dropdown-item"
+                class="dropdown-item header-menu-item"
                 href="{{ $cloudAcademyUrl }}"
                 target="_blank"
                 aria-label="Layer5 Academy"
@@ -205,13 +205,13 @@
               >
             </div>
           </li>
-          <li class="nav-item" id="signin-button" style="display: none;">
-            <a class="nav-link" href="{{ $cloudLoginUrl }}" target="_blank">Sign In</a>
+          <li class="nav-item header-item" id="signin-button" style="display: none;">
+            <a class="nav-link header-link" href="{{ $cloudLoginUrl }}" target="_blank">Sign In</a>
           </li>
-          <li class="nav-item dropdown" id="userlist" style="display: none;">
+          <li class="nav-item dropdown header-item header-dropdown" id="userlist" style="display: none;">
              <a href="https://cloud.layer5.io" id="user-profile-url" aria-label="User Profile">
               <div
-                class="nav-link avatar-container"
+                class="nav-link avatar-container header-link"
                id="avatarDropdown"
                role="button"
                data-toggle="dropdown"
