@@ -766,6 +766,7 @@ a:not([href]):not([class]):hover {
   font-weight: 500;
   border-color: $lightslategray $lightslategray;
   border-bottom: 1px solid $body-bg;
+  margin-bottom: 0;
   z-index: 1;
 }
 

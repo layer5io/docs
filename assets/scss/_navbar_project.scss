@@ -1,4 +1,4 @@
-.navbar-brand {
+.header-brand {
   max-width: 280.06px;
   width: 100%;
   height: auto;
@@ -9,7 +9,7 @@
   }
 }
 
-.navbar-dark {
+.header-navbar {
   min-height: 5rem;
   padding: 0 1rem;
   border-bottom: 1px solid #333;
@@ -19,11 +19,11 @@
     padding: 0 5rem;
   }
 
-  .dropdown-menu {
+  .header-menu {
     background-color: $dark;
     box-shadow: 0px 4px 20px 0px rgba(0, 211, 169, 0.2);
 
-    .dropdown-item {
+    .header-menu-item {
       color: $white;
      
       &:hover {
@@ -34,35 +34,17 @@
         background-color: "red";
       }
     }
-    .dropdown-item.active {
+    .header-menu-item.active {
       background-color: "black";
     }
-    .dropdown-divider {
+    .header-menu-divider {
       margin: 0.5rem 1rem;
       border-top: 1px solid $primary;
     }
   }
 }
 
-.nav-link.active {
-  border-width: 1px;
-  // border-style: solid;
-  // border-image: linear-gradient(to bottom,
-  //     rgba($dark, 0.2) 30%,
-  //     rgba($primary, 0.3) 60%,
-  //     $primary 90% 100%) 1;
-  padding-bottom: 0.3rem;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  display: flex;
-  align-content: center;
-  padding: auto;
-  margin: auto;
-  // background-color: linear-gradient(to right, rgba($dark,.2) 30%, rgba($primary,.3) 60%, $primary 90% 100%) 1;
-}
-
-.nav-item {
+.header-item {
   margin-right: 0.75rem;
 
   .current {
@@ -76,7 +58,7 @@
 //       }
 //   }
 // }
-  .dropdown-menu {
+  .header-menu {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -106,7 +88,7 @@
       flex-direction: column;
       padding: 0.1rem .1rem;
     }
-    .dropdown-item {
+    .header-menu-item {
       height: 5rem;
       width: 5rem;
       display: flex;
@@ -153,17 +135,17 @@
   }
 }
 
-.dropdown{
+.header-dropdown{
   position: static;
 }
 
 // Apps/products switcher. The menu is anchored to the navbar itself (its
 // nearest positioned ancestor) rather than the list item, so its containing
-// block sits *above* the `.navbar-nav` scroll container. That lets it escape
+// block sits *above* the `.header-nav` scroll container. That lets it escape
 // the `overflow: auto` clip that container applies below 992px, while staying
 // right-aligned so the list is always fully on-screen, just below the navbar
 // near the button - no matter how narrow the viewport is.
-.apps-dropdown .dropdown-menu {
+.apps-dropdown .header-menu {
   top: calc(100% + 0.25rem);
   right: 4.5rem;
   left: auto;
@@ -183,7 +165,7 @@
   }
   // The flex spacer and dividers are inert in this grid; gap handles spacing.
   &::after { content: none; }
-  .dropdown-divider { display: none; }
+  .header-menu-divider { display: none; }
 }
 
 .avatar-container {
@@ -273,7 +255,7 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
   box-shadow: none;
 }
 // Navbar Brand Logo Light/Dark Support
-.navbar-brand {
+.header-brand {
   .logo-light {
     display: none;
   }
@@ -297,11 +279,11 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
 
 // Keep all navigation controls visible alongside the 44px toggle on phones.
 @include media-breakpoint-down(sm) {
-  .td-navbar .nav-item {
+  .td-navbar .header-item {
     margin-right: 0;
   }
 
-  .td-navbar .nav-link:not(#productsDropdown):not(#avatarDropdown) {
+  .td-navbar .header-link:not(#productsDropdown):not(#avatarDropdown) {
     padding-left: 0.25rem;
     padding-right: 0.25rem;
   }
@@ -315,14 +297,14 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
     overflow: visible;
   }
 
-  .td-navbar .navbar-nav {
+  .td-navbar .header-nav {
     flex-wrap: wrap;
     justify-content: center;
     row-gap: 0.25rem;
     overflow: visible;
     padding-bottom: 0.5rem;
 
-    > .d-flex {
+    > .header-group {
       flex-basis: 100%;
       justify-content: center;
       // Override Bootstrap's .ms-auto utility only for the wrapped groups.
@@ -334,7 +316,7 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
     margin-inline: 0.25rem;
   }
 
-  .td-navbar .dropdown-menu--col {
+  .td-navbar .header-menu--col {
     left: 50%;
     max-width: calc(100vw - 2rem);
     transform: translate(-50%, 2.5rem);
@@ -380,7 +362,7 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
 // Light theme state for toggle button
 [data-theme="light"],
 [data-bs-theme="light"] {
-  .navbar-brand {
+  .header-brand {
     .logo-light {
       display: inline-block;
     }
@@ -415,12 +397,12 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
   }
 
   .td-navbar,
-  .navbar-dark,
+  .header-navbar,
   .td-navbar-cover {
     background-color: var(--docs-surface);
     border-bottom: 1px solid var(--docs-border-subtle);
 
-    .nav-link {
+    .header-link {
       color: var(--docs-text-secondary);
       font-weight: 600;
       text-shadow: none;
@@ -451,7 +433,7 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
       }
     }
 
-    #signin-button .nav-link {
+    #signin-button .header-link {
       color: var(--docs-heading);
       font-weight: 600;
       text-shadow: none;
@@ -461,12 +443,12 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
       }
     }
 
-    .dropdown-menu {
+    .header-menu {
       background-color: var(--docs-surface);
       border: 1px solid var(--docs-border-subtle);
       box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.08);
 
-      .dropdown-item {
+      .header-menu-item {
         color: var(--docs-text-secondary);
 
         &:hover {
@@ -479,18 +461,18 @@ $ecosystem-box-glow: inset 0 0em 4em #ebc01766, 0 0 0 2px #ebc01766, 0.3em 0.3em
         }
       }
 
-      .dropdown-divider {
+      .header-menu-divider {
         border-top: 1px solid var(--docs-border-subtle);
       }
     }
   }
 
-  .apps-dropdown .dropdown-menu {
+  .apps-dropdown .header-menu {
     background-color: var(--docs-surface);
     border: 1px solid var(--docs-border-subtle);
     box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.08);
 
-    .dropdown-item {
+    .header-menu-item {
       background-color: var(--docs-canvas);
       border: 1px solid var(--docs-border-subtle);
       color: var(--docs-text-secondary);
