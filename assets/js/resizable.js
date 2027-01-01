@@ -25,10 +25,20 @@
     }
 
     function save() {
-      localStorage.setItem(storeKey, parseFloat(getComputedStyle(el).width));
+      var width = parseFloat(getComputedStyle(el).width);
+      try {
+        localStorage.setItem(storeKey, width);
+      } catch (e) {
+        // Keep the current width even when storage is blocked or full.
+      }
     }
 
-    var saved = parseFloat(localStorage.getItem(storeKey));
+    var saved = NaN;
+    try {
+      saved = parseFloat(localStorage.getItem(storeKey));
+    } catch (e) {
+      // Use the panel default when storage is unavailable.
+    }
     setWidth(isNaN(saved) ? def : saved);
 
     var startX = 0, startW = 0;
