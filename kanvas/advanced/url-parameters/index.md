@@ -13,7 +13,7 @@ By default, Kanvas opens a design in **Full** render mode. Full already draws Ta
 
 Full is already the mode a link uses when it has no `render` parameter. A link such as `https://kanvas.new/extension/meshmap?mode=design&design=xxxx` opens in Full.
 
-TagSets can still be hidden when the mode is not Full, when the TagSets layer is off, or when the design draws more than 30 of them. In that last case Kanvas skips the rest and shows "Skipped rendering of N matchlabels relationships due to limit of 30". See [Render Modes](/kanvas/advanced/render-modes/) and [Performance Limits and Tuning](/kanvas/advanced/performance/).
+TagSets can still be hidden when the mode is not Full, when the TagSets layer is off, or when the design draws more than 30 of them. In that last case Kanvas skips the rest and shows "Skipped rendering of N matchlabels relationships due to limit of 30". See [Render Modes](https://docs.layer5.io/kanvas/advanced/render-modes/) and [Performance Limits and Tuning](https://docs.layer5.io/kanvas/advanced/performance/).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Advanced Usage Note</h4>
@@ -53,7 +53,7 @@ You can specify render modes via the `render` parameter:
 
 For example: `https://kanvas.new/extension/meshmap?render=wireframe&mode=design&design=xxxx`
 
-See [Render Modes](/kanvas/advanced/render-modes/) for detailed descriptions of each mode.
+See [Render Modes](https://docs.layer5.io/kanvas/advanced/render-modes/) for detailed descriptions of each mode.
 
 ## Adaptive Mode Parameter
 
@@ -61,7 +61,7 @@ You can enable Adaptive mode via URL parameter:
 
 `https://kanvas.new/extension/meshmap?adaptive=true&mode=design&design=xxxx`
 
-When `adaptive=true` is set, Kanvas monitors how long the canvas takes to produce the next frame after a pan or zoom and switches modes as needed. A link cannot set the ceiling: `adaptive=true` always starts with a Full ceiling, and `render` only sets the starting mode. Choose a different ceiling in the render mode switcher after the canvas loads. Adaptive is off unless the link or the switcher turns it on. See [Render Modes](/kanvas/advanced/render-modes/) for details.
+When `adaptive=true` is set, Kanvas monitors how long the canvas takes to produce the next frame after a pan or zoom and switches modes as needed. A link cannot set the ceiling: `adaptive=true` always starts with a Full ceiling, and `render` only sets the starting mode. Choose a different ceiling in the render mode switcher after the canvas loads. Adaptive is off unless the link or the switcher turns it on. See [Render Modes](https://docs.layer5.io/kanvas/advanced/render-modes/) for details.
 
 `render=view-only` locks components for that session. It does not change who may edit the design. Anyone with edit access can switch the mode back.
 

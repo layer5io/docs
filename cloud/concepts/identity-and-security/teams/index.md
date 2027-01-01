@@ -48,7 +48,7 @@ The following teams illustrate how organizations use teams to segment access and
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  An Org Admin may also hold Team Admin. Maya Chen holds both roles at Orbital Labs. Holding Organization Admin alone does not let someone add or remove members of a team they do not own and do not administer. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a> for how role assignments stack.
+  An Org Admin may also hold Team Admin. Maya Chen holds both roles at Orbital Labs. Holding Organization Admin alone does not let someone add or remove members of a team they do not own and do not administer. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">Roles</a> for how role assignments stack.
 </div>
 
 
@@ -64,7 +64,7 @@ The creator becomes the team's owner, a member, and a Team Admin. Members chosen
 
 Creating a team requires the Create Team permission. Organization Admin, Team Admin, Academy Admin, and Provider Admin hold it by default.
 
->Learn more about the [organizational structure](/cloud/concepts/identity-and-security/).
+>Learn more about the [organizational structure](https://docs.layer5.io/cloud/concepts/identity-and-security/).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Ownership</h4>
@@ -74,7 +74,7 @@ Creating a team requires the Create Team permission. Organization Admin, Team Ad
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Removing a Member from the Organization</h4>
-  Removing a member from an organization also ends their membership in that organization&rsquo;s teams, and the permissions those team memberships granted. A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
+  Removing a member from an organization also ends their membership in that organization&rsquo;s teams, and the permissions those team memberships granted. A team can be mapped to more than one organization. Removing a member from one organization ends their membership in every team mapped to it, including a team they use through another organization they still belong to. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
 </div>
 
 
@@ -110,7 +110,7 @@ After deleting Team A:
 
 Layer5 Cloud does not provide team invite links or team join requests. There is no shareable team link that adds a person to a team.
 
-To bring someone into an organization and into specific teams in one step, create an organization invitation that lists the teams and team roles. See [User Invitations](/cloud/concepts/identity-and-security/users/user-invitations/). To add someone who is already a member of the organization, add them from the team.
+To bring someone into an organization and into specific teams in one step, create an organization invitation that lists the teams and team roles. See [User Invitations](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/). To add someone who is already a member of the organization, add them from the team.
 
 Creating a new user account from inside a team is not available. Create the user in the organization, or use an invitation that lists the team.
 
@@ -137,9 +137,9 @@ The owner cannot leave the team. A Team Admin who is not the owner cannot remove
 
 ## How a team grants access
 
-A member's permissions in an organization are the union of the roles they hold in the organization and in every team mapped into it. A role held in a team therefore applies across the organization in which the team lives, not only inside the team. Grant the Team Admin role deliberately: it carries team, user-viewing, and security management permissions organization-wide. See [Roles](/cloud/concepts/identity-and-security/roles/) and [Roles and Permissions](/cloud/reference/default-permissions/).
+A member's permissions in an organization are the union of the roles they hold in the organization and in every team mapped into it. A role held in a team therefore applies across the organization in which the team lives, not only inside the team. Grant the Team Admin role deliberately: it carries team, user-viewing, and security management permissions organization-wide. See [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/) and [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
-A team also receives access to resources through [workspaces](/cloud/concepts/spaces/workspaces/): assigning a team to a workspace gives its members read-only access to the connections in the workspace's environments. It does not open private designs to the team. Teams are not assigned to environments directly. Assigning a team to a workspace requires Assign team to workspace in the workspace's organization (Organization Admin, Workspace Admin, Academy Admin, Provider Admin). The team and the workspace must belong to the same organization. Unassigning needs Remove team from workspace. See [Environments](/cloud/concepts/spaces/environments/).
+A team also receives access to resources through [workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/): assigning a team to a workspace gives its members read-only access to the connections in the workspace's environments. It does not open private designs to the team. Teams are not assigned to environments directly. Assigning a team to a workspace requires Assign team to workspace in the workspace's organization (Organization Admin, Workspace Admin, Academy Admin, Provider Admin). The team and the workspace must belong to the same organization. Unassigning needs Remove team from workspace. See [Environments](https://docs.layer5.io/cloud/concepts/spaces/environments/).
 
 ## Who sees which teams
 
@@ -147,9 +147,9 @@ The Teams page lists the teams of the selected organization with name, descripti
 
 ## Membership rules
 
-- **Adding a member.** The Teams page only offers users who already belong to the organization. The API accepts any existing user, so treat organization membership as the intended precondition and add people to the organization first. See [User Management](/cloud/concepts/identity-and-security/users/user-management/).
+- **Adding a member.** The Teams page only offers users who already belong to the organization. The API accepts any existing user, so treat organization membership as the intended precondition and add people to the organization first. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/).
 - **Adding is idempotent.** Adding someone who is already a member changes nothing.
-- **Notification.** An added member receives an email unless their [notification preferences](/cloud/concepts/identity-and-security/users/notification-preferences/) disable organization and team user-management email.
+- **Notification.** An added member receives an email unless their [notification preferences](https://docs.layer5.io/cloud/concepts/identity-and-security/users/notification-preferences/) disable organization and team user-management email.
 - **Removing a member.** Removing a member ends their membership and every role they held in that team. It does not touch their organization membership, organization roles, or other teams. A removed owner remains the owner of record.
 
 | You are | You can |

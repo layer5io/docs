@@ -55,7 +55,7 @@ The Notification Center in Meshery helps manage events during the deployment pro
 
 By actively monitoring the Notification Center, you can promptly address issues as they arise, ensuring a smoother deployment process. Learn more about [Managing Events with the Notification Center](https://docs.meshery.io/guides/events-management).
 
-Kanvas also records each design validation as an event. See [Validation Events](/kanvas/tasks/designs/validating-designs/#validation-events) for what these events contain.
+Kanvas also records each design validation as an event. See [Validation Events](https://docs.layer5.io/kanvas/tasks/designs/validating-designs/#validation-events) for what these events contain.
 
 <!-- Text can be **bold**, _italic_, or ~~strikethrough~~. [Links](https://gohugo.io) should be blue with no underlines (unless hovered over).
 

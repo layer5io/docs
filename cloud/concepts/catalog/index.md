@@ -139,13 +139,13 @@ A clone is a private copy that you own. The original stays untouched.
 
 ## Metrics and the leaderboard
 
-Every design keeps five counters: Opens, Downloads, Deploys, Clones, and Shares. They are lifetime totals with no deduplication and no reset. See [Metrics](/cloud/concepts/catalog/metrics/) and [Leaderboard](/cloud/concepts/catalog/leaderboard/).
+Every design keeps five counters: Opens, Downloads, Deploys, Clones, and Shares. They are lifetime totals with no deduplication and no reset. See [Metrics](https://docs.layer5.io/cloud/concepts/catalog/metrics/) and [Leaderboard](https://docs.layer5.io/cloud/concepts/catalog/leaderboard/).
 
 The leaderboard is the catalog sorted by one of those counters, Opens by default. The catalog page shows top performers in a summary panel.
 
 ## Permissions
 
-Browsing the catalog requires no permission and no account. Publishing, reviewing, unpublishing, and cloning use View Catalog Requests, Approve Catalog Request, Deny Catalog Request, Publish Design, Unpublish Design, Clone Design, and View Designs. Users and Team Admins can unpublish only designs they created. Workspace Admins, Organization Admins, and Provider Admins can unpublish any design. See [Default Permissions](/cloud/reference/default-permissions/).
+Browsing the catalog requires no permission and no account. Publishing, reviewing, unpublishing, and cloning use View Catalog Requests, Approve Catalog Request, Deny Catalog Request, Publish Design, Unpublish Design, Clone Design, and View Designs. Users and Team Admins can unpublish only designs they created. Workspace Admins, Organization Admins, and Provider Admins can unpublish any design. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 Layer5 Cloud does not check your plan when you publish, review, or clone a design.
 

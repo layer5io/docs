@@ -7,7 +7,7 @@
 
 ## What sessions are
 
-A session is the credential Layer5 Cloud issues each time someone signs in. It is what keeps a browser tab, a second device, or a connected Meshery Server signed in, and it is what you end when you want one of those sign-ins to stop working. Sessions expire on their own. [API tokens](/cloud/concepts/identity-and-security/tokens/) do not.
+A session is the credential Layer5 Cloud issues each time someone signs in. It is what keeps a browser tab, a second device, or a connected Meshery Server signed in, and it is what you end when you want one of those sign-ins to stop working. Sessions expire on their own. [API tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/) do not.
 
 Layer5 Cloud sessions use [OAuth 2.0](https://oauth.net/2/) for authentication. OAuth 2.0 is a standard protocol for authorization and focuses on client developer simplicity while providing specific authorization flows for web applications, desktop applications, mobile phones, and so on.
 
@@ -25,9 +25,9 @@ The browser keeps the session in the `provider_token` cookie. Page scripts canno
 
 ## Creating and using sessions
 
-Every sign-in creates its own session, whichever method you use: a password, a linked provider, or a [passkey](/cloud/getting-started/getting-started-with-layer5-account/#add-or-remove-a-passkey). A passkey does not change a session's lifetime and does not expire itself; it is asked for only when you sign in with it. Each browser, device, and Meshery Server that signs in through Layer5 Cloud holds a separate session with its own expiry, and any number of them can be active at once. Ending one session leaves the others untouched.
+Every sign-in creates its own session, whichever method you use: a password, a linked provider, or a [passkey](https://docs.layer5.io/cloud/getting-started/getting-started-with-layer5-account/#add-or-remove-a-passkey). A passkey does not change a session's lifetime and does not expire itself; it is asked for only when you sign in with it. Each browser, device, and Meshery Server that signs in through Layer5 Cloud holds a separate session with its own expiry, and any number of them can be active at once. Ending one session leaves the others untouched.
 
-A session acts as the user who signed in. What it can do in an organization is whatever the roles that user holds there allow, checked on every request. See [Keys](/cloud/concepts/identity-and-security/keys/) for how roles grant permissions.
+A session acts as the user who signed in. What it can do in an organization is whatever the roles that user holds there allow, checked on every request. See [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) for how roles grant permissions.
 
 To use a session, sign in to your Layer5 Cloud user account. The session cookie is stored in that browser. Use the same browser until the session expires. You can have multiple sessions active concurrently, on the same device or on different devices. Each session receives its own authentication token and expiry time.
 
@@ -59,7 +59,7 @@ See [Sessions](https://cloud.layer5.io/security/sessions) in Layer5 Cloud.
 
 1. End every session you do not recognize. A creation date you cannot account for means someone else signed in with your credentials.
 2. Change your password. Changing the password does not end other sessions, so complete step 1 first and check the list again afterward.
-3. Review your [API tokens](/cloud/concepts/identity-and-security/tokens/) and revoke any you did not create. A token is not a session, so signing out does not revoke it, and a token without an expiry stays valid until you delete it.
+3. Review your [API tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/) and revoke any you did not create. A token is not a session, so signing out does not revoke it, and a token without an expiry stays valid until you delete it.
 4. If you cannot sign in, ask an Organization Admin or Provider Admin to help recover the account.
 
 Layer5 Cloud has no "sign out everywhere" action. End each session from the list.
@@ -76,7 +76,7 @@ The cookie's scope depends on how the organization signs users in:
 - **Platform sign-in provider.** The cookie is shared across the platform's hosts, so one sign-in covers them.
 - **Organization's own identity provider, or a custom domain outside the platform's domain.** The cookie is host-only and is never sent to any other host.
 
-See [Organizations](/cloud/concepts/identity-and-security/organizations/) for how custom domains and identity providers decide where a user signs in.
+See [Organizations](https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/) for how custom domains and identity providers decide where a user signs in.
 
 ## Sessions and API tokens
 
@@ -102,7 +102,7 @@ You see only your own sessions. Sessions are scoped to your user account, not to
 
 ## Session endpoints
 
-Paths sit under `/api` unless noted. A missing or revoked credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors](/cloud/reference/api-reference/#errors). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
+Paths sit under `/api` unless noted. A missing or revoked credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors](https://docs.layer5.io/cloud/reference/api-reference/#errors). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
 
 | Method and path | Who may call | Behavior |
 | --- | --- | --- |

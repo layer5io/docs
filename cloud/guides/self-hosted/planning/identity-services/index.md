@@ -4,13 +4,13 @@
 > Understand identity services prerequisites and how to integrate your existing identity with OIDC.
 
 
-Layer5 Cloud offers a built-in identity provider (IDP), supporting OIDC for normal users and token-based authentication (access, ID, refresh tokens) for API clients with JSON Web Signature (JWS) for token signing. Layer5 Cloud users can sign-up via email and password in addition to social identity providers (Google and GitHub) via OAuth2. See [Getting Started with a Layer5 Account](/cloud/getting-started/getting-started-with-layer5-account/) for details.
+Layer5 Cloud offers a built-in identity provider (IDP), supporting OIDC for normal users and token-based authentication (access, ID, refresh tokens) for API clients with JSON Web Signature (JWS) for token signing. Layer5 Cloud users can sign-up via email and password in addition to social identity providers (Google and GitHub) via OAuth2. See [Getting Started with a Layer5 Account](https://docs.layer5.io/cloud/getting-started/getting-started-with-layer5-account/) for details.
 
 Layer5 Cloud identity services include account recovery, email verification, and social sign-in with Google and GitHub. Password sign-in is on, with a minimum of 8 characters, a check against known-breached passwords, and a rejection when the password is too similar to the account identifier.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  For more information, see <a href="/cloud/concepts/identity-and-security/users/">User Account Linking</a>.
+  For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/">User Account Linking</a>.
 </div>
 
 
@@ -28,11 +28,11 @@ By default, every organization signs users in through your deployment's **shared
 
 ### Bring Your Own Credentials (BYOC)
 
-An organization can optionally **bring its own credentials (BYOC)**: its own Google OAuth client, GitHub OAuth App, or an OIDC provider. With BYOC, the upstream consent screen and the exchange can carry the organization's own branding. The organization's administrators register the credentials themselves. Provider Admins can do it for any organization. See [Configuring Identity Providers](/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials).
+An organization can optionally **bring its own credentials (BYOC)**: its own Google OAuth client, GitHub OAuth App, or an OIDC provider. With BYOC, the upstream consent screen and the exchange can carry the organization's own branding. The organization's administrators register the credentials themselves. Provider Admins can do it for any organization. See [Configuring Identity Providers](https://docs.layer5.io/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials).
 
 ### BYOC is always optional
 
-BYOC is **always optional**. Social sign-in (Google and GitHub) works out of the box on every [custom domain](/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain)  -  including a fully-custom domain on a different **base domain** (the registrable domain, or eTLD+1) from your deployment  -  using the deployment's default identity providers. You bring your own credentials only when you want your own brand, controls, or isolation, never to make social sign-in available:
+BYOC is **always optional**. Social sign-in (Google and GitHub) works out of the box on every [custom domain](https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain)  -  including a fully-custom domain on a different **base domain** (the registrable domain, or eTLD+1) from your deployment  -  using the deployment's default identity providers. You bring your own credentials only when you want your own brand, controls, or isolation, never to make social sign-in available:
 
 | Organization's domain | Default identity providers | BYOC |
 | --- | --- | --- |
@@ -58,11 +58,11 @@ Organizations that share an identity provider sit within the same authentication
 
 By default, every host class  -  canonical, on-eTLD, and off-eTLD  -  draws on the shared, central identity provider, so organizations reached through them sit within one shared authentication boundary. An organization with its own (BYOC) identity provider is its own boundary, no matter how its host is named. The DNS shape of the host is not the boundary  -  the identity provider behind it is.
 
-This is the authentication (host-class) view of the boundary. It composes with the **authorization** view  -  where each organization context independently scopes what a user is permitted to do via [keys](/cloud/concepts/identity-and-security/keys/), [keychains](/cloud/concepts/identity-and-security/keychains/), and [roles](/cloud/concepts/identity-and-security/roles/)  -  and with **granular** resource-access sharing that can cross organizations. For the complete picture of how these layers fit together, see [Identity and Security → Security Boundaries](/cloud/concepts/identity-and-security/#security-boundaries).
+This is the authentication (host-class) view of the boundary. It composes with the **authorization** view  -  where each organization context independently scopes what a user is permitted to do via [keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/), [keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/), and [roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/)  -  and with **granular** resource-access sharing that can cross organizations. For the complete picture of how these layers fit together, see [Identity and Security → Security Boundaries](https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  For the custom-domain setup walkthrough and the on-eTLD vs. off-eTLD distinction, see <a href="/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain">White-labeling: Social sign-in on a custom domain</a>.
+  For the custom-domain setup walkthrough and the on-eTLD vs. off-eTLD distinction, see <a href="https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain">White-labeling: Social sign-in on a custom domain</a>.
 </div>
 
 
@@ -74,7 +74,7 @@ This is the authentication (host-class) view of the boundary. It composes with t
 | Email verification | Required before a password sign-in succeeds. Delivered as a code. |
 | Account recovery | On, delivered as a code. |
 | Social sign-in | Google and GitHub are enabled but have no credentials until you add them. |
-| Session lifespan | Not set by the chart. Kratos applies its own default. See [Sessions](/cloud/concepts/identity-and-security/sessions/). |
+| Session lifespan | Not set by the chart. Kratos applies its own default. See [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/). |
 | Passkey sign-in | On, bound to `localhost` until you set your own host. See [Passkeys](#passkeys). |
 
 Change these through `kratos.kratos.config` and `hydra.hydra.config`. Both are passed to the Ory services unchanged.
@@ -114,8 +114,8 @@ You register addresses on your deployment hostname only. A custom-domain organiz
 At every start, the server reads the `env.providerOrg*` values and stores each pair it finds, encrypted with `env.cloudCredentialEncryptionKey`, as a credential and connection in an administrative environment of the provider organization.
 
 - **A provider needs both its key and its secret.** A provider with only one set is skipped.
-- **The server needs an administrator first.** The seed waits until the provider organization has a member. [Provider initialization](/cloud/guides/self-hosted/deployment/#provider-initialization) creates that member on first start, and the seed runs on the same start.
-- **Stored credentials are not overwritten.** After the first successful seed, changing `env.providerOrg*` and redeploying does not change what the server uses. Replacing them means replacing the stored credential in the database. Ask [support](/cloud/getting-started/support/) when you must rotate.
+- **The server needs an administrator first.** The seed waits until the provider organization has a member. [Provider initialization](https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization) creates that member on first start, and the seed runs on the same start.
+- **Stored credentials are not overwritten.** After the first successful seed, changing `env.providerOrg*` and redeploying does not change what the server uses. Replacing them means replacing the stored credential in the database. Ask [support](https://docs.layer5.io/cloud/getting-started/support/) when you must rotate.
 
 The seed never blocks startup. When it fails, sign-in on custom domains that rely on the defaults fails until a later start succeeds. Search the startup log for `IdP seed` messages.
 

@@ -51,10 +51,10 @@
 <li>The same people who can assign it</li>
 </ul>
 <p><strong>Workspace Manager</strong></p>
-<p>Workspace Manager is the other workspace role. It includes workspace, environment, team, and lifecycle management, plus management of designs, environments, and connections inside the workspaces where the user holds the role. It does not include catalog curation. Organization Admins assign it the same way they assign Workspace Admin. See <a href="/cloud/reference/default-permissions/">Roles and Permissions</a>.</p>
+<p>Workspace Manager is the other workspace role. It includes workspace, environment, team, and lifecycle management, plus management of designs, environments, and connections inside the workspaces where the user holds the role. It does not include catalog curation. Organization Admins assign it the same way they assign Workspace Admin. See <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Roles and Permissions</a>.</p>
 <p><strong>What permissions does this role have?</strong></p>
 <ul>
-<li>Check <a href="/cloud/reference/default-permissions/">Permissions Reference</a></li>
+<li>Check <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Permissions Reference</a></li>
 </ul>
 </p>
       </div>

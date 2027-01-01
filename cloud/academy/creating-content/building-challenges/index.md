@@ -18,13 +18,13 @@ In [Layer5 Academy](https://cloud.layer5.io/academy/), a **Challenge** is a hand
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Challenge: Focus on Doing, Not Reading</h4>
-  Choose a Challenge when the point is for the learner to build, break, or fix something real. If most of your material is explanation, it belongs in a <a href="/cloud/academy/creating-content/creating-your-learning-path/">Learning Path</a> instead.
+  Choose a Challenge when the point is for the learner to build, break, or fix something real. If most of your material is explanation, it belongs in a <a href="https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/">Learning Path</a> instead.
 </div>
 
 
 ## How to Create Your Challenge
 
-Challenges are authored the same way as every other Academy content type: as Markdown in your organization's Academy content repository, published through a Git-native workflow. If you have not set that repository up yet, start with [Creating Content for the Academy](/cloud/academy/creating-content/creating-your-learning-path/), which covers the repository setup once for all three content types.
+Challenges are authored the same way as every other Academy content type: as Markdown in your organization's Academy content repository, published through a Git-native workflow. If you have not set that repository up yet, start with [Creating Content for the Academy](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/), which covers the repository setup once for all three content types.
 
 ### Find Your Organization UUID and Challenge ID
 
@@ -41,7 +41,7 @@ You need two:
 - **Challenge ID** - a unique identifier for this challenge, set as the `id` in the front matter of its `_index.md`.
 - **Organization ID** - your organization's UUID, used in the directory path.
 
-The **Create New Content** tool in the [Instructor Console](https://cloud.layer5.io/academy/instructors-console) generates both for you, along with a ready-to-paste front matter block. Choose **Challenge** as the Content Type. See [Using the Content Creation Tool](/cloud/academy/creating-content/instructor-console-guide/#using-the-content-creation-tool).
+The **Create New Content** tool in the [Instructor Console](https://cloud.layer5.io/academy/instructors-console) generates both for you, along with a ready-to-paste front matter block. Choose **Challenge** as the Content Type. See [Using the Content Creation Tool](https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/#using-the-content-creation-tool).
 
 ### 1. Set Up the Directory Structure
 
@@ -152,13 +152,13 @@ Most challenges close with an exam that validates the learner's work. Exams in a
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How to Create and Configure Exams</h4>
-  For question types, scoring, passing percentages, question pools and retry settings, see the <a href="/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.
+  For question types, scoring, passing percentages, question pools and retry settings, see the <a href="https://docs.layer5.io/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.
 </div>
 
 
 ### 5. Publish
 
-Publishing a challenge is the same two-stage release process as the rest of your Academy content: a GitHub Release on your content repository, followed by a Layer5 Cloud release. Until both have happened, your changes will not be live. See [Publishing Your Content](/cloud/academy/creating-content/creating-your-learning-path/#6-publishing-your-content).
+Publishing a challenge is the same two-stage release process as the rest of your Academy content: a GitHub Release on your content repository, followed by a Layer5 Cloud release. Until both have happened, your changes will not be live. See [Publishing Your Content](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/#6-publishing-your-content).
 
 ## Monitoring Your Challenge
 
@@ -169,7 +169,7 @@ Once a challenge is live, the [Instructor Console](https://cloud.layer5.io/acade
 - **All Learners Report** lists individual registrations. Filter **Content Type** to `Challenge` to see only the people attempting yours, and filter **Status** to follow who is `Registered`, `In Progress`, `Completed`, `Failed` or `Withdrawn`.
 - **Test Stats** and **Test Metrics** report pass rates per assessment, which is how you tell a challenge that is hard from one whose instructions are unclear.
 
-A full tour of each widget, and what to do about what it tells you, is in the [Academy Instructor Console Guide](/cloud/academy/creating-content/instructor-console-guide/).
+A full tour of each widget, and what to do about what it tells you, is in the [Academy Instructor Console Guide](https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Enterprise Feature</h4>
@@ -181,7 +181,7 @@ A full tour of each widget, and what to do about what it tells you, is in the [A
 
 The badge is awarded when the learner passes the final test of the challenge. Unlike a Certification, a Challenge does not issue a paid Certificate of Completion. Its outcome is the score, the rank, and the badge, which the learner can share on professional profiles. A badge setting that points at a badge that no longer exists awards nothing, and the failure is logged.
 
-See [Earning Badges and Certificates](/cloud/academy/using-the-academy/#earning-badges-and-certificates) for the learner's side of this.
+See [Earning Badges and Certificates](https://docs.layer5.io/cloud/academy/using-the-academy/#earning-badges-and-certificates) for the learner's side of this.
 
 ## Frequently Asked Questions
 
@@ -206,6 +206,6 @@ You can edit its content freely - but never change its `id`. That UUID is what l
 <details>
 <summary>How do learners find my challenge?</summary>
 
-Through the Academy catalog, filtered by **Content Type** → **Challenge**. See [Exploring the Content Catalog](/cloud/academy/using-the-academy/#exploring-the-content-catalog).
+Through the Academy catalog, filtered by **Content Type** → **Challenge**. See [Exploring the Content Catalog](https://docs.layer5.io/cloud/academy/using-the-academy/#exploring-the-content-catalog).
 </details>
 

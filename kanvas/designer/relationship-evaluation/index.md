@@ -6,7 +6,7 @@
 
 
 As you build a design, Kanvas continuously evaluates the
-[relationships](/kanvas/concepts/relationships/) between your components — to
+[relationships](https://docs.layer5.io/kanvas/concepts/relationships/) between your components — to
 identify connections, validate them, and keep related configuration in sync.
 This page explains how you can choose which engine performs that evaluation, how
 to read the relationship indicator, and how to diagnose results that look wrong.
@@ -131,9 +131,9 @@ Relationship Evaluation Diagnostics view so the issue can be reproduced:
   <h4 class="alert-heading" style="color: #3772ff;">Related reading</h4>
   For an overview of what
 relationships are and the kinds Kanvas supports, see
-<a href="/kanvas/concepts/relationships/">Understanding Relationships</a>. For creating and
+<a href="https://docs.layer5.io/kanvas/concepts/relationships/">Understanding Relationships</a>. For creating and
 managing relationships in a design, see
-<a href="/kanvas/getting-started/creating-relationships/">Creating Relationships</a>.
+<a href="https://docs.layer5.io/kanvas/getting-started/creating-relationships/">Creating Relationships</a>.
 </div>
 
 

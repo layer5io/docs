@@ -130,7 +130,7 @@ The Layer5 Cloud dashboard can be customized with your own branding. An organiza
 
 Layer5 Cloud supports customizing themes on a per organization basis. This includes the ability to upload your own logo and define your own color scheme. Your logo will be displayed in the top left corner of the dashboard. Both a full-sized logo and a logo mark are supported.
 
-As an [Organization Administrator](/cloud/concepts/identity-and-security/roles/organization-roles/), you can add your organization's logo to the global navigation bar, which supports a large, horizontal logo for desktop users and a small, square logo for mobile users. The logo appears at the top of each user's window for all Layer5 Cloud pages within your organization.
+As an [Organization Administrator](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/organization-roles/), you can add your organization's logo to the global navigation bar, which supports a large, horizontal logo for desktop users and a small, square logo for mobile users. The logo appears at the top of each user's window for all Layer5 Cloud pages within your organization.
 
 <div class="td-card card border me-4">
 <div class="card-header">
@@ -219,9 +219,9 @@ On the [Organizations page](https://cloud.layer5.io/identity/organizations), you
 
 White-labeling extends past the browser: the footer shared by every transactional email Layer5 Cloud sends - invitations, welcome mail, role changes, catalog publish decisions, design comment mentions, email verification and password recovery codes - is built from your organization's own contact information rather than Layer5's.
 
-That covers what the message says. The address it arrives from is a separate setting: by default every message leaves through Layer5's shared mail server, so a fully branded email still arrives from a Layer5 address. An organization can instead register its own mail server on the **Email** tab of Edit Organization. Once the sending domain is verified, a connection test has passed and the server is turned on, application mail such as invitations and notifications leaves through that server from the organization's own domain, subject to its fallback setting. See [Bring Your Own Mail Server](/cloud/guides/organizations/org-management/bring-your-own-mail-server/).
+That covers what the message says. The address it arrives from is a separate setting: by default every message leaves through Layer5's shared mail server, so a fully branded email still arrives from a Layer5 address. An organization can instead register its own mail server on the **Email** tab of Edit Organization. Once the sending domain is verified, a connection test has passed and the server is turned on, application mail such as invitations and notifications leaves through that server from the organization's own domain, subject to its fallback setting. See [Bring Your Own Mail Server](https://docs.layer5.io/cloud/guides/organizations/org-management/bring-your-own-mail-server/).
 
-The same five link fields drive both your sign-in pages and your email footers. Set them as an [Organization Administrator](/cloud/concepts/identity-and-security/roles/organization-roles/) on the [Organizations page](https://cloud.layer5.io/identity/organizations): click the pencil icon next to your organization name, then fill in the fields under **Login page links**.
+The same five link fields drive both your sign-in pages and your email footers. Set them as an [Organization Administrator](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/organization-roles/) on the [Organizations page](https://cloud.layer5.io/identity/organizations): click the pencil icon next to your organization name, then fill in the fields under **Login page links**.
 
 | Field | Where it appears in email |
 |---|---|
@@ -393,7 +393,7 @@ To set up a hostname such as `hub.example.org`:
 3. Add the custom hostname to `ingress.hosts` with the same paths as your main host, and add it to `ingress.tls` with a certificate that covers it. The chart routes only the hosts you list.
 4. Set `env.proto` to `https`. The server builds redirects to the custom domain from that value.
 
-If you cannot edit the organization, verify that you are a [Provider Administrator](/cloud/concepts/identity-and-security/roles/).
+If you cannot edit the organization, verify that you are a [Provider Administrator](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Internationalized Domain Names</h4>
@@ -446,11 +446,11 @@ Optionally, to enforce HTTPS encryption for your site, select Enforce HTTPS. It 
 
 <div class="alert alert-info" role="alert">
   <h4 class="alert-heading">Social sign-in works without bringing your own identity providers</h4>
-  On any custom domain, the Google and GitHub buttons are <strong>shown</strong> and fully functional alongside email-and-password sign-in, using the deployment&rsquo;s default identity providers  -  no per-organization configuration is required. Bringing your own identity providers (BYOC) remains optional and changes <em>whose</em> OAuth apps and consent screen are used, not <em>whether</em> social sign-in is available. See <a href="/cloud/guides/self-hosted/planning/identity-services/">Identity Services</a> for what BYOC is and when you might want it.
+  On any custom domain, the Google and GitHub buttons are <strong>shown</strong> and fully functional alongside email-and-password sign-in, using the deployment&rsquo;s default identity providers  -  no per-organization configuration is required. Bringing your own identity providers (BYOC) remains optional and changes <em>whose</em> OAuth apps and consent screen are used, not <em>whether</em> social sign-in is available. See <a href="https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/">Identity Services</a> for what BYOC is and when you might want it.
 </div>
 
 
-The same base domain / different base domain split above still marks an **authentication boundary**. Organizations that share an identity provider (the canonical host and custom domains that use the shared, central provider) sit within the same authentication boundary, while an organization that brings its own (BYOC) provider is a distinct authentication boundary: **same identity provider source means the same security boundary**, regardless of how the host is named. See [Identity Services → The identity provider is the security boundary](/cloud/guides/self-hosted/planning/identity-services/#the-identity-provider-is-the-security-boundary) and [Identity and Security → Security Boundaries](/cloud/concepts/identity-and-security/#security-boundaries).
+The same base domain / different base domain split above still marks an **authentication boundary**. Organizations that share an identity provider (the canonical host and custom domains that use the shared, central provider) sit within the same authentication boundary, while an organization that brings its own (BYOC) provider is a distinct authentication boundary: **same identity provider source means the same security boundary**, regardless of how the host is named. See [Identity Services → The identity provider is the security boundary](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/#the-identity-provider-is-the-security-boundary) and [Identity and Security → Security Boundaries](https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries).
 
 ## Frequently asked questions about white labeling
 

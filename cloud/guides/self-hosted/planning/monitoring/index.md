@@ -37,7 +37,7 @@ Errors carry a stable code of the form `meshery_cloud-NNNN`.
 | `meshery_cloud-3300` | Critical | An organization's own mail relay refused a message and fallback is off. |
 | `meshery_cloud-3303` | Critical | An organization's mail relay accepted a message and never confirmed it. |
 
-See [Email / SMTP Troubleshooting](/cloud/guides/self-hosted/operating/smtp/).
+See [Email / SMTP Troubleshooting](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/).
 
 ### Startup messages worth alerting on
 
@@ -94,7 +94,7 @@ Database migrations run before the server reports ready. The startup probe allow
 
 ## Security and Compliance
 
-Restrict access to logs. They carry user email addresses, and at debug level they include request detail. Provider initialization logs the configuration it reads, including the initial administrator password. Remove `env.initConfig` after the first successful start. See [Provider initialization](/cloud/guides/self-hosted/deployment/#provider-initialization).
+Restrict access to logs. They carry user email addresses, and at debug level they include request detail. Provider initialization logs the configuration it reads, including the initial administrator password. Remove `env.initConfig` after the first successful start. See [Provider initialization](https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization).
 
 ## Reference Architecture (example)
 

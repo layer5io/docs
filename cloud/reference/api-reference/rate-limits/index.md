@@ -19,7 +19,7 @@ Limits apply per caller and per route family. There is no global limit.
 
 ### Who counts as the caller
 
-The caller is the authenticated user. All of your installs and all of your [tokens](/cloud/concepts/identity-and-security/tokens/) share your buckets, because they all belong to the same user.
+The caller is the authenticated user. All of your installs and all of your [tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/) share your buckets, because they all belong to the same user.
 
 Two kinds of request are counted by client IP address instead:
 
@@ -53,11 +53,11 @@ In the route column, `*` means the path and every path under it.
 | `events_read` | `GET /api/events*`, `GET /api/workspaces/{workspaceId}/events` | 20 per second | 500 |
 | `events_manage` | `PUT` and `DELETE` on `/api/events*`: `DELETE /api/events`, `DELETE /api/events/{id}`, `PUT /api/events/status`, `PUT /api/events/{id}/status` | 5 per second | 100 |
 | `profiles` | `/api/profiles*`, `/api/workspaces/{workspaceId}/profiles*` | 5 per second | 100 |
-| `blowhorn_desktop` | `GET /api/blowhorn/desktop/shell`, `GET /api/blowhorn/desktop/activity`, `GET /api/blowhorn/desktop/revision` ([Blowhorn desktop reads](/cloud/reference/api-reference/blowhorn-desktop-reads/)) | 5 per second | 300 |
+| `blowhorn_desktop` | `GET /api/blowhorn/desktop/shell`, `GET /api/blowhorn/desktop/activity`, `GET /api/blowhorn/desktop/revision` ([Blowhorn desktop reads](https://docs.layer5.io/cloud/reference/api-reference/blowhorn-desktop-reads/)) | 5 per second | 300 |
 | `desktop_connections` | `POST /api/integrations/connections`, `POST /api/integrations/connections/{connectionId}/heartbeat`, `DELETE /api/integrations/connections/desktop/{installationId}` | 2 per second | 200 |
 | `capabilities` (counted by IP address) | `GET /capabilities` (deprecated), `GET /{version}/capabilities` | 10 per second | 200 |
 
-The capabilities document's `contractVersion` and membership fields are described in [Cloud concepts](/cloud/concepts/).
+The capabilities document's `contractVersion` and membership fields are described in [Cloud concepts](https://docs.layer5.io/cloud/concepts/).
 
 Registering a connection uses the generic `POST /api/integrations/connections` route. Meshery Server connection registration therefore shares the `desktop_connections` bucket with the desktop app.
 
@@ -167,7 +167,7 @@ On a plan with publish approval, a new content item, or an edit that changes an 
 - Rate-limit buckets are kept in memory in the Layer5 Cloud server process, separately on each pod. They are not shared between pods and are not saved.
 - Rate-limit buckets reset when the server restarts or a new version is deployed. The content item and pending media counts are read from the database, so a restart does not reset them.
 - Hosted Layer5 Cloud runs one replica, so the per-pod count is the real limit.
-- The limits are fixed in the server code. They cannot be configured per organization or per deployment, and a [self-hosted deployment](/cloud/guides/self-hosted/) has the same values.
+- The limits are fixed in the server code. They cannot be configured per organization or per deployment, and a [self-hosted deployment](https://docs.layer5.io/cloud/guides/self-hosted/) has the same values.
 
-For authentication, organization context, and the other error responses, see the [Cloud API](/cloud/reference/api-reference/).
+For authentication, organization context, and the other error responses, see the [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/).
 

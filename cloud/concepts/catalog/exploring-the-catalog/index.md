@@ -14,14 +14,14 @@ Meshery Catalog displays all published designs in an organized, searchable forma
 
 ### Top Performers
 
-At the top of the page, you can find the **Top Performers** section. This provides a snapshot of the **Leaderboard**, highlighting the most popular designs based on various [metrics](/cloud/concepts/catalog/metrics/).
+At the top of the page, you can find the **Top Performers** section. This provides a snapshot of the **Leaderboard**, highlighting the most popular designs based on various [metrics](https://docs.layer5.io/cloud/concepts/catalog/metrics/).
 
 - To see the complete rankings, click the **Open Leaderboard** button.
 - You can toggle the visibility of this section using the **Hide Performers** / **Show Performers** button.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learn More About Leaderboard</h4>
-  To learn more about Leaderboard, see the <a href="/cloud/concepts/catalog/leaderboard/">Leaderboard documentation</a>.
+  To learn more about Leaderboard, see the <a href="https://docs.layer5.io/cloud/concepts/catalog/leaderboard/">Leaderboard documentation</a>.
 </div>
 
 
@@ -40,7 +40,7 @@ Each card provides key information at a glance:
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Understanding Design Metrics</h4>
-  To better understand what these Metrics represent, you can learn more about <a href="/cloud/concepts/catalog/metrics/">design metrics</a>.
+  To better understand what these Metrics represent, you can learn more about <a href="https://docs.layer5.io/cloud/concepts/catalog/metrics/">design metrics</a>.
 </div>
 
 
@@ -104,7 +104,7 @@ Clicking **Open in Playground** opens the design in the Kanvas designer running 
 
 The Playground is a hosted, ready-to-use Kanvas instance. It is the fastest way to look inside a catalog design - you can pan, zoom, open components, and inspect relationships without installing Meshery or signing in. Changes you make there are not written back to the catalog design; to keep your own editable copy, [Clone](#clone) it instead.
 
-The link Layer5 Cloud builds carries the design's identifier as URL parameters, so the Playground opens on that specific design rather than an empty canvas. See [URL Parameters](/kanvas/advanced/url-parameters/) for what those parameters mean and how to construct such a link yourself.
+The link Layer5 Cloud builds carries the design's identifier as URL parameters, so the Playground opens on that specific design rather than an empty canvas. See [URL Parameters](https://docs.layer5.io/kanvas/advanced/url-parameters/) for what those parameters mean and how to construct such a link yourself.
 
 ### Clone
 
@@ -122,7 +122,7 @@ When you clone a design:
 
 The **Download** button allows you to save the design as a `Design (YAML)` file. This is useful for offline backups or sharing the file directly.
 
-> For more advanced use cases, Meshery also supports exporting designs into other formats. To learn more, see the guide on [Exporting Designs](/kanvas/designer/export-designs/).
+> For more advanced use cases, Meshery also supports exporting designs into other formats. To learn more, see the guide on [Exporting Designs](https://docs.layer5.io/kanvas/designer/export-designs/).
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Metadata Not Included in Download</h4>
@@ -159,7 +159,7 @@ If you no longer want a design to be published in the catalog, you can use the *
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  Editing/Unpublish published designs requires specific user roles and permissions. Learn more: <a href="/cloud/reference/default-permissions/">Default Permissions documentation</a>.
+  Editing/Unpublish published designs requires specific user roles and permissions. Learn more: <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions documentation</a>.
 </div>
 
 
@@ -177,7 +177,7 @@ You must own the item to delete it, and you need the delete permission for that 
 | WASM filter | **Delete WASM Filter** |
 | View | **Delete View** |
 
-The **Delete** action is disabled when your role does not carry the permission for that item's type. Provider administrators are the exception to the ownership check. See [Default Permissions](/cloud/reference/default-permissions/) for which roles hold each of them by default.
+The **Delete** action is disabled when your role does not carry the permission for that item's type. Provider administrators are the exception to the ownership check. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for which roles hold each of them by default.
 
 | You see | Cause | What to do |
 | --- | --- | --- |
@@ -188,5 +188,5 @@ The **Delete** action is disabled when your role does not carry the permission f
 
 The table view of [My Designs](https://cloud.layer5.io/catalog/content/my-designs) also supports deleting several items at once: select rows with their checkboxes and use the bulk **Delete** action. Each selected item is deleted independently, so a failure on one does not stop the others - check the list afterwards.
 
-> For the full walkthrough, including how deletion differs from removing a design from a workspace, see [Deleting a Design](/kanvas/tasks/designs/deleting-a-design/).
+> For the full walkthrough, including how deletion differs from removing a design from a workspace, see [Deleting a Design](https://docs.layer5.io/kanvas/tasks/designs/deleting-a-design/).
 

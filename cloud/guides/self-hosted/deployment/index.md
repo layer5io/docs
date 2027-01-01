@@ -15,14 +15,14 @@
 
 ### Kubernetes-based Installation with Helm
 
-The `layer5-cloud` chart is in the [Layer5 Helm repository](https://docs.layer5.io/charts). It deploys the Layer5 Cloud server together with Kratos and Hydra. It does not install PostgreSQL, an ingress controller, or a TLS certificate. Make the decisions in [Planning](/cloud/guides/self-hosted/planning/) first. The commands below use the release name `layer5-cloud` in the namespace `layer5-cloud`.
+The `layer5-cloud` chart is in the [Layer5 Helm repository](https://docs.layer5.io/charts). It deploys the Layer5 Cloud server together with Kratos and Hydra. It does not install PostgreSQL, an ingress controller, or a TLS certificate. Make the decisions in [Planning](https://docs.layer5.io/cloud/guides/self-hosted/planning/) first. The commands below use the release name `layer5-cloud` in the namespace `layer5-cloud`.
 
 #### Prerequisites
 
 - A Kubernetes cluster and Helm 3.
 - An ingress controller that supports WebSocket upgrades, and a TLS certificate for your hostname. The chart does not request a certificate.
 - A PostgreSQL server you can create databases on. Any deployment works, including an operator such as CloudNativePG, a managed service, or a server outside the cluster. The chart reaches it only through the connection strings you set.
-- An SMTP relay that satisfies the [mail constraints](/cloud/guides/self-hosted/operating/smtp/#constraints-on-the-shared-mail-server), or the decision to run without mail. Set all four `smtp` values or none.
+- An SMTP relay that satisfies the [mail constraints](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/#constraints-on-the-shared-mail-server), or the decision to run without mail. Set all four `smtp` values or none.
 - The OAuth applications for Google and GitHub, if you offer social sign-in.
 
 The chart does not require a dedicated database namespace, a local-path provisioner, or cert-manager.
@@ -112,7 +112,7 @@ helm repo update
 helm show values layer5/layer5-cloud > values.yaml
 ```
 
-Edit `values.yaml` before you install. The chart defaults do not produce a working deployment: URLs point at localhost, secrets are placeholders, and the in-cluster Hydra addresses (`hydra-admin`, `hydra-public`) do not match the service names the subcharts create. Set at least `env.proto`, `env.serverbaseurl`, `env.serverHost`, the three database URLs, the Kratos and Hydra addresses, `env.oauthclientid`, `env.oauthsecret`, the two encryption keys, `env.kratosWebhookApiKey`, `env.initConfig`, ingress hosts for `/`, `/kratos`, and `/hydra`, and either all four `smtp` values or none. Point Kratos registration web hooks at `https://<host>/api/identity/users`. The chart default URL omits the `/api` prefix, which the server does not serve. The field-by-field list is [Helm Chart Values](/cloud/guides/self-hosted/deployment/helm-chart-values/).
+Edit `values.yaml` before you install. The chart defaults do not produce a working deployment: URLs point at localhost, secrets are placeholders, and the in-cluster Hydra addresses (`hydra-admin`, `hydra-public`) do not match the service names the subcharts create. Set at least `env.proto`, `env.serverbaseurl`, `env.serverHost`, the three database URLs, the Kratos and Hydra addresses, `env.oauthclientid`, `env.oauthsecret`, the two encryption keys, `env.kratosWebhookApiKey`, `env.initConfig`, ingress hosts for `/`, `/kratos`, and `/hydra`, and either all four `smtp` values or none. Point Kratos registration web hooks at `https://<host>/api/identity/users`. The chart default URL omits the `/api` prefix, which the server does not serve. The field-by-field list is [Helm Chart Values](https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/).
 
 ```bash
 helm install layer5-cloud layer5/layer5-cloud \
@@ -146,14 +146,14 @@ The command uses the flag names of the Hydra version in the chart's subchart. If
 1. `GET https://<host>/readyz` returns `200`.
 2. The server log contains `Server is up and running!` and no `Failed to initialize Provider Admin` line.
 3. You can sign in as the administrator from `env.initConfig`.
-4. Send a test email. See [Email / SMTP Troubleshooting](/cloud/guides/self-hosted/operating/smtp/#send-a-test-email).
+4. Send a test email. See [Email / SMTP Troubleshooting](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/#send-a-test-email).
 5. If you registered Google or GitHub, sign in with each.
 
 Once sign-in works, remove `env.initConfig` from your values file and run `helm upgrade`, so the initial password does not stay in the release history and logs.
 
 ## Connect a Meshery Server
 
-Meshery Server is a separate deployment. Install it from the [Meshery documentation](https://docs.meshery.io/installation/quick-start), then point it at your deployment as its remote provider. See [Meshery Server registration](/cloud/concepts/meshery-server-registration/). The server rejects sign-in from a Meshery Server older than `env.minmesheryversion`.
+Meshery Server is a separate deployment. Install it from the [Meshery documentation](https://docs.meshery.io/installation/quick-start), then point it at your deployment as its remote provider. See [Meshery Server registration](https://docs.layer5.io/cloud/concepts/meshery-server-registration/). The server rejects sign-in from a Meshery Server older than `env.minmesheryversion`.
 
 ## Upgrade
 
@@ -179,7 +179,7 @@ The server evaluates `INIT_CONFIG` on every start, after database migrations and
 
 The first administrator can sign in as soon as the server is ready. They never see an email verification step, because the address is created verified.
 
-After the organization exists, the server also seeds the deployment's default Google and GitHub sign-in credentials from `env.providerOrg*`. See [Identity Services](/cloud/guides/self-hosted/planning/identity-services/#how-the-defaults-are-stored).
+After the organization exists, the server also seeds the deployment's default Google and GitHub sign-in credentials from `env.providerOrg*`. See [Identity Services](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/#how-the-defaults-are-stored).
 
 ### Failure modes
 

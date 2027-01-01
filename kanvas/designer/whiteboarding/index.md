@@ -9,13 +9,13 @@
     </div>
 
 
-*[Whiteboarding in Kanvas](/videos/features/kanvas/whiteboarding-in-kanvas/) (3:41) follows one late-night incident from page to postmortem on a single live design. Its page has chapters and a transcript.*
+*[Whiteboarding in Kanvas](https://docs.layer5.io/videos/features/kanvas/whiteboarding-in-kanvas/) (3:41) follows one late-night incident from page to postmortem on a single live design. Its page has chapters and a transcript.*
 
 The whiteboarding feature introduces versatile, freestyle drawing capabilities within Kanvas. Whiteboarding is enabled by default for all users and augments your ability to diagram with a suite of predefined shapes, and pen and pencil annotation, allowing you full freedom of expression of your engineering diagrams.
 
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Looking for a specific operation?</h4>
-  This page introduces whiteboarding and the drawing tools. For the per-object operations - adding, copying, cloning, locking, deleting, styling, resetting styles and resizing shapes, sections and textboxes - see <a href="/kanvas/designer/canvas-objects/">Working with Canvas Objects</a>.
+  This page introduces whiteboarding and the drawing tools. For the per-object operations - adding, copying, cloning, locking, deleting, styling, resetting styles and resizing shapes, sections and textboxes - see <a href="https://docs.layer5.io/kanvas/designer/canvas-objects/">Working with Canvas Objects</a>.
 </div>
 
 
@@ -32,7 +32,7 @@ The whiteboarding feature introduces versatile, freestyle drawing capabilities w
 
 ## Using the Whiteboard Tools {#step-3-utilizing-whiteboard-tools}
 
-Whiteboarding is on by default in every design. Its tools wait in the dock at the bottom of the Designer canvas: shapes, comments, images, sections, and the pen and pencil. The pencil draws freeform notes without connecting components, and the pen - Connector mode, <kbd>Command</kbd>+<kbd>E</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd> - draws annotation edges that explain relationships and flow. See [Understanding Tool Modes](/kanvas/designer/understanding-tool-modes/) for how each mode behaves.
+Whiteboarding is on by default in every design. Its tools wait in the dock at the bottom of the Designer canvas: shapes, comments, images, sections, and the pen and pencil. The pencil draws freeform notes without connecting components, and the pen - Connector mode, <kbd>Command</kbd>+<kbd>E</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd> - draws annotation edges that explain relationships and flow. See [Understanding Tool Modes](https://docs.layer5.io/kanvas/designer/understanding-tool-modes/) for how each mode behaves.
 
 ![The Kanvas Designer dock](images/whiteboard-dock.png)
 

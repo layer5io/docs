@@ -49,7 +49,7 @@ Kanvas enforces no cap on the number of relationships in a design. Large relatio
 
 Tags are indexed and searchable. However, the performance of design operations may degrade as the number of tags increases. To ensure an optimal user experience, we recommend using tags judiciously and limiting the number of tags used in a design.
 
-TagSets are drawn only in Full mode, and at most 30 of them. Past 30, Kanvas skips the rest and shows "Skipped rendering of N matchlabels relationships due to limit of 30". There is no Group Components control that turns grouping back on after that limit. See [Working with Tags](/kanvas/designer/tagsets/).
+TagSets are drawn only in Full mode, and at most 30 of them. Past 30, Kanvas skips the rest and shows "Skipped rendering of N matchlabels relationships due to limit of 30". There is no Group Components control that turns grouping back on after that limit. See [Working with Tags](https://docs.layer5.io/kanvas/designer/tagsets/).
 
 <!--
 #### Maximum Number of Relationships per Component
@@ -57,7 +57,7 @@ TagSets are drawn only in Full mode, and at most 30 of them. Past 30, Kanvas ski
 
 ### Maximum Number of Users
 
-Kanvas does not enforce a fixed cap of 20 or 34 simultaneous collaborators. Live edits synchronize peer to peer after Layer5 Cloud introduces the participants. Large designs and embedded images still slow that synchronization because each change is sent to every participant. See [Layer5 Cloud Networking Services](/cloud/guides/self-hosted/planning/peer-to-peer-communication/) for the network path.
+Kanvas does not enforce a fixed cap of 20 or 34 simultaneous collaborators. Live edits synchronize peer to peer after Layer5 Cloud introduces the participants. Large designs and embedded images still slow that synchronization because each change is sent to every participant. See [Layer5 Cloud Networking Services](https://docs.layer5.io/cloud/guides/self-hosted/planning/peer-to-peer-communication/) for the network path.
 
 ### Impact of Images
 
@@ -109,7 +109,7 @@ As your designs grow in complexity, certain design patterns can impact how smoot
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Related performance controls</h4>
-  This page covers the design patterns and tuning levers that affect Kanvas performance. For the per-mode rendering ladder (Full, Medium, Wireframe, View-Only) and automatic fidelity management, see <a href="/kanvas/advanced/render-modes/">Render Modes</a>. For the drag-to-edge viewport pan and its per-render-mode size thresholds, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a>.
+  This page covers the design patterns and tuning levers that affect Kanvas performance. For the per-mode rendering ladder (Full, Medium, Wireframe, View-Only) and automatic fidelity management, see <a href="https://docs.layer5.io/kanvas/advanced/render-modes/">Render Modes</a>. For the drag-to-edge viewport pan and its per-render-mode size thresholds, see <a href="https://docs.layer5.io/kanvas/advanced/autopan/">Auto-pan on Drag</a>.
 </div>
 
 
@@ -125,7 +125,7 @@ When you create groups of components (placing multiple components inside a paren
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Large Groups</h4>
-  Groups containing 100 or more components may experience noticeable lag during drag operations. Consider breaking large groups into smaller, logical subgroups for better performance. If dragging across a design that extends past your viewport feels slow, see <a href="/kanvas/advanced/autopan/">Auto-pan on Drag</a> for the per-render-mode thresholds that gate the drag-to-edge pan.
+  Groups containing 100 or more components may experience noticeable lag during drag operations. Consider breaking large groups into smaller, logical subgroups for better performance. If dragging across a design that extends past your viewport feels slow, see <a href="https://docs.layer5.io/kanvas/advanced/autopan/">Auto-pan on Drag</a> for the per-render-mode thresholds that gate the drag-to-edge pan.
 </div>
 
 
@@ -367,9 +367,9 @@ Kanvas can paint the same design at four distinct fidelity levels — **Full**, 
 
 Render modes are the primary performance lever once a design grows past a few hundred components. Rather than duplicate the details here, see:
 
-- [Render Modes](/kanvas/advanced/render-modes/) — what each mode renders, the per-mode feature-size gates, and how Adaptive mode decides when to upshift or downshift.
-- [Auto-pan on Drag](/kanvas/advanced/autopan/): auto-pan is off by default, and Kanvas turns it off past 100 components and relationships in Full, 500 in Medium, and 1,000 in Wireframe and View-only.
-- [Design Render Quality](/kanvas/advanced/url-parameters/): URL parameters (`render=full|medium|wireframe|view-only`, `adaptive=true`). The read-only value is `view-only`, with a hyphen.
+- [Render Modes](https://docs.layer5.io/kanvas/advanced/render-modes/) — what each mode renders, the per-mode feature-size gates, and how Adaptive mode decides when to upshift or downshift.
+- [Auto-pan on Drag](https://docs.layer5.io/kanvas/advanced/autopan/): auto-pan is off by default, and Kanvas turns it off past 100 components and relationships in Full, 500 in Medium, and 1,000 in Wireframe and View-only.
+- [Design Render Quality](https://docs.layer5.io/kanvas/advanced/url-parameters/): URL parameters (`render=full|medium|wireframe|view-only`, `adaptive=true`). The read-only value is `view-only`, with a hyphen.
 
 ## Gates, Adaptive mode, and zoom
 

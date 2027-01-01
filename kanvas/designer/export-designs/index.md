@@ -95,7 +95,7 @@ This format includes only Kubernetes resource definitions.  Design layout, annot
 Exporting your design as an embedding allows you to integrate it into websites, blogs, or other platforms that support HTML, CSS, and JavaScript. 
 
 The embedded design version offers a visually interactive representation of your design, making it easy to share with infrastructure stakeholders.
-> [Learn more](/kanvas/designer/embedding-designs/) about Embedding Designs.
+> [Learn more](https://docs.layer5.io/kanvas/designer/embedding-designs/) about Embedding Designs.
 
 ## Best Practices and Tips
 

@@ -16,7 +16,7 @@ Layer5 Cloud does not limit how many organizations a person may belong to, and i
 
 Outside of grouping users together, teams offer controlled access to workspaces and to workspace resources such as environments and managed and unmanaged connections. Teams do not nest.
 
-Each user account represents an individual collaborator. The account exists beyond the bounds of organizations and belongs to the person, not to any organization. Anyone who uses Layer5 Cloud signs in to a user account. Every action is attributed to that account, regardless of which teams or organizations it belongs to. An account can own resources such as workspaces, designs, connections, and tokens. Layer5 Cloud allows one active account per email address. A person can sign in with a password, GitHub, or Google. See [Users](/cloud/concepts/identity-and-security/users/) and [Account Consolidation](/cloud/concepts/identity-and-security/users/account-consolidation/).
+Each user account represents an individual collaborator. The account exists beyond the bounds of organizations and belongs to the person, not to any organization. Anyone who uses Layer5 Cloud signs in to a user account. Every action is attributed to that account, regardless of which teams or organizations it belongs to. An account can own resources such as workspaces, designs, connections, and tokens. Layer5 Cloud allows one active account per email address. A person can sign in with a password, GitHub, or Google. See [Users](https://docs.layer5.io/cloud/concepts/identity-and-security/users/) and [Account Consolidation](https://docs.layer5.io/cloud/concepts/identity-and-security/users/account-consolidation/).
 
 Joining or leaving an organization changes membership only. The account, and everything it owns outside that organization, stay.
 
@@ -33,7 +33,7 @@ Layer5 Cloud uses these units to isolate resources and manage users:
 | Workspace | A group of shared resources, such as environments, connections, and designs, inside one organization. Teams are assigned to workspaces. | Organization Admins, Workspace Admins, and Workspace Managers |
 | User | An individual's account. It exists independently of any organization. | The person who owns it. Organization Admins edit the profiles of their members. Only a Provider Admin deletes another person's account. A person can delete their own account. |
 
-Read [Organizations](/cloud/concepts/identity-and-security/organizations/), [Teams](/cloud/concepts/identity-and-security/teams/), and [Workspaces](/cloud/concepts/spaces/workspaces/).
+Read [Organizations](https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/), [Teams](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/), and [Workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/).
 
 ## Role and Access Control
 
@@ -48,7 +48,7 @@ Access is granted through roles. A role is what you assign to a person. Roles ar
 
 There is no Organization Billing Manager role and no Team Manager role.
 
-Provider Admin passes every permission check, so a Provider Admin can assign any role in any scope. A role held in a team applies across every organization the team is mapped into, not only inside the team. [Roles](/cloud/concepts/identity-and-security/roles/) explains what each role is for, and [Roles and Permissions](/cloud/reference/default-permissions/) lists the keys each one holds.
+Provider Admin passes every permission check, so a Provider Admin can assign any role in any scope. A role held in a team applies across every organization the team is mapped into, not only inside the team. [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/) explains what each role is for, and [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) lists the keys each one holds.
 
 Creating or changing a role, and adding or removing a keychain on a role, are Provider Admin actions. On hosted Layer5 Cloud an organization cannot create a custom role itself. Self-hosted operators can. A change to a role or keychain applies to every holder of that role, in every organization.
 
@@ -56,8 +56,8 @@ Creating or changing a role, and adding or removing a keychain on a role, are Pr
 
 Organization membership alone does not decide what a user can see and do. Three independent mechanisms compose on top of the organization:
 
-* **Authentication: the organization's connected identity provider.** The identity provider establishes who a user is. Many organizations share the deployment's identity provider. An organization can instead bring its own, in which case its users authenticate against that dedicated provider. See [Identity Services](/cloud/guides/self-hosted/planning/identity-services/).
-* **Authorization: keys, keychains, and roles, evaluated per organization.** [Keys](/cloud/concepts/identity-and-security/keys/) roll up into [keychains](/cloud/concepts/identity-and-security/keychains/), keychains roll up into [roles](/cloud/concepts/identity-and-security/roles/), and users hold roles. This layer decides which operations a user may perform. A user's permissions in an organization are the union of the keys from every role they hold there, so the same person can hold a different set of capabilities in each organization.
+* **Authentication: the organization's connected identity provider.** The identity provider establishes who a user is. Many organizations share the deployment's identity provider. An organization can instead bring its own, in which case its users authenticate against that dedicated provider. See [Identity Services](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/).
+* **Authorization: keys, keychains, and roles, evaluated per organization.** [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) roll up into [keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/), keychains roll up into [roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/), and users hold roles. This layer decides which operations a user may perform. A user's permissions in an organization are the union of the keys from every role they hold there, so the same person can hold a different set of capabilities in each organization.
 * **Granular access: resource-access mappings.** A single resource, such as one design, can be shared with an individual user. The mapping grants access to that one resource and deliberately crosses organization boundaries: the recipient does not need to be a member of the resource's organization. This is what makes collaboration between organizations possible. A mapping does not make the recipient a member, give them a role, or reach any other resource.
 
 The result: one person can be a member of several organizations with different capabilities in each, and can also open individual resources shared with them in organizations they do not belong to.
@@ -74,7 +74,7 @@ Because identity and authorization are layered, the question "where is the bound
 
 > **Same identity provider source means the same security boundary.**
 
-Organizations that share an identity provider, which is typical for the canonical host and for custom subdomains that use the shared provider, sit inside the same authentication boundary. An organization that brings its own identity provider is a distinct authentication boundary, whatever its host is named. See [Identity Services](/cloud/guides/self-hosted/planning/identity-services/) and [Social sign-in on a custom domain](/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain) for how this plays out on each host type.
+Organizations that share an identity provider, which is typical for the canonical host and for custom subdomains that use the shared provider, sit inside the same authentication boundary. An organization that brings its own identity provider is a distinct authentication boundary, whatever its host is named. See [Identity Services](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/) and [Social sign-in on a custom domain](https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain) for how this plays out on each host type.
 
 ## Key Management and Tokens
 
@@ -93,11 +93,11 @@ A key is the atomic permission. A key allows one action, such as Create Team. Ev
 Two credentials carry a signed-in user:
 
 * **Sessions.** The credential issued at each sign-in, one per browser, device, or Meshery Server. A browser session lasts 24 hours by default, and activity does not extend it. It ends on expiry, on Logout from the Sessions tab, or on signing out.
-* **API tokens.** A credential for scripts, CI/CD pipelines, and Meshery clients. By default, a token acts as your user account in every organization you belong to, and stays valid until you delete it. A token created through the API can be limited to keychains, bound to one organization, and given an expiry. See [Limit a token](/cloud/concepts/identity-and-security/tokens/#limit-a-token).
+* **API tokens.** A credential for scripts, CI/CD pipelines, and Meshery clients. By default, a token acts as your user account in every organization you belong to, and stays valid until you delete it. A token created through the API can be limited to keychains, bound to one organization, and given an expiry. See [Limit a token](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/#limit-a-token).
 
 ### Need more detail?
 
-See [Roles and Permissions](/cloud/reference/default-permissions/) for the keys held by each default role.
+See [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for the keys held by each default role.
 
 ## Common questions
 
@@ -108,14 +108,14 @@ Roles are assigned per organization, and every check tests the keys the person h
 A role's name grants nothing by itself. Either none of the person's roles holds the key the action requires, or the request ran in a different organization than intended.
 
 **Does a role held in a team apply only inside that team?**
-No. A role held in a team applies across every organization the team is mapped into. See [Teams](/cloud/concepts/identity-and-security/teams/#how-a-team-grants-access).
+No. A role held in a team applies across every organization the team is mapped into. See [Teams](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/#how-a-team-grants-access).
 
 **Can someone outside my organization open one of our designs?**
-Yes, when the design is shared with them through a resource-access mapping. The mapping covers that design only and does not make them a member. See [Cross-organization access](/cloud/concepts/identity-and-security/organizations/#cross-organization-access).
+Yes, when the design is shared with them through a resource-access mapping. The mapping covers that design only and does not make them a member. See [Cross-organization access](https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/#cross-organization-access).
 
 **What does removing someone from an organization end?**
-Their membership in the organization, their organization roles, and their membership and roles in that organization's teams. Their account, their memberships in other organizations, and the resources they created remain. See [User Management](/cloud/concepts/identity-and-security/users/user-management/#what-removal-ends).
+Their membership in the organization, their organization roles, and their membership and roles in that organization's teams. Their account, their memberships in other organizations, and the resources they created remain. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#what-removal-ends).
 
 **How do I delete someone's account entirely?**
-Account deletion is separate from removal. A person deletes their own account. Only a Provider Admin deletes another person's account. See [Users](/cloud/concepts/identity-and-security/users/#account-deletion) and [Delete an account](/cloud/concepts/identity-and-security/users/user-management/#delete-an-account).
+Account deletion is separate from removal. A person deletes their own account. Only a Provider Admin deletes another person's account. See [Users](https://docs.layer5.io/cloud/concepts/identity-and-security/users/#account-deletion) and [Delete an account](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#delete-an-account).
 

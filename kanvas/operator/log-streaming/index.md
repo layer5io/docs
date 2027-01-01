@@ -56,7 +56,7 @@ Once the stream is active, the Log Streamer panel will display the output.
 **Action:** Stream logs from the new version of your deployment while filtering for specific traffic headers or successful HTTP 200 codes.
 **Benefit:** Visually verify that the application logic is processing requests as expected during the deployment window.
 
-+To see how the service holds up under load during the same window, run a test from [Performance Testing in Operator](/kanvas/operator/performance-testing/) while the stream is open.
++To see how the service holds up under load during the same window, run a test from [Performance Testing in Operator](https://docs.layer5.io/kanvas/operator/performance-testing/) while the stream is open.
 
 ## Technical Note
 

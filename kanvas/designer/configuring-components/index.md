@@ -42,18 +42,18 @@ The configurator is organized into tabs. Which are present depends on the compon
 
 Each field carries its documentation with it. A **?** icon at the right of a field opens a tooltip containing that field's description, taken straight from the component's definition - so the guidance you get is the upstream project's own, not a Kanvas paraphrase. Nested objects and arrays carry the same help on their group headings.
 
-When a value is not valid for that field, a red error icon appears alongside, and its tooltip gives the validation message. The component itself also picks up a validation warning badge on the canvas, so a problem you scroll past in the form is still visible when you close the panel. See [Interpreting Component Badges](/kanvas/designer/interpreting-component-badges/).
+When a value is not valid for that field, a red error icon appears alongside, and its tooltip gives the validation message. The component itself also picks up a validation warning badge on the canvas, so a problem you scroll past in the form is still visible when you close the panel. See [Interpreting Component Badges](https://docs.layer5.io/kanvas/designer/interpreting-component-badges/).
 
 ## Changes take effect as you type
 
-There is no Apply button. Edits are written into the design shortly after you stop typing, the canvas updates to match, and the design is saved to your account - see [Saving Designs](/kanvas/designer/saving-designs/). Undo reverses a configuration change like any other edit.
+There is no Apply button. Edits are written into the design shortly after you stop typing, the canvas updates to match, and the design is saved to your account - see [Saving Designs](https://docs.layer5.io/kanvas/designer/saving-designs/). Undo reverses a configuration change like any other edit.
 
 ***
 
 ### See Also
 
-* **[Understanding Design Components](/kanvas/designer/understanding-design-component/):** What the components on the palette represent.
-* **[Understanding Tool Modes](/kanvas/designer/understanding-tool-modes/):** Every mouse interaction available on the canvas, including the ones that open this panel.
+* **[Understanding Design Components](https://docs.layer5.io/kanvas/designer/understanding-design-component/):** What the components on the palette represent.
+* **[Understanding Tool Modes](https://docs.layer5.io/kanvas/designer/understanding-tool-modes/):** Every mouse interaction available on the canvas, including the ones that open this panel.
 
 ## Palette search
 

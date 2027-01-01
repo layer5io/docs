@@ -12,7 +12,7 @@ Set the chart values. They are written into the server ConfigMap as environment 
 
 ### Step 1: Locate the .env File
 
-For a Helm deployment, the webhook URLs are `env.webhookHelpAndSupport`, `env.webhookSignupRequest`, and `env.webhookKanvasEntitlement` in your values file. See [Helm Chart Values](/cloud/guides/self-hosted/deployment/helm-chart-values/).
+For a Helm deployment, the webhook URLs are `env.webhookHelpAndSupport`, `env.webhookSignupRequest`, and `env.webhookKanvasEntitlement` in your values file. See [Helm Chart Values](https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/).
 
 ### Step 2: Define Custom Webhooks in the .env file
 
@@ -31,7 +31,7 @@ env:
 
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">webhookHelpAndSupport also receives Kanvas support requests</h4>
-  Support requests raised inside <a href="/kanvas/reference/help-and-support/">Kanvas</a> travel from the browser to Meshery Server, which forwards them to your Layer5 Cloud deployment, which fires the same webhook. Both sources deliver the same <code>memberFormOne</code> payload. Kanvas users must be connected to your deployment for Help and Support to work. Under Meshery&rsquo;s local provider the request is refused as not implemented.
+  Support requests raised inside <a href="https://docs.layer5.io/kanvas/reference/help-and-support/">Kanvas</a> travel from the browser to Meshery Server, which forwards them to your Layer5 Cloud deployment, which fires the same webhook. Both sources deliver the same <code>memberFormOne</code> payload. Kanvas users must be connected to your deployment for Help and Support to work. Under Meshery&rsquo;s local provider the request is refused as not implemented.
 </div>
 
 

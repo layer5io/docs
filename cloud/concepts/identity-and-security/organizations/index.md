@@ -8,7 +8,7 @@ An organization is the tenant boundary in Layer5 Cloud. It decides whose resourc
 
 The structure is flexible. An organization has any number of teams. A team has any number of users, and a user can belong to any number of teams. A user can belong to any number of organizations and holds an independent set of roles in each.
 
-Teams group users inside an organization and control access to workspaces and to workspace resources such as environments and managed and unmanaged connections. See [Teams](/cloud/concepts/identity-and-security/teams/) and [Workspaces](/cloud/concepts/spaces/workspaces/).
+Teams group users inside an organization and control access to workspaces and to workspace resources such as environments and managed and unmanaged connections. See [Teams](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/) and [Workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/).
 
 <img src="images/organization_units.svg" alt="Diagram of Layer5 Cloud organizational units: an organization contains teams, and teams contain users." style="width: 35%;" />
 
@@ -75,7 +75,7 @@ Cross-organization access works through **resource-access mappings**, a grant at
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  Organization membership alone does not decide what a user can see and do. For how the connected identity provider, organization-scoped roles, and resource-access mappings fit together, and what counts as a security boundary, see <a href="/cloud/concepts/identity-and-security/#security-boundaries">Identity and Security: Security Boundaries</a>.
+  Organization membership alone does not decide what a user can see and do. For how the connected identity provider, organization-scoped roles, and resource-access mappings fit together, and what counts as a security boundary, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries">Identity and Security: Security Boundaries</a>.
 </div>
 
 
@@ -87,7 +87,7 @@ Cross-organization access works through **resource-access mappings**, a grant at
 
 ## Child organizations
 
-A child organization is a tenant created inside another tenant, its parent. See [Child Organizations](/cloud/guides/organizations/org-management/child-organizations/).
+A child organization is a tenant created inside another tenant, its parent. See [Child Organizations](https://docs.layer5.io/cloud/guides/organizations/org-management/child-organizations/).
 
 - An organization can have any number of children, and children can have children of their own. There is no depth limit.
 - A child has exactly one parent, fixed when the child is created. A child cannot be moved to a different parent.
@@ -129,13 +129,13 @@ Domain matching follows these rules:
 - A domain belongs to at most one organization. A deleted organization keeps its domain, so clear the domain before deleting if the address must be reused.
 - Domain-to-organization lookups are cached for five minutes. Creating, editing, or deleting an organization clears its entry on the server that handled the change, so other server instances can serve the previous mapping until their entry expires.
 
-Assigning a new domain to an organization requires a Provider Admin. Organization administrators can keep the current domain or clear it. Layer5 Cloud validates the domain's syntax when it is saved and does not perform a DNS lookup. See [Organization Configuration Scenarios](/cloud/guides/organizations/configuration-scenarios/).
+Assigning a new domain to an organization requires a Provider Admin. Organization administrators can keep the current domain or clear it. Layer5 Cloud validates the domain's syntax when it is saved and does not perform a DNS lookup. See [Organization Configuration Scenarios](https://docs.layer5.io/cloud/guides/organizations/configuration-scenarios/).
 
-The organization switcher lists only the organizations the user is a member of. Holders of View All Organizations can also select All Organizations. See [Navigating Organizations](/cloud/guides/organizations/org-management/navigating-organizations/).
+The organization switcher lists only the organizations the user is a member of. Holders of View All Organizations can also select All Organizations. See [Navigating Organizations](https://docs.layer5.io/cloud/guides/organizations/org-management/navigating-organizations/).
 
 ## Lifecycle
 
-[Organization Management](/cloud/guides/organizations/org-management/) covers the procedures.
+[Organization Management](https://docs.layer5.io/cloud/guides/organizations/org-management/) covers the procedures.
 
 ### Create
 
@@ -160,7 +160,7 @@ Administrators of the organization shape how it looks and how users join it:
 | Open invitation | One invitation that admits any non-member who signs in through the organization's host. The user gains the invitation's organization, team, and role grants. The invitation's ID is public and works as a shareable link. |
 | Teams | Which teams belong to the organization. Removing a team ends the mapping. The team itself is not deleted. |
 | Identity providers | The organization's own sign-in providers, in place of the provider organization's defaults. |
-| Mail server | The organization's own SMTP server for outgoing email. See [Bring Your Own Mail Server](/cloud/guides/organizations/org-management/bring-your-own-mail-server/). |
+| Mail server | The organization's own SMTP server for outgoing email. See [Bring Your Own Mail Server](https://docs.layer5.io/cloud/guides/organizations/org-management/bring-your-own-mail-server/). |
 
 ### Delete
 
@@ -187,5 +187,5 @@ Several organization actions check a role or ownership on the server rather than
 - **Assign organization roles.** Allowed for an Organization Admin of the organization, a Provider Admin, or a holder of Assign User Roles there. The target must be a member. Role rows the caller cannot write are skipped and reported in the response. The rest are applied.
 - **List every organization.** Requires View All Organizations. Without it, the organization list shows only the organizations the caller is a member of.
 
-Layer5 Cloud does not block organization actions by plan today. See [Roles and Permissions](/cloud/reference/default-permissions/) for the keys each default role holds.
+Layer5 Cloud does not block organization actions by plan today. See [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for the keys each default role holds.
 

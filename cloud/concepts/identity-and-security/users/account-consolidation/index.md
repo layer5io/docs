@@ -43,7 +43,7 @@ People whose accounts are merged receive no notification.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Nothing for you to do</h4>
-  Customers do not run consolidation. If you sign in with a different method and resources appear to be missing, <a href="/cloud/getting-started/support/">contact support</a> with the email addresses you have used to sign in.
+  Customers do not run consolidation. If you sign in with a different method and resources appear to be missing, <a href="https://docs.layer5.io/cloud/getting-started/support/">contact support</a> with the email addresses you have used to sign in.
 </div>
 
 
@@ -55,7 +55,7 @@ Signing in with email and password, GitHub, or Google using the same **verified*
 2. Later, you sign in with a different method (for example, Google instead of GitHub) using a provider that returns the same verified email address.
 3. Layer5 Cloud recognizes the verified email address and signs you into your existing account rather than creating a new one.
 
-Your designs, organizations, and workspaces are available regardless of which sign-in method you used to create them. Each email address belongs to a single active account, so a second account can no longer be created for an address that already belongs to one. For how sign-in methods attach to one account, see [Account Linking](/cloud/concepts/identity-and-security/users/#account-linking).
+Your designs, organizations, and workspaces are available regardless of which sign-in method you used to create them. Each email address belongs to a single active account, so a second account can no longer be created for an address that already belongs to one. For how sign-in methods attach to one account, see [Account Linking](https://docs.layer5.io/cloud/concepts/identity-and-security/users/#account-linking).
 
 ## Your email addresses
 
@@ -129,7 +129,7 @@ Each run prints whether it is a dry run or live, the number of clusters and ambi
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Related reading</h4>
-  For how sign-in providers link to your account, see <a href="/cloud/concepts/identity-and-security/users/#account-linking">Account Linking</a>.
+  For how sign-in providers link to your account, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/#account-linking">Account Linking</a>.
 </div>
 
 

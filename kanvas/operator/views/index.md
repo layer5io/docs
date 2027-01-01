@@ -31,7 +31,7 @@ Here's what you can do with views in Operator:
 
   Sharing a view lets you collaborate with team members. In the share modal, you can add the user you want to share the view with. You can also set your view access as either public or private. When it's set to public, anyone with the link to the view can edit the view. When it's set to private, others can view but only the owner can edit.
 
-  Views use the same Share modal and access list as designs. After you grant or revoke access, confirm the result under **People with Access**. For guidance on verifying access and for the notifications Kanvas shows when share or visibility actions cannot complete, see [Sharing Designs](/kanvas/designer/sharing/).
+  Views use the same Share modal and access list as designs. After you grant or revoke access, confirm the result under **People with Access**. For guidance on verifying access and for the notifications Kanvas shows when share or visibility actions cannot complete, see [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/).
 
   To share a view,
 
@@ -94,5 +94,5 @@ Here's what you can do with views in Operator:
 
   A view is a window onto real resources, so every component drawn on the Operator canvas can be inspected in place. Click a component and the Details panel on the right shows that resource's live state as MeshSync reports it - status and conditions, labels and annotations, containers, and the relationships that connect it to the rest of the cluster.
 
-  For a full description of what the panel shows for each kind of resource, and of the actions available from it, see [Instance Details](/kanvas/operator/resource-details/).
+  For a full description of what the panel shows for each kind of resource, and of the actions available from it, see [Instance Details](https://docs.layer5.io/kanvas/operator/resource-details/).
 

@@ -31,7 +31,7 @@ A design opened for the first time uses the Constrained layout. Once you drag co
 
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Layouts on large designs</h4>
-  Re-running a layout across a very large design is the most expensive operation on the canvas. If a design is slow to arrange, see <a href="/kanvas/advanced/performance/">Performance Limits and Tuning</a>.
+  Re-running a layout across a very large design is the most expensive operation on the canvas. If a design is slow to arrange, see <a href="https://docs.layer5.io/kanvas/advanced/performance/">Performance Limits and Tuning</a>.
 </div>
 
 
@@ -49,7 +49,7 @@ The **Layers** panel controls what the canvas draws. Open it from the **Layers**
 In Designer mode the panel is organized into four sections:
 
 - **By type** - a single toggle each for **Annotations** (comments, shapes, text and other non-semantic components) and **Configurable Components** (the semantic components that actually get deployed). Turning annotations off is the fastest way to see the deployable shape of a design on its own: whiteboard elements hide, while a workload's containers stay with it, and turning annotations back on leaves every component where it was. The count beside each is the number of components of that type in the design.
-- **Component Badges** - **Validation Warnings**, **Deployment Errors** and **Inventory** badges. These are the small markers Kanvas draws on components; hiding them declutters a design that is mid-review. See [Interpreting Component Badges](/kanvas/designer/interpreting-component-badges/).
+- **Component Badges** - **Validation Warnings**, **Deployment Errors** and **Inventory** badges. These are the small markers Kanvas draws on components; hiding them declutters a design that is mid-review. See [Interpreting Component Badges](https://docs.layer5.io/kanvas/designer/interpreting-component-badges/).
 - **Components** - every kind present in the design, grouped by model. Expanding a group lists the individual components, each with its own visibility toggle, so you can hide one Deployment without hiding the rest. Clicking a component's name selects it on the canvas and zooms the view to it.
 - **Relationships** - each relationship kind, type and subtype found in the design, with its own toggle and a count. TagSet relationships appear here under that name.
 
@@ -59,7 +59,7 @@ Because visibility travels with the design, the Layers panel is a way of present
 
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Layers in Operator mode</h4>
-  The Layers panel is present in Operator mode too, but it filters rather than hides: instead of design components it lists the Kubernetes resource kinds MeshSync has discovered - Cluster, Workloads, Configurations, Networking, Storage, Monitoring and Custom Resources - and choosing among them changes which resources are fetched and drawn. Those choices are what a saved <a href="/kanvas/operator/views/">view</a> records.
+  The Layers panel is present in Operator mode too, but it filters rather than hides: instead of design components it lists the Kubernetes resource kinds MeshSync has discovered - Cluster, Workloads, Configurations, Networking, Storage, Monitoring and Custom Resources - and choosing among them changes which resources are fetched and drawn. Those choices are what a saved <a href="https://docs.layer5.io/kanvas/operator/views/">view</a> records.
 </div>
 
 

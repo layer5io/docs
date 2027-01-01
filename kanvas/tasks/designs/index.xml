@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Deploying Designs on Layer5 Documentation</title><link>/kanvas/tasks/designs/</link><description>Recent content in Deploying Designs on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/kanvas/tasks/designs/index.xml" rel="self" type="application/rss+xml"/><item><title>Validating Designs</title><link>/kanvas/tasks/designs/validating-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/validating-designs/</guid><description>&lt;h2 id="how-validation-works" class="heading-link"&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Deploying Designs on Layer5 Documentation</title><link>https://docs.layer5.io/kanvas/tasks/designs/</link><description>Recent content in Deploying Designs on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="https://docs.layer5.io/kanvas/tasks/designs/index.xml" rel="self" type="application/rss+xml"/><item><title>Validating Designs</title><link>https://docs.layer5.io/kanvas/tasks/designs/validating-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/validating-designs/</guid><description>&lt;h2 id="how-validation-works" class="heading-link"&gt;
  How Validation Works
  &lt;a href="#how-validation-works" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
@@ -30,15 +30,15 @@
 
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
- &lt;source srcset="/contentimg/kanvas/tasks/designs/validating-designs/images/validating-designs/performing-validation-1_hu_69e1d225111cb837.webp" type="image/webp" width="1338" height="582"&gt;
+ &lt;source srcset="https://docs.layer5.io/contentimg/kanvas/tasks/designs/validating-designs/images/validating-designs/performing-validation-1_hu_69e1d225111cb837.webp" type="image/webp" width="1338" height="582"&gt;
  &lt;img src="images/validating-designs/performing-validation-1.png" alt="Navigate to Actions button"
  width="1338" height="582"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
  &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Navigate to Actions button"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;</description></item><item><title>Dry Running a Design</title><link>/kanvas/tasks/designs/dry-running-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/dry-running-a-design/</guid><description>&lt;p&gt;A dry run in Meshery simulates the deployment of your design in the selected target environment without making any actual changes. This step is highly beneficial as it helps identify potential issues before they occur, ensuring a smoother and more reliable deployment process.&lt;/p&gt;
-&lt;p&gt;Each component in your design is submitted to the Kubernetes API server of every selected cluster as a dry-run request. The API server validates the resource exactly as it would on a real apply - schema, field values, admission - and then discards it. Nothing is created, updated, or persisted, so a dry run is safe to repeat as often as you like.&lt;/p&gt;</description></item><item><title>Undeploying Designs</title><link>/kanvas/tasks/designs/undeploying-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/undeploying-designs/</guid><description>&lt;p&gt;To undeploy the resources&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Dry Running a Design</title><link>https://docs.layer5.io/kanvas/tasks/designs/dry-running-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/dry-running-a-design/</guid><description>&lt;p&gt;A dry run in Meshery simulates the deployment of your design in the selected target environment without making any actual changes. This step is highly beneficial as it helps identify potential issues before they occur, ensuring a smoother and more reliable deployment process.&lt;/p&gt;
+&lt;p&gt;Each component in your design is submitted to the Kubernetes API server of every selected cluster as a dry-run request. The API server validates the resource exactly as it would on a real apply - schema, field values, admission - and then discards it. Nothing is created, updated, or persisted, so a dry run is safe to repeat as often as you like.&lt;/p&gt;</description></item><item><title>Undeploying Designs</title><link>https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/</guid><description>&lt;p&gt;To undeploy the resources&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;Navigate to the Actions button at the top of the Design canvas.&lt;/p&gt;
@@ -54,7 +54,7 @@
 
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
- &lt;source srcset="/contentimg/kanvas/tasks/designs/undeploying-designs/images/undeploying-designs/undeploy_hu_ed4a4465979d0499.webp" type="image/webp" width="1276" height="1125"&gt;
+ &lt;source srcset="https://docs.layer5.io/contentimg/kanvas/tasks/designs/undeploying-designs/images/undeploying-designs/undeploy_hu_ed4a4465979d0499.webp" type="image/webp" width="1276" height="1125"&gt;
  &lt;img src="images/undeploying-designs/undeploy.png" alt="undeploying designs"
  width="1276" height="1125"
  class="md-image-responsive" /&gt;
@@ -315,7 +315,7 @@ This is the final element on the page and there should be no margin below this.
  Current behavior
  &lt;a href="#current-behavior" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
-&lt;p&gt;Undeploy needs Undeploy Design. It is disabled on an empty design. Selecting no context targets all connected clusters. The dialog title is &lt;code&gt;Undeploy design &amp;quot;&amp;lt;name&amp;gt;&amp;quot;&lt;/code&gt;. You can dry-run an undeploy first. kanvas.new does not undeploy. If every component fails an undeploy dry run, the objects are not on the cluster.&lt;/p&gt;</description></item><item><title>Deploying Designs</title><link>/kanvas/tasks/designs/deploying-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/deploying-designs/</guid><description>&lt;ol&gt;
+&lt;p&gt;Undeploy needs Undeploy Design. It is disabled on an empty design. Selecting no context targets all connected clusters. The dialog title is &lt;code&gt;Undeploy design &amp;quot;&amp;lt;name&amp;gt;&amp;quot;&lt;/code&gt;. You can dry-run an undeploy first. kanvas.new does not undeploy. If every component fails an undeploy dry run, the objects are not on the cluster.&lt;/p&gt;</description></item><item><title>Deploying Designs</title><link>https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/</guid><description>&lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;To deploy a design, navigate to the &lt;strong&gt;Actions&lt;/strong&gt; button at the top of the Design canvas.&lt;/p&gt;
 &lt;/li&gt;
@@ -339,7 +339,7 @@ This is the final element on the page and there should be no margin below this.
 
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
- &lt;source srcset="/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/success-deploy_hu_bcb1f57ed3224ad7.webp" type="image/webp" width="1275" height="1122"&gt;
+ &lt;source srcset="https://docs.layer5.io/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/success-deploy_hu_bcb1f57ed3224ad7.webp" type="image/webp" width="1275" height="1122"&gt;
  &lt;img src="images/deploy-designs/success-deploy.png" alt="success-deploy"
  width="1275" height="1122"
  class="md-image-responsive" /&gt;
@@ -362,14 +362,14 @@ This is the final element on the page and there should be no margin below this.
 
 &lt;div class="md__image"&gt;
  &lt;picture&gt;
- &lt;source srcset="/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/missing-ns_hu_ce9078de4b895068.webp" type="image/webp" width="1148" height="566"&gt;
+ &lt;source srcset="https://docs.layer5.io/contentimg/kanvas/tasks/designs/deploying-designs/images/deploy-designs/missing-ns_hu_ce9078de4b895068.webp" type="image/webp" width="1148" height="566"&gt;
  &lt;img src="images/deploy-designs/missing-ns.png" alt="missing-ns"
  width="1148" height="566"
  class="md-image-responsive" /&gt;
  &lt;/picture&gt;
  &lt;button type="button" class="md__image-trigger" aria-label="Expand image: missing-ns"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;</description></item><item><title>Cloning a Design</title><link>/kanvas/tasks/designs/cloning-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/cloning-a-design/</guid><description>&lt;h2 id="steps-to-cloning-a-design-from-catalog-using-kanvas" class="heading-link"&gt;
+&lt;/p&gt;</description></item><item><title>Cloning a Design</title><link>https://docs.layer5.io/kanvas/tasks/designs/cloning-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/cloning-a-design/</guid><description>&lt;h2 id="steps-to-cloning-a-design-from-catalog-using-kanvas" class="heading-link"&gt;
  Steps to cloning a design from Catalog using Kanvas
  &lt;a href="#steps-to-cloning-a-design-from-catalog-using-kanvas" class="heading-anchor" aria-label="Permalink to this heading"&gt;🔗&lt;/a&gt;
 &lt;/h2&gt;
@@ -389,7 +389,7 @@ This is the final element on the page and there should be no margin below this.
  class="md-image-responsive" /&gt;
  &lt;button type="button" class="md__image-trigger" aria-label="Expand image: Copy of a Design"&gt;&lt;/button&gt;
 &lt;/div&gt;
-&lt;/p&gt;</description></item><item><title>Deleting a Design</title><link>/kanvas/tasks/designs/deleting-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/kanvas/tasks/designs/deleting-a-design/</guid><description>&lt;p&gt;Deleting a design removes it permanently. There is no trash, no recycle bin, and no undo: the design record is destroyed, and every workspace it was assigned to loses it at the same time. Before you delete, check that what you actually want is not one of the two softer actions described under &lt;a href="/kanvas/tasks/designs/deleting-a-design/#related-actions-that-are-not-deletion"&gt;Related actions that are not deletion&lt;/a&gt;.&lt;/p&gt;
+&lt;/p&gt;</description></item><item><title>Deleting a Design</title><link>https://docs.layer5.io/kanvas/tasks/designs/deleting-a-design/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/kanvas/tasks/designs/deleting-a-design/</guid><description>&lt;p&gt;Deleting a design removes it permanently. There is no trash, no recycle bin, and no undo: the design record is destroyed, and every workspace it was assigned to loses it at the same time. Before you delete, check that what you actually want is not one of the two softer actions described under &lt;a href="https://docs.layer5.io/kanvas/tasks/designs/deleting-a-design/#related-actions-that-are-not-deletion"&gt;Related actions that are not deletion&lt;/a&gt;.&lt;/p&gt;
 
 &lt;h2 id="who-can-delete-a-design" class="heading-link"&gt;
  Who Can Delete a Design

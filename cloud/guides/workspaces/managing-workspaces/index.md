@@ -6,11 +6,11 @@
 
 This guide walks you through the practical steps of managing your Workspaces. Here, you'll learn how to create, edit, and delete Workspaces, as well as how to manage access by assigning teams and resources like Environments, Designs, and Views to them.
 
-If you're new to the concept of Workspaces, we recommend starting with the [Workspaces Overview](/cloud/concepts/spaces/workspaces/) to understand what a Workspace is and how it relates to key components like Environments, Designs, and Teams.
+If you're new to the concept of Workspaces, we recommend starting with the [Workspaces Overview](https://docs.layer5.io/cloud/concepts/spaces/workspaces/) to understand what a Workspace is and how it relates to key components like Environments, Designs, and Teams.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Note on Permissions</h4>
-  Every action described in this guide is governed by roles and permissions. To see a detailed breakdown of what your assigned role allows you to do, please refer to the <a href="/cloud/reference/default-permissions/">Default Permissions</a> documentation.
+  Every action described in this guide is governed by roles and permissions. To see a detailed breakdown of what your assigned role allows you to do, please refer to the <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions</a> documentation.
 </div>
 
 
@@ -43,7 +43,7 @@ Creating a new workspace allows you to manage resources, and define team access.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  Creating a workspace requires the <strong>Create Workspace</strong> key in the organization that will own it. Organization Admin and Workspace Admin hold it by default. A custom role can hold it too. See <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
+  Creating a workspace requires the <strong>Create Workspace</strong> key in the organization that will own it. Organization Admin and Workspace Admin hold it by default. A custom role can hold it too. See <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions</a>.
 </div>
 
 
@@ -107,7 +107,7 @@ Assigning a team grants its members **read-only access to the connections, and t
 
 The team and the workspace must belong to the same organization. A team from another organization is refused with HTTP 403. Assigning a team that is already assigned changes nothing. Removing the team ends the connection access at once.
 
-To give someone access to a private design, share the design with that person. See [Sharing Designs](/kanvas/designer/sharing/) and [Sharing a Workspace](/cloud/guides/tutorials/sharing-a-workspace/).
+To give someone access to a private design, share the design with that person. See [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/) and [Sharing a Workspace](https://docs.layer5.io/cloud/guides/tutorials/sharing-a-workspace/).
 
 ![Animation showing team assignment process](images/assign-teams.gif)
 
@@ -128,12 +128,12 @@ Inside the assignment Dialog, you will see two lists: **Available Teams** on the
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team and Workspace Relationships</h4>
-  You can assign multiple teams to a single workspace, and a single team can also be a member of multiple workspaces. This provides flexible access control across your projects. For more restrictions, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
+  You can assign multiple teams to a single workspace, and a single team can also be a member of multiple workspaces. This provides flexible access control across your projects. For more restrictions, see <a href="https://docs.layer5.io/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
 </div>
 
 
 ### Link Environments to a Workspace
-When you link an [Environment](/cloud/concepts/spaces/environments/) to a Workspace, its connections become readable by every member of the workspace's teams. The access is read-only. The environment and the workspace must belong to the same organization; a cross-organization attachment is refused with HTTP 403.
+When you link an [Environment](https://docs.layer5.io/cloud/concepts/spaces/environments/) to a Workspace, its connections become readable by every member of the workspace's teams. The access is read-only. The environment and the workspace must belong to the same organization; a cross-organization attachment is refused with HTTP 403.
 
 Some environments are provisioned by Layer5 Cloud itself to hold organization configuration such as the mail server or sign-in providers. Layer5 Cloud refuses to attach one to a workspace: `this environment is provisioned by the platform and cannot be added to a workspace`. Attaching an environment that is already attached returns the existing attachment. Detaching one that was never attached answers `no such environment assignment`.
 
@@ -150,7 +150,7 @@ Opening the **Environments** tile is also how you see which Environments a Works
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Managing the Environments Themselves</h4>
-  Creating an Environment, editing it, and choosing which Connections belong to it are done on the Environments page rather than here. See <a href="/cloud/guides/workspaces/managing-environments/">Managing Environments</a>.
+  Creating an Environment, editing it, and choosing which Connections belong to it are done on the Environments page rather than here. See <a href="https://docs.layer5.io/cloud/guides/workspaces/managing-environments/">Managing Environments</a>.
 </div>
 
 
@@ -171,7 +171,7 @@ The permission is checked in the destination workspace's organization only. Laye
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Exclusive Ownership</h4>
-  A Design or View can only exist in one Workspace at a time. Moving it to a new Workspace will automatically remove it from its original location. For more detailed information, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
+  A Design or View can only exist in one Workspace at a time. Moving it to a new Workspace will automatically remove it from its original location. For more detailed information, see <a href="https://docs.layer5.io/cloud/concepts/spaces/workspaces/">Workspaces documentation</a>.
 </div>
 
 
@@ -208,7 +208,7 @@ Think of a workspace you keep for your own designs as a personal working area. Y
 **3. Template Library** 
 
 Create a separate, access-controlled Workspace to serve as your organization's internal, private template library. This is for storing non-public, organization-specific, or sensitive patterns. 
-> This practice complements the [public Catalog](/cloud/concepts/catalog/exploring-the-catalog/), which is used for sharing generic, non-sensitive designs with the community. A dedicated Organization Catalog feature is also planned for the future.
+> This practice complements the [public Catalog](https://docs.layer5.io/cloud/concepts/catalog/exploring-the-catalog/), which is used for sharing generic, non-sensitive designs with the community. A dedicated Organization Catalog feature is also planned for the future.
 
 **4. The Team Space** 
 
@@ -216,7 +216,7 @@ You can also organize long-term workspaces around specific teams, such as a "Dev
 
 **5. The Environment-Specific Space** 
 
-For teams requiring strict separation between environments, give a production workspace only the production environment and the platform team. Members of other teams cannot read production connections through it. Moving a design into that workspace is the promotion. There is no separate approval step. See [Promoting a Design from Staging to Prod](/cloud/guides/tutorials/promoting-a-design/).
+For teams requiring strict separation between environments, give a production workspace only the production environment and the platform team. Members of other teams cannot read production connections through it. Moving a design into that workspace is the promotion. There is no separate approval step. See [Promoting a Design from Staging to Prod](https://docs.layer5.io/cloud/guides/tutorials/promoting-a-design/).
 
 ### FAQ
 
@@ -240,9 +240,9 @@ Currently, it is **not possible** to receive direct notifications or see a colla
 
 #### 5. If I share my private design with a user in a different org, can they share my design with other users?
 
-Sharing onward depends on that person's own Share Design permission, not on the grant. A collaborator who holds Share Design can share the design onward. A grant is for one person. A team grant is not honored, so grant each person. See [Sharing Designs](/kanvas/designer/sharing/).
+Sharing onward depends on that person's own Share Design permission, not on the grant. A collaborator who holds Share Design can share the design onward. A grant is for one person. A team grant is not honored, so grant each person. See [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/).
 
-> [learn more about sharing designs](/kanvas/designer/sharing/).
+> [learn more about sharing designs](https://docs.layer5.io/kanvas/designer/sharing/).
 
 #### 6. Does a workspace have space limitations or file count limitations?
 
@@ -250,7 +250,7 @@ Layer5 Cloud enforces no space or file-count limit on workspaces, and no plan ch
 
 #### 7. How can I make my design publicly available, but read-only to other users?
 
-To make a Design available to everyone but in a read-only state, you should **[Publish](/kanvas/designer/publishing-designs/)** it. A **Published** design can be viewed and cloned by any user, but the original cannot be edited by others.
+To make a Design available to everyone but in a read-only state, you should **[Publish](https://docs.layer5.io/kanvas/designer/publishing-designs/)** it. A **Published** design can be viewed and cloned by any user, but the original cannot be edited by others.
 
 #### 8. How do I share a private design with a specific team for collaboration?
 
@@ -260,5 +260,5 @@ Assigning a team to the workspace does not open the design. Share it with each p
 2. Search for the person and add them. The dialog finds individual users only. There is no view-only or comment-only level: a person who can open the design can edit it.
 3. Confirm the person appears under **People with Access**.
 
-A private design stays private. To remove someone, open **Share** and remove them from **People with Access**. See [Sharing a Workspace](/cloud/guides/tutorials/sharing-a-workspace/).
+A private design stays private. To remove someone, open **Share** and remove them from **People with Access**. See [Sharing a Workspace](https://docs.layer5.io/cloud/guides/tutorials/sharing-a-workspace/).
 

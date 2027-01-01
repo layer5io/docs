@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Workspaces on Layer5 Documentation</title><link>/categories/workspaces/</link><description>Recent content in Workspaces on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="/categories/workspaces/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Actions</title><link>/cloud/guides/integrations/github-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/integrations/github-actions/</guid><description>&lt;p&gt;GitHub Actions is how Layer5 Cloud meets your pull-request workflow. The Kanvas Snapshot action renders the infrastructure file in a pull request as a Kanvas design and posts the picture as a comment, so reviewers see the resources and their connections before they read the YAML. It runs on GitHub-hosted runners and never touches your cluster.&lt;/p&gt;
-&lt;p&gt;The action reference, including inputs, the workflow the wizard installs, token handling, and troubleshooting, lives in one place: &lt;a href="/kanvas/concepts/kanvas-snapshot/"&gt;Kanvas Snapshot&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Integrations</title><link>/cloud/guides/integrations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/integrations/</guid><description>&lt;p&gt;Integrations connect Layer5 Cloud to systems outside it. Today that means GitHub, for importing infrastructure files and posting pull-request snapshots, Google Drive, for using files you choose, and the infrastructure connections that Meshery Servers register.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Workspaces on Layer5 Documentation</title><link>https://docs.layer5.io/categories/workspaces/</link><description>Recent content in Workspaces on Layer5 Documentation</description><generator>Hugo</generator><language>en</language><atom:link href="https://docs.layer5.io/categories/workspaces/index.xml" rel="self" type="application/rss+xml"/><item><title>GitHub Actions</title><link>https://docs.layer5.io/cloud/guides/integrations/github-actions/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/cloud/guides/integrations/github-actions/</guid><description>&lt;p&gt;GitHub Actions is how Layer5 Cloud meets your pull-request workflow. The Kanvas Snapshot action renders the infrastructure file in a pull request as a Kanvas design and posts the picture as a comment, so reviewers see the resources and their connections before they read the YAML. It runs on GitHub-hosted runners and never touches your cluster.&lt;/p&gt;
+&lt;p&gt;The action reference, including inputs, the workflow the wizard installs, token handling, and troubleshooting, lives in one place: &lt;a href="https://docs.layer5.io/kanvas/concepts/kanvas-snapshot/"&gt;Kanvas Snapshot&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Integrations</title><link>https://docs.layer5.io/cloud/guides/integrations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/cloud/guides/integrations/</guid><description>&lt;p&gt;Integrations connect Layer5 Cloud to systems outside it. Today that means GitHub, for importing infrastructure files and posting pull-request snapshots, Google Drive, for using files you choose, and the infrastructure connections that Meshery Servers register.&lt;/p&gt;
 
 &lt;h2 id="integration-matrix" class="heading-link"&gt;
  Integration matrix
@@ -17,17 +17,17 @@
  &lt;tr&gt;
  &lt;td&gt;GitHub (Layer5 GitHub App)&lt;/td&gt;
  &lt;td&gt;Reads the repositories you grant, imports Kubernetes manifests, Helm charts, Docker Compose files, and Meshery designs as private designs, and can commit a snapshot workflow to a repository.&lt;/td&gt;
- &lt;td&gt;&lt;a href="/cloud/getting-started/github-integration/"&gt;Integrating GitHub with Meshery&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;a href="https://docs.layer5.io/cloud/getting-started/github-integration/"&gt;Integrating GitHub with Meshery&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;GitHub Actions (Kanvas Snapshot)&lt;/td&gt;
  &lt;td&gt;Posts a picture of your infrastructure on every pull request.&lt;/td&gt;
- &lt;td&gt;&lt;a href="/cloud/guides/integrations/github-actions/"&gt;GitHub Actions&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;a href="https://docs.layer5.io/cloud/guides/integrations/github-actions/"&gt;GitHub Actions&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Google Drive&lt;/td&gt;
  &lt;td&gt;Lets Cloud use the files you choose in a connected Google account&amp;rsquo;s Drive.&lt;/td&gt;
- &lt;td&gt;&lt;a href="/cloud/guides/integrations/google-drive/"&gt;Google Drive&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;a href="https://docs.layer5.io/cloud/guides/integrations/google-drive/"&gt;Google Drive&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Meshery Server&lt;/td&gt;
@@ -37,7 +37,7 @@
  &lt;tr&gt;
  &lt;td&gt;Kubernetes&lt;/td&gt;
  &lt;td&gt;Lists the clusters your Meshery Servers manage, so you can assign them to environments.&lt;/td&gt;
- &lt;td&gt;&lt;a href="/cloud/guides/workspaces/managing-environments/"&gt;Managing Environments&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;a href="https://docs.layer5.io/cloud/guides/workspaces/managing-environments/"&gt;Managing Environments&lt;/a&gt;&lt;/td&gt;
  &lt;/tr&gt;
  &lt;tr&gt;
  &lt;td&gt;Prometheus&lt;/td&gt;
@@ -46,7 +46,7 @@
  &lt;/tr&gt;
  &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Meshery Servers register Meshery, Kubernetes, and Prometheus connections. Layer5 Cloud has no setup wizard for them. The Integrations tab shows what the servers in your organization registered, and you assign those connections to environments to decide which teams can read them.&lt;/p&gt;</description></item><item><title>Google Drive</title><link>/cloud/guides/integrations/google-drive/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/cloud/guides/integrations/google-drive/</guid><description>&lt;p&gt;Connect a Google account so Layer5 Cloud can use files in your Google Drive, from the Integrations page or from the Blowhorn desktop app. You can connect more than one account. Each connection is personal and belongs to the organization you connected it in.&lt;/p&gt;
+&lt;p&gt;Meshery Servers register Meshery, Kubernetes, and Prometheus connections. Layer5 Cloud has no setup wizard for them. The Integrations tab shows what the servers in your organization registered, and you assign those connections to environments to decide which teams can read them.&lt;/p&gt;</description></item><item><title>Google Drive</title><link>https://docs.layer5.io/cloud/guides/integrations/google-drive/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://docs.layer5.io/cloud/guides/integrations/google-drive/</guid><description>&lt;p&gt;Connect a Google account so Layer5 Cloud can use files in your Google Drive, from the Integrations page or from the Blowhorn desktop app. You can connect more than one account. Each connection is personal and belongs to the organization you connected it in.&lt;/p&gt;
 
 &lt;h2 id="what-cloud-can-access" class="heading-link"&gt;
  What Cloud can access

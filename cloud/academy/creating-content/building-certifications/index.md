@@ -24,7 +24,7 @@ To understand its unique role, here is a comparison with other content types in 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Certification: Focus on Assessment, Not Instruction</h4>
-  A Certification is ideal when the main objective is to test, not teach. It assumes learners have prior knowledge and are ready to prove their expertise. If the objective is instead for the learner to solve a concrete, hands-on problem, build a <a href="/cloud/academy/creating-content/building-challenges/">Challenge</a> rather than a Certification.
+  A Certification is ideal when the main objective is to test, not teach. It assumes learners have prior knowledge and are ready to prove their expertise. If the objective is instead for the learner to solve a concrete, hands-on problem, build a <a href="https://docs.layer5.io/cloud/academy/creating-content/building-challenges/">Challenge</a> rather than a Certification.
 </div>
 
 
@@ -132,7 +132,7 @@ A certification is primarily composed of exams. However, you can also include st
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How to Create and Configure Exams</h4>
   <p>Every &ldquo;Exam&rdquo; file within a certification follows the unified Academy assessment standard.</p>
-<p>For detailed instructions on how to write an exam file, define various question types, set scoring and passing percentages, and use advanced options, please refer to our comprehensive <a href="/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.</p>
+<p>For detailed instructions on how to write an exam file, define various question types, set scoring and passing percentages, and use advanced options, please refer to our comprehensive <a href="https://docs.layer5.io/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.</p>
 
 </div>
 

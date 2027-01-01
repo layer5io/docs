@@ -53,8 +53,8 @@ The Help Center is a dialog with eight entries. Open it from the canvas context 
 | Academy | Learning paths in Layer5 Cloud, in a new tab. |
 | Discussion Forum | [discuss.layer5.io](https://discuss.layer5.io). |
 | Slack | [slack.layer5.io](https://slack.layer5.io). |
-| Keyboard Shortcuts | A side panel for Designer and Operator. The full list is in [Keyboard Shortcuts](/kanvas/reference/keyboard-shortcuts/). |
+| Keyboard Shortcuts | A side panel for Designer and Operator. The full list is in [Keyboard Shortcuts](https://docs.layer5.io/kanvas/reference/keyboard-shortcuts/). |
 | Support | Opens the support form. |
 
-The Help Center footer shows the installed Kanvas version and links to that version's release notes. Every plan includes community support. Standard and Premium support add direct contact with the Layer5 team. The channels are listed in [Layer5 Cloud support](/cloud/getting-started/support/).
+The Help Center footer shows the installed Kanvas version and links to that version's release notes. Every plan includes community support. Standard and Premium support add direct contact with the Layer5 team. The channels are listed in [Layer5 Cloud support](https://docs.layer5.io/cloud/getting-started/support/).
 

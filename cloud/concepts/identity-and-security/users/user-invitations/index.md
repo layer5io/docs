@@ -73,7 +73,7 @@ To create a new invitation, navigate to the [Invitations page](https://cloud.lay
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Email notifications</h4>
-  After an invitation is created, a notification email is sent only to addresses listed in the <code>emails</code> field that are exact email addresses. Domain-wide patterns (e.g., <code>@layer5.io</code>) and public invitations (empty <code>emails</code> field) do not trigger individual notification emails. Share the invitation link directly in those cases. The email is sent at creation only. Editing an invitation does not send it again, and there is no resend. A failed send does not fail the creation. Sending stops at the first failure, so addresses after it are not emailed. The subject reads <code>&lt;Inviter name&gt; has invited you to &lt;Organization name&gt; Organization</code>. The body names the organization and the teams you pre-assigned, and carries an Accept Invitation button. It does not list roles. The sender is your organization&rsquo;s mail configuration when set, otherwise the deployment default. See <a href="/cloud/guides/organizations/org-management/bring-your-own-mail-server/">Bring Your Own Mail Server</a>. Address matching is exact and case-sensitive: <code>User@Example.com</code> does not match <code>user@example.com</code>.
+  After an invitation is created, a notification email is sent only to addresses listed in the <code>emails</code> field that are exact email addresses. Domain-wide patterns (e.g., <code>@layer5.io</code>) and public invitations (empty <code>emails</code> field) do not trigger individual notification emails. Share the invitation link directly in those cases. The email is sent at creation only. Editing an invitation does not send it again, and there is no resend. A failed send does not fail the creation. Sending stops at the first failure, so addresses after it are not emailed. The subject reads <code>&lt;Inviter name&gt; has invited you to &lt;Organization name&gt; Organization</code>. The body names the organization and the teams you pre-assigned, and carries an Accept Invitation button. It does not list roles. The sender is your organization&rsquo;s mail configuration when set, otherwise the deployment default. See <a href="https://docs.layer5.io/cloud/guides/organizations/org-management/bring-your-own-mail-server/">Bring Your Own Mail Server</a>. Address matching is exact and case-sensitive: <code>User@Example.com</code> does not match <code>user@example.com</code>.
 </div>
 
 
@@ -121,7 +121,7 @@ The **Quota** column in the invitations table always shows the number of users w
 
 Click the figure in the **Quota** column to open the list of users who joined through that invitation. Each user is shown with their avatar, name, and email address, ten at a time. An invitation nobody has used yet reads `No one has joined through this invitation yet.` A user whose account has since been removed reads `This account is no longer available.`
 
-To see all the users who are now members of the organization, navigate to the [User Management](/cloud/concepts/identity-and-security/users/user-management/) page. Members who joined via invitation appear there alongside their assigned roles.
+To see all the users who are now members of the organization, navigate to the [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/) page. Members who joined via invitation appear there alongside their assigned roles.
 
 ### What happens when a user accepts an invitation
 
@@ -196,7 +196,7 @@ It is applied only to people who are not already members, which has two conseque
 <li>The person&rsquo;s email address matches its <code>emails</code> list. An empty list matches everyone.</li>
 <li>For a direct membership invitation, the person&rsquo;s email address is verified.</li>
 </ul>
-<p>When one of them does not hold, someone who is not already a member signs in as a platform user with no membership and no roles in your organization, and no error is shown to them. Existing members are unaffected: they keep the membership, roles, and teams they already have. Check these four properties first when people who sign in at your organization&rsquo;s address are not appearing under <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.</p>
+<p>When one of them does not hold, someone who is not already a member signs in as a platform user with no membership and no roles in your organization, and no error is shown to them. Existing members are unaffected: they keep the membership, roles, and teams they already have. Check these four properties first when people who sign in at your organization&rsquo;s address are not appearing under <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.</p>
 
 </div>
 
@@ -239,7 +239,7 @@ The invitation system offers flexible configurations to fit a variety of use cas
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learners and billing</h4>
-  Invitations are not limited by plan, and a seat count does not block someone from accepting. A member whose only role is Academy Learner is excluded from the billable user count. See <a href="/cloud/concepts/identity-and-security/users/user-management/#billing-and-seats">User Management</a>.
+  Invitations are not limited by plan, and a seat count does not block someone from accepting. A member whose only role is Academy Learner is excluded from the billable user count. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#billing-and-seats">User Management</a>.
 </div>
 
 
@@ -299,7 +299,7 @@ The User Requests page lists ID, name, last name, email, occupation, organizatio
 
 Approval acts only on a request whose status is pending. Layer5 Cloud then:
 
-1. Looks for an active account whose email address equals the request's address. The whole address must match, ignoring letter case: `Al@Example.com` matches `al@example.com`, but `sal@example.com` does not. An address the account keeps from [account consolidation](/cloud/concepts/identity-and-security/users/account-consolidation/#your-email-addresses) also matches. An account marked deleted does not count, and neither does one that is not active, such as an account whose sign-up is still pending.
+1. Looks for an active account whose email address equals the request's address. The whole address must match, ignoring letter case: `Al@Example.com` matches `al@example.com`, but `sal@example.com` does not. An address the account keeps from [account consolidation](https://docs.layer5.io/cloud/concepts/identity-and-security/users/account-consolidation/#your-email-addresses) also matches. An account marked deleted does not count, and neither does one that is not active, such as an account whose sign-up is still pending.
 2. If an active account matches, adds the `meshmap` role to it. Roles the account already holds stay in place. The account's primary email address receives a role-change email listing the roles the account now holds.
 3. If no active account matches, creates one with the request's name and email, marks the email verified, and sets the account up so the person can sign in.
 4. Saves the status as approved.

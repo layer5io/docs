@@ -9,9 +9,9 @@ Operator mode gives you continuous visibility across all of your clusters and wo
 
 ## Continuous visibility across clusters and workloads
 
-The Operator canvas draws every resource MeshSync has discovered across the Kubernetes clusters connected to your Meshery deployment. Filters in the Layers panel narrow that down to the clusters, namespaces and kinds you care about, and a saved [view](/kanvas/operator/views/) makes a given slice repeatable. Because discovery is continuous, resources appear, change status and disappear on the canvas as they do in the cluster - you are never looking at a stale export.
+The Operator canvas draws every resource MeshSync has discovered across the Kubernetes clusters connected to your Meshery deployment. Filters in the Layers panel narrow that down to the clusters, namespaces and kinds you care about, and a saved [view](https://docs.layer5.io/kanvas/operator/views/) makes a given slice repeatable. Because discovery is continuous, resources appear, change status and disappear on the canvas as they do in the cluster - you are never looking at a stale export.
 
-From there, the Details panel gives you the state of any single resource, [log streaming](/kanvas/operator/log-streaming/) and the [interactive terminal](/kanvas/operator/interactive-terminal/) give you its behavior, and performance testing gives you its response under load.
+From there, the Details panel gives you the state of any single resource, [log streaming](https://docs.layer5.io/kanvas/operator/log-streaming/) and the [interactive terminal](https://docs.layer5.io/kanvas/operator/interactive-terminal/) give you its behavior, and performance testing gives you its response under load.
 
 ## Initiating a performance test
 
@@ -65,8 +65,8 @@ Saved profiles, historical results and comparisons between runs live in Meshery'
 
 ### See Also
 
-* **[Instance Details](/kanvas/operator/resource-details/):** Inspect the live state of the resource you are testing.
-* **[Performance Limits and Tuning](/kanvas/advanced/performance/):** Understand the limits of Kanvas itself when working with large designs.
+* **[Instance Details](https://docs.layer5.io/kanvas/operator/resource-details/):** Inspect the live state of the resource you are testing.
+* **[Performance Limits and Tuning](https://docs.layer5.io/kanvas/advanced/performance/):** Understand the limits of Kanvas itself when working with large designs.
 
 ## Current behavior
 

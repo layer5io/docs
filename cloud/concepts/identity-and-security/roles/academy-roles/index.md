@@ -55,7 +55,7 @@
 </ul>
 <p><strong>What permissions does this role have?</strong></p>
 <ul>
-<li>Check <a href="/cloud/reference/default-permissions/">Permissions Reference</a></li>
+<li>Check <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Permissions Reference</a></li>
 </ul>
 </p>
       </div>
@@ -71,7 +71,7 @@
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p>Academy Learner is an organization role. It is separate from the <a href="/cloud/concepts/identity-and-security/roles/user-role/">User</a> role. Holding it grants access to Academy content and registration.
+        <p>Academy Learner is an organization role. It is separate from the <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/user-role/">User</a> role. Holding it grants access to Academy content and registration.
 <img src="images/learner.svg" link="images/learner.svg"  width="100%" alt="Learner Roles" /></p>
 </p>
       </div>
@@ -121,7 +121,7 @@
 </ul>
 <p><strong>What permissions does this role have?</strong></p>
 <ul>
-<li>Check <a href="/cloud/reference/default-permissions/">Permissions Reference</a></li>
+<li>Check <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Permissions Reference</a></li>
 </ul>
 <p><strong>Status as a Learner</strong></p>
 <p>Each individual academy content item (learning path, certification, or challenge) that a learner enrolls in tracks one of the following 4 status types:</p>

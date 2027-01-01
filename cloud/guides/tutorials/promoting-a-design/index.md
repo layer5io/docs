@@ -63,7 +63,7 @@ With `prod-deployment-v2` now in `orbital-production`, deploy it from Kanvas.
 2. Click **Deploy** and select the target environment, in this case `prod-aws`.
 3. Review the connection list: EKS cluster, RDS (PostgreSQL), S3, CloudFront, SQS.
 
-The deploy action offers environments from the organization's whole list at the moment you deploy. It does not limit the list to the design's workspace, so select `prod-aws` yourself. See [Deploying Designs](/kanvas/tasks/designs/deploying-designs/).
+The deploy action offers environments from the organization's whole list at the moment you deploy. It does not limit the list to the design's workspace, so select `prod-aws` yourself. See [Deploying Designs](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/).
 
 The workspace decided where the design lives. The environment you choose decides where it runs.
 
@@ -75,7 +75,7 @@ The workspace decided where the design lives. The environment you choose decides
 
 ## What's Next
 
-- The production team can read the production connections but still cannot open a private design. To give Rex or Jordan access, share the design with each of them. See [Sharing a Workspace](/cloud/guides/tutorials/sharing-a-workspace/).
+- The production team can read the production connections but still cannot open a private design. To give Rex or Jordan access, share the design with each of them. See [Sharing a Workspace](https://docs.layer5.io/cloud/guides/tutorials/sharing-a-workspace/).
 - To deploy the same design to `prod-gcp`, repeat the deploy and select `prod-gcp`. Do not copy the design.
 - To roll back, assign `prod-deployment-v2` to `orbital-staging` again. It leaves production the same way it left staging.
 

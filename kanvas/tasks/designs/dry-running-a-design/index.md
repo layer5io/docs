@@ -52,7 +52,7 @@ Within that step you can also:
 - **Include Dependencies** - extend the simulation to the resources your components depend on.
 - **Bypass errors and initiate deployment** - proceed despite reported errors. Use it deliberately; the errors were reported by the cluster you are about to deploy to.
 
-In the undeploy flow the same step simulates removal instead of creation, so you can see what an [undeploy](/kanvas/tasks/designs/undeploying-designs/) would touch before you commit to it.
+In the undeploy flow the same step simulates removal instead of creation, so you can see what an [undeploy](https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/) would touch before you commit to it.
 
 ## Dry Run Errors
 

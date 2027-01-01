@@ -105,7 +105,7 @@ To invite multiple users to your organization at once, or to allow open sign-ups
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Inviting users to specific teams</h4>
-  Layer5 Cloud has no team invite link. To place people into teams, list the teams on an organization invitation. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/users/user-invitations/">User Invitations</a>.
+  Layer5 Cloud has no team invite link. To place people into teams, list the teams on an organization invitation. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/">User Invitations</a>.
 </div>
 
 
@@ -199,7 +199,7 @@ Adding a team maps the team into the organization. Removing a team ends that map
 
 ## Managing members
 
-Adding a member attaches an existing Layer5 Cloud account. It does not create an account. Adding someone who is already a member changes nothing. The caller must be an Organization Admin or owner of the organization, a Provider Admin, or an Organization Admin or owner of its parent. Removal ends the person's organization membership and their membership in every team of that organization. Their account stays. The owner cannot be removed (`Organization owner cannot be removed`). Removing someone with no membership returns `no organization membership to remove`. Repeating a removal is harmless. See [User Management](/cloud/concepts/identity-and-security/users/user-management/).
+Adding a member attaches an existing Layer5 Cloud account. It does not create an account. Adding someone who is already a member changes nothing. The caller must be an Organization Admin or owner of the organization, a Provider Admin, or an Organization Admin or owner of its parent. Removal ends the person's organization membership and their membership in every team of that organization. Their account stays. The owner cannot be removed (`Organization owner cannot be removed`). Removing someone with no membership returns `no organization membership to remove`. Repeating a removal is harmless. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/).
 
 Assigning or removing an organization role requires an Organization Admin of that organization, a Provider Admin, or Assign User Roles in it. The target must be a member, except when a Provider Admin makes the change. A row the caller may not change is skipped and reported as `unauthorized to assign org roles`, and the rest of the request still applies. Only a Provider Admin can assign provider roles.
 

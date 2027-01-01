@@ -7,14 +7,14 @@ Cookbook-style guides for common Kanvas workflows — from whiteboarding on the 
 
 ## On the canvas
 
-- [Whiteboarding](/kanvas/tasks/whiteboarding/) — freestyle shapes, text, and annotations (see also [Designer whiteboarding](/kanvas/designer/whiteboarding/)).
+- [Whiteboarding](https://docs.layer5.io/kanvas/tasks/whiteboarding/) — freestyle shapes, text, and annotations (see also [Designer whiteboarding](https://docs.layer5.io/kanvas/designer/whiteboarding/)).
 
 ## Design lifecycle
 
-- [Validating Designs](/kanvas/tasks/designs/validating-designs/)
-- [Dry Running a Design](/kanvas/tasks/designs/dry-running-a-design/)
-- [Deploying Designs](/kanvas/tasks/designs/deploying-designs/)
-- [Undeploying Designs](/kanvas/tasks/designs/undeploying-designs/)
-- [Cloning a Design](/kanvas/tasks/designs/cloning-a-design/)
-- [Deleting a Design](/kanvas/tasks/designs/deleting-a-design/)
+- [Validating Designs](https://docs.layer5.io/kanvas/tasks/designs/validating-designs/)
+- [Dry Running a Design](https://docs.layer5.io/kanvas/tasks/designs/dry-running-a-design/)
+- [Deploying Designs](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/)
+- [Undeploying Designs](https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/)
+- [Cloning a Design](https://docs.layer5.io/kanvas/tasks/designs/cloning-a-design/)
+- [Deleting a Design](https://docs.layer5.io/kanvas/tasks/designs/deleting-a-design/)
 

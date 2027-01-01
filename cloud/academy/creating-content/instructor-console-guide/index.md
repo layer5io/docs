@@ -9,7 +9,7 @@ The [Academy Instructor Console](https://cloud.layer5.io/academy/instructors-con
 
 ### Gaining Access
 
-Opening the console requires the **View Academy Metrics** permission in the selected organization. Without it, the console shows a missing-permission message that names the permission. Academy Admin, Organization Admin, and Provider Admin hold the permission by default. Academy Learner holds content access only and cannot open the console. User, Team Admin, Workspace Admin, and Billing Manager cannot open it either, unless an operator has added the permission to the role. Provider Admin can view the combined all-organizations scope. In that scope the console skips the not-configured check and aggregates across organizations. Role assignments are seeded defaults and an operator can change them. See [Roles and Permissions](/cloud/reference/default-permissions/).
+Opening the console requires the **View Academy Metrics** permission in the selected organization. Without it, the console shows a missing-permission message that names the permission. Academy Admin, Organization Admin, and Provider Admin hold the permission by default. Academy Learner holds content access only and cannot open the console. User, Team Admin, Workspace Admin, and Billing Manager cannot open it either, unless an operator has added the permission to the role. Provider Admin can view the combined all-organizations scope. In that scope the console skips the not-configured check and aggregates across organizations. Role assignments are seeded defaults and an operator can change them. See [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Enterprise Feature</h4>
@@ -23,7 +23,7 @@ Opening the console requires the **View Academy Metrics** permission in the sele
 
 The Instructor Console includes a Content Creation Tool to help you develop new learning materials. It's a simple, guided process that generates the initial configuration for your content.
 
-The same flow is documented step by step, with the invitation it creates, in [Using Academy Content Template Creator](/cloud/academy/creating-content/using-content-template-creator/). It collects more than a title: content type, description, difficulty, categories, tags, banner, one workspace, one existing team, access status, an optional access end date, and the badge. The record starts not ready, public, and beginner. The last step gives you the front matter and the content ID.
+The same flow is documented step by step, with the invitation it creates, in [Using Academy Content Template Creator](https://docs.layer5.io/cloud/academy/creating-content/using-content-template-creator/). It collects more than a title: content type, description, difficulty, categories, tags, banner, one workspace, one existing team, access status, an optional access end date, and the badge. The record starts not ready, public, and beginner. The last step gives you the front matter and the content ID.
 
 ![Content Creation Tool](./images/create-content-model.gif)
 
@@ -37,13 +37,13 @@ The same flow is documented step by step, with the invitation it creates, in [Us
 
 2. **Content Details**: Next, you'll refine additional properties for the content.
 
-> Need help understanding these properties? [Learn more](/cloud/academy/creating-content/creating-your-learning-path/#3-structure-your-content).
+> Need help understanding these properties? [Learn more](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/#3-structure-your-content).
 
 3. **Copy Template**: Finally, the Creation Tool presents you with a **"Generated Front Matter & Setup Guide"**. You'll copy this YAML configuration and place it at the top of the corresponding `_index.md` file in your content repository.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Console Creation Tool vs. Full Guides</h4>
-  Think of the console&rsquo;s creation tool as a &lsquo;quick start&rsquo; generator. It generates the necessary configuration boilerplate, but the detailed work of writing, structuring files, and publishing your content is done in your Git repository. For that, you&rsquo;ll need to follow our <a href="/cloud/academy/creating-content/">comprehensive guides</a>.
+  Think of the console&rsquo;s creation tool as a &lsquo;quick start&rsquo; generator. It generates the necessary configuration boilerplate, but the detailed work of writing, structuring files, and publishing your content is done in your Git repository. For that, you&rsquo;ll need to follow our <a href="https://docs.layer5.io/cloud/academy/creating-content/">comprehensive guides</a>.
 </div>
 
 
@@ -105,7 +105,7 @@ This widget provides a quick inventory of your academy's content:
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Content Versioning and Release Process</h4>
   <p>If you&rsquo;ve recently published new content but don&rsquo;t see the version number updated here, it is likely due to the platform&rsquo;s two-stage release process. Your updates become fully live only after both your content repository&rsquo;s GitHub Release is created and the subsequent Layer5 Cloud release is deployed.</p>
-<p>For a complete walkthrough of this workflow, see the <a href="/cloud/academy/creating-content/creating-your-learning-path/#6-publishing-your-content">Publishing Your Content Guide</a>.</p>
+<p>For a complete walkthrough of this workflow, see the <a href="https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/#6-publishing-your-content">Publishing Your Content Guide</a>.</p>
 
 </div>
 

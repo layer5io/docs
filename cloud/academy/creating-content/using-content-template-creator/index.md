@@ -137,7 +137,7 @@ Enrolling accepts the invitation. Acceptance is where access is decided.
 
 - **Team**: The learner is added to the one team you picked, if they are not already a member. The creator does not assign several teams.
 - **Role**: Academy Learner is assigned in the organization if the learner does not already hold it.
-- **Who can accept**: The email list starts empty, so anyone who is signed in can accept. The invitation is not limited to people already in your organization, and it does not email the team for you. Add exact addresses or `@domain` entries on the invitation to restrict who can accept. See [User Invitations](/cloud/concepts/identity-and-security/users/user-invitations/).
+- **Who can accept**: The email list starts empty, so anyone who is signed in can accept. The invitation is not limited to people already in your organization, and it does not email the team for you. Add exact addresses or `@domain` entries on the invitation to restrict who can accept. See [User Invitations](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/).
 
 ### 2. Sharing the link
 
@@ -154,7 +154,7 @@ The invitation form contains eight properties. Three are automatically generated
 **Auto-Generated Properties:**
 1. **Name**: `Academy Invitation for <slug>`, using the generated slug, not the title you typed.
 2. **Description**: Identifies the organization and the curricula the invitation is for.
-3. **Roles**: Defaults to Academy Learner. [Academy roles](/cloud/concepts/identity-and-security/roles/academy-roles/) lists what that role can do. Empty quota means unlimited acceptances, and the invitation counts each person once.
+3. **Roles**: Defaults to Academy Learner. [Academy roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/academy-roles/) lists what that role can do. Empty quota means unlimited acceptances, and the invitation counts each person once.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Admin Role Invitations</h4>
@@ -205,7 +205,7 @@ Set limits on how many users can accept the invitation:
 Specify which teams invited users will join:
 
 - **Team Selection**: Choose one existing team. The creator accepts a single team, and learners join that team when they enroll.
-- **No Teams Available**: If your organization has no teams, [create one](/cloud/concepts/identity-and-security/teams/) first.
+- **No Teams Available**: If your organization has no teams, [create one](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/) first.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Structure Changes</h4>
@@ -242,5 +242,5 @@ When an enrollment hits a disabled, expired, full, or email-restricted invitatio
 
 Content created while the console is scoped to all organizations belongs to the provider organization. It has no attached invitation, so enrollment accepts nothing and grants no team or role.
 
-You can change the team, access status, and end date later from the Curricula view of the [Instructor Console](/cloud/academy/creating-content/instructor-console-guide/). To bring in a co-instructor, create an invitation with the Academy Admin role instead of Academy Learner.
+You can change the team, access status, and end date later from the Curricula view of the [Instructor Console](https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/). To bring in a co-instructor, create an invitation with the Academy Admin role instead of Academy Learner.
 

@@ -16,7 +16,7 @@ a plain **shape** used as a legend key.
 
 This page documents those gestures once and calls out the places where a particular kind of object
 behaves differently. If you are looking for the freestyle pen and pencil tools instead, see
-[Whiteboarding](/kanvas/designer/whiteboarding/).
+[Whiteboarding](https://docs.layer5.io/kanvas/designer/whiteboarding/).
 
 ## The four kinds of canvas object {#canvas-objects}
 
@@ -57,7 +57,7 @@ Diamond, Explosion, Flash, HalfFrame, Heptagon, Hexagon and more.
 
 Drag a shape from the picker onto the canvas to place it where you want it. If you find yourself
 reaching for the same library repeatedly, pin it to the dock - see
-[Pinning a Model to the Dock](/kanvas/designer/pin-model-to-dock/).
+[Pinning a Model to the Dock](https://docs.layer5.io/kanvas/designer/pin-model-to-dock/).
 
 ### Adding sections {#adding-sections}
 
@@ -240,7 +240,7 @@ before you fill it, or move the contents out, resize, and move them back.
 
 Kanvas gates canvas actions by mode and by object capability, not by role. The permission catalog in Layer5 Cloud lists a key for each shape, section, textbox, and component-styling action in the table below (add, copy, clone, lock, delete, configure styles, reset styles, and resize), and a Provider Admin can include them in keychains and roles. Kanvas does not check those keys on the canvas today, so withholding one does not hide a control.
 
-The permissions Kanvas does enforce on the toolbar are Validate Design, Deploy Design, Undeploy Design, and Share Design. See [Reference](/kanvas/reference/).
+The permissions Kanvas does enforce on the toolbar are Validate Design, Deploy Design, Undeploy Design, and Share Design. See [Reference](https://docs.layer5.io/kanvas/reference/).
 
 | Permission | What it grants | Documented in |
 | --- | --- | --- |
@@ -270,9 +270,9 @@ The permissions Kanvas does enforce on the toolbar are Validate Design, Deploy D
 
 ## Related reading
 
-- [Whiteboarding](/kanvas/designer/whiteboarding/) - the pen and pencil tools, and line styling.
-- [Understanding Tool Modes](/kanvas/designer/understanding-tool-modes/) - selection, pan and connector modes.
-- [Keyboard Shortcuts](/kanvas/reference/keyboard-shortcuts/) - the full shortcut reference.
-- [Working with Components](/kanvas/getting-started/working-with-components/) - configuring the components you place.
-- [Reviewing Designs](/kanvas/designer/comments/) - comments, which are annotations with their own lifecycle.
+- [Whiteboarding](https://docs.layer5.io/kanvas/designer/whiteboarding/) - the pen and pencil tools, and line styling.
+- [Understanding Tool Modes](https://docs.layer5.io/kanvas/designer/understanding-tool-modes/) - selection, pan and connector modes.
+- [Keyboard Shortcuts](https://docs.layer5.io/kanvas/reference/keyboard-shortcuts/) - the full shortcut reference.
+- [Working with Components](https://docs.layer5.io/kanvas/getting-started/working-with-components/) - configuring the components you place.
+- [Reviewing Designs](https://docs.layer5.io/kanvas/designer/comments/) - comments, which are annotations with their own lifecycle.
 

@@ -48,7 +48,7 @@ For example, a **Learning Path** named **"Mastering Kubernetes"** might contain:
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Content Isolation</h4>
-  To ensure security and isolation, all of your content files must be placed within a directory named for your organization UUID. You&rsquo;ll learn the specifics of how to do this in our <a href="/cloud/academy/creating-content/creating-your-learning-path/">hands-on tutorial</a>.
+  To ensure security and isolation, all of your content files must be placed within a directory named for your organization UUID. You&rsquo;ll learn the specifics of how to do this in our <a href="https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/">hands-on tutorial</a>.
 </div>
 
 
@@ -202,7 +202,7 @@ This is a styled callout with custom CSS.
 
 ### Branded Email Communications
 
-When a learner earns a badge or a certificate, Layer5 Cloud sends an email on behalf of your organization. Both messages take their logo, colors, and contact links from your organization settings. See [White-label Layer5 Cloud](/cloud/guides/self-hosted/white-labeling/). There is no separate template for challenge registration mail. Anonymous users never receive a badge email.
+When a learner earns a badge or a certificate, Layer5 Cloud sends an email on behalf of your organization. Both messages take their logo, colors, and contact links from your organization settings. See [White-label Layer5 Cloud](https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/). There is no separate template for challenge registration mail. Anonymous users never receive a badge email.
 
 Below is an example email template showing how badge award notifications appear when white-labeling is enabled. The parts enclosed in `{{}}` are automatically replaced with your organization's specific information:
 
@@ -245,5 +245,5 @@ When users click the badge, they will go to the details in the Academy:
 
 The certificate link points to your organization's custom domain when one is set. Otherwise it points to the deployment's base address.
 
-The Academy also renders a live Kanvas design inside a lesson with the `meshery-design-embed` shortcode. The publishing diagram on [Creating Content for the Academy](/cloud/academy/creating-content/creating-your-learning-path/) is a working embed. Choose shortcode names that do not match a shortcode the theme already provides.
+The Academy also renders a live Kanvas design inside a lesson with the `meshery-design-embed` shortcode. The publishing diagram on [Creating Content for the Academy](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/) is a working embed. Choose shortcode names that do not match a shortcode the theme already provides.
 

@@ -6,11 +6,11 @@
 
 This guide walks you through the practical steps of managing your Environments. Here you will learn how to see the Environments in your organization, create and edit them, review the Connections that belong to an Environment, and assign or remove those Connections.
 
-If you are new to the concept of Environments, start with the [Environments Overview](/cloud/concepts/spaces/environments/) to understand what an Environment is and how it relates to Connections, Credentials, and Workspaces.
+If you are new to the concept of Environments, start with the [Environments Overview](https://docs.layer5.io/cloud/concepts/spaces/environments/) to understand what an Environment is and how it relates to Connections, Credentials, and Workspaces.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">A Note on Permissions</h4>
-  Every action described in this guide is governed by roles and permissions. Buttons and icons for actions you are not authorized to perform are disabled rather than hidden, and the Environments page itself is only reachable with the <strong>View Environment</strong> key. For a breakdown of what your assigned role allows, see <a href="/cloud/reference/default-permissions/">Default Permissions</a>.
+  Every action described in this guide is governed by roles and permissions. Buttons and icons for actions you are not authorized to perform are disabled rather than hidden, and the Environments page itself is only reachable with the <strong>View Environment</strong> key. For a breakdown of what your assigned role allows, see <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Default Permissions</a>.
 </div>
 
 
@@ -46,7 +46,7 @@ The heading of each list carries its total, so the dialog answers "what is in th
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Connections, Credentials, and Access</h4>
-  Assigning a Connection to an Environment implicitly makes its Credentials available too. Who can then use them is governed by the Workspaces the Environment is linked to - see <a href="/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials">Access Control for Connections and Credentials</a>.
+  Assigning a Connection to an Environment implicitly makes its Credentials available too. Who can then use them is governed by the Workspaces the Environment is linked to - see <a href="https://docs.layer5.io/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials">Access Control for Connections and Credentials</a>.
 </div>
 
 
@@ -55,7 +55,7 @@ The heading of each list carries its total, so the dialog answers "what is in th
 
 The Environments page lists every Environment in the organization. To see only the Environments that a particular Workspace can draw on, open the [Workspaces page](https://cloud.layer5.io/spaces/workspaces) and use that Workspace's **Environments** tile - the same control you use to link and unlink them.
 
-See [Link Environments to a Workspace](/cloud/guides/workspaces/managing-workspaces/#link-environments-to-a-workspace) for the full procedure.
+See [Link Environments to a Workspace](https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/#link-environments-to-a-workspace) for the full procedure.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Many-to-Many Relationship</h4>
@@ -122,7 +122,7 @@ The owning **Organization** is fixed at creation and is therefore not offered fo
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Some Environments Are Managed for You</h4>
-  <p>A few Environments are provisioned for your organization by Layer5 Cloud rather than created by someone in it, and they hold organization-level configuration Layer5 Cloud itself relies on - the Environment behind your organization&rsquo;s own identity providers is one. Their Connections are managed from the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> of Edit Organization, so assigning or removing Connections here is refused.</p>
+  <p>A few Environments are provisioned for your organization by Layer5 Cloud rather than created by someone in it, and they hold organization-level configuration Layer5 Cloud itself relies on - the Environment behind your organization&rsquo;s own identity providers is one. Their Connections are managed from the <a href="https://docs.layer5.io/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> of Edit Organization, so assigning or removing Connections here is refused.</p>
 <p>You can still open such an Environment, see what belongs to it, and change its name and description. Only Connection membership, deletion, and linking it to a Workspace are declined.</p>
 
 </div>
@@ -158,7 +158,7 @@ You can delete a single Environment or several at once.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Managed Environments Cannot Be Deleted Here</h4>
-  <p>Deleting an Environment your organization did not create - one Layer5 Cloud provisioned to hold organization-level configuration, such as the Environment behind your own identity providers - is refused, whether you delete it singly or as part of a bulk selection. Use <strong>Delete All Identity Providers</strong> on the <a href="/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> instead, and the Environment is taken away with the configuration it holds.</p>
+  <p>Deleting an Environment your organization did not create - one Layer5 Cloud provisioned to hold organization-level configuration, such as the Environment behind your own identity providers - is refused, whether you delete it singly or as part of a bulk selection. Use <strong>Delete All Identity Providers</strong> on the <a href="https://docs.layer5.io/cloud/guides/organizations/org-management/#configuring-identity-providers-bring-your-own-credentials">Identity Providers tab</a> instead, and the Environment is taken away with the configuration it holds.</p>
 <p>This is why deletion is refused rather than the Environment simply being hidden: an Environment that still holds live configuration should not disappear from a grid where you can see everything else you own.</p>
 
 </div>
@@ -179,9 +179,9 @@ The Environments page requires a name and an organization. The API does not chec
 | Delete a platform-provisioned environment | HTTP 403, `this environment is provisioned by the platform and cannot be deleted here` |
 | Any other delete failure | HTTP 400, `unable to delete environment` |
 
-Who can use an assigned connection follows [Access Control for Connections and Credentials](/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials): the owner, members of teams assigned to a workspace that holds the environment, and holders of View All Organizations. Access through a workspace is read-only.
+Who can use an assigned connection follows [Access Control for Connections and Credentials](https://docs.layer5.io/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials): the owner, members of teams assigned to a workspace that holds the environment, and holders of View All Organizations. Access through a workspace is read-only.
 
-The feature matrix lists environments under the Enterprise plan. Layer5 Cloud does not refuse environment actions because of the plan. The keys are View Environment, Create Environment, Edit Environment, Delete Environment, Assign connections to environment, Remove connections from environment, and View Connections. See [Default Permissions](/cloud/reference/default-permissions/).
+The feature matrix lists environments under the Enterprise plan. Layer5 Cloud does not refuse environment actions because of the plan. The keys are View Environment, Create Environment, Edit Environment, Delete Environment, Assign connections to environment, Remove connections from environment, and View Connections. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 Every member of an organization can list every environment in it. A list request names one organization. View All Organizations widens it to every organization.
 

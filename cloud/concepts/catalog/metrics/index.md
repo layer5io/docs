@@ -11,7 +11,7 @@ The design catalog can be accessed from the _Layer5 Cloud_ catalog page at [Laye
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Design Capabilities</h4>
-  Designs can be imported, exported, versioned, forked, merged, snapshotted, published, shared, embedded, templatized, and more. Learn more about <a href="/kanvas/getting-started/">Designs</a>
+  Designs can be imported, exported, versioned, forked, merged, snapshotted, published, shared, embedded, templatized, and more. Learn more about <a href="https://docs.layer5.io/kanvas/getting-started/">Designs</a>
 </div>
 
 
@@ -49,4 +49,4 @@ The counters are lifetime totals.
 - **Edits do not reset them.** Changing a design keeps its counts.
 - **Best effort.** If recording a count fails, the action itself still succeeds, so a counter can undercount slightly.
 
-The same five counters appear on catalog cards and drive the [Leaderboard](/cloud/concepts/catalog/leaderboard/), which is the catalog sorted by one counter. By default that sort is Opens, highest first.
+The same five counters appear on catalog cards and drive the [Leaderboard](https://docs.layer5.io/cloud/concepts/catalog/leaderboard/), which is the catalog sorted by one counter. By default that sort is Opens, highest first.

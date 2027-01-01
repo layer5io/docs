@@ -85,7 +85,7 @@ To copy and paste, you can use keyboard shortcuts:
 
 To copy and paste:
 
-1. Use [keyboard shortcuts](/kanvas/reference/keyboard-shortcuts/)
+1. Use [keyboard shortcuts](https://docs.layer5.io/kanvas/reference/keyboard-shortcuts/)
 1. Use the right-click menu
 
 <!-- Image needed -->

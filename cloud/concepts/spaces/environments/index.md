@@ -13,13 +13,13 @@ Group connections the way you deploy: one environment per pipeline stage, region
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Looking for Practical Environment Management?</h4>
-  For step-by-step instructions on how to view, create, and edit environments, and how to assign connections to an environment or remove them from it, see the <a href="/cloud/guides/workspaces/managing-environments/">Managing Environments</a> guide.
+  For step-by-step instructions on how to view, create, and edit environments, and how to assign connections to an environment or remove them from it, see the <a href="https://docs.layer5.io/cloud/guides/workspaces/managing-environments/">Managing Environments</a> guide.
 </div>
 
 
 ### Assigning Resources to Environments
 
-Assign any number of Connections to an environment whether that Connection is managed or unmanaged (see [MeshSync](https://docs.meshery.io/concepts/architecture/meshsync) to learn more about managed and unmanaged Connections). In-turn, assign any number of Environments to one or more [Workspaces](/cloud/concepts/spaces/workspaces/). Connections (and any associated Credentials) that are assigned to an Environment become immediately available for use in any associated Workspace.
+Assign any number of Connections to an environment whether that Connection is managed or unmanaged (see [MeshSync](https://docs.meshery.io/concepts/architecture/meshsync) to learn more about managed and unmanaged Connections). In-turn, assign any number of Environments to one or more [Workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/). Connections (and any associated Credentials) that are assigned to an Environment become immediately available for use in any associated Workspace.
 
 ### Sharing Resources between Environments
 
@@ -27,7 +27,7 @@ Environments can share resources. For example, you might create an environment n
 
 ### Deleting an Environment
 
-Deleting an environment does not delete any resources (e.g. connections) currently contained in the environment. Resources that belong to other environments will continue to belong to those other environments. Learn more about the behavior of [lifecycle of connections](https://docs.meshery.io/concepts/logical/connections). For the steps themselves, see [Delete an Environment](/cloud/guides/workspaces/managing-environments/#delete-an-environment).
+Deleting an environment does not delete any resources (e.g. connections) currently contained in the environment. Resources that belong to other environments will continue to belong to those other environments. Learn more about the behavior of [lifecycle of connections](https://docs.meshery.io/concepts/logical/connections). For the steps themselves, see [Delete an Environment](https://docs.layer5.io/cloud/guides/workspaces/managing-environments/#delete-an-environment).
 
 ## Summary
 
@@ -37,7 +37,7 @@ Environments represent a collection of resources in the form of Connections - bo
 
 - **Logical Grouping** Environments allow you to logically group related connections and their associated credentials. This makes it easier to manage, share, and work with a subset of resources instead of dealing with all your connections individually.
 
-- **Resource Sharing** Environments can be seamlessly assigned to [Workspaces](/cloud/concepts/spaces/workspaces/), another essential concept in Meshery. When you assign an Environment to a Workspace, you enable resource sharing among team members. This collaborative approach simplifies the sharing of connections and resources, making it easier to work together in cloud native environments.
+- **Resource Sharing** Environments can be seamlessly assigned to [Workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/), another essential concept in Meshery. When you assign an Environment to a Workspace, you enable resource sharing among team members. This collaborative approach simplifies the sharing of connections and resources, making it easier to work together in cloud native environments.
 
 ## Key Components
 
@@ -59,9 +59,9 @@ Access to a Connection, and therefore to its associated Credentials, is granted 
 
 1. **Direct ownership**  -  the Connection's owner (User ID) matches the current user's ID. Ownership grants full read and write access, including deleting the Connection and its Credentials.
 2. **Indirect access through a shared Workspace**  -  the Connection is assigned to an Environment linked to a Workspace, and the current user belongs to a Team with access to that Workspace. This grants **read-only** access; Team membership alone does not grant the right to modify or delete the Connection or its Credentials.
-3. **The "View All Organizations" key**  -  a user holding this [key](/cloud/concepts/identity-and-security/keys/) can access every Connection and Credential across all organizations, bypassing the ownership and Team checks above.
+3. **The "View All Organizations" key**  -  a user holding this [key](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) can access every Connection and Credential across all organizations, bypassing the ownership and Team checks above.
 
-> Designs and Views are governed by a separate mechanism  -  resource-access mappings  -  rather than inheriting through Workspace/Team membership. See [Identity and Security → Security Boundaries](/cloud/concepts/identity-and-security/#security-boundaries) for how these mechanisms fit together.
+> Designs and Views are governed by a separate mechanism  -  resource-access mappings  -  rather than inheriting through Workspace/Team membership. See [Identity and Security → Security Boundaries](https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries) for how these mechanisms fit together.
 
 ## Example: Orbital Labs Environment Setup
 
@@ -82,7 +82,7 @@ The following illustrates how Five and Zara set up multi-cloud environments at O
 
 Five connects Orbital Labs' primary AWS production environment to Layer5 Cloud:
 
-1. Navigate to **Environments** and click **Create** (see [Create an Environment](/cloud/guides/workspaces/managing-environments/#create-an-environment))
+1. Navigate to **Environments** and click **Create** (see [Create an Environment](https://docs.layer5.io/cloud/guides/workspaces/managing-environments/#create-an-environment))
 2. Name it `prod-aws` and save
 3. Add connections one at a time  -  each connection is a discrete cloud resource:
    - **EKS cluster**: the compute layer for deployed workloads
@@ -114,7 +114,7 @@ Both environments are now readable by teams assigned to the `orbital-production`
 
 ## Choosing an environment at deploy time
 
-Deploying a design happens in Kanvas. The deploy action offers environments from your organization's whole list at the moment you deploy. The workspace the design sits in does not limit that choice, so a design in a staging workspace can still be deployed to a production environment. Choose the target deliberately. See [Deploying Designs](/kanvas/tasks/designs/deploying-designs/).
+Deploying a design happens in Kanvas. The deploy action offers environments from your organization's whole list at the moment you deploy. The workspace the design sits in does not limit that choice, so a design in a staging workspace can still be deployed to a production environment. Choose the target deliberately. See [Deploying Designs](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/).
 
 ## Platform-provisioned environments
 
@@ -138,7 +138,7 @@ Every environment you create is an ordinary environment.
 
 ## Permissions
 
-Every environment action is checked in the organization that owns the environment. The keys are View Environment, Create Environment, Edit Environment, Delete Environment, Assign connections to environment, Remove connections from environment, Assign environment to workspace, and Remove environment from workspace. Default holders are in [Default Permissions](/cloud/reference/default-permissions/).
+Every environment action is checked in the organization that owns the environment. The keys are View Environment, Create Environment, Edit Environment, Delete Environment, Assign connections to environment, Remove connections from environment, Assign environment to workspace, and Remove environment from workspace. Default holders are in [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 The feature matrix lists environments under the Enterprise plan. Layer5 Cloud does not refuse environment actions by plan: creating, editing, deleting, and assigning environments are governed only by the permissions above.
 

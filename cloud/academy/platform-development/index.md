@@ -29,7 +29,7 @@ Content repositories automatically import this theme as a Go Module. As a conten
 
 This is the "starter kit" for anyone new to creating Academy content. It provides a pre-configured site that new organizations can fork to get started quickly.
 
-> [Learn How](/cloud/academy/creating-content/creating-your-learning-path/) to create your own learning path
+> [Learn How](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/) to create your own learning path
 
 This content repository doesn't build the final website itself. Instead, it uses an automated workflow to act as a "gatekeeper" for new content. When you create a new GitHub Release, it triggers the following process:
 

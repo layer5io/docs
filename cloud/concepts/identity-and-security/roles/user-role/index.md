@@ -54,7 +54,7 @@
 </ul>
 <p><strong>What permissions does this role have?</strong></p>
 <ul>
-<li>Check <a href="/cloud/reference/default-permissions/">Permissions Reference</a></li>
+<li>Check <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Permissions Reference</a></li>
 </ul>
 </p>
       </div>

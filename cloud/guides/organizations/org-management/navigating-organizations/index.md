@@ -29,7 +29,7 @@ Layer5 Cloud resolves the organization for each request from these sources, in t
 
 ### 1. Domain (Session Organization)
 
-When you access Layer5 Cloud through a specific domain configured for an organization, the domain's organization supplies the branding, and you work in that organization or in one of the organizations beneath it. A selection you make in the switcher applies on that domain only when it names an organization in that tree that you belong to; a selection outside the tree is ignored there. The host is matched exactly, with the protocol and port removed. A sign-in page on that domain shows that organization's branding, uses its identity provider, and applies its open invitation. Resolving by domain does not check membership. Every guarded action still checks the permissions you hold in that organization. The full resolution order on a custom domain, including the exception for an explicit `X-Current-Orgid` header, is in [On a custom domain](/cloud/guides/organizations/org-management/#on-a-custom-domain).
+When you access Layer5 Cloud through a specific domain configured for an organization, the domain's organization supplies the branding, and you work in that organization or in one of the organizations beneath it. A selection you make in the switcher applies on that domain only when it names an organization in that tree that you belong to; a selection outside the tree is ignored there. The host is matched exactly, with the protocol and port removed. A sign-in page on that domain shows that organization's branding, uses its identity provider, and applies its open invitation. Resolving by domain does not check membership. Every guarded action still checks the permissions you hold in that organization. The full resolution order on a custom domain, including the exception for an explicit `X-Current-Orgid` header, is in [On a custom domain](https://docs.layer5.io/cloud/guides/organizations/org-management/#on-a-custom-domain).
 
 The deployment's own base host, IP addresses, and the provider's reserved domains are never treated as custom domains. A domain belongs to at most one organization, including deleted organizations. Lookups are cached for five minutes.
 
@@ -45,7 +45,7 @@ Layer5 Cloud does not read an organization from the query string or from any oth
 
 ### 4. API Parameter (Managed Organizations)
 
-API clients name the organization with the `X-Current-Orgid` header. That header is the second source, after the domain and ahead of the saved preference and the browser session. The value must name an organization you are a live member of, unless you hold View All Organizations, in which case you can name any organization or `all`. The request format is in the [API reference](/cloud/reference/api-reference/).
+API clients name the organization with the `X-Current-Orgid` header. That header is the second source, after the domain and ahead of the saved preference and the browser session. The value must name an organization you are a live member of, unless you hold View All Organizations, in which case you can name any organization or `all`. The request format is in the [API reference](https://docs.layer5.io/cloud/reference/api-reference/).
 
 ## Switching Organizations
 
@@ -96,5 +96,5 @@ Your roles and permissions are organization-scoped. This means:
 - Administrative capabilities in one organization do not automatically grant administrative access in another.
 - Team memberships and their associated permissions follow the selected organization. A role held in a team applies across every organization that team is mapped into.
 
-For more details about roles and permissions, see the [Roles documentation](/cloud/concepts/identity-and-security/roles/).
+For more details about roles and permissions, see the [Roles documentation](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 

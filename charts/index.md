@@ -6,7 +6,7 @@
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Repository Only</h4>
   <p>This page only contains a brief synopsis of the Helm repository.</p>
-<p>See the <a href="/cloud/guides/self-hosted/">Self-Hosted section</a> of the Layer5 Cloud documentation for deployment prerequisites, considerations, and instructions.</p>
+<p>See the <a href="https://docs.layer5.io/cloud/guides/self-hosted/">Self-Hosted section</a> of the Layer5 Cloud documentation for deployment prerequisites, considerations, and instructions.</p>
 
 </div>
 
@@ -21,8 +21,8 @@ Contained in the Layer5 Helm repository is the [Meshery Remote Provider](https:/
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Complete Deployment Instructions</h4>
-  <p>Layer5 Cloud&rsquo;s Helm chart supports a number of <a href="/cloud/guides/self-hosted/deployment/helm-chart-values/">configuration options</a></p>
-<p>See the <a href="/cloud/guides/self-hosted/">Self-Hosted section</a> of the Layer5 Cloud documentation for deployment prerequisites, considerations, and instructions.</p>
+  <p>Layer5 Cloud&rsquo;s Helm chart supports a number of <a href="https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/">configuration options</a></p>
+<p>See the <a href="https://docs.layer5.io/cloud/guides/self-hosted/">Self-Hosted section</a> of the Layer5 Cloud documentation for deployment prerequisites, considerations, and instructions.</p>
 
 </div>
 

@@ -55,7 +55,7 @@
 </ul>
 <p><strong>What permissions does this role have?</strong></p>
 <ul>
-<li>Check <a href="/cloud/reference/default-permissions/">Permissions Reference</a></li>
+<li>Check <a href="https://docs.layer5.io/cloud/reference/default-permissions/">Permissions Reference</a></li>
 </ul>
 </p>
       </div>
@@ -64,7 +64,7 @@
 </div>
 
 
-Layer5 Cloud has no Organization Billing Manager role. The other organization-scoped roles are User, Workspace Admin, Workspace Manager, Academy Admin, and Academy Learner. Organization Admins assign them. Provider Admin can assign any of them. See [Roles](/cloud/concepts/identity-and-security/roles/).
+Layer5 Cloud has no Organization Billing Manager role. The other organization-scoped roles are User, Workspace Admin, Workspace Manager, Academy Admin, and Academy Learner. Organization Admins assign them. Provider Admin can assign any of them. See [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 
 The owner of an organization is not a role. Ownership cannot be transferred. The owner can delete the organization. An Organization Admin who is not the owner cannot. A role write replaces the member's roles in that scope. An empty list removes every organization role and keeps the membership. Provider roles cannot be granted in an organization row.
 

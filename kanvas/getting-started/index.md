@@ -20,12 +20,12 @@ Anonymous users can author designs and save them into a guest account. Sharing o
 
 ## Start here
 
-1. [Starting from scratch](/kanvas/getting-started/starting-scratch/) — open Designer and create your first design.
-2. [Importing a Design](/kanvas/getting-started/import-designs/) — bring in Kubernetes, Helm, Compose, or existing Meshery designs.
-3. [Working with Components](/kanvas/getting-started/working-with-components/) — configure, copy, and arrange components on the canvas.
-4. [Creating Relationships](/kanvas/getting-started/creating-relationships/) — connect components with context-aware edges.
+1. [Starting from scratch](https://docs.layer5.io/kanvas/getting-started/starting-scratch/) — open Designer and create your first design.
+2. [Importing a Design](https://docs.layer5.io/kanvas/getting-started/import-designs/) — bring in Kubernetes, Helm, Compose, or existing Meshery designs.
+3. [Working with Components](https://docs.layer5.io/kanvas/getting-started/working-with-components/) — configure, copy, and arrange components on the canvas.
+4. [Creating Relationships](https://docs.layer5.io/kanvas/getting-started/creating-relationships/) — connect components with context-aware edges.
 
-Choose **Designer** when you are authoring infrastructure; switch to **Operator** when you are inspecting live clusters. See the [Kanvas overview](/kanvas/) for the mode chooser.
+Choose **Designer** when you are authoring infrastructure; switch to **Operator** when you are inspecting live clusters. See the [Kanvas overview](https://docs.layer5.io/kanvas/) for the mode chooser.
 
 ## Use Kanvas for your diagrams
 
@@ -78,5 +78,5 @@ Validation checks every component against its schema and does not contact a clus
 
 Validate Design permits both validation and dry runs. Deploy Design permits deploying. Undeploy Design permits undeploying. Those actions are disabled while the design is empty. Switching to Operator with unsaved changes asks "You have unsaved changes. Are you sure you want to leave?" A design's Operator view is named after the design, with `-View` appended, and filters on `design.meshery.io/id`.
 
-The steps live on [Validating Designs](/kanvas/tasks/designs/validating-designs/), [Dry Running a Design](/kanvas/tasks/designs/dry-running-a-design/), [Deploying Designs](/kanvas/tasks/designs/deploying-designs/), and [Undeploying Designs](/kanvas/tasks/designs/undeploying-designs/).
+The steps live on [Validating Designs](https://docs.layer5.io/kanvas/tasks/designs/validating-designs/), [Dry Running a Design](https://docs.layer5.io/kanvas/tasks/designs/dry-running-a-design/), [Deploying Designs](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/), and [Undeploying Designs](https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/).
 

@@ -10,7 +10,7 @@ The [catalog](https://cloud.layer5.io/catalog) is a public collection of designs
 
 Cloning needs the Clone Design permission. These built-in roles hold it, and they also hold View Designs: the User role, Team Admin, Workspace Admin, Organization Admin, and Provider Admin. If your role lacks Clone Design, the clone action is shown disabled.
 
-1. Open the [catalog](https://cloud.layer5.io/catalog). You can do this before you have an account. To clone, sign in to [Layer5 Cloud](https://cloud.layer5.io) first. If you do not have an account, follow [Setting up a Layer5 account](/cloud/getting-started/getting-started-with-layer5-account/).
+1. Open the [catalog](https://cloud.layer5.io/catalog). You can do this before you have an account. To clone, sign in to [Layer5 Cloud](https://cloud.layer5.io) first. If you do not have an account, follow [Setting up a Layer5 account](https://docs.layer5.io/cloud/getting-started/getting-started-with-layer5-account/).
 2. Search by technology or type. Sort by **Most Cloned** or **Most Downloaded** to see what other people rely on most. Each design card shows a summary. Opening a design shows its full details. You can also download a design to work with it outside Layer5 Cloud.
 3. Pick the organization and the workspace the copy should land in, for example **My Workspace** in **My Organization**. A clone lands in the workspace you have selected, in the organization you have selected. You must have one specific organization selected. Cloning in the all-organizations scope is refused.
 4. Clone the design from its catalog entry.
@@ -48,5 +48,5 @@ A clone is a separate, private design that you own. It starts from the original'
 
 Your copy is ready when a design named after the original with " (Copy)" appended appears in the workspace you selected, owned by you and private.
 
-To move that copy into a workspace your team shares, follow [Set up your organization](/cloud/getting-started/#set-up-your-organization). To edit it, open [Kanvas](/kanvas/). How the catalog publishes and lists designs is covered in [Catalog](/cloud/concepts/catalog/).
+To move that copy into a workspace your team shares, follow [Set up your organization](https://docs.layer5.io/cloud/getting-started/#set-up-your-organization). To edit it, open [Kanvas](https://docs.layer5.io/kanvas/). How the catalog publishes and lists designs is covered in [Catalog](https://docs.layer5.io/cloud/concepts/catalog/).
 

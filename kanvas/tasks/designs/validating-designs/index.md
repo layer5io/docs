@@ -320,7 +320,7 @@ Validation runs in the browser, needs no cluster, and changes nothing. It is dis
 
 ## Validation Events
 
-Kanvas records each design validation as a `pattern/validate` event in Meshery's events list. The event identifies the design, links to it, and reports either the result or why validation could not run. For how Meshery shows and manages events, see [Using the Notification Center for Troubleshooting](/kanvas/tasks/designs/deploying-designs/#using-the-notification-center-for-troubleshooting).
+Kanvas records each design validation as a `pattern/validate` event in Meshery's events list. The event identifies the design, links to it, and reports either the result or why validation could not run. For how Meshery shows and manages events, see [Using the Notification Center for Troubleshooting](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/#using-the-notification-center-for-troubleshooting).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>

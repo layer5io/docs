@@ -3,18 +3,18 @@
 > References for using Layer5 Cloud’s various features and components.
 
 
-These pages state facts about Layer5 Cloud: which plan includes a capability, which role holds a permission, and how to call the REST API. Start with [Concepts](/cloud/concepts/) for how the pieces fit together.
+These pages state facts about Layer5 Cloud: which plan includes a capability, which role holds a permission, and how to call the REST API. Start with [Concepts](https://docs.layer5.io/cloud/concepts/) for how the pieces fit together.
 
 | Page | Use it to |
 |---|---|
-| [Default Permissions](/cloud/reference/default-permissions/) | Find out which default role holds a permission in the permission list. |
-| [Keys](/cloud/concepts/identity-and-security/keys/) | See how a key reaches a user, which security keys the server enforces, and the key endpoints. |
-| [Keychains](/cloud/concepts/identity-and-security/keychains/) | See who can change a keychain and the keychain endpoints. |
-| [Sessions](/cloud/concepts/identity-and-security/sessions/) | Check session lifetimes, cookies, and how to sign out a session. |
-| [Tokens](/cloud/concepts/identity-and-security/tokens/) | Create, list, rotate, and revoke API tokens. |
-| [Cloud API](/cloud/reference/api-reference/) | Authenticate, set the organization, page through results, and handle errors. |
-| [Public Event Feed](/cloud/reference/api-reference/public-event-feed/) | Retrieve publicly shared events and understand visibility, privacy, and sharing preferences. |
-| [Rate limits](/cloud/reference/api-reference/rate-limits/) | Check which API routes are rate limited, the limit for each route family, and how to handle HTTP 429. |
+| [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) | Find out which default role holds a permission in the permission list. |
+| [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) | See how a key reaches a user, which security keys the server enforces, and the key endpoints. |
+| [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/) | See who can change a keychain and the keychain endpoints. |
+| [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/) | Check session lifetimes, cookies, and how to sign out a session. |
+| [Tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/) | Create, list, rotate, and revoke API tokens. |
+| [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/) | Authenticate, set the organization, page through results, and handle errors. |
+| [Public Event Feed](https://docs.layer5.io/cloud/reference/api-reference/public-event-feed/) | Retrieve publicly shared events and understand visibility, privacy, and sharing preferences. |
+| [Rate limits](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/) | Check which API routes are rate limited, the limit for each route family, and how to handle HTTP 429. |
 
 ## Security permission keys {#permission-keys}
 
@@ -37,7 +37,7 @@ Provider Admin holds every key. The table lists the default holders of the other
 | Delete Keychain | Deleting a keychain | None | Interface and server. The server also requires the Provider Admin role. |
 | Assign Keychains to Roles | Adding or removing a keychain on a role | None | Server. The server also requires the Provider Admin role. |
 
-Roles that hold the keys come from the default keychains: View keys sit in User View, Delete Token in Security Management, Create Token and Download Token in Security Management and User Edit, and the key and keychain management keys, including Assign Keychains to Roles, in Provider Management. Where the server requires the Provider Admin role, it checks the role across the whole deployment, not the role held in one organization. See [Default Permissions](/cloud/reference/default-permissions/) for the role matrix, and [Keys](/cloud/concepts/identity-and-security/keys/), [Keychains](/cloud/concepts/identity-and-security/keychains/), [Sessions](/cloud/concepts/identity-and-security/sessions/), and [Tokens](/cloud/concepts/identity-and-security/tokens/) for lifetimes, cookies, and endpoints.
+Roles that hold the keys come from the default keychains: View keys sit in User View, Delete Token in Security Management, Create Token and Download Token in Security Management and User Edit, and the key and keychain management keys, including Assign Keychains to Roles, in Provider Management. Where the server requires the Provider Admin role, it checks the role across the whole deployment, not the role held in one organization. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for the role matrix, and [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/), [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/), [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/), and [Tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/) for lifetimes, cookies, and endpoints.
 
 ## Visibility rules {#visibility-rules}
 
@@ -66,7 +66,7 @@ The matrix has one column for each of the four Layer5 plans: Free, Team Designer
 
 The matrix is taken from the Layer5 product feature list. It lists the capabilities that have a documentation page. A capability that does not appear here is not necessarily unavailable. Check the page that documents it.
 
-This section covers the Layer5 Cloud categories. For design, deployment, collaboration, and performance capabilities, see [Kanvas reference](/kanvas/reference/).
+This section covers the Layer5 Cloud categories. For design, deployment, collaboration, and performance capabilities, see [Kanvas reference](https://docs.layer5.io/kanvas/reference/).
 
 ### Capabilities by plan
 
@@ -165,23 +165,23 @@ Layer5 Cloud enforces four limits today: components per design, schedules create
 
 When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. To proceed, reduce the number of components in the design or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
 
-Schedules created per day are counted per organization since midnight UTC, deleted schedules included, whoever created them. No role or key lifts the limit. A create at the limit is refused with HTTP 429, and the `Retry-After` header gives the seconds to the next UTC midnight. See [Schedule creates per day](/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
+Schedules created per day are counted per organization since midnight UTC, deleted schedules included, whoever created them. No role or key lifts the limit. A create at the limit is refused with HTTP 429, and the `Retry-After` header gives the seconds to the next UTC midnight. See [Schedule creates per day](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
 
-Content items created per day are counted per organization since midnight UTC, deleted items included, whoever created them. Pending media uploads per member count only uploads still in the `pending` state, per member in each organization, so completing, deleting or expiring an upload frees a slot. See [Content item creates per day](/cloud/reference/api-reference/rate-limits/#content-item-creates-per-day) and [Pending media uploads per member](/cloud/reference/api-reference/rate-limits/#pending-media-uploads-per-member).
+Content items created per day are counted per organization since midnight UTC, deleted items included, whoever created them. Pending media uploads per member count only uploads still in the `pending` state, per member in each organization, so completing, deleting or expiring an upload frees a slot. See [Content item creates per day](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#content-item-creates-per-day) and [Pending media uploads per member](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#pending-media-uploads-per-member).
 
-Layer5 Cloud records the other quantities in the table and lists them through the entitlements API (`GET /api/entitlement/features`), but it does not refuse an action because of any of them. For the API's base URL and authentication, see the [Cloud API](/cloud/reference/api-reference/).
+Layer5 Cloud records the other quantities in the table and lists them through the entitlements API (`GET /api/entitlement/features`), but it does not refuse an action because of any of them. For the API's base URL and authentication, see the [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/).
 
 ### Availability depends on more than your plan
 
 #### Your role
 
-Authorization in Layer5 Cloud is by permission key. Each role you hold grants a set of keys, and your effective permissions are the union of the keys from every role you hold in the organization you are working in. An action your role does not grant is refused with HTTP 403, even when your plan includes the capability. See [Default Permissions](/cloud/reference/default-permissions/) for which role holds which permission.
+Authorization in Layer5 Cloud is by permission key. Each role you hold grants a set of keys, and your effective permissions are the union of the keys from every role you hold in the organization you are working in. An action your role does not grant is refused with HTTP 403, even when your plan includes the capability. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for which role holds which permission.
 
-Two plan rules also need a key. On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission, held by Organization Admin and Provider Admin by default. Without it the request is refused with HTTP 403 and code `meshery_cloud-3961`. See [Live engagement schedules](/cloud/reference/api-reference/rate-limits/#live-engagement-schedules). On the same plan, a new or content-changing write to a content item under an inherited approval policy is held for approval when its caller lacks that permission. See [Held content item writes](/cloud/reference/api-reference/rate-limits/#held-content-item-writes).
+Two plan rules also need a key. On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission, held by Organization Admin and Provider Admin by default. Without it the request is refused with HTTP 403 and code `meshery_cloud-3961`. See [Live engagement schedules](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#live-engagement-schedules). On the same plan, a new or content-changing write to a content item under an inherited approval policy is held for approval when its caller lacks that permission. See [Held content item writes](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#held-content-item-writes).
 
 #### Where your deployment runs
 
-Layer5 Cloud runs either as the hosted service that Layer5 operates or as a [self-hosted deployment](/cloud/guides/self-hosted/) that you operate. Self-hosted Deployment is listed under the Enterprise plan in the Support and Deployment table. The difference that matters most for availability is provider administration. The Provider Admin role administers the deployment and passes every permission check. On a self-hosted deployment, your operators assign it.
+Layer5 Cloud runs either as the hosted service that Layer5 operates or as a [self-hosted deployment](https://docs.layer5.io/cloud/guides/self-hosted/) that you operate. Self-hosted Deployment is listed under the Enterprise plan in the Support and Deployment table. The difference that matters most for availability is provider administration. The Provider Admin role administers the deployment and passes every permission check. On a self-hosted deployment, your operators assign it.
 
 #### Custom roles
 
@@ -195,5 +195,5 @@ The component limit, the daily schedule limit, the daily content item limit and 
 
 ### Support by plan
 
-The support channels and response commitments each plan includes are listed in [Support](/cloud/getting-started/support/).
+The support channels and response commitments each plan includes are listed in [Support](https://docs.layer5.io/cloud/getting-started/support/).
 

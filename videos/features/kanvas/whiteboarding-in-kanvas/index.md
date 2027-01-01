@@ -24,14 +24,14 @@ At 2:47 AM, checkout latency is climbing and the architecture diagram cannot be 
 
 ## What You Will See
 
-- **Three tool modes.** Default mode selects, moves, and configures; Pencil mode draws freeform notes without connecting components; Connector mode (<kbd>Command</kbd>+<kbd>E</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd>) draws annotation edges that explain relationships and flow. See [Understanding Tool Modes](/kanvas/designer/understanding-tool-modes/).
-- **Shapes.** A warning shape dropped from the shapes palette, then switched to a different outline without rebuilding it. See [Working with Canvas Objects](/kanvas/designer/canvas-objects/).
-- **Annotation edges.** The request flow traced with edges, then styled with a dashed line, arrowheads, and the marching ants animation. See [Whiteboarding](/kanvas/designer/whiteboarding/).
+- **Three tool modes.** Default mode selects, moves, and configures; Pencil mode draws freeform notes without connecting components; Connector mode (<kbd>Command</kbd>+<kbd>E</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd>) draws annotation edges that explain relationships and flow. See [Understanding Tool Modes](https://docs.layer5.io/kanvas/designer/understanding-tool-modes/).
+- **Shapes.** A warning shape dropped from the shapes palette, then switched to a different outline without rebuilding it. See [Working with Canvas Objects](https://docs.layer5.io/kanvas/designer/canvas-objects/).
+- **Annotation edges.** The request flow traced with edges, then styled with a dashed line, arrowheads, and the marching ants animation. See [Whiteboarding](https://docs.layer5.io/kanvas/designer/whiteboarding/).
 - **Styling is not configuration.** Fill, borders, text, edges, and animation change how the design looks, never how it is configured.
 - **Evidence on the canvas.** A Grafana panel image and the runbook text placed beside the affected path, so the metric, the guidance, and the architecture share one frame.
-- **The fix, made in the design.** A connection-pool setting raised in the component's configuration, then validated and deployed. See [Configuring Components](/kanvas/designer/configuring-components/), [Validating Designs](/kanvas/tasks/designs/validating-designs/), and [Deploying Designs](/kanvas/tasks/designs/deploying-designs/).
-- **Annotations as a layer.** Hide the annotations and the infrastructure stays; show them again and the context is intact. See [Layout and Layers](/kanvas/designer/layout-and-layers/).
-- **Real-time collaboration.** Every cursor and every edit stays visible to the whole team. See [Collaborative Editing](/kanvas/tutorials/collaborative-editing/).
+- **The fix, made in the design.** A connection-pool setting raised in the component's configuration, then validated and deployed. See [Configuring Components](https://docs.layer5.io/kanvas/designer/configuring-components/), [Validating Designs](https://docs.layer5.io/kanvas/tasks/designs/validating-designs/), and [Deploying Designs](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/).
+- **Annotations as a layer.** Hide the annotations and the infrastructure stays; show them again and the context is intact. See [Layout and Layers](https://docs.layer5.io/kanvas/designer/layout-and-layers/).
+- **Real-time collaboration.** Every cursor and every edit stays visible to the whole team. See [Collaborative Editing](https://docs.layer5.io/kanvas/tutorials/collaborative-editing/).
 
 ## Transcript
 

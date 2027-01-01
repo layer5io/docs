@@ -20,7 +20,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/collaborative-editing/">Collaborative Editing</a> — share a design, set Private or Public visibility, invite collaborators, and review with comments.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/collaborative-editing/">Collaborative Editing</a> — share a design, set Private or Public visibility, invite collaborators, and review with comments.</p>
 </p>
       </div>
   </div>
@@ -31,7 +31,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/publishing-to-catalog/">Publishing to Catalog</a> — publish from Details → Publish to Catalog, then follow review and Catalog visibility.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/publishing-to-catalog/">Publishing to Catalog</a> — publish from Details → Publish to Catalog, then follow review and Catalog visibility.</p>
 </p>
       </div>
   </div>
@@ -48,7 +48,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p>Hands-on Playground tutorials for pods, deployments, services, and more — plus a <a href="/kanvas/tutorials/kubernetes/kubernetes-request-flow/">visual request-flow walkthrough</a>. Start at the <a href="/kanvas/tutorials/kubernetes/">Kubernetes tutorials hub</a>.</p>
+        <p>Hands-on Playground tutorials for pods, deployments, services, and more — plus a <a href="https://docs.layer5.io/kanvas/tutorials/kubernetes/kubernetes-request-flow/">visual request-flow walkthrough</a>. Start at the <a href="https://docs.layer5.io/kanvas/tutorials/kubernetes/">Kubernetes tutorials hub</a>.</p>
 </p>
       </div>
   </div>
@@ -59,7 +59,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/data-pipeline-gcp/">Building a GCP Data Pipeline Design</a> — model Pub/Sub, Dataflow, BigQuery, and GKE in Designer.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/data-pipeline-gcp/">Building a GCP Data Pipeline Design</a> — model Pub/Sub, Dataflow, BigQuery, and GKE in Designer.</p>
 </p>
       </div>
   </div>
@@ -70,7 +70,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/stellar-saas-platform/">stellar-saas-platform</a> — share and review designs across organizations.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/stellar-saas-platform/">stellar-saas-platform</a> — share and review designs across organizations.</p>
 </p>
       </div>
   </div>
@@ -85,7 +85,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/aws/deploy-aws-ec2-instances-with-meshery/">Deploy AWS EC2 Instances with Meshery</a> using AWS Controllers for Kubernetes (ACK). See also the <a href="/kanvas/tutorials/aws/">AWS tutorials hub</a>.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/aws/deploy-aws-ec2-instances-with-meshery/">Deploy AWS EC2 Instances with Meshery</a> using AWS Controllers for Kubernetes (ACK). See also the <a href="https://docs.layer5.io/kanvas/tutorials/aws/">AWS tutorials hub</a>.</p>
 </p>
       </div>
   </div>
@@ -96,7 +96,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p>Deploy <a href="/kanvas/tutorials/azure/deploy-azure-resources-with-meshery/">Azure resources</a> and an <a href="/kanvas/tutorials/azure/deploy-azure-storage-account-with-meshery/">Azure Storage Account</a> with ASO. See the <a href="/kanvas/tutorials/azure/">Azure tutorials hub</a>.</p>
+        <p>Deploy <a href="https://docs.layer5.io/kanvas/tutorials/azure/deploy-azure-resources-with-meshery/">Azure resources</a> and an <a href="https://docs.layer5.io/kanvas/tutorials/azure/deploy-azure-storage-account-with-meshery/">Azure Storage Account</a> with ASO. See the <a href="https://docs.layer5.io/kanvas/tutorials/azure/">Azure tutorials hub</a>.</p>
 </p>
       </div>
   </div>
@@ -107,7 +107,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/artifacthub/publish-to-artifacthub/">Publishing Meshery Designs to Artifact Hub</a> — export and publish designs to a repository.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/artifacthub/publish-to-artifacthub/">Publishing Meshery Designs to Artifact Hub</a> — export and publish designs to a repository.</p>
 </p>
       </div>
   </div>
@@ -122,7 +122,7 @@ Kanvas tutorials walk through real-world design scenarios using two fictional or
     </div>
 <div class="card-body">
     <p class="card-text">
-        <p><a href="/kanvas/tutorials/wordpress/embedding-meshery-design-in-wordpress/">Embedding a Meshery Design in a WordPress Post</a> — publish interactive designs on your site.</p>
+        <p><a href="https://docs.layer5.io/kanvas/tutorials/wordpress/embedding-meshery-design-in-wordpress/">Embedding a Meshery Design in a WordPress Post</a> — publish interactive designs on your site.</p>
 </p>
       </div>
   </div>

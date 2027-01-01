@@ -9,15 +9,15 @@
 
 An API token lets software act as you. Scripts, CI/CD pipelines, `mesheryctl`, and other Meshery clients present it to Layer5 Cloud instead of signing in through a browser. Because a token carries your full authority unless you limit it, and stays valid until you delete it unless you give it an expiry, deciding how many tokens to create, who holds them, and when to delete them is a security decision.
 
-A token is a credential bound to your user account. A client sends it as a bearer token in the `Authorization` header of each request. The [Cloud API reference](/cloud/reference/api-reference/) shows the exact form.
+A token is a credential bound to your user account. A client sends it as a bearer token in the `Authorization` header of each request. The [Cloud API reference](https://docs.layer5.io/cloud/reference/api-reference/) shows the exact form.
 
-A token reaches every organization you belong to unless you bind it to one when you create it. Each request chooses the organization it runs in, so a single pipeline token can act in several organizations if you are a member of each. See [Specifying Organization Context](/cloud/reference/api-reference/#specifying-organization-context).
+A token reaches every organization you belong to unless you bind it to one when you create it. Each request chooses the organization it runs in, so a single pipeline token can act in several organizations if you are a member of each. See [Specifying Organization Context](https://docs.layer5.io/cloud/reference/api-reference/#specifying-organization-context).
 
 Layer5 Cloud does not record permissions inside the token. It evaluates your roles at the moment of each call, in the organization of that request. A token created on the Tokens tab can do everything you can do. To give automation narrower authority, create its token through the API and limit it to one or more keychains, such as Content View for read-only access to content. Such a token holds only the keys of those keychains that you also hold. You can also bind it to one organization and give it an expiry. See [Limit a token](#limit-a-token).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">API Tokens Belong to Your User Account</h4>
-  Layer5 Cloud API tokens belong to your user account, not to a specific organization. Unless a token is bound to one organization, a single API token provides access to all organizations you are a member of, similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work. For users who belong to multiple organizations, see <a href="/cloud/reference/api-reference/#specifying-organization-context">Specifying Organization Context</a> in the REST API documentation to learn how to control which organization your API requests operate on.
+  Layer5 Cloud API tokens belong to your user account, not to a specific organization. Unless a token is bound to one organization, a single API token provides access to all organizations you are a member of, similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work. For users who belong to multiple organizations, see <a href="https://docs.layer5.io/cloud/reference/api-reference/#specifying-organization-context">Specifying Organization Context</a> in the REST API documentation to learn how to control which organization your API requests operate on.
 </div>
 
 
@@ -25,7 +25,7 @@ Layer5 Cloud does not record permissions inside the token. It evaluates your rol
 
 Layer5 Cloud REST API uses [OAuth 2.0](https://oauth.net/2/) access tokens for authentication and authorization. Access tokens are opaque tokens that conform to the OAuth 2.0 framework. They are used to authenticate requests to Layer5 APIs and are associated with a user account.
 
-A token remains valid until it is deleted, unless it was given an expiry when it was created. Layer5 Cloud checks the expiry on every request and refuses an expired token the same way it refuses a deleted one. Tokens created on the Tokens tab never expire. This differs from [sessions](/cloud/concepts/identity-and-security/sessions/), which Layer5 Cloud creates at each sign-in and which lapse on their own. A token is the right credential for unattended automation. A session is the right one for a person at a browser.
+A token remains valid until it is deleted, unless it was given an expiry when it was created. Layer5 Cloud checks the expiry on every request and refuses an expired token the same way it refuses a deleted one. Tokens created on the Tokens tab never expire. This differs from [sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/), which Layer5 Cloud creates at each sign-in and which lapse on their own. A token is the right credential for unattended automation. A session is the right one for a person at a browser.
 
 - **Role changes apply at once.** When an administrator grants or removes a role, the next request made with your token reflects the change.
 - **Removing the user ends the token.** If your account is disabled or deleted, Layer5 Cloud refuses every request that presents your tokens.
@@ -86,7 +86,7 @@ The limits are set once, when the token is created. No request changes a token's
 
 ### Choose keychains
 
-Name any keychain you can see: a default keychain, or one you created. `GET /api/auth/keychains?search=<name>` returns a keychain's ID, and `GET /api/auth/keychains/{keychainId}/keys` lists the keys it holds. See [Keychains](/cloud/concepts/identity-and-security/keychains/).
+Name any keychain you can see: a default keychain, or one you created. `GET /api/auth/keychains?search=<name>` returns a keychain's ID, and `GET /api/auth/keychains/{keychainId}/keys` lists the keys it holds. See [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/).
 
 Thirteen default keychains each hold the permissions of one access scope. Twelve of them exist only to limit tokens, and no role holds them. Platform Read is the exception: User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin hold it as shipped, as described below the table.
 
@@ -153,11 +153,11 @@ curl -H "Authorization: Bearer <token>" \
   https://cloud.layer5.io/api/environments
 ```
 
-The token authenticates you, not an organization. It reaches every organization you belong to, unless it is bound to one. Name the organization for each request with the `X-Current-Orgid` header. Layer5 Cloud reads that header name only. See [Specifying Organization Context](/cloud/reference/api-reference/#specifying-organization-context).
+The token authenticates you, not an organization. It reaches every organization you belong to, unless it is bound to one. Name the organization for each request with the `X-Current-Orgid` header. Layer5 Cloud reads that header name only. See [Specifying Organization Context](https://docs.layer5.io/cloud/reference/api-reference/#specifying-organization-context).
 
 An unrestricted token can do what you can do in that organization. A keychain-scoped token can do only the part of that its keychains allow. If your role changes, the token's reach changes on the next request.
 
-For GitHub Actions, store the token as a repository secret. See [Use GitHub Actions](/cloud/guides/integrations/github-actions/).
+For GitHub Actions, store the token as a repository secret. See [Use GitHub Actions](https://docs.layer5.io/cloud/guides/integrations/github-actions/).
 
 ## Deleting tokens
 
@@ -178,19 +178,19 @@ You can delete only your own tokens. The server does not let another user, inclu
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions Required</h4>
-  Deleting a token in the interface requires the <strong>Delete Token</strong> key, which Organization Admin and Provider Admin hold by default. Without it the trash can icon is disabled. See <a href="/cloud/concepts/identity-and-security/keys/">Keys</a>.
+  Deleting a token in the interface requires the <strong>Delete Token</strong> key, which Organization Admin and Provider Admin hold by default. Without it the trash can icon is disabled. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/keys/">Keys</a>.
 </div>
 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sessions Are Deleted the Same Way</h4>
-  Your browser sign-ins are represented by their own tokens and are listed on the <a href="https://cloud.layer5.io/security/sessions">Sessions</a> page rather than here. There the same action is presented as <strong>Logout</strong> instead of Delete, and it ends that session. See <a href="/cloud/concepts/identity-and-security/sessions/">Sessions</a>.
+  Your browser sign-ins are represented by their own tokens and are listed on the <a href="https://cloud.layer5.io/security/sessions">Sessions</a> page rather than here. There the same action is presented as <strong>Logout</strong> instead of Delete, and it ends that session. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/">Sessions</a>.
 </div>
 
 
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Permissions are enforced by the interface</h4>
-  The interface requires Create Token, Delete Token, and Download Token. The Layer5 Cloud server accepts requests to create and delete your own tokens without checking those keys. The restriction is current behavior, not a security boundary. See <a href="/cloud/reference/#permission-keys">security permission keys</a>.
+  The interface requires Create Token, Delete Token, and Download Token. The Layer5 Cloud server accepts requests to create and delete your own tokens without checking those keys. The restriction is current behavior, not a security boundary. See <a href="https://docs.layer5.io/cloud/reference/#permission-keys">security permission keys</a>.
 </div>
 
 
@@ -242,7 +242,7 @@ To make sure a token stops working by a date, give it an expiry when you create 
 
 ## Who can manage tokens by default
 
-Each action on the Tokens tab is governed by a [key](/cloud/concepts/identity-and-security/keys/). Provider Admin holds every key. With the default roles:
+Each action on the Tokens tab is governed by a [key](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/). Provider Admin holds every key. With the default roles:
 
 - **View Tokens**, which opens the Tokens tab, is held by every default user role.
 - **Download Token** is held by User, Team Admin, Workspace Admin, and Organization Admin.
@@ -267,7 +267,7 @@ A Provider Admin can mint a token on behalf of another account. That token appea
 | --- | --- | --- |
 | The create control is disabled | You lack Create Token in the selected organization. | Ask an Organization Admin to create the token or to grant the key through a role. |
 | `401` with "user must be logged in to perform this operation" | The token was revoked, has expired, is malformed, or the header is wrong. | Check the header reads `Authorization: Bearer <token>`. If it does, create a new token. |
-| `403` on a specific action | You lack the permission for that action in the organization named by `X-Current-Orgid`. | Check your role in that organization. See [Default Permissions](/cloud/reference/default-permissions/). |
+| `403` on a specific action | You lack the permission for that action in the organization named by `X-Current-Orgid`. | Check your role in that organization. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/). |
 | A token worked before and now fails | The token was revoked, its expiry passed, or its owner account was removed. | Create a new token from an active account and replace it in the consumer. |
 | `403` with "This token is restricted to keychains and cannot be used for this request" | The token is keychain-scoped, and the route checks no permission key its keychains could hold. | Use a token without keychains for this request. |
 | Meshery Server fails with a token that works for your script | The token is keychain-scoped. Meshery Server does not apply a token's keychains, and Layer5 Cloud refuses the requests they do not cover. | Give Meshery Server a token without keychains. |
@@ -283,7 +283,7 @@ Manage your tokens at [cloud.layer5.io/security/tokens](https://cloud.layer5.io/
 
 ## Token endpoints
 
-Paths sit under `/api` unless noted. Success responses are JSON unless stated. A missing, revoked, or expired credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors](/cloud/reference/api-reference/#errors). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
+Paths sit under `/api` unless noted. Success responses are JSON unless stated. A missing, revoked, or expired credential returns `401` with a JSON body such as `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. The `code` depends on the cause. See [Errors](https://docs.layer5.io/cloud/reference/api-reference/#errors). When Layer5 Cloud cannot read the revocation record, it refuses the request rather than accept a token it cannot check.
 
 | Method and path | Who may call | Behavior |
 | --- | --- | --- |

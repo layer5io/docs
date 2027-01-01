@@ -131,14 +131,14 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 </div>
 
 
-Layer5 Cloud has no Organization Billing Manager role. Organization-scoped roles are Organization Admin, User, Workspace Admin, Workspace Manager, Academy Admin, and Academy Learner. See the pages for [workspace roles](/cloud/concepts/identity-and-security/roles/workspace-roles/), the [user role](/cloud/concepts/identity-and-security/roles/user-role/), and [academy roles](/cloud/concepts/identity-and-security/roles/academy-roles/).
+Layer5 Cloud has no Organization Billing Manager role. Organization-scoped roles are Organization Admin, User, Workspace Admin, Workspace Manager, Academy Admin, and Academy Learner. See the pages for [workspace roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/workspace-roles/), the [user role](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/user-role/), and [academy roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/academy-roles/).
 
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Organization owners as entitlements</h4>
   <p>Owners are not roles. They are a fixed attribute of the organization.</p>
 <p>The creator of an organization is its owner. Ownership cannot be transferred, and the owner cannot be removed. The owner can delete the organization. An Organization Admin who is not the owner cannot. A Provider Admin, or an Organization Admin or owner of the live parent, can also delete it.</p>
 <p>The owner keeps administrator access through ownership even if the Organization Admin role is removed from them. Other members do not.</p>
-<p>For more information, see <a href="/cloud/concepts/identity-and-security/organizations/">Organizations</a>.</p>
+<p>For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/">Organizations</a>.</p>
 
 </div>
 
@@ -208,7 +208,7 @@ Layer5 Cloud has no Organization Billing Manager role. Organization-scoped roles
 
 **Workspace Manager** is a separate organization role. It covers workspace, environment, team, and lifecycle management, plus the designs, environments, and connections inside the workspaces where the user holds the role. It does not include catalog curation. Organization Admins assign it, the same way they assign Workspace Admin.
 
-There is no Workspace Owner role, and creating a workspace does not grant a role that only the creator can hold. Delete Workspace is a permission key, not a privilege reserved to a workspace owner. See [Roles and Permissions](/cloud/reference/default-permissions/).
+There is no Workspace Owner role, and creating a workspace does not grant a role that only the creator can hold. Delete Workspace is a permission key, not a privilege reserved to a workspace owner. See [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 ## Team Roles
 
@@ -274,7 +274,7 @@ Layer5 Cloud has no Team Manager role. Team Admin is the only team-scoped role.
   <p>Team owner is not a role. The user who created the team is its owner. Ownership cannot be transferred, and the owner cannot leave the team.</p>
 <p>Owner alone cannot delete the team, and Team Admin alone cannot delete it. Delete requires an Organization Admin or the organization owner, a Provider Admin, or the person who is both owner and Team Admin of the team.</p>
 <p>Team Admin permissions apply across the organization the team is mapped into, not only inside the team.</p>
-<p>For more information, see <a href="/cloud/concepts/identity-and-security/teams/">Teams</a>.</p>
+<p>For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/teams/">Teams</a>.</p>
 
 </div>
 
@@ -375,7 +375,7 @@ Granting Team Admin to a person who is in the organization but not yet on the te
 
 A request from anyone other than a Provider Admin that includes provider roles skips those rows and reports `<email> unauthorized to assign provider roles`. That message can also appear on an ordinary organization role change made by a non-Provider-Admin, because the provider portion is skipped. It does not mean the organization change failed.
 
-To remove roles, assign the set the person should keep. Removing every role in a scope leaves the membership. To end access to an organization, remove the person from it. See [User Management](/cloud/concepts/identity-and-security/users/user-management/#removing-users-from-an-organization).
+To remove roles, assign the set the person should keep. Removing every role in a scope leaves the membership. To end access to an organization, remove the person from it. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#removing-users-from-an-organization).
 
 ## Confirm a change
 
@@ -419,5 +419,5 @@ A refused action returns HTTP 403 with a JSON body:
 }
 ```
 
-A 403 means the user is signed in but none of their roles in the organization in context holds the required key. See [Roles and Permissions](/cloud/reference/default-permissions/).
+A 403 means the user is signed in but none of their roles in the organization in context holds the required key. See [Roles and Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 

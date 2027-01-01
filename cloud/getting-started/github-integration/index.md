@@ -8,15 +8,15 @@
 
 The GitHub integration connects your GitHub account to Layer5 Cloud through the Layer5 GitHub App. Once connected, you can browse the repositories you granted, pick Kubernetes manifests, Helm charts, Docker Compose files, Kustomize, and Meshery designs, and import each file as a design. The same connection can also install a pull-request snapshot workflow.
 
-Use it when your infrastructure already lives in Git. For a one-off file, [import it directly](/kanvas/getting-started/import-designs/) instead.
+Use it when your infrastructure already lives in Git. For a one-off file, [import it directly](https://docs.layer5.io/kanvas/getting-started/import-designs/) instead.
 
-You can also connect and import without leaving Kanvas, from **Import from GitHub** in its File menu. See [Importing from GitHub](/kanvas/getting-started/import-designs/#import-from-github).
+You can also connect and import without leaving Kanvas, from **Import from GitHub** in its File menu. See [Importing from GitHub](https://docs.layer5.io/kanvas/getting-started/import-designs/#import-from-github).
 
 You need:
 
 - A Layer5 Cloud account.
 - A GitHub account that can install a GitHub App on the user or organization that owns the repositories. For an organization, an owner may have to approve the installation.
-- The View Connections permission, which shows the Integrations area. See [Default Permissions](/cloud/reference/default-permissions/).
+- The View Connections permission, which shows the Integrations area. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 The hosted service at cloud.layer5.io provides the Layer5 GitHub App. A self-hosted deployment uses its own App. See [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements).
 
@@ -38,7 +38,7 @@ The wizard has seven stages.
 
 If you open the GitHub card's connection count before you have connected, the **GitHub Connections** window reads "No GitHub connections yet". Click **Connect GitHub** there to start the wizard.
 
-The three optional stages are covered in [Kanvas Snapshot](/kanvas/concepts/kanvas-snapshot/).
+The three optional stages are covered in [Kanvas Snapshot](https://docs.layer5.io/kanvas/concepts/kanvas-snapshot/).
 
 ### Access Integrations Page from the Meshery Extensions Page
 
@@ -75,7 +75,7 @@ These steps are optional. They commit a workflow so pull requests can show a Kan
 
 1. **Select Designs**. Select the design from the repository you want to enable snapshots for, then click **Next**.
 1. **Configure Secrets**. Copy the **API TOKEN** and add it to the repository secrets. Tick the checkbox to confirm.
-1. **Add workflows**. The workflow runs when a pull request is opened, synchronized, or reopened. See [Kanvas Snapshot](/kanvas/concepts/kanvas-snapshot/).
+1. **Add workflows**. The workflow runs when a pull request is opened, synchronized, or reopened. See [Kanvas Snapshot](https://docs.layer5.io/kanvas/concepts/kanvas-snapshot/).
 
 #### If the repository already has a snapshot workflow {#existing-snapshot-workflow}
 
@@ -129,7 +129,7 @@ Each visit to the wizard goes through GitHub to refresh the installations and re
 ## What an import produces
 
 - **One design per file.** The design is named after the file, including its extension.
-- **Private by default.** The importing user owns it. Publish or share it when you are ready. See [Publishing Designs](/kanvas/designer/publishing-designs/).
+- **Private by default.** The importing user owns it. Publish or share it when you are ready. See [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/).
 - **Placed in your selected workspace.** From Layer5 Cloud v1.0.291, each new design is added to the workspace selected in your current organization, or to the organization's first workspace when none is selected, so it shows in My Designs.
 - **Traceable to its source.** The design records its repository, path, and branch. Renaming the design does not break that link.
 
@@ -200,7 +200,7 @@ A connection created before Layer5 Cloud v1.0.287 opens the wizard on **Re-autho
 
 ## Self-hosted GitHub App requirements {#self-hosted-github-app-requirements}
 
-The hosted service provides the Layer5 GitHub App. A self-hosted deployment uses its own GitHub App, and from Layer5 Cloud v1.0.287 that App must meet every item below. See the matching values in [Helm Chart Values](/cloud/guides/self-hosted/deployment/helm-chart-values/).
+The hosted service provides the Layer5 GitHub App. A self-hosted deployment uses its own GitHub App, and from Layer5 Cloud v1.0.287 that App must meet every item below. See the matching values in [Helm Chart Values](https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/).
 
 - Each Layer5 Cloud deployment has its own GitHub App. Do not share one App between deployments, such as production and staging.
 - The App's first callback URL is this deployment's `https://<host>/api/integrations/github/callback`, where `<host>` is the deployment's public hostname. Layer5 Cloud sends GitHub no `redirect_uri`, so GitHub always returns to the first callback URL.
@@ -219,7 +219,7 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 | `GitHub did not confirm that your GitHub account can access that installation, so it was not connected.` | The GitHub account you are signed in with cannot access the installation you chose. | Sign in to GitHub with an account that can access it, then connect GitHub again. |
 | `Repository "owner/repo" is not available through your GitHub App installations.` | The App reaches the repository, but your GitHub account does not, so Cloud does not connect it. In the picker, that repository is missing. | Sign in to GitHub with an account that can access the repository, or ask an owner of the repository for access, then connect GitHub again. |
 | `Your GitHub account cannot access any installation of the GitHub App. Install the app on your account or organization to connect a repository.` | GitHub reports no installation of the App that your GitHub account can access. | Install the App on your account or organization, then connect GitHub again. |
-| `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support](/cloud/getting-started/support/). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
+| `GitHub authorization is not configured for this environment, so GitHub cannot be connected. Please contact support.` | The deployment is missing the GitHub App's OAuth client ID or client secret. | On the hosted service, [contact support](https://docs.layer5.io/cloud/getting-started/support/). On a self-hosted deployment, set `env.githubAppClientId` and `env.githubAppClientSecret`. |
 | Connect, **Add Repository** or **Re-authorize** ends anywhere other than the wizard, or shows `GitHub authorization could not be completed, so GitHub was not connected. Please connect GitHub again.` or `This GitHub connection was not started from this session, took too long, or was already used, so GitHub was not connected. Please connect GitHub again.` | You declined the authorization on GitHub, took more than five minutes on GitHub, reused a return page, or are signed in to Layer5 Cloud as a different user than the one who started. Changing repository access from GitHub's own settings, instead of the wizard, returns you without the request the wizard started. On a self-hosted deployment, the GitHub App can also miss one of its requirements. | Connect GitHub again from the wizard, approve the authorization, and finish on GitHub within five minutes. Change repository access with **Add Repository**. On a self-hosted deployment, check [Self-hosted GitHub App requirements](#self-hosted-github-app-requirements). |
 | The wizard shows **Re-authorize your GitHub connection** | The connection predates installation and repository confirmation. | Click **Re-authorize**. |
 | The connection vanished | The App was uninstalled from every account it was connected through. | Run the wizard again. |
@@ -240,5 +240,5 @@ Without the OAuth client ID and client secret, no GitHub connection can be creat
 | Refresh an imported design from its source | Own the design and hold Import Design |
 | Delete the connection | Own the connection and hold Delete a connection |
 
-See [Default Permissions](/cloud/reference/default-permissions/) for which roles hold these keys.
+See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for which roles hold these keys.
 

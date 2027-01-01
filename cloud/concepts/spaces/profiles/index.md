@@ -47,7 +47,7 @@ When the owner's account is deleted, the profile passes to the earliest Organiza
 | Assign profile to workspace | Assigning a visible profile to a workspace |
 | Remove profile from workspace | Removing a profile from a workspace |
 
-Every organization member holds **View Profiles**. Workspace Admins, Organization Admins and Provider Admins hold the rest, and Academy Admins can also assign profiles to workspaces and remove them. People using Kanvas without signing in hold none of them, and every profile change refuses a guest session. See [Default Permissions](/cloud/reference/default-permissions/#profile-permissions).
+Every organization member holds **View Profiles**. Workspace Admins, Organization Admins and Provider Admins hold the rest, and Academy Admins can also assign profiles to workspaces and remove them. People using Kanvas without signing in hold none of them, and every profile change refuses a guest session. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/#profile-permissions).
 
-To create and share profiles, see [Managing Profiles](/cloud/guides/workspaces/managing-profiles/).
+To create and share profiles, see [Managing Profiles](https://docs.layer5.io/cloud/guides/workspaces/managing-profiles/).
 

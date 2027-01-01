@@ -53,7 +53,7 @@ Use it to:
 
 ## Signed out
 
-Anonymous users save normally into a guest account with its own organization and workspace. On sign-in, guest designs migrate to the account. [Exporting the design](/kanvas/designer/export-designs/) is how you take a file with you.
+Anonymous users save normally into a guest account with its own organization and workspace. On sign-in, guest designs migrate to the account. [Exporting the design](https://docs.layer5.io/kanvas/designer/export-designs/) is how you take a file with you.
 
 A new, unsaved design is named "Untitled Design". Kanvas saves a new design only when it has at least one component, or a name that is not empty and not "Untitled Design". An empty, unnamed canvas is not saved. Once a design has been saved, it can always be saved again, even after you remove every component. You cannot create a design while your organization scope is set to all organizations. Select a single organization first.
 
@@ -65,7 +65,7 @@ The server answers 403 with the message "Design exeeds maximum limit of N compon
 
 ### See Also
 
-* **[Sharing Designs](/kanvas/designer/sharing/):** Give other people access to a saved design.
-* **[Exporting Designs](/kanvas/designer/export-designs/):** Take a design out of Kanvas as a file.
-* **[Publishing Designs](/kanvas/designer/publishing-designs/):** Offer a design to the catalog.
+* **[Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/):** Give other people access to a saved design.
+* **[Exporting Designs](https://docs.layer5.io/kanvas/designer/export-designs/):** Take a design out of Kanvas as a file.
+* **[Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/):** Offer a design to the catalog.
 

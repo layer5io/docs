@@ -123,7 +123,7 @@ This method supports:
 <li>Participants from the original thread may not have access</li>
 <li>Notifications may still be sent, but users might not be able to view or respond</li>
 </ul>
-<p>Learn more about <a href="/kanvas/designer/sharing/">sharing settings</a>.</p>
+<p>Learn more about <a href="https://docs.layer5.io/kanvas/designer/sharing/">sharing settings</a>.</p>
 
 </div>
 
@@ -226,7 +226,7 @@ As the owner of a design, you will receive notification each time a comment is m
 
 ### Enable Email Notifications
 
-Customize your [notification preferences](/cloud/concepts/identity-and-security/users/notification-preferences/) to receive emails for comments on your design. When this is enabled, you'll be notified when comments are made on your design, you're mentioned in a comment, or someone adds a comment to a thread you've previously engaged with.
+Customize your [notification preferences](https://docs.layer5.io/cloud/concepts/identity-and-security/users/notification-preferences/) to receive emails for comments on your design. When this is enabled, you'll be notified when comments are made on your design, you're mentioned in a comment, or someone adds a comment to a thread you've previously engaged with.
 
 ### Muting Comment Notifications
 

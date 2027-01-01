@@ -21,7 +21,7 @@ Layer5 Cloud organizes people, infrastructure, and designs into a small set of b
 
 - [Spaces](spaces/) explains workspaces, environments, and workspace management.
 - [Identity and Security](identity-and-security/) explains organizations, teams, users, access control, roles, keychains, keys, tokens, and sessions.
-- [Catalog](/cloud/concepts/catalog/) explains how designs are published, discovered, and cloned.
+- [Catalog](https://docs.layer5.io/cloud/concepts/catalog/) explains how designs are published, discovered, and cloned.
 - [Meshery Server Registration](meshery-server-registration) explains how a Meshery Server registers with Cloud. Cloud recognizes an existing registration by kind `meshery`, the authenticated owner, and `metadata.serverId`.
 
 ---
@@ -85,10 +85,10 @@ When a Meshery Server uses Layer5 Cloud as its provider, Cloud supplies four thi
 
 - **Identity and sign-in.** Cloud authenticates the user and hands Meshery Server a token. Cloud publishes the keys that verify its tokens, as a JSON Web Key Set, at its unauthenticated `/keys` endpoint.
 - **Tenancy.** Cloud holds the organizations, teams, workspaces, environments, and roles that decide what a user can see and do.
-- **Persistence.** Cloud stores designs and their versions, records who each design is shared with, hosts the [catalog](/cloud/concepts/catalog/), and keeps the event log.
+- **Persistence.** Cloud stores designs and their versions, records who each design is shared with, hosts the [catalog](https://docs.layer5.io/cloud/concepts/catalog/), and keeps the event log.
 - **A capabilities document.** Cloud tells Meshery Server which features the provider offers to the current caller, and Meshery and Kanvas enable only those features.
 
-Meshery Server also registers itself with Cloud as a connection owned by the signed-in user. See [Meshery Server Registration](/cloud/concepts/meshery-server-registration/).
+Meshery Server also registers itself with Cloud as a connection owned by the signed-in user. See [Meshery Server Registration](https://docs.layer5.io/cloud/concepts/meshery-server-registration/).
 
 ### The sign-in handoff
 
@@ -147,7 +147,7 @@ Meshery shows the provider's name in its interface. When Cloud resolves the call
 
 Meshery Server, not your browser, talks to your Kubernetes clusters, through the components it deploys into each one. Deploying, dry-running, and undeploying a design are operations Meshery Server performs against the contexts you select. When Meshery Server registers a Kubernetes connection with Cloud, Cloud records that connection and its credential.
 
-Real-time collaboration is the one path from the browser straight to Cloud: Cloud hosts the signaling service that introduces collaborators, and edits then synchronize directly between their browsers. Kanvas is documented under [Kanvas](/kanvas/).
+Real-time collaboration is the one path from the browser straight to Cloud: Cloud hosts the signaling service that introduces collaborators, and edits then synchronize directly between their browsers. Kanvas is documented under [Kanvas](https://docs.layer5.io/kanvas/).
 
 ### Remote provider versus local provider
 
@@ -160,5 +160,5 @@ Choose a remote provider for any feature that depends on accounts, sharing, or s
 
 ### SaaS versus self-hosted
 
-Layer5 Cloud runs as a hosted service and as a self-hosted deployment, and both act as a remote provider in the same way. The trusted-source rules above are relative to each deployment: a self-hosted Cloud trusts its own configured base URL and the custom domains of its own organizations, not those of the hosted service. To run your own deployment, see [Self-Hosted](/cloud/guides/self-hosted/).
+Layer5 Cloud runs as a hosted service and as a self-hosted deployment, and both act as a remote provider in the same way. The trusted-source rules above are relative to each deployment: a self-hosted Cloud trusts its own configured base URL and the custom domains of its own organizations, not those of the hosted service. To run your own deployment, see [Self-Hosted](https://docs.layer5.io/cloud/guides/self-hosted/).
 

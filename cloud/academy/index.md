@@ -25,7 +25,7 @@ Academy is an Enterprise-tier capability. An organization needs an Academy confi
 | Assessment | Tests throughout. Final tests gate completion. Practice tests do not. | Tests that verify the solution. Final tests gate completion. | Exams. The final exam gates completion. |
 | Credential | Completion badge | Completion badge | Completion badge, plus a certificate when the content defines one |
 
-Every test follows the same rules for scoring, attempt limits, time limits, and prerequisites. The [Learner Guide](/cloud/academy/using-the-academy/) describes them.
+Every test follows the same rules for scoring, attempt limits, time limits, and prerequisites. The [Learner Guide](https://docs.layer5.io/cloud/academy/using-the-academy/) describes them.
 
 ## How content flows
 
@@ -37,7 +37,7 @@ Academy content is written as Markdown in the organization's own Git repository.
 4. **Enroll.** A signed-in learner enrolls, which creates a registration with status `Registered`. If the content carries an invitation, enrolling also accepts it and adds the learner to the invitation's team.
 5. **Learn and test.** Layer5 Cloud records the current item, completed items, quiz grades, and time spent. Each test attempt is a timed session scored on the server.
 6. **Credential.** Passing the final test marks the registration `Completed`, awards the content's badge, and issues a certificate if the content defines one. A certificate has a public verification page and arrives by email.
-7. **Measure.** Instructors watch registrations, completion, and test pass rates in the [Instructor Console](/cloud/academy/creating-content/instructor-console-guide/), and can withdraw learners or update the content's team, access, expiry, workspace, and badge.
+7. **Measure.** Instructors watch registrations, completion, and test pass rates in the [Instructor Console](https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/), and can withdraw learners or update the content's team, access, expiry, workspace, and badge.
 
 Layer5 Cloud records each of these Academy events in the organization's audit log: content created, updated, or deleted; registration and withdrawal; progress updates and completion; content marked ready; test started and evaluated; and certificate issued.
 

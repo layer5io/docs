@@ -63,7 +63,7 @@ Keep the design **Private** and add each person in **Share**. Copy Link is a poi
 
 - If many people need to open a design without a catalog entry, share it with each person, or set it to public.
 - Share is hidden while a design is published.
-- To remove a design from the catalog, unpublish it. See [Publishing Designs](/kanvas/designer/publishing-designs/).
+- To remove a design from the catalog, unpublish it. See [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/).
 
 ### Stop sharing a design
 
@@ -77,7 +77,7 @@ A public design can be opened by anyone with the link, including someone who is 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  See <a href="">Meet Five and the Cast</a> for the full Orbital Labs workspace and character reference. The same sharing steps are summarized on <a href="/cloud/guides/workspaces/managing-workspaces/#faq">Managing Workspaces</a>.
+  See <a href="">Meet Five and the Cast</a> for the full Orbital Labs workspace and character reference. The same sharing steps are summarized on <a href="https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/#faq">Managing Workspaces</a>.
 </div>
 
 

@@ -4,7 +4,7 @@
 
 
 
-Spaces is where an organization keeps its workspaces, environments, and the connections those environments hold. A workspace groups teams, environments, designs, and views. An environment groups connections into a deploy target. For the model, read [Workspaces](/cloud/concepts/spaces/workspaces/) and [Environments](/cloud/concepts/spaces/environments/). For the tasks, use the [workspace guides](/cloud/guides/workspaces/). For every endpoint's schema, see the [REST API Reference](/cloud/reference/api-reference/rest/), and for base URL and authentication see the [Cloud API](/cloud/reference/api-reference/). All paths below sit under `/api`.
+Spaces is where an organization keeps its workspaces, environments, and the connections those environments hold. A workspace groups teams, environments, designs, and views. An environment groups connections into a deploy target. For the model, read [Workspaces](https://docs.layer5.io/cloud/concepts/spaces/workspaces/) and [Environments](https://docs.layer5.io/cloud/concepts/spaces/environments/). For the tasks, use the [workspace guides](https://docs.layer5.io/cloud/guides/workspaces/). For every endpoint's schema, see the [REST API Reference](https://docs.layer5.io/cloud/reference/api-reference/rest/), and for base URL and authentication see the [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/). All paths below sit under `/api`.
 
 ## Workspace and environment reference
 
@@ -36,7 +36,7 @@ Layer5 Cloud creates **My Workspace** in any organization that has no workspace.
 
 ### Permissions by operation
 
-Layer5 Cloud checks each key in the organization that owns the workspace or environment. Operations marked UI only are hidden in the interface but not checked by the server. Default holders are listed in [Default Permissions](/cloud/reference/default-permissions/).
+Layer5 Cloud checks each key in the organization that owns the workspace or environment. Operations marked UI only are hidden in the interface but not checked by the server. Default holders are listed in [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 | Operation | Permission |
 | --- | --- |
@@ -96,5 +96,5 @@ Assigning a team or environment that is already assigned succeeds and returns th
 | Workspace | Team, environment, design, and view assignments | Teams, environments, connections, designs, views, and their owners |
 | Environment | Connection assignments and workspace attachments | Connections, credentials, workspaces, and the connections' other environments |
 
-Access that flowed through a deleted or detached link ends at once. See [Access Control for Connections and Credentials](/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials).
+Access that flowed through a deleted or detached link ends at once. See [Access Control for Connections and Credentials](https://docs.layer5.io/cloud/concepts/spaces/environments/#access-control-for-connections-and-credentials).
 

@@ -73,7 +73,7 @@ SMTP configuration error for field 'SMTP_HOST'
 
 **Expected Response (Unauthenticated):** `401 Unauthorized`. The `code` depends
 on the cause. This one is for a request with no credential. See
-[Errors](/cloud/reference/api-reference/#errors).
+[Errors](https://docs.layer5.io/cloud/reference/api-reference/#errors).
 
 ```json
 {
@@ -173,7 +173,7 @@ before you change either value.
 ## Constraints on the Shared Mail Server
 
 Since **v1.0.253**, mail is routed per Organization: an Organization that has
-[brought its own mail server](/cloud/guides/organizations/org-management/bring-your-own-mail-server/)
+[brought its own mail server](https://docs.layer5.io/cloud/guides/organizations/org-management/bring-your-own-mail-server/)
 sends through that server, and everyone else sends through the shared mail
 server your deployment configures. Both now go through **one** send primitive,
 so the shared mail server is screened exactly as a tenant's is.
@@ -360,7 +360,7 @@ them without having configured anything themselves:
   Logged as `meshery_cloud-3298`.
 
 The full behavior an Organization administrator sees is documented in
-[Bring Your Own Mail Server](/cloud/guides/organizations/org-management/bring-your-own-mail-server/).
+[Bring Your Own Mail Server](https://docs.layer5.io/cloud/guides/organizations/org-management/bring-your-own-mail-server/).
 
 ## Common Issues and Solutions
 

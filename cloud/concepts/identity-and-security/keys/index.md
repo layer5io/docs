@@ -4,9 +4,9 @@
 > Keys are the atomic unit of access control
 
 
-In Layer5 Cloud, permissions are represented as keys, each serving as a unique identifier for a specific permission. One or more keys can be grouped together and assigned to a [keychain](/cloud/concepts/identity-and-security/keychains/). Then this keychain can be assigned to a [role](/cloud/concepts/identity-and-security/roles/) and that role can be assigned to a user. A user never receives a key directly. This is the general flow of how keys reach a user.
+In Layer5 Cloud, permissions are represented as keys, each serving as a unique identifier for a specific permission. One or more keys can be grouped together and assigned to a [keychain](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/). Then this keychain can be assigned to a [role](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/) and that role can be assigned to a user. A user never receives a key directly. This is the general flow of how keys reach a user.
 
-Keys, keychains, and roles are defined once for the whole Layer5 Cloud deployment. They are not copied or customized per organization. What varies per organization is which roles a user holds there. A user's effective keys in an organization are the union of the keys from every role they hold in that organization, so the same person can hold a key in one organization and lack it in another. Holding an additional role only adds keys. It never removes any. Provider Admin holds every key and passes every check in every organization. For how this fits with authentication and cross-organization resource sharing, see [Security Boundaries](/cloud/concepts/identity-and-security/#security-boundaries).
+Keys, keychains, and roles are defined once for the whole Layer5 Cloud deployment. They are not copied or customized per organization. What varies per organization is which roles a user holds there. A user's effective keys in an organization are the union of the keys from every role they hold in that organization, so the same person can hold a key in one organization and lack it in another. Holding an additional role only adds keys. It never removes any. Provider Admin holds every key and passes every check in every organization. For how this fits with authentication and cross-organization resource sharing, see [Security Boundaries](https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries).
 
 For instance, consider the system-shipped default key `Create Organization`, which corresponds to the permission to create an organization in the Cloud. To create an organization, you need the `Create Organization` key in a keychain that is assigned to a role associated with your user account in that organization.
 
@@ -31,16 +31,16 @@ Keys follow one of four shapes. A few grant an action that is not a simple chang
 2. **View** - View keys permit you to access and retrieve resources. For example, the `View All Teams` key lets you see all the teams within a selected organization.
 3. **Edit** - Edit keys permit you to change resources. For instance, the `Edit Organization` key allows you to update an organization's details.
 4. **Delete** - Delete keys permit you to remove resources. For instance, the `Delete Token` key allows you to revoke a token.
-5. **Action** - Action keys grant a workflow step. For example, the `Approve Catalog Request` key allows you to approve a catalog request to publish a cloud-native design to [Cloud Catalog](/cloud/concepts/catalog/), and the `Connect GitHub Account to Workspace` key enables you to connect your GitHub account to your [workspace](/cloud/concepts/spaces/workspaces/).
+5. **Action** - Action keys grant a workflow step. For example, the `Approve Catalog Request` key allows you to approve a catalog request to publish a cloud-native design to [Cloud Catalog](https://docs.layer5.io/cloud/concepts/catalog/), and the `Connect GitHub Account to Workspace` key enables you to connect your GitHub account to your [workspace](https://docs.layer5.io/cloud/concepts/spaces/workspaces/).
 
 ### Keys Enforcement
 
 A key has an effect only where something checks it. Two places do.
 
 - **The server.** On a guarded action, the server resolves the organization of the request and tests whether the user holds the required key there. A missing key returns HTTP 403 with a JSON body. This check is what actually protects the action.
-- **The interface.** The Layer5 Cloud UI reads your effective keys for the organization in context and disables or hides controls for actions you cannot perform. For more on the organization context switcher, see [Organizations](/cloud/concepts/identity-and-security/organizations/).
+- **The interface.** The Layer5 Cloud UI reads your effective keys for the organization in context and disables or hides controls for actions you cannot perform. For more on the organization context switcher, see [Organizations](https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/).
 
-Not every key is checked in both places. Some security keys are enforced only by the interface: the server does not test Delete Token, and tests Create Token only when you approve a desktop app or CLI sign-in. For that approval, Create Token must be held in at least one organization you belong to. The organization you have selected, or the one a custom domain belongs to, does not matter. Changes to keys, keychains, and roles are checked on the server, which also requires the Provider Admin role for the whole deployment. The [security permission keys](/cloud/reference/#permission-keys) table lists which security keys the server enforces.
+Not every key is checked in both places. Some security keys are enforced only by the interface: the server does not test Delete Token, and tests Create Token only when you approve a desktop app or CLI sign-in. For that approval, Create Token must be held in at least one organization you belong to. The organization you have selected, or the one a custom domain belongs to, does not matter. Changes to keys, keychains, and roles are checked on the server, which also requires the Provider Admin role for the whole deployment. The [security permission keys](https://docs.layer5.io/cloud/reference/#permission-keys) table lists which security keys the server enforces.
 
 Because a key grants nothing unless a check names it, a custom key is only a record. Adding one to a keychain and a role changes no behavior anywhere.
 
@@ -65,9 +65,9 @@ Every action a user takes is recorded on the [Audit Logs](https://cloud.layer5.i
 
 Filter by **Actor ID** to follow one user's activity, or by **Category** and **Action** to see everyone who exercised a particular capability over a period. Because keys are evaluated in the context of an organization, the log you are reading is the log for the organization you currently have selected.
 
-Workspaces additionally keep their own activity log, scoped to that one workspace. See [View Recent Activity](/cloud/guides/workspaces/managing-workspaces/#view-recent-activity).
+Workspaces additionally keep their own activity log, scoped to that one workspace. See [View Recent Activity](https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/#view-recent-activity).
 
-Key and keychain changes do not write audit events. Creating, downloading, and deleting a token do. See [Tokens](/cloud/concepts/identity-and-security/tokens/).
+Key and keychain changes do not write audit events. Creating, downloading, and deleting a token do. See [Tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/).
 
 #### Assign Keys
 
@@ -76,10 +76,10 @@ Changing which keys a keychain carries, or which keychains a role includes, is a
 To grant an existing key to a user, assign a role that already carries it. Do not add the keychain to a shared role unless every holder of that role in every organization should gain it.
 
 1. Select the organization in the organization context switcher in the top navigation bar.
-2. Confirm which role already carries the key. The [Default Permissions](/cloud/reference/default-permissions/) matrix lists the default roles. [Keychains](/cloud/concepts/identity-and-security/keychains/) explains how keys are grouped.
-3. Open the [Users](https://cloud.layer5.io/identity/users) page and assign that role to the user in this organization. You can also invite a user and assign the role separately. See [Users](/cloud/concepts/identity-and-security/users/) and [Roles](/cloud/concepts/identity-and-security/roles/).
+2. Confirm which role already carries the key. The [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) matrix lists the default roles. [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/) explains how keys are grouped.
+3. Open the [Users](https://cloud.layer5.io/identity/users) page and assign that role to the user in this organization. You can also invite a user and assign the role separately. See [Users](https://docs.layer5.io/cloud/concepts/identity-and-security/users/) and [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 
-A Provider Admin who needs a new combination of keys creates a keychain, includes it in a role, and then assigns that role. See [Keychains](/cloud/concepts/identity-and-security/keychains/#create-keychains).
+A Provider Admin who needs a new combination of keys creates a keychain, includes it in a role, and then assigns that role. See [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/#create-keychains).
 
 <div class="alert alert-primary" role="alert">
   <h4 class="alert-heading">Permission Assignment at Teams, Organization and Provider Levels</h4>
@@ -131,7 +131,7 @@ When the server refuses a change to a key, it answers HTTP 403 with a JSON error
 When a user cannot perform an action, work from the key outward:
 
 1. Identify the key the action requires. A 403 response or a disabled control both point to a missing key.
-2. Find the roles that carry that key in [Default Permissions](/cloud/reference/default-permissions/). Security keys are listed above and on [Keychains](/cloud/concepts/identity-and-security/keychains/), [Sessions](/cloud/concepts/identity-and-security/sessions/), and [Tokens](/cloud/concepts/identity-and-security/tokens/).
+2. Find the roles that carry that key in [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/). Security keys are listed above and on [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/), [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/), and [Tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/).
 3. Check which roles the user holds in the organization the request ran in, not in the organization they usually work in.
 4. Grant a role that carries the key in that organization.
 
@@ -154,5 +154,5 @@ Success responses are JSON unless stated. Errors from these handlers return a pl
 | `DELETE /auth/keys/{keyId}` | Provider Admin holding Delete Key | Soft-deletes the key. Returns `204`. |
 | `GET /identity/orgs/{orgId}/users/keys` | Signed-in user | Returns your effective keys in the organization. The interface uses it to enable controls. |
 
-For a Provider Admin, a malformed id on a write returns `400` with a plain-text message. See [Cloud API](/cloud/reference/api-reference/) for authentication and the organization header.
+For a Provider Admin, a malformed id on a write returns `400` with a plain-text message. See [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/) for authentication and the organization header.
 

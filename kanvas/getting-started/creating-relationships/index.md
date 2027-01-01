@@ -22,7 +22,7 @@ Meshery recognizes different kinds of relationships:
 - **Edge Relationships**: Connections depicting how components interact with each other
 - **TagSets Relationships**: Connections based on shared Labels or Annotations
 
-👉 [Learn more about relationships](/kanvas/concepts/relationships/)
+👉 [Learn more about relationships](https://docs.layer5.io/kanvas/concepts/relationships/)
 
 ## Creating Relationships in Kanvas
 

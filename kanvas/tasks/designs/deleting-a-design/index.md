@@ -11,7 +11,7 @@ Deleting a design removes it permanently. There is no trash, no recycle bin, and
 
 Deleting a design requires the **Delete a design** permission, and beyond that you must own the design. A user who holds the permission but is not the owner is refused - only the design's owner, or a provider administrator, can delete it.
 
-If the **Delete** action is grayed out for you, your role does not carry the permission. See [Default Permissions](/cloud/reference/default-permissions/) for which roles hold it by default, and [Keychains](/cloud/concepts/identity-and-security/keychains/) for how an organization administrator can grant it.
+If the **Delete** action is grayed out for you, your role does not carry the permission. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) for which roles hold it by default, and [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/) for how an organization administrator can grant it.
 
 ## Deleting a Single Design
 
@@ -37,7 +37,7 @@ Each design in the selection is deleted independently. If one of them fails - fo
 - The design itself, including its design file, name, and metadata.
 - Its assignment to **every** workspace it belonged to. Collaborators who reached the design through a shared workspace lose access to it, because there is nothing left to reach.
 
-Deleting a design does not affect infrastructure. If the design was deployed, the deployed resources stay running in your clusters. [Undeploy](/kanvas/tasks/designs/undeploying-designs/) the design first if you want its resources removed as well - once the design is deleted, you no longer have the definition Meshery would need in order to undeploy it.
+Deleting a design does not affect infrastructure. If the design was deployed, the deployed resources stay running in your clusters. [Undeploy](https://docs.layer5.io/kanvas/tasks/designs/undeploying-designs/) the design first if you want its resources removed as well - once the design is deleted, you no longer have the definition Meshery would need in order to undeploy it.
 
 ## Related Actions That Are Not Deletion
 
@@ -52,7 +52,7 @@ Removing a design from a workspace is labelled **Delete** in the workspace's des
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Deletion is permanent</h4>
-  There is no recovery path for a deleted design. If you may want the design later, <a href="/kanvas/designer/export-designs/">export it</a> as a <strong>Design (YAML)</strong> or <strong>Design (OCI image)</strong> file before deleting - both formats are lossless and can be imported back into Kanvas.
+  There is no recovery path for a deleted design. If you may want the design later, <a href="https://docs.layer5.io/kanvas/designer/export-designs/">export it</a> as a <strong>Design (YAML)</strong> or <strong>Design (OCI image)</strong> file before deleting - both formats are lossless and can be imported back into Kanvas.
 </div>
 
 

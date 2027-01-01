@@ -7,7 +7,7 @@
 
 Kanvas Designer supports team collaboration on infrastructure designs: you can share access, control who can open a design, review with inline comments, and work alongside teammates when they join the same design. This tutorial walks through a practical share-and-review flow on [kanvas.new](https://kanvas.new).
 
-For deeper reference, see [Sharing Designs](/kanvas/designer/sharing/) and [Reviewing Designs](/kanvas/designer/comments/).
+For deeper reference, see [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/) and [Reviewing Designs](https://docs.layer5.io/kanvas/designer/comments/).
 
 ## What you will do
 
@@ -58,7 +58,7 @@ In the Share modal you should see:
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">People with Access is the source of truth</h4>
-  After every grant or revoke, re-open <strong>Share</strong> and confirm the <strong>People with Access</strong> list. Treat that list as authoritative — do not rely on a toast alone. See <a href="/kanvas/designer/sharing/">Sharing Designs</a>.
+  After every grant or revoke, re-open <strong>Share</strong> and confirm the <strong>People with Access</strong> list. Treat that list as authoritative — do not rely on a toast alone. See <a href="https://docs.layer5.io/kanvas/designer/sharing/">Sharing Designs</a>.
 </div>
 
 
@@ -75,7 +75,7 @@ Notes:
 
 - **Copy Link** works for both Private and Public designs.
 - For **Private** designs, the link alone is not enough — recipients must also appear under **People with Access**.
-- **Published** (Catalog) is a separate lifecycle from Private/Public share. Publishing is covered in [Publishing to Catalog](/kanvas/tutorials/publishing-to-catalog/) and [Publishing Designs](/kanvas/designer/publishing-designs/).
+- **Published** (Catalog) is a separate lifecycle from Private/Public share. Publishing is covered in [Publishing to Catalog](https://docs.layer5.io/kanvas/tutorials/publishing-to-catalog/) and [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/).
 
 ## Step 4: Invite collaborators
 
@@ -88,7 +88,7 @@ Owner vs collaborator capabilities (summary):
 - **Owner** — full control: edit, share, change visibility, delete
 - **Collaborator** — can view and edit the design content; cannot delete the design, re-share it, or change overall visibility
 
-Full detail: [Sharing Designs — Owner vs Collaborator](/kanvas/designer/sharing/).
+Full detail: [Sharing Designs — Owner vs Collaborator](https://docs.layer5.io/kanvas/designer/sharing/).
 
 ## Step 5: Review with comments
 
@@ -107,7 +107,7 @@ Comments are the primary async review tool on the canvas.
 
 <!-- SCREENSHOT: Signed-in comment thread with @mention and Resolve — replace designer-comments.png empty-state shot when available. Source candidate: /workspace/kanvas-docs-audit/screenshots/designer-comments.png -->
 
-Deep dive: [Reviewing Designs](/kanvas/designer/comments/).
+Deep dive: [Reviewing Designs](https://docs.layer5.io/kanvas/designer/comments/).
 
 ## Step 6: Live collaborators — what to expect
 
@@ -142,8 +142,8 @@ Practical tips while collaborating live:
 
 ## Related reading
 
-- [Sharing Designs](/kanvas/designer/sharing/)
-- [Reviewing Designs (Comments)](/kanvas/designer/comments/)
-- [Publishing Designs](/kanvas/designer/publishing-designs/)
-- Tutorial: [Publishing to Catalog](/kanvas/tutorials/publishing-to-catalog/)
+- [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/)
+- [Reviewing Designs (Comments)](https://docs.layer5.io/kanvas/designer/comments/)
+- [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/)
+- Tutorial: [Publishing to Catalog](https://docs.layer5.io/kanvas/tutorials/publishing-to-catalog/)
 

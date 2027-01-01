@@ -98,7 +98,7 @@ This is driven by the shared `useReactiveFeatureGate` hook in Kanvas's source, w
 
 <div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">When autopan is disabled automatically</h4>
-  If you are working on a large design and autopan seems to not kick in at the edge, check the <a href="/kanvas/advanced/render-modes/">Render Modes</a> page. Your graph has probably exceeded the threshold for the current render mode and Kanvas has disabled autopan for performance. You can either switch to a lower-fidelity render mode — which raises the threshold — or pan manually for the remaining operations.
+  If you are working on a large design and autopan seems to not kick in at the edge, check the <a href="https://docs.layer5.io/kanvas/advanced/render-modes/">Render Modes</a> page. Your graph has probably exceeded the threshold for the current render mode and Kanvas has disabled autopan for performance. You can either switch to a lower-fidelity render mode — which raises the threshold — or pan manually for the remaining operations.
 </div>
 
 
@@ -106,8 +106,8 @@ This is driven by the shared `useReactiveFeatureGate` hook in Kanvas's source, w
 
 If autopan is disabled on a design where you would like it to be active, you have three levers:
 
-1. **Switch to a lower-fidelity render mode.** Wireframe and View-Only raise the threshold to 1,000 nodes. See the [Render Modes](/kanvas/advanced/render-modes/) page for what each mode costs and what it hides.
-2. **Reduce the live listener count.** The [Layers Panel](/kanvas/advanced/performance/) lets you disable layers of visual information (badges, tags, feasibility indicators) that contribute to the pan fan-out. Turning off a layer effectively moves the threshold upward because there are fewer listeners to amplify each pan.
+1. **Switch to a lower-fidelity render mode.** Wireframe and View-Only raise the threshold to 1,000 nodes. See the [Render Modes](https://docs.layer5.io/kanvas/advanced/render-modes/) page for what each mode costs and what it hides.
+2. **Reduce the live listener count.** The [Layers Panel](https://docs.layer5.io/kanvas/advanced/performance/) lets you disable layers of visual information (badges, tags, feasibility indicators) that contribute to the pan fan-out. Turning off a layer effectively moves the threshold upward because there are fewer listeners to amplify each pan.
 3. **Break the design into smaller designs.** If you are consistently bumping the threshold in your preferred render mode, the design might be past the scale Kanvas targets for interactive editing. Splitting it into referenced sub-designs keeps each one within the sweet spot.
 
 The Options dialog describes auto-pan as disabled outside Full render mode. Kanvas does not behave that way: Medium, Wireframe, and View-only allow it within the limits in the table above. Nothing on the canvas shows that size turned auto-pan off. Hiding layers in the Layers panel takes those components and relationships off the canvas, which lowers the counts compared with the limit.

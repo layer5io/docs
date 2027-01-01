@@ -20,25 +20,25 @@ One Helm chart, `layer5-cloud`, installs the application and its two identity se
 | SMTP relay | You | Sends invitations, notifications, and identity mail (verification and recovery). |
 | Webhook receivers | You | Optional endpoints that receive support requests, signup decisions, and Kanvas entitlement events. |
 
-Meshery Server is deployed separately and is not part of this chart. See [Meshery Server registration](/cloud/concepts/meshery-server-registration/).
+Meshery Server is deployed separately and is not part of this chart. See [Meshery Server registration](https://docs.layer5.io/cloud/concepts/meshery-server-registration/).
 
 | Area | On your deployment |
 | --- | --- |
-| Provider administration | Your operators hold the Provider Admin role. They create the first organization, assign custom roles, and approve signup requests. See [Default Permissions](/cloud/reference/default-permissions/). |
-| Default sign-in providers | You register the Google and GitHub OAuth applications that every organization without its own credentials uses. See [Identity Services](/cloud/guides/self-hosted/planning/identity-services/). |
-| Mail | The shared relay is yours. Organizations can still register their own. See [Email / SMTP Troubleshooting](/cloud/guides/self-hosted/operating/smtp/). |
-| Branding and domains | Organizations apply their own theme and domain; you set the provider-level defaults. See [White-labeling](/cloud/guides/self-hosted/white-labeling/). |
+| Provider administration | Your operators hold the Provider Admin role. They create the first organization, assign custom roles, and approve signup requests. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/). |
+| Default sign-in providers | You register the Google and GitHub OAuth applications that every organization without its own credentials uses. See [Identity Services](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/). |
+| Mail | The shared relay is yours. Organizations can still register their own. See [Email / SMTP Troubleshooting](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/). |
+| Branding and domains | Organizations apply their own theme and domain; you set the provider-level defaults. See [White-labeling](https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/). |
 | Upgrades | You choose when to upgrade. The server applies database migrations at startup. |
-| GitHub | You register your own GitHub App. See [Self-hosted GitHub App requirements](/cloud/getting-started/github-integration/#self-hosted-github-app-requirements). |
+| GitHub | You register your own GitHub App. See [Self-hosted GitHub App requirements](https://docs.layer5.io/cloud/getting-started/github-integration/#self-hosted-github-app-requirements). |
 
 ## Considerations of Self-Hosted Deployments
 
-1. **[Planning](/cloud/guides/self-hosted/planning/).** Decide on the database, hostname, identity providers, mail relay, provider administrator, and network paths.
-2. **[Deploying Layer5 Cloud](/cloud/guides/self-hosted/deployment/).** Install with Helm, create the Hydra client, and confirm the deployment is ready.
-3. **Configure.** Set [chart values](/cloud/guides/self-hosted/deployment/helm-chart-values/), [provider initialization](/cloud/guides/self-hosted/deployment/#provider-initialization), and [webhooks](/cloud/guides/self-hosted/customizing-webhooks/).
-4. **Operate.** Watch [health and logs](/cloud/guides/self-hosted/planning/monitoring/) and diagnose [mail delivery](/cloud/guides/self-hosted/operating/smtp/).
+1. **[Planning](https://docs.layer5.io/cloud/guides/self-hosted/planning/).** Decide on the database, hostname, identity providers, mail relay, provider administrator, and network paths.
+2. **[Deploying Layer5 Cloud](https://docs.layer5.io/cloud/guides/self-hosted/deployment/).** Install with Helm, create the Hydra client, and confirm the deployment is ready.
+3. **Configure.** Set [chart values](https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/), [provider initialization](https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization), and [webhooks](https://docs.layer5.io/cloud/guides/self-hosted/customizing-webhooks/).
+4. **Operate.** Watch [health and logs](https://docs.layer5.io/cloud/guides/self-hosted/planning/monitoring/) and diagnose [mail delivery](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/).
 
-Real-time co-editing has one network dependency outside your cluster: browsers must reach public STUN and TURN hosts to connect to each other. See [Networking](/cloud/guides/self-hosted/planning/peer-to-peer-communication/) before you deploy into a restricted network. A self-hosted provider is its own signaling host. Users connected to your deployment never signal through Layer5's hosted service.
+Real-time co-editing has one network dependency outside your cluster: browsers must reach public STUN and TURN hosts to connect to each other. See [Networking](https://docs.layer5.io/cloud/guides/self-hosted/planning/peer-to-peer-communication/) before you deploy into a restricted network. A self-hosted provider is its own signaling host. Users connected to your deployment never signal through Layer5's hosted service.
 
-For help with a deployment, see [Support](/cloud/getting-started/support/).
+For help with a deployment, see [Support](https://docs.layer5.io/cloud/getting-started/support/).
 

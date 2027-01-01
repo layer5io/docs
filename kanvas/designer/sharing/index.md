@@ -14,7 +14,7 @@ In Kanvas, you can share a design with specific people and set its visibility. A
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Sharing Views</h4>
-  You can share and control access to <a href="/kanvas/operator/views/">Views</a> in the same fashion as you do for Designs.
+  You can share and control access to <a href="https://docs.layer5.io/kanvas/operator/views/">Views</a> in the same fashion as you do for Designs.
 </div>
 
 
@@ -38,7 +38,7 @@ Designs have visibility statuses that defines who can access your designs. These
 </div>
 
 
-- **Published:**  The published visibility setting is designed for sharing designs with a wider audience. Published designs become discoverable to other users and allow them to view, download, and clone the design. Users can find published designs through [Cloud Catalog](/cloud/concepts/catalog/) ([open catalog](https://cloud.layer5.io/catalog)).
+- **Published:**  The published visibility setting is designed for sharing designs with a wider audience. Published designs become discoverable to other users and allow them to view, download, and clone the design. Users can find published designs through [Cloud Catalog](https://docs.layer5.io/cloud/concepts/catalog/) ([open catalog](https://cloud.layer5.io/catalog)).
 
 ## Granting access to individual users
 
@@ -150,7 +150,7 @@ There are two primary ways to share designs with teams:
         2.  Assign one or more Teams to that same Workspace.
         3.  By this association, members of the assigned Team(s) should then inherit access to the **designs** within that Workspace, including Private designs.
 
-> Learn more about auditing the access permission within [workspace](/cloud/concepts/spaces/workspaces/)
+> Learn more about auditing the access permission within [workspace](https://docs.layer5.io/cloud/concepts/spaces/workspaces/)
 
 ## Share and visibility notifications
 

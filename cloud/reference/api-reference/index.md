@@ -8,17 +8,17 @@ To create integrations, retrieve data, and automate your cloud native infrastruc
 
 Every endpoint lives under `/api` on the host of your Layer5 Cloud deployment. Hosted Layer5 Cloud uses `https://cloud.layer5.io/api`. A self-hosted deployment uses `https://<your-cloud-host>/api`.
 
-Some route families are rate limited per caller. See [Rate limits](/cloud/reference/api-reference/rate-limits/) for the limits and how to handle HTTP 429.
+Some route families are rate limited per caller. See [Rate limits](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/) for the limits and how to handle HTTP 429.
 
-For an unauthenticated endpoint that returns publicly shared events, see the [Public Event Feed](/cloud/reference/api-reference/public-event-feed/) reference.
+For an unauthenticated endpoint that returns publicly shared events, see the [Public Event Feed](https://docs.layer5.io/cloud/reference/api-reference/public-event-feed/) reference.
 
-For the read-only routes the Blowhorn desktop app uses for its start-up view, its posts and routines, and refreshing, see [Blowhorn desktop reads](/cloud/reference/api-reference/blowhorn-desktop-reads/).
+For the read-only routes the Blowhorn desktop app uses for its start-up view, its posts and routines, and refreshing, see [Blowhorn desktop reads](https://docs.layer5.io/cloud/reference/api-reference/blowhorn-desktop-reads/).
 
 ## Authenticating with the API
 
-In order to authenticate to Layer5 Cloud's REST API, you need to generate and use a [security token](/cloud/concepts/identity-and-security/tokens/). Visit your [user account's security tokens](https://cloud.layer5.io/security/tokens) and generate a long-lived token. A token created there remains valid until you revoke it, and you can issue as many as you need. A token created through the API can also be given an expiry. See [Limit a token](/cloud/concepts/identity-and-security/tokens/#limit-a-token).
+In order to authenticate to Layer5 Cloud's REST API, you need to generate and use a [security token](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/). Visit your [user account's security tokens](https://cloud.layer5.io/security/tokens) and generate a long-lived token. A token created there remains valid until you revoke it, and you can issue as many as you need. A token created through the API can also be given an expiry. See [Limit a token](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/#limit-a-token).
 
-A token belongs to your user account, not to an organization. Unless it is bound to one organization, one token reaches every organization you are a member of. Every guarded endpoint checks that you hold the required permission in the organization the request runs in. An unrestricted token can do what you can do there. A keychain-scoped token can do only the part of that its keychains allow. See [Default Permissions](/cloud/reference/default-permissions/).
+A token belongs to your user account, not to an organization. Unless it is bound to one organization, one token reaches every organization you are a member of. Every guarded endpoint checks that you hold the required permission in the organization the request runs in. An unrestricted token can do what you can do there. A keychain-scoped token can do only the part of that its keychains allow. See [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 When a request has no `Authorization` header, Layer5 Cloud reads the browser session cookie instead. Scripts and integrations always send the header. A request with a missing or invalid credential receives HTTP 401. The body is JSON, for example `{"error": "user must be logged in to perform this operation", "code": "meshery_cloud-1162", "severity": "alert"}`. See [Errors](#errors).
 
@@ -38,7 +38,7 @@ curl <protocol>://<Layer5-cloud-hostname>/api/identity/users/profile \
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">API Tokens are User-Scoped</h4>
-  <p>Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. Unless a token is bound to one organization, a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on. To bind a token to one organization, see <a href="/cloud/concepts/identity-and-security/tokens/#limit-a-token">Limit a token</a>.</p>
+  <p>Layer5 Cloud API tokens are scoped to your user account, not to a specific organization. Unless a token is bound to one organization, a single API token provides access to all organizations you are a member of. For users who belong to multiple organizations, you need to explicitly specify which organization your API requests should operate on. To bind a token to one organization, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/#limit-a-token">Limit a token</a>.</p>
 <p>This is similar to how <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">GitHub Personal Access Tokens</a> work, where a single token grants access to all repositories and organizations the user has access to.</p>
 
 </div>
@@ -393,12 +393,12 @@ An error response is identified by its HTTP status code. The body takes one of t
 | 400 | The request is malformed or a required parameter is missing. |
 | 401 | The credential is missing, invalid, or expired. |
 | 403 | You do not hold the permission the endpoint requires in the organization of the request. |
-| 429 | You called a rate-limited route family faster than its limit. Wait the number of seconds in the `Retry-After` header, then retry. See [Rate limits](/cloud/reference/api-reference/rate-limits/). |
+| 429 | You called a rate-limited route family faster than its limit. Wait the number of seconds in the `Retry-After` header, then retry. See [Rate limits](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/). |
 | 500 | The server could not complete the request. |
 
 When a session or token does not authenticate, `error` holds the sentence, and `code` and `severity` are usually present. The `code` depends on the cause. A request with no credential gets `meshery_cloud-1162`. Other causes can carry another code, or none. The routes that accept a client key are the exception: their 401 carries `message`.
 
 Layer5 Cloud v1.0.424 and earlier sent that sentence under `message`, with no `code` or `severity`. A client that also calls an older self-hosted deployment should read both fields.
 
-Branch on the status code first, then parse the body defensively. The generated [REST API Reference](/cloud/reference/api-reference/rest/) documents most 401 responses as plain text, but the authentication layer answers with JSON.
+Branch on the status code first, then parse the body defensively. The generated [REST API Reference](https://docs.layer5.io/cloud/reference/api-reference/rest/) documents most 401 responses as plain text, but the authentication layer answers with JSON.
 

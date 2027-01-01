@@ -232,14 +232,14 @@ Kanvas supports a diverse set of infrastructure types and packaging formats. The
 
 ## Importing from GitHub {#import-from-github}
 
-**Import from GitHub** turns Kubernetes manifests, Helm charts, Docker Compose files, and Meshery designs in your GitHub repositories into designs, without downloading them first. Kanvas reads your repositories through Layer5 Cloud's GitHub App. Layer5 Cloud keeps the connection, so you connect once and every Kanvas session uses it. It is the same connection the [GitHub integration](/cloud/getting-started/github-integration/) in Layer5 Cloud creates.
+**Import from GitHub** turns Kubernetes manifests, Helm charts, Docker Compose files, and Meshery designs in your GitHub repositories into designs, without downloading them first. Kanvas reads your repositories through Layer5 Cloud's GitHub App. Layer5 Cloud keeps the connection, so you connect once and every Kanvas session uses it. It is the same connection the [GitHub integration](https://docs.layer5.io/cloud/getting-started/github-integration/) in Layer5 Cloud creates.
 
 You need:
 
 - To be signed in to Layer5 Cloud. A Meshery Server that uses the local provider answers `GitHub import needs a remote provider, and this Meshery Server is using the local provider.`
 - A GitHub account that can install the Layer5 GitHub App on the account or organization that owns the repositories.
 
-Open it in Designer mode from the **hamburger menu** (☰) with **Import from GitHub...**, or from the **Import from GitHub** tip on an empty canvas. If neither appears, your Meshery Server's UI predates the feature. Upgrade Meshery, or import from the [Layer5 Cloud wizard](/cloud/getting-started/github-integration/) instead.
+Open it in Designer mode from the **hamburger menu** (☰) with **Import from GitHub...**, or from the **Import from GitHub** tip on an empty canvas. If neither appears, your Meshery Server's UI predates the feature. Upgrade Meshery, or import from the [Layer5 Cloud wizard](https://docs.layer5.io/cloud/getting-started/github-integration/) instead.
 
 The **Import from GitHub** dialog has four steps:
 
@@ -250,7 +250,7 @@ The **Import from GitHub** dialog has four steps:
 | Import Designs | You pick files in each repository and import them. |
 | Finish | Lists the designs this import created, each ready to open. |
 
-Kanvas leaves out the optional snapshot steps of the Layer5 Cloud wizard. To add the [Kanvas Snapshot](/kanvas/concepts/kanvas-snapshot/) workflow to a repository, use the Layer5 Cloud wizard.
+Kanvas leaves out the optional snapshot steps of the Layer5 Cloud wizard. To add the [Kanvas Snapshot](https://docs.layer5.io/kanvas/concepts/kanvas-snapshot/) workflow to a repository, use the Layer5 Cloud wizard.
 
 Clicking outside the dialog does not close it, so a click back onto Kanvas from the GitHub window keeps your picks. Close it with **Cancel** or the close button.
 
@@ -301,7 +301,7 @@ Layer5 Cloud lists your repositories only after GitHub confirms which installati
 ![Notice asking to re-authorize the GitHub connection, with Check Again and Re-authorize in Layer5 Cloud](images/importing-from-github/re-authorize.png)
 
 1. Click **Re-authorize in Layer5 Cloud**. The Layer5 Cloud GitHub wizard opens in a new tab.
-1. Click **Re-authorize** there and let GitHub confirm your access. Your repository settings are kept. See [Re-authorize an existing connection](/cloud/getting-started/github-integration/#re-authorize-an-existing-connection).
+1. Click **Re-authorize** there and let GitHub confirm your access. Your repository settings are kept. See [Re-authorize an existing connection](https://docs.layer5.io/cloud/getting-started/github-integration/#re-authorize-an-existing-connection).
 1. Come back to Kanvas and click **Check Again**.
 
 ### Pick files and import {#pick-files-and-import}
@@ -319,13 +319,13 @@ The tree lists `.yaml`, `.yml`, `.tar.gz`, `.tgz`, and `.tar` files, and hides f
 
 **Back** returns to **Select Repositories** and keeps the files you loaded and selected.
 
-Each file becomes a private design named after the file, which records the repository and path it came from. See [What an import produces](/cloud/getting-started/github-integration/#what-an-import-produces).
+Each file becomes a private design named after the file, which records the repository and path it came from. See [What an import produces](https://docs.layer5.io/cloud/getting-started/github-integration/#what-an-import-produces).
 
 #### What a re-import skips {#re-importing-from-github}
 
 Kanvas never changes a design you imported before. When a selected file has already been imported from the same repository and path, Layer5 Cloud skips it: the design is left as it is, including any edits you made to it since. The file shows `Already imported. Left unchanged.`, and the **Finish** step adds a line such as `2 files imported before were left unchanged.`
 
-To bring a changed file into its design, use **Refresh from source** in Layer5 Cloud, which replaces the design's content with the file's current content. See [Refresh a design from its source](/cloud/getting-started/github-integration/#refresh-a-design-from-its-source). To update the existing designs or import a file again as a new design, use the Layer5 Cloud wizard, which asks what to do with files you imported before. See [Import from a repository again](/cloud/getting-started/github-integration/#import-from-a-repository-again).
+To bring a changed file into its design, use **Refresh from source** in Layer5 Cloud, which replaces the design's content with the file's current content. See [Refresh a design from its source](https://docs.layer5.io/cloud/getting-started/github-integration/#refresh-a-design-from-its-source). To update the existing designs or import a file again as a new design, use the Layer5 Cloud wizard, which asks what to do with files you imported before. See [Import from a repository again](https://docs.layer5.io/cloud/getting-started/github-integration/#import-from-a-repository-again).
 
 ### Finish {#finish}
 
@@ -350,8 +350,8 @@ The "File Upload" dialog processes one file at a time. Dropping several files on
 <details>
   <summary>After importing a file, can I download my original, unaltered file?</summary>
   
-A File Upload or URL Import does not keep the original file, so exporting later produces a new file from the current design. A GitHub import is different: each file becomes a private design named after the file. The design records the repository and file path it came from, and the imported file itself is stored with the design. GitHub imports read each file from the repository's default branch. The stored file is not offered for download, so exporting still produces a new file from the current design. Re-importing, refreshing, and viewing that source are covered in [Connect GitHub](/cloud/getting-started/github-integration/). Invalid files in a GitHub selection are reported per path and do not stop valid files from importing.
-> For more details, see the [Exporting Designs](/kanvas/designer/export-designs/) guide.
+A File Upload or URL Import does not keep the original file, so exporting later produces a new file from the current design. A GitHub import is different: each file becomes a private design named after the file. The design records the repository and file path it came from, and the imported file itself is stored with the design. GitHub imports read each file from the repository's default branch. The stored file is not offered for download, so exporting still produces a new file from the current design. Re-importing, refreshing, and viewing that source are covered in [Connect GitHub](https://docs.layer5.io/cloud/getting-started/github-integration/). Invalid files in a GitHub selection are reported per path and do not stop valid files from importing.
+> For more details, see the [Exporting Designs](https://docs.layer5.io/kanvas/designer/export-designs/) guide.
 
 </details>
 

@@ -7,7 +7,7 @@
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Customizable Permissions</h4>
-  Only a Provider Admin can create or change <a href="/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can. Changing the keychains of a role changes that role for every organization that uses it.
+  Only a Provider Admin can create or change <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/">keychains</a> and <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">roles</a>. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot build a custom permission set itself. On a self-hosted deployment, the operator&rsquo;s Provider Admins can. Changing the keychains of a role changes that role for every organization that uses it.
 </div>
 
 
@@ -133187,7 +133187,7 @@ When a user lacks the key, Cloud refuses the request with HTTP 403 and the messa
 
 Provider Admin passes every permission check, in every organization.
 
-Keys, keychains, and roles are defined once for the whole deployment. What varies per organization is which roles a user holds there. See [Keys](/cloud/concepts/identity-and-security/keys/) and [Keychains](/cloud/concepts/identity-and-security/keychains/).
+Keys, keychains, and roles are defined once for the whole deployment. What varies per organization is which roles a user holds there. See [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) and [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/).
 
 ## Default roles
 
@@ -133204,7 +133204,7 @@ Keys, keychains, and roles are defined once for the whole deployment. What varie
 | Academy Learner | Organization | Organization Admin or Provider Admin |
 | Team Admin | Team | Team Admin or Provider Admin |
 
-An anonymous user, someone using Kanvas without signing in, receives an internal Anonymous User role. It is not listed and cannot be assigned. See [Kanvas reference](/kanvas/reference/) for what anonymous users can do in Kanvas.
+An anonymous user, someone using Kanvas without signing in, receives an internal Anonymous User role. It is not listed and cannot be assigned. See [Kanvas reference](https://docs.layer5.io/kanvas/reference/) for what anonymous users can do in Kanvas.
 
 The Kanvas role holds no keychains. It makes the Kanvas extension available when a Meshery Server connects to Layer5 Cloud.
 
@@ -133235,9 +133235,9 @@ Layer5 Cloud ships 47 default keychains, as of Layer5 Cloud v1.0.420. Each group
 | Team Management | Managing teams and team membership. |
 | Organization Management | Managing organizations, their teams, and their users. |
 | Events Management | Event management: statistics, audit, and summaries. |
-| Security Management | Creating, downloading, and deleting API tokens, and managing credentials. Key and keychain management belongs to Provider Management. See [security permission keys](/cloud/reference/#permission-keys). |
+| Security Management | Creating, downloading, and deleting API tokens, and managing credentials. Key and keychain management belongs to Provider Management. See [security permission keys](https://docs.layer5.io/cloud/reference/#permission-keys). |
 
-Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the two Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. For keychain behavior, see [Keychains](/cloud/concepts/identity-and-security/keychains/).
+Layer5 Cloud also ships keychains for workspaces, environments, the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the two Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. For keychain behavior, see [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/).
 
 ## Profile permissions
 
@@ -133249,20 +133249,20 @@ The profile permissions are not yet rows in the permission list. They are held b
 | Create Profile, Edit Profile, Delete Profile | Workspace Admin, Organization Admin |
 | Assign profile to workspace, Remove profile from workspace | Workspace Admin, Academy Admin, Organization Admin |
 
-Provider Admin holds all six. The owner of a profile can read it without View Profiles, and can edit it and its connection links without Edit Profile. People using Kanvas without signing in hold none of them. See [Profiles](/cloud/concepts/spaces/profiles/).
+Provider Admin holds all six. The owner of a profile can read it without View Profiles, and can edit it and its connection links without Edit Profile. People using Kanvas without signing in hold none of them. See [Profiles](https://docs.layer5.io/cloud/concepts/spaces/profiles/).
 
 ## What the matrix does not show
 
-- **Security keys.** Token, session, key, and keychain keys are not all rows in this spreadsheet. See [security permission keys](/cloud/reference/#permission-keys).
-- **Canvas editing.** The permission list omits the per-edit Kanvas permissions, such as adding, deleting, and styling components. See [Kanvas reference](/kanvas/reference/) for which Kanvas actions check a permission.
+- **Security keys.** Token, session, key, and keychain keys are not all rows in this spreadsheet. See [security permission keys](https://docs.layer5.io/cloud/reference/#permission-keys).
+- **Canvas editing.** The permission list omits the per-edit Kanvas permissions, such as adding, deleting, and styling components. See [Kanvas reference](https://docs.layer5.io/kanvas/reference/) for which Kanvas actions check a permission.
 - **Provider Admin.** It holds every permission, including permissions that are not in the list.
-- **Plan limits.** A role grants a permission, and the plan decides whether the capability exists for the organization. See [Feature availability by plan](/cloud/reference/#feature-availability-by-plan).
+- **Plan limits.** A role grants a permission, and the plan decides whether the capability exists for the organization. See [Feature availability by plan](https://docs.layer5.io/cloud/reference/#feature-availability-by-plan).
 
 ## Custom roles
 
 A custom role bundles keychains that the default roles do not combine. Only a Provider Admin can create, edit, or delete a custom role, or change an existing role. The server refuses everyone else with HTTP 403. On hosted Layer5 Cloud, Layer5 operates the Provider Admin role, so an organization cannot create custom roles itself. On a self-hosted deployment, the operator's Provider Admins can.
 
-Roles and keychains are defined for the whole Layer5 Cloud deployment, not per organization. Only a Provider Admin can create, edit, or delete a keychain, change its keys, or assign a keychain to a role. Changing the keychains of a role changes that role for every organization that uses it. See [Roles](/cloud/concepts/identity-and-security/roles/).
+Roles and keychains are defined for the whole Layer5 Cloud deployment, not per organization. Only a Provider Admin can create, edit, or delete a keychain, change its keys, or assign a keychain to a role. Changing the keychains of a role changes that role for every organization that uses it. See [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 
 The plan catalog lists Custom Roles and User-defined Roles as packaged capabilities. Layer5 Cloud does not check your plan when a custom role is created. It checks that the caller is a Provider Admin.
 

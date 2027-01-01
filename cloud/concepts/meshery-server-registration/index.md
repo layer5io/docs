@@ -7,7 +7,7 @@
 
 Layer5 Cloud is a [Meshery remote provider](https://docs.meshery.io/extensibility/providers). When a Meshery Server uses Layer5 Cloud, hosted or self-hosted, the server registers itself with Cloud on behalf of the signed-in user. Registration is what makes that Meshery Server known to Cloud: it appears as a `meshery` connection owned by that user. This page explains what the server sends, how Cloud tells a new server from one it already knows, what survives re-registration, and what each failure means.
 
-For where registration fits between Cloud and Meshery, see [How Layer5 Cloud works with Meshery and Kanvas](/cloud/concepts/#how-layer5-cloud-works-with-meshery-and-kanvas).
+For where registration fits between Cloud and Meshery, see [How Layer5 Cloud works with Meshery and Kanvas](https://docs.layer5.io/cloud/concepts/#how-layer5-cloud-works-with-meshery-and-kanvas).
 
 ## Why Registration Exists
 

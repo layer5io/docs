@@ -46,5 +46,5 @@ Kanvas does not check a permission for individual canvas edits (add, delete, clo
 
 The Kanvas interface does not check a permission before it opens a terminal session, streams container logs, or runs a performance test. Layer5 Cloud defines Stream container logs, Perform performance test in Operator, and Select performance profile in Operator. By default only Organization Admin and Provider Admin hold them.
 
-A custom role bundles keychains the default roles do not combine, so a group can receive Validate Design without Deploy Design. Only a Provider Admin creates a custom role. On hosted Layer5 Cloud an organization cannot create one itself. On a self-hosted deployment the operator's Provider Admins can. In Kanvas, a custom role changes what is offered only for the actions in the table above. See [Roles](/cloud/concepts/identity-and-security/roles/).
+A custom role bundles keychains the default roles do not combine, so a group can receive Validate Design without Deploy Design. Only a Provider Admin creates a custom role. On hosted Layer5 Cloud an organization cannot create one itself. On a self-hosted deployment the operator's Provider Admins can. In Kanvas, a custom role changes what is offered only for the actions in the table above. See [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/).
 

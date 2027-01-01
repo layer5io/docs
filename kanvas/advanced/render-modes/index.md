@@ -80,7 +80,7 @@ You can also set the render mode via URL query parameter. Append the `render` pa
 
 For example: `https://kanvas.new/extension/meshmap?render=wireframe&mode=design&design=xxxx`
 
-For more details on URL parameters, see [Design Render Quality](/kanvas/advanced/url-parameters/).
+For more details on URL parameters, see [Design Render Quality](https://docs.layer5.io/kanvas/advanced/url-parameters/).
 
 ## Feature size gates by render mode
 
@@ -90,14 +90,14 @@ Threshold table:
 
 | Feature                      | Full                     | Medium                   | Wireframe                | View-Only                | Notes                                                                                           |
 | ---------------------------- | -----------------------: | -----------------------: | -----------------------: | -----------------------: | ----------------------------------------------------------------------------------------------- |
-| **Auto-pan on Drag**         |                      100 |                      500 |                    1,000 |                    1,000 | See [Auto-pan on Drag](/kanvas/advanced/autopan/).                                              |
+| **Auto-pan on Drag**         |                      100 |                      500 |                    1,000 |                    1,000 | See [Auto-pan on Drag](https://docs.layer5.io/kanvas/advanced/autopan/).                                              |
 | **Layout animation**         | 50 components, 50 relationships, and 100 edges | not animated | not animated | not animated | Animated layouts run only in Full, and only under all three caps. Otherwise the layout applies instantly. |
 | **TagSet visual grouping**   | 30 drawn, Full only | not drawn | not drawn | not drawn | Past 30, Kanvas skips the rest and warns "Skipped rendering of N matchlabels relationships due to limit of 30". |
 | **Feasibility evaluation**   |      zoom-gated³       |      zoom-gated³       |      zoom-gated³       |      zoom-gated³       | Gated on zoom, not size — hidden when you zoom out past the detail threshold.                   |
 | **Component style editing**  |      zoom-gated³       |      zoom-gated³       |      zoom-gated³       |      zoom-gated³       | Same: revealed only at detailed zoom levels.                                                    |
 
 ¹ *Layout animation is a Full-mode-only feature by design. Kanvas falls back to instant (unanimated) layouts in other modes, so the per-mode threshold doesn't apply.*
-TagSets are the only relationship type with a rendering limit. See [Working with Tags](/kanvas/designer/tagsets/).
+TagSets are the only relationship type with a rendering limit. See [Working with Tags](https://docs.layer5.io/kanvas/designer/tagsets/).
 Zoom-gated features turn on above 0.5 divided by the display pixel ratio (0.5 on a standard display, 0.25 when the pixel ratio is 2), in every render mode.
 
 ### How size gates interact with render modes
@@ -209,7 +209,7 @@ Each suggestion is shown at most once per minute to avoid notification fatigue.
 | Lay out a 500+ component design efficiently                | Switch to **Wireframe** for the layout pass, then bump back to Medium or Full for the detail pass.                  |
 | Share a read-only view                                     | Pick **View-Only** and share the design URL.                                                                        |
 | Recover autopan that stopped working                       | Either switch to a lower-fidelity render mode or delete/hide components to drop below the per-mode size threshold.  |
-| Make a snapshot with badges and TagSets visible | Turn Adaptive off and stay in Full. Full is already the default, so `render=full` is not required. See [Design Render Quality](/kanvas/advanced/url-parameters/). |
+| Make a snapshot with badges and TagSets visible | Turn Adaptive off and stay in Full. Full is already the default, so `render=full` is not required. See [Design Render Quality](https://docs.layer5.io/kanvas/advanced/url-parameters/). |
 
 ## Best practices
 
@@ -218,7 +218,7 @@ Each suggestion is shown at most once per minute to avoid notification fatigue.
 3. **Switch to Wireframe for layout work** — it is the fastest mode for rearranging large designs.
 4. **Use View Only for sharing** — when embedding designs or sharing read-only snapshots where editing should be prevented.
 5. **Set an appropriate ceiling** — if you do not need badges or tagsets, set the ceiling to Medium to avoid unnecessary rendering overhead.
-6. **Break large designs into smaller ones** — designs beyond 500 components benefit from being split regardless of render mode. See [Performance Limits and Tuning](/kanvas/advanced/performance/) for more guidance.
+6. **Break large designs into smaller ones** — designs beyond 500 components benefit from being split regardless of render mode. See [Performance Limits and Tuning](https://docs.layer5.io/kanvas/advanced/performance/) for more guidance.
 
 ## Known limitations
 

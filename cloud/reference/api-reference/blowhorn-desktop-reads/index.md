@@ -14,11 +14,11 @@ The Blowhorn desktop app reads what it shows from three routes. Each answer come
 | `GET /api/blowhorn/desktop/activity?view=routines` | One page of routines (schedules), most recently updated first |
 | `GET /api/blowhorn/desktop/revision` | Only the `revision` token |
 
-The routes are described field by field in the [REST API Reference](/cloud/reference/api-reference/rest/).
+The routes are described field by field in the [REST API Reference](https://docs.layer5.io/cloud/reference/api-reference/rest/).
 
 ## Organization
 
-Send the organization in the `X-Current-Orgid` header. See [Specifying Organization Context](/cloud/reference/api-reference/#specifying-organization-context).
+Send the organization in the `X-Current-Orgid` header. See [Specifying Organization Context](https://docs.layer5.io/cloud/reference/api-reference/#specifying-organization-context).
 
 | Request | Response |
 |---|---|
@@ -59,5 +59,5 @@ Responses are sent with `Cache-Control: private, no-store`.
 
 ## Rate limit
 
-All three routes share the `blowhorn_desktop` family. See [Rate limits](/cloud/reference/api-reference/rate-limits/).
+All three routes share the `blowhorn_desktop` family. See [Rate limits](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/).
 

@@ -17,14 +17,14 @@ This guide provides all the necessary documentation for building high-quality ed
 
 Each content type also has a dedicated build guide:
 
-* [Creating Content for the Academy](/cloud/academy/creating-content/creating-your-learning-path/) - repository setup and learning paths.
-* [Building Challenges](/cloud/academy/creating-content/building-challenges/) - hands-on, scenario-based tasks.
-* [Building Certifications](/cloud/academy/creating-content/building-certifications/) - formal assessments and certificates.
-* [Instructor Console](/cloud/academy/creating-content/instructor-console-guide/) - registrations, completion, and pass rates.
-* [Integrating Assessments](/cloud/academy/creating-content/integrating-assessments-in-the-academy/) - quiz, test, and exam files, question types, scoring, and attempt limits.
-* [Using the Content Template Creator](/cloud/academy/creating-content/using-content-template-creator/) - the registration flow, the front matter it generates, and the invitation behind each content item.
-* [Extending the Academy](/cloud/academy/creating-content/extending-the-academy/) - HTML, CSS, custom shortcodes, embedded designs, and award emails.
-* [Platform Development](/cloud/academy/platform-development/) - local preview, theme development, and end-to-end builds.
+* [Creating Content for the Academy](https://docs.layer5.io/cloud/academy/creating-content/creating-your-learning-path/) - repository setup and learning paths.
+* [Building Challenges](https://docs.layer5.io/cloud/academy/creating-content/building-challenges/) - hands-on, scenario-based tasks.
+* [Building Certifications](https://docs.layer5.io/cloud/academy/creating-content/building-certifications/) - formal assessments and certificates.
+* [Instructor Console](https://docs.layer5.io/cloud/academy/creating-content/instructor-console-guide/) - registrations, completion, and pass rates.
+* [Integrating Assessments](https://docs.layer5.io/cloud/academy/creating-content/integrating-assessments-in-the-academy/) - quiz, test, and exam files, question types, scoring, and attempt limits.
+* [Using the Content Template Creator](https://docs.layer5.io/cloud/academy/creating-content/using-content-template-creator/) - the registration flow, the front matter it generates, and the invitation behind each content item.
+* [Extending the Academy](https://docs.layer5.io/cloud/academy/creating-content/extending-the-academy/) - HTML, CSS, custom shortcodes, embedded designs, and award emails.
+* [Platform Development](https://docs.layer5.io/cloud/academy/platform-development/) - local preview, theme development, and end-to-end builds.
 
 ## Register content in the console
 

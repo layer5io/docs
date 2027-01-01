@@ -139,7 +139,7 @@ You are not asked to name an organization or a workspace. Layer5 Cloud creates b
 
 Your first sign-in normally opens your [dashboard](#6-dashboard). One exception applies: if you started signing up from Kanvas, or from a Meshery Server on your organization's custom domain, and you registered in this browser, your first sign-in opens the **Import from GitHub** page (titled "Get started") once. If the sign-in carries an explicit return address, Layer5 Cloud sends you there instead.
 
-The **Import from GitHub** page holds one card. It explains that connecting GitHub lets you pick repositories and import Kubernetes manifests, Helm charts, and Docker Compose files as designs. It also names your organization and workspace: "Organizations own workspaces. You're in My Organization, working in My Workspace. Rename either anytime." Select **Import from GitHub** to start the [GitHub integration](/cloud/getting-started/github-integration/) wizard, or skip to your dashboard.
+The **Import from GitHub** page holds one card. It explains that connecting GitHub lets you pick repositories and import Kubernetes manifests, Helm charts, and Docker Compose files as designs. It also names your organization and workspace: "Organizations own workspaces. You're in My Organization, working in My Workspace. Rename either anytime." Select **Import from GitHub** to start the [GitHub integration](https://docs.layer5.io/cloud/getting-started/github-integration/) wizard, or skip to your dashboard.
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
@@ -153,15 +153,15 @@ Organizations are the unit of tenancy in Layer5 Cloud, and every user belongs to
 
 Layer5 Cloud also creates a team named **My Team** (description "Default Team"), attaches it to **My Organization**, and gives you the Team Admin role on it.
 
-Layer5 Cloud records your primary email address so that one person signing in by a different method reuses the same account instead of creating a second one. Layer5 Cloud accepts open organization invitation links on every sign-in, not only the first. See [Using the open organization invitation link](/cloud/guides/organizations/org-management/#using-the-open-organization-invitation-link).
+Layer5 Cloud records your primary email address so that one person signing in by a different method reuses the same account instead of creating a second one. Layer5 Cloud accepts open organization invitation links on every sign-in, not only the first. See [Using the open organization invitation link](https://docs.layer5.io/cloud/guides/organizations/org-management/#using-the-open-organization-invitation-link).
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  For more information, see <a href="/cloud/concepts/identity-and-security/organizations/">Organizations</a>.
+  For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/">Organizations</a>.
 </div>
 
 
-You can rename **My Organization** and change its description at any time. See [Editing your organization](/cloud/guides/organizations/org-management/#editing-your-organization).
+You can rename **My Organization** and change its description at any time. See [Editing your organization](https://docs.layer5.io/cloud/guides/organizations/org-management/#editing-your-organization).
 
 ### 5. Your default workspace {#5-creating-a-workspace}
 
@@ -169,11 +169,11 @@ Workspaces are logical groups of shared resources such as environments, connecti
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  For more information, see <a href="/cloud/concepts/spaces/workspaces/">Workspaces</a>.
+  For more information, see <a href="https://docs.layer5.io/cloud/concepts/spaces/workspaces/">Workspaces</a>.
 </div>
 
 
-You can rename **My Workspace** and change its description at any time. See [Edit a Workspace](/cloud/guides/workspaces/managing-workspaces/#edit-a-workspace).
+You can rename **My Workspace** and change its description at any time. See [Edit a Workspace](https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/#edit-a-workspace).
 
 #### Everything your first sign-in sets up
 
@@ -206,7 +206,7 @@ The account area has four tabs: Profile, Preferences, Subscription, and Plans. E
 | Change my password | [Change your password](#change-your-password) | Reset Password |
 | Sign in with GitHub or Google as well as my password | [Link or unlink a sign-in provider](#link-or-unlink-a-sign-in-provider) | View Profile |
 | Delete my account | [Delete your account](#delete-your-account) | Delete Account |
-| Choose which emails I receive | [Notification preferences](/cloud/concepts/identity-and-security/users/notification-preferences/) | View Profile |
+| Choose which emails I receive | [Notification preferences](https://docs.layer5.io/cloud/concepts/identity-and-security/users/notification-preferences/) | View Profile |
 | See, start, upgrade, or cancel my organization's subscription | [Subscriptions and billing](#subscriptions-and-billing) | View Subcription, plus Organization Owner or Organization Admin |
 
 The default user role holds View Profile, Reset Password, and Delete Account, so every member can manage their own account. The subscription permission is spelled **View Subcription** in the permission list. Use that spelling when you search for it.
@@ -248,9 +248,9 @@ The identity service enforces the password policy:
 
 A strength bar (Very weak to Strong) shows how guessable the password is. It is advice only and does not block you. The policy above does. A rejected password returns the identity service's reason. A successful change shows "Password updated".
 
-Changing your password does not end your other sessions or revoke your API tokens. To cut off a device or script, end the session or revoke the token yourself. See [Sessions](/cloud/concepts/identity-and-security/sessions/) and [Tokens](/cloud/concepts/identity-and-security/tokens/).
+Changing your password does not end your other sessions or revoke your API tokens. To cut off a device or script, end the session or revoke the token yourself. See [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/) and [Tokens](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/).
 
-If you forgot your password, use the recovery flow from the sign-in page instead. It emails a one-time code and link that stay valid for 30 days. See [Support](/cloud/getting-started/support/).
+If you forgot your password, use the recovery flow from the sign-in page instead. It emails a one-time code and link that stay valid for 30 days. See [Support](https://docs.layer5.io/cloud/getting-started/support/).
 
 ## Add or remove a passkey
 
@@ -258,7 +258,7 @@ A passkey is a sign-in credential stored on a device you own, such as your compu
 
 Manage passkeys at **Security > Passkeys** (<https://cloud.layer5.io/security/passkeys>). Select **Add a passkey** and confirm on your device; the new passkey appears in the list at once, under your email address with the date you added it. Select **Remove** next to a passkey to delete it. Removal takes effect immediately and leaves your other passkeys and your password working. You can add several, for example one per device.
 
-- **No expiry.** A passkey does not expire and is never re-requested on a schedule. It is asked for only when you choose to sign in with it. Once you are signed in, the session that sign-in creates behaves like any other and lapses on its normal lifetime; see [Sessions](/cloud/concepts/identity-and-security/sessions/).
+- **No expiry.** A passkey does not expire and is never re-requested on a schedule. It is asked for only when you choose to sign in with it. Once you are signed in, the session that sign-in creates behaves like any other and lapses on its normal lifetime; see [Sessions](https://docs.layer5.io/cloud/concepts/identity-and-security/sessions/).
 - **Recent sign-in required.** Adding or removing a passkey is a privileged action, with the same 24 hour hosted window and 15 minute self-hosted default as other account changes. Past it, Layer5 Cloud sends you to sign in again first.
 - **Lost devices.** Losing a device, or every passkey, does not lock you out. Sign in with your password (or reset it with **Forgot Password?**), then remove the passkeys for devices you no longer have and add a new one. The password and its email reset are the recovery path; there is no separate passkey recovery.
 - **Canonical host only.** Passkeys work on `cloud.layer5.io`. An organization's custom domain does not offer them at sign-up, sign-in, or on this page; sign in there with your password or a linked provider as usual. A passkey belongs to the host it was created on, so one created elsewhere does not carry over.
@@ -273,7 +273,7 @@ The profile lists a **Link** option for each provider you have not linked and an
 
 Linking sends you to the provider to approve access, then returns you to Layer5 Cloud. Layer5 Cloud asks GitHub for your profile and email address and Google for your email and profile. Unlinking removes the provider from your account. Your password and the other linked provider keep working.
 
-A provider account can be linked to one Layer5 Cloud account only. Linking depends on the provider reporting a verified email address. For how Layer5 Cloud resolves sign-ins that share an email address, read [Account Consolidation](/cloud/concepts/identity-and-security/users/account-consolidation/) and the [Account Linking](/cloud/concepts/identity-and-security/users/#account-linking) rules.
+A provider account can be linked to one Layer5 Cloud account only. Linking depends on the provider reporting a verified email address. For how Layer5 Cloud resolves sign-ins that share an email address, read [Account Consolidation](https://docs.layer5.io/cloud/concepts/identity-and-security/users/account-consolidation/) and the [Account Linking](https://docs.layer5.io/cloud/concepts/identity-and-security/users/#account-linking) rules.
 
 Linking a provider is a privileged action, with the same 24 hour hosted window and 15 minute self-hosted default described above.
 
@@ -384,7 +384,7 @@ Upgrade moves a subscription to a higher plan on the same ladder. Each ladder is
 - Annual core plans, in the same order.
 - Academy theory and lab bundles, each with its own monthly and annual ladder.
 
-You cannot move down a ladder, and you cannot switch between monthly and annual billing on an existing subscription. To change cadence or move to a lower plan, contact [Support](/cloud/getting-started/support/).
+You cannot move down a ladder, and you cannot switch between monthly and annual billing on an existing subscription. To change cadence or move to a lower plan, contact [Support](https://docs.layer5.io/cloud/getting-started/support/).
 
 Before you confirm, the upgrade shows an invoice preview with the prorated line items. Layer5 Cloud prorates the change: you pay for the new plan's price for the rest of the current period, less credit for the unused part of the old plan. The confirmation reads "Subscription upgraded to" followed by the plan name.
 
@@ -435,9 +435,9 @@ For workspaces per organization on the Free plan, the plan records disagree: the
 
 When you save or import a design, Layer5 Cloud compares its component count with the limit of your organization's active plan. A design that exceeds the limit is refused with the error `Design exeeds maximum limit of N components supported by your current plan`, where N is the limit. Reduce the number of components or upgrade the plan. When an organization holds more than one active subscription, the highest component limit among them applies. An organization with no active subscription cannot save or import a design. The request fails with HTTP 500 and the error `Org is not entitled to adding components to a design`.
 
-Every plan allows 100 schedules created per organization per UTC day, deleted schedules included. A create past that number is refused with HTTP 429 until midnight UTC. See [Schedule creates per day](/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
+Every plan allows 100 schedules created per organization per UTC day, deleted schedules included. A create past that number is refused with HTTP 429 until midnight UTC. See [Schedule creates per day](https://docs.layer5.io/cloud/reference/api-reference/rate-limits/#schedule-creates-per-day).
 
-Layer5 Cloud records the other quantities in the table and lists them through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](/cloud/reference/api-reference/).
+Layer5 Cloud records the other quantities in the table and lists them through `GET /api/entitlement/features`, but it does not refuse an action because of any of them. See the [API reference](https://docs.layer5.io/cloud/reference/api-reference/).
 
 Only Provider Admins create custom roles. Layer5 Cloud refuses a role creation request from anyone else with HTTP 403. On hosted Layer5 Cloud, an organization cannot create a custom role itself. On a self-hosted deployment, the operator's Provider Admins can. Roles are defined for the whole deployment, not per organization. Layer5 Cloud does not check your plan when a custom role is created.
 
@@ -450,5 +450,5 @@ Only Provider Admins create custom roles. Layer5 Cloud refuses a role creation r
 | Status stays incomplete | The first payment has not completed | Complete the payment. An incomplete subscription that never completes becomes incomplete_expired. |
 | Cancel and Upgrade are disabled | The status or plan rules above | Check the status column. |
 
-Organization owners and Organization Admins are described in [Organizations](/cloud/guides/organizations/).
+Organization owners and Organization Admins are described in [Organizations](https://docs.layer5.io/cloud/guides/organizations/).
 

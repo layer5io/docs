@@ -7,7 +7,7 @@
 
 Publishing a design submits it to the [Layer5 Cloud Catalog](https://cloud.layer5.io/catalog) so others can discover, view, and clone it. In Kanvas Designer, the primary publish action lives in **Details**, not in the Share modal.
 
-Share controls **who can open and edit** your working design (**Private / Public**, invites, **Copy Link**). Publish moves a design through the **catalog publication** lifecycle (pending review → published). For the full state machine, roles, and FAQs, see [Publishing Designs](/kanvas/designer/publishing-designs/).
+Share controls **who can open and edit** your working design (**Private / Public**, invites, **Copy Link**). Publish moves a design through the **catalog publication** lifecycle (pending review → published). For the full state machine, roles, and FAQs, see [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/).
 
 ## What you will do
 
@@ -73,7 +73,7 @@ Write the description and caveats for someone cloning the design cold — they w
 
 ## Step 4: Submit and wait for review
 
-Approval depends on role (see [Publishing Designs](/kanvas/designer/publishing-designs/)):
+Approval depends on role (see [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/)):
 
 - **Admin submissions** — may publish immediately
 - **Regular user submissions** — enter **Pending Review** until an Organization Admin or Provider Admin approves or rejects
@@ -110,10 +110,10 @@ Unpublish (when available) is limited to Owner / Admin roles — not guests or t
 You can share a design for internal review **before** catalog publish:
 
 1. Use **Share** to invite reviewers (**Private** + **People with Access**)
-2. Collect feedback with [Comments](/kanvas/designer/comments/)
+2. Collect feedback with [Comments](https://docs.layer5.io/kanvas/designer/comments/)
 3. When ready, use **Details → Publish to Catalog**
 
-That keeps pre-publish collaboration separate from the Catalog approval workflow. See also [Collaborative Editing](/kanvas/tutorials/collaborative-editing/).
+That keeps pre-publish collaboration separate from the Catalog approval workflow. See also [Collaborative Editing](https://docs.layer5.io/kanvas/tutorials/collaborative-editing/).
 
 ## Recap
 
@@ -125,8 +125,8 @@ That keeps pre-publish collaboration separate from the Catalog approval workflow
 
 ## Related reading
 
-- [Publishing Designs](/kanvas/designer/publishing-designs/) — lifecycle, permissions, FAQ  
-- [Sharing Designs](/kanvas/designer/sharing/) — Private / Public / invites  
-- [Cloud Catalog concepts](/cloud/concepts/catalog/)  
-- Tutorial: [Collaborative Editing](/kanvas/tutorials/collaborative-editing/)  
+- [Publishing Designs](https://docs.layer5.io/kanvas/designer/publishing-designs/) — lifecycle, permissions, FAQ  
+- [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/) — Private / Public / invites  
+- [Cloud Catalog concepts](https://docs.layer5.io/cloud/concepts/catalog/)  
+- Tutorial: [Collaborative Editing](https://docs.layer5.io/kanvas/tutorials/collaborative-editing/)  
 

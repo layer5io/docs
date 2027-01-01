@@ -41,7 +41,7 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Assigning Environments to Workspaces</h4>
-  Assign any number of Environments to one or more Workspaces. See <a href="/cloud/concepts/spaces/environments/">Environments</a> section for more information.
+  Assign any number of Environments to one or more Workspaces. See <a href="https://docs.layer5.io/cloud/concepts/spaces/environments/">Environments</a> section for more information.
 </div>
 
 
@@ -49,13 +49,13 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 
 - A profile represents a person or persona in the organization and groups the connections it publishes through.
 - Assigning a profile to a workspace makes it visible to the members of the workspace's teams.
-- The same profile can be assigned to multiple workspaces. See [Profiles](/cloud/concepts/spaces/profiles/).
+- The same profile can be assigned to multiple workspaces. See [Profiles](https://docs.layer5.io/cloud/concepts/spaces/profiles/).
 
 ### Designs
 
 - A design or view belongs to at most one workspace. Assigning it to a workspace is a move, not a copy: Layer5 Cloud removes every earlier workspace assignment, then adds the new one.
 - The workspace a design sits in decides the organization under which the design is listed, and the organization in which the Share Design permission is checked.
-- Placing a private design in a workspace does not open it to the workspace's teams. Share the design to give someone access. See [Sharing Designs](/kanvas/designer/sharing/).
+- Placing a private design in a workspace does not open it to the workspace's teams. Share the design to give someone access. See [Sharing Designs](https://docs.layer5.io/kanvas/designer/sharing/).
 - When you list the designs you can add to a workspace, the list shows only designs you own that are not already in it.
 - Moving a design requires the Assign Designs to Workspaces permission in the destination workspace's organization. Layer5 Cloud does not also require access to the workspace the design leaves.
 
@@ -73,7 +73,7 @@ Like a shared drive (or shared collection of files), Workspaces are your Google 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Team Access Control in Workspaces</h4>
-  Team assignment grants read-only access to the connections in the workspace&rsquo;s environments. It does not grant access to designs, and it does not decide who can see the workspace. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a>.
+  Team assignment grants read-only access to the connections in the workspace&rsquo;s environments. It does not grant access to designs, and it does not decide who can see the workspace. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/teams/">Teams</a>.
 </div>
 
 
@@ -101,7 +101,7 @@ Workspaces enhance collaboration within your teams, providing a structured envir
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Looking for Practical Workspace Management?</h4>
-  For a step-by-step guide on how to create, edit, and manage your workspaces, see the <a href="/cloud/guides/workspaces/managing-workspaces/">Managing Workspaces</a> documentation.
+  For a step-by-step guide on how to create, edit, and manage your workspaces, see the <a href="https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/">Managing Workspaces</a> documentation.
 </div>
 
 
@@ -154,7 +154,7 @@ A member of a team reaches a connection through four live links. Breaking any on
 | 3. Environment is assigned to the workspace | Assign environment to workspace | Removing the environment from the workspace, or deleting either one |
 | 4. Connection is assigned to the environment | Assign connections to environment | Removing the connection from the environment, or deleting the environment |
 
-The result is read-only. Modifying or deleting a connection still requires owning it. Two other routes reach a connection independently of this chain: owning it, and holding the View All Organizations key. See [Environments](/cloud/concepts/spaces/environments/).
+The result is read-only. Modifying or deleting a connection still requires owning it. Two other routes reach a connection independently of this chain: owning it, and holding the View All Organizations key. See [Environments](https://docs.layer5.io/cloud/concepts/spaces/environments/).
 
 ## One workspace per design
 
@@ -176,13 +176,13 @@ Each workspace records an activity log: creating, editing, and deleting the work
 
 ## Permissions
 
-Every workspace action is checked in the organization that owns the workspace. Creating a workspace is checked in the organization you create it in. The keys are View Workspace, Create Workspace, Edit Workspace, Delete Workspace, Assign team to workspace, Remove team from workspace, Assign environment to workspace, Remove environment from workspace, Assign Designs to Workspaces, Remove Designs from Workspaces, Assign Views to Workspace, and Unassign Views from Workspace. Default holders are in [Default Permissions](/cloud/reference/default-permissions/).
+Every workspace action is checked in the organization that owns the workspace. Creating a workspace is checked in the organization you create it in. The keys are View Workspace, Create Workspace, Edit Workspace, Delete Workspace, Assign team to workspace, Remove team from workspace, Assign environment to workspace, Remove environment from workspace, Assign Designs to Workspaces, Remove Designs from Workspaces, Assign Views to Workspace, and Unassign Views from Workspace. Default holders are in [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/).
 
 Layer5 Cloud enforces no plan check on workspace actions. Creating, editing, deleting, and assigning work the same on every plan, governed only by those permissions.
 
 ## Related
 
-- [Managing Workspaces](/cloud/guides/workspaces/managing-workspaces/) covers creating, editing, and deleting workspaces and assigning their members.
-- [Environments](/cloud/concepts/spaces/environments/) explains the deploy targets a workspace exposes.
-- [Promote a Design](/cloud/guides/tutorials/promoting-a-design/) moves a design from a staging workspace to a production workspace.
+- [Managing Workspaces](https://docs.layer5.io/cloud/guides/workspaces/managing-workspaces/) covers creating, editing, and deleting workspaces and assigning their members.
+- [Environments](https://docs.layer5.io/cloud/concepts/spaces/environments/) explains the deploy targets a workspace exposes.
+- [Promote a Design](https://docs.layer5.io/cloud/guides/tutorials/promoting-a-design/) moves a design from a staging workspace to a production workspace.
 

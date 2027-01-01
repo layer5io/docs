@@ -5,7 +5,7 @@
 
 
 
-The Users page lists an organization's members and carries the actions that put people into the organization, change what they can do, and take them out. To bring people in by invitation link, use [User Invitations](/cloud/concepts/identity-and-security/users/user-invitations/). For what an account is, read [Users](/cloud/concepts/identity-and-security/users/).
+The Users page lists an organization's members and carries the actions that put people into the organization, change what they can do, and take them out. To bring people in by invitation link, use [User Invitations](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/). For what an account is, read [Users](https://docs.layer5.io/cloud/concepts/identity-and-security/users/).
 
 ![User Management options](images/org_invite.png)
 
@@ -43,7 +43,7 @@ If the setup email cannot be sent, the request fails with `Failed to send "Accou
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permission Required for User Creation</h4>
-  Create User is held by Organization Admin and Provider Admin by default. Team Admins do not create user accounts. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
+  Create User is held by Organization Admin and Provider Admin by default. Team Admins do not create user accounts. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
 
 
@@ -162,10 +162,10 @@ You can remove users from an organization one by one or several at once. Removal
 
 Removing a member ends every access-bearing relationship they hold **inside that organization**, as a single operation:
 
-* **Their organization membership**, together with the organization [roles](/cloud/concepts/identity-and-security/roles/organization-roles/) attached to it.
-* **Their membership in that organization's [teams](/cloud/concepts/identity-and-security/teams/)**, together with the team [roles](/cloud/concepts/identity-and-security/roles/team-roles/) attached to those memberships.
+* **Their organization membership**, together with the organization [roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/organization-roles/) attached to it.
+* **Their membership in that organization's [teams](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/)**, together with the team [roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/team-roles/) attached to those memberships.
 
-Both matter, because permissions reach a user through the roles carried on those memberships. A [keychain](/cloud/concepts/identity-and-security/keychains/) granted by a team role is revoked by the removal just as an organization role's keychain is, so a removed member is left holding no [keys](/cloud/concepts/identity-and-security/keys/) in the organization by either route. Both removal methods above behave identically in this respect; removing several members at once applies the same operation to each one.
+Both matter, because permissions reach a user through the roles carried on those memberships. A [keychain](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/) granted by a team role is revoked by the removal just as an organization role's keychain is, so a removed member is left holding no [keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) in the organization by either route. Both removal methods above behave identically in this respect; removing several members at once applies the same operation to each one.
 
 Removal does **not** affect:
 
@@ -199,13 +199,13 @@ Removal is not reversible from the Users tab. To restore someone's access, add t
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Organization Owners Cannot Be Removed</h4>
-  An attempt to remove the organization&rsquo;s owner is rejected with <code>Organization owner cannot be removed</code>. Ownership cannot be transferred. The owner stays a member for the life of the organization. Promote another member to Organization Admin if you need a second administrator. See <a href="/cloud/concepts/identity-and-security/roles/organization-roles/">Organization Roles</a>.
+  An attempt to remove the organization&rsquo;s owner is rejected with <code>Organization owner cannot be removed</code>. Ownership cannot be transferred. The owner stays a member for the life of the organization. Promote another member to Organization Admin if you need a second administrator. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/organization-roles/">Organization Roles</a>.
 </div>
 
 
 ## Invite User via Email
 
-The direct invite on the Users page brings in one person who has no account. It is separate from an [invitation link](/cloud/concepts/identity-and-security/users/user-invitations/). It needs Invite User to Organization.
+The direct invite on the Users page brings in one person who has no account. It is separate from an [invitation link](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/). It needs Invite User to Organization.
 
 * **How to Invite:**
     1.  Click the "Invite User" button.
@@ -217,7 +217,7 @@ The direct invite on the Users page brings in one person who has no account. It 
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Permissions for Role Assignment</h4>
-  An Organization Admin can assign organization roles to members. Provider roles can only be assigned by Provider Admins, and a request that lists a provider role inside an organization or team row is refused for every caller, a Provider Admin included. See <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
+  An Organization Admin can assign organization roles to members. Provider roles can only be assigned by Provider Admins, and a request that lists a provider role inside an organization or team row is refused for every caller, a Provider Admin included. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
 
 
@@ -229,7 +229,7 @@ Organization Admins can edit the profile of members of their organizations. Prov
 
 A Provider Admin can change the email address. An Organization Admin who submits a different email is refused with `user is not authorized to change the e-mail address of this account`. Changing an email address marks the new address unverified and sends a verification message. The person signs in with the new address once it is verified.
 
-Editing a profile does not let an Organization Admin award or withdraw badges. Only a Provider Admin can, as covered in [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/).
+Editing a profile does not let an Organization Admin award or withdraw badges. Only a Provider Admin can, as covered in [Recognizing User and Contributor Milestones](https://docs.layer5.io/cloud/guides/tutorials/assigning-user-badges/).
 
 ## Change a member's roles {#change-a-members-roles}
 
@@ -239,7 +239,7 @@ To make someone an administrator, give them Organization Admin. To take administ
 
 - The roles you submit replace the roles the member holds in that scope. An empty list removes every role in the scope. Removing roles never ends the membership.
 - Provider roles cannot be granted inside an organization or a team. A request that lists one is refused with HTTP 403 for every caller, and no part of the request is applied.
-- Team scope accepts only Team Admin. See [Teams](/cloud/concepts/identity-and-security/teams/).
+- Team scope accepts only Team Admin. See [Teams](https://docs.layer5.io/cloud/concepts/identity-and-security/teams/).
 - A request is checked before anything is written. If one row is refused, none of the rows are applied.
 - Layer5 Cloud does not stop you removing the last administrator. An organization's owner keeps administrator access through ownership. Confirm another administrator exists before you remove the role.
 
@@ -253,7 +253,7 @@ Deleting an account removes a person from Layer5 Cloud entirely, in every organi
 </div>
 
 
-When the account owns organizations or teams, each passes to its longest-standing Organization Admin (Team Admin for a team), or else its longest-standing member, and one with nobody else in it is deleted. An organization that is the parent of another live organization is not deleted this way. Account deletion is refused, rarely, when the account holds credentials designated to an organization it does not own that has no live owner or Organization Admin to receive them. Promote another administrator or release the credentials first. See [Account Deletion](/cloud/concepts/identity-and-security/users/#account-deletion).
+When the account owns organizations or teams, each passes to its longest-standing Organization Admin (Team Admin for a team), or else its longest-standing member, and one with nobody else in it is deleted. An organization that is the parent of another live organization is not deleted this way. Account deletion is refused, rarely, when the account holds credentials designated to an organization it does not own that has no live owner or Organization Admin to receive them. Promote another administrator or release the credentials first. See [Account Deletion](https://docs.layer5.io/cloud/concepts/identity-and-security/users/#account-deletion).
 
 ## Billing and seats
 

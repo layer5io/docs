@@ -6,7 +6,7 @@
 
 ## Requirements
 
-The `layer5-cloud` chart installs the Layer5 Cloud server and, as subcharts, Kratos and Hydra. The defaults below are those of chart version 0.2.0, which ships with Layer5 Cloud v1.0.278. Run `helm show values layer5/layer5-cloud` to print the defaults of the version you install. For the install procedure, see [Deploying Layer5 Cloud](/cloud/guides/self-hosted/deployment/).
+The `layer5-cloud` chart installs the Layer5 Cloud server and, as subcharts, Kratos and Hydra. The defaults below are those of chart version 0.2.0, which ships with Layer5 Cloud v1.0.278. Run `helm show values layer5/layer5-cloud` to print the defaults of the version you install. For the install procedure, see [Deploying Layer5 Cloud](https://docs.layer5.io/cloud/guides/self-hosted/deployment/).
 
 ## Values
 
@@ -62,13 +62,13 @@ The container has a liveness probe on `/healthz` and readiness and startup probe
 | `loglevel` | `4` | Log level: `4` info, `5` debug, `6` trace. Not in the default values; the server uses `4` when unset. |
 | `db`, `hydradb`, `kratosdb` | In-cluster PostgreSQL URLs with `sslmode=disable` | Connection strings. Change the user, password, host, and `sslmode`. |
 | `minmesheryversion` | `v1.0.55` | Lowest Meshery Server version that can complete sign-in. |
-| `initConfig` | `""` | Provider initialization document. See [Provider initialization](/cloud/guides/self-hosted/deployment/#provider-initialization). |
-| `otelConfig` | `""` | OpenTelemetry tracing configuration. See [Monitoring](/cloud/guides/self-hosted/planning/monitoring/). |
+| `initConfig` | `""` | Provider initialization document. See [Provider initialization](https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization). |
+| `otelConfig` | `""` | OpenTelemetry tracing configuration. See [Monitoring](https://docs.layer5.io/cloud/guides/self-hosted/planning/monitoring/). |
 | `anonymousUserSessionsEnabled` | `false` | Lets the deployment serve guest sessions. Leave off unless you operate that flow. |
 | `ghtoken` | `""` | GitHub token the server uses to dispatch workflows. |
 | `githubappid` | not set | GitHub App identifier for the GitHub integration. |
 | `githubappkeypath` | `key.pem` | Path of the GitHub App private key file inside the chart. |
-| `githubAppClientId`, `githubAppClientSecret` | `""` | OAuth client ID and a client secret from the settings page of the GitHub App that `githubappid` names. Layer5 Cloud v1.0.287 and later uses them to confirm which installations of the App the authorizing GitHub account can access. When either is empty, the server logs a warning at startup and no GitHub connection can be created or re-authorized. The App must also meet the [Self-hosted GitHub App requirements](/cloud/getting-started/github-integration/#self-hosted-github-app-requirements). |
+| `githubAppClientId`, `githubAppClientSecret` | `""` | OAuth client ID and a client secret from the settings page of the GitHub App that `githubappid` names. Layer5 Cloud v1.0.287 and later uses them to confirm which installations of the App the authorizing GitHub account can access. When either is empty, the server logs a warning at startup and no GitHub connection can be created or re-authorized. The App must also meet the [Self-hosted GitHub App requirements](https://docs.layer5.io/cloud/getting-started/github-integration/#self-hosted-github-app-requirements). |
 | `stripeSecretKey`, `stripePublicKey` | not set | Stripe keys for payment processing. |
 | `recaptchaSiteKey`, `recaptchaSecretKey` | not set | Google reCAPTCHA keys. Signup verification runs only when both are set. Organizations on a custom domain with a different registrable domain are exempt. |
 | `kratospublic` | none, required | In-cluster address of the Kratos public service. The chart fails to render without it. |
@@ -97,7 +97,7 @@ The container has a liveness probe on `/healthz` and readiness and startup probe
 | `smtp.smtpusername` | `""` | Mailbox login. Must be a full email address, because it becomes the `From` address. |
 | `smtp.smtppassword` | `""` | Mailbox password. |
 
-Set all four or none. A partial configuration stops the server at startup. See [Email / SMTP Troubleshooting](/cloud/guides/self-hosted/operating/smtp/).
+Set all four or none. A partial configuration stops the server at startup. See [Email / SMTP Troubleshooting](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/).
 
 ### Kratos (`kratos`)
 

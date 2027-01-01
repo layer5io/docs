@@ -22,7 +22,7 @@ Our support team responds to email as soon as they can.
 
 ### Account Recovery
 
-If you've forgotten your Layer5 Cloud account password, you can recover your account from the sign-in page. Layer5 Cloud sends a recovery link and a code to the address on the account. Both are valid for 30 days. Password sign-in is refused until the address on the account is verified, so verify your address before you rely on password sign-in. See [Setting up a Layer5 account](/cloud/getting-started/getting-started-with-layer5-account/).
+If you've forgotten your Layer5 Cloud account password, you can recover your account from the sign-in page. Layer5 Cloud sends a recovery link and a code to the address on the account. Both are valid for 30 days. Password sign-in is refused until the address on the account is verified, so verify your address before you rely on password sign-in. See [Setting up a Layer5 account](https://docs.layer5.io/cloud/getting-started/getting-started-with-layer5-account/).
 
 1. Go to the Layer5 Cloud [login page](https://cloud.layer5.io/login).
 
@@ -118,7 +118,7 @@ Layer5 Cloud has a Support page with cards for the documentation, the discussion
 
 Layer5 Cloud validates the request and delivers it to the support endpoint configured for the deployment. It rejects a request that carries fields it does not recognize with HTTP 400, and it answers HTTP 500 when delivery to the endpoint fails. The page shows a confirmation message after you submit, whatever the server answers, so confirm delivery by email if the request is urgent.
 
-On a self-hosted deployment, your operator configures where the form delivers requests. See [Self-hosted deployment](/cloud/guides/self-hosted/).
+On a self-hosted deployment, your operator configures where the form delivers requests. See [Self-hosted deployment](https://docs.layer5.io/cloud/guides/self-hosted/).
 
 ### Support by plan
 

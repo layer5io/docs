@@ -129,19 +129,19 @@ For detailed configuration options, see the configuration schema below.
 
 <div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Important</h4>
-  <code>INIT_CONFIG</code> creates the provider organization only when that organization does not exist yet. After the first successful start, changing or removing it has no effect. Change the administrator through the product. The full field list, failure modes, and password handling are in <a href="/cloud/guides/self-hosted/deployment/#provider-initialization">Provider initialization</a>.
+  <code>INIT_CONFIG</code> creates the provider organization only when that organization does not exist yet. After the first successful start, changing or removing it has no effect. Change the administrator through the product. The full field list, failure modes, and password handling are in <a href="https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization">Provider initialization</a>.
 </div>
 
 
 ### Considerations of Air-Gapped Deployments
 
-Real-time co-editing needs browsers to reach public STUN and TURN hosts. Those hosts are set by the Kanvas client and are not configurable in the deployment. A network that blocks them keeps single-user editing and still cannot connect collaborators. See [Networking](/cloud/guides/self-hosted/planning/peer-to-peer-communication/). Social sign-in also needs outbound access to Google or GitHub when you offer it. Mail needs a relay on a public address.
+Real-time co-editing needs browsers to reach public STUN and TURN hosts. Those hosts are set by the Kanvas client and are not configurable in the deployment. A network that blocks them keeps single-user editing and still cannot connect collaborators. See [Networking](https://docs.layer5.io/cloud/guides/self-hosted/planning/peer-to-peer-communication/). Social sign-in also needs outbound access to Google or GitHub when you offer it. Mail needs a relay on a public address.
 
 ### Monitoring Considerations
 
 Plan for comprehensive observability across your Layer5 Cloud deployment, including metrics, logs, tracing, dashboards, and alerting. Establish SLOs for latency, availability, and saturation; size telemetry storage appropriately; and ensure privacy and access controls for operational data.
 
-See: [Monitoring](/cloud/guides/self-hosted/planning/monitoring/)
+See: [Monitoring](https://docs.layer5.io/cloud/guides/self-hosted/planning/monitoring/)
 
 ## Decisions to make before install
 
@@ -161,5 +161,5 @@ The server applies migrations every time it starts and exits if a migration fail
 
 On a TLS deployment, set `env.proto` to `https`. The server builds redirects to organization custom domains from that value and uses `http` for anything else.
 
-Application mail (invitations, notifications, welcome mail) leaves through `smtp.*` unless an organization has registered its own relay. Identity mail (verification and recovery) leaves through the Kratos courier. The HTTP courier posts to `/api/identity/flow/emails` and has no SMTP fallback. See [Email / SMTP Troubleshooting](/cloud/guides/self-hosted/operating/smtp/).
+Application mail (invitations, notifications, welcome mail) leaves through `smtp.*` unless an organization has registered its own relay. Identity mail (verification and recovery) leaves through the Kratos courier. The HTTP courier posts to `/api/identity/flow/emails` and has no SMTP fallback. See [Email / SMTP Troubleshooting](https://docs.layer5.io/cloud/guides/self-hosted/operating/smtp/).
 

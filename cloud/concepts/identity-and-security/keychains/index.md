@@ -4,9 +4,9 @@
 > Keychains are a collection of keys
 
 
-In Layer5 Cloud, a collection of permissions is represented as a keychain. One or more keychains are grouped together and assigned to a [role](/cloud/concepts/identity-and-security/roles/). Later, a role can be assigned to a user. This is the general flow of how keychains reach a user.
+In Layer5 Cloud, a collection of permissions is represented as a keychain. One or more keychains are grouped together and assigned to a [role](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/). Later, a role can be assigned to a user. This is the general flow of how keychains reach a user.
 
-- A [key](/cloud/concepts/identity-and-security/keys/) allows one action, such as Create Token.
+- A [key](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) allows one action, such as Create Token.
 - A keychain groups related keys, such as everything needed to manage teams.
 - A role groups keychains, and users hold roles in an organization or team.
 
@@ -46,7 +46,7 @@ Layer5 Cloud ships 47 default keychains, as of Layer5 Cloud v1.0.420, each group
 | Workspace Management | Managing workspaces of your organization |
 | Events Management | Event statistics, audit, and summaries |
 
-Other default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. [Default Permissions](/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
+Other default keychains cover the catalog, lifecycle actions, extensions, settings, performance, views, collaboration, infrastructure, curation, the Academy, the Kanvas action sets (Designer Actions and Operator Actions), people who are not signed in, tenant transactional email, and Blowhorn (Blowhorn Diagnostics and Blowhorn Watches). Thirteen more, such as Content View, Schedule Edit, and Analytics View, each hold the permissions of one access scope, for example `content:read` for Content View. One of them, Platform Read (`platforms:read`), is also held as shipped by User, Team Admin, Workspace Admin, Organization Admin, and Provider Admin; it arrived in Layer5 Cloud v1.0.420. A token [limited](https://docs.layer5.io/cloud/concepts/identity-and-security/tokens/#limit-a-token) to one of these keychains can use only the keys the keychain holds that its user also holds. [Default Permissions](https://docs.layer5.io/cloud/reference/default-permissions/) lists the permission rows the docs matrix is built from and shows which roles hold which of those keys. Catalog approval keys such as `Approve Catalog Request` are grouped in the Chargeback keychain in the permission list, not in Provider Management.
 
 Only a Provider Admin can change a default keychain, as with every other keychain. See [Who can change a keychain](#who-can-change-a-keychain).
 
@@ -83,8 +83,8 @@ Review keychains by navigating to the [Keychains](https://cloud.layer5.io/securi
 Including a keychain in a role, or removing it, is a Provider Admin action. The server requires the Provider Admin role for the whole deployment. Organization Admin does not hold Assign Keychains to Roles.
 
 1. Open the [Roles](https://cloud.layer5.io/security/roles) page as a Provider Admin.
-2. Add the keychain to a role, or remove it. See [Roles](/cloud/concepts/identity-and-security/roles/). The change applies to that role in every organization, because roles are global.
-3. Assign the role to the users who need it, in the organization where they need it. See [Users](/cloud/concepts/identity-and-security/users/).
+2. Add the keychain to a role, or remove it. See [Roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/). The change applies to that role in every organization, because roles are global.
+3. Assign the role to the users who need it, in the organization where they need it. See [Users](https://docs.layer5.io/cloud/concepts/identity-and-security/users/).
 
 Test with a user who holds the role. Sign in as that user in a specific organization and confirm the controls the keys govern are enabled.
 
@@ -178,5 +178,5 @@ Success responses are JSON unless stated. Errors from these handlers return a pl
 | `DELETE /auth/keychains/{keychainId}` | Provider Admin holding Delete Keychain | Soft-deletes the keychain and its key mappings. |
 | `POST` and `DELETE /identity/orgs/{orgId}/roles/{roleId}/keychains/{keychainId}` | Provider Admin holding Assign Keychains to Roles | Adds or removes a keychain on a role. Roles are global, so the change applies in every organization. |
 
-See [Keys](/cloud/concepts/identity-and-security/keys/) for the individual permissions, and [Cloud API](/cloud/reference/api-reference/) for authentication and the organization header.
+See [Keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/) for the individual permissions, and [Cloud API](https://docs.layer5.io/cloud/reference/api-reference/) for authentication and the organization header.
 

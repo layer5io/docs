@@ -33,7 +33,7 @@ The categories below are the ones the account page lists. Layer5 Cloud reads the
 | Workspace Activity | Comments on your designs | Someone comments on a design you own. Turning this off silences email about comments on your designs. |
 | Workspace Activity | Participating and @mentions in comments | You are mentioned in a comment, or a thread you took part in gets a reply. |
 
-To stop email from one thread without turning the preference off, mute that thread. See [Muting comment notifications](/kanvas/designer/comments/#muting-comment-notifications).
+To stop email from one thread without turning the preference off, mute that thread. See [Muting comment notifications](https://docs.layer5.io/kanvas/designer/comments/#muting-comment-notifications).
 
 ## Preferences that do nothing yet
 
@@ -41,11 +41,20 @@ Three preferences appear greyed out and unchecked, and cannot be changed: **Chan
 
 There is no separate Approval Requests category, and there is no single switch that opts out of every email at once. Turn each category off to stop all email.
 
+## Unread profile email
+
+When nobody has read a profile's analytics for 3 days, the account that owns the profile can get one email. Some platforms keep their figures for a limited time only, so the days nobody read can be lost once that time runs out.
+
+- **One email per organization.** The profile's owner gets one email for each organization, listing every profile of theirs in it that has gone unread. Each profile has one line with its platform and the date it was last read, followed by one line per date, naming the figures that share it, soonest first. Read the profile again by that date to keep the days you missed.
+- **Sent once.** Nothing more follows while that warning stands, even if another profile goes unread meanwhile. When every profile has been read again, the warning resets, and the next time a profile goes unread you get one new email.
+- **Only figures with a deadline.** Figures a platform keeps without a time limit, or does not keep at all, are never named. A profile that has only such figures sends no email.
+- **Turning it off.** The email follows the `unreadProfileEmail` account preference. It is on until you set it to `false`, and a value that is not `true` or `false` is refused when you save. The Preferences tab does not list this switch yet.
+
 ## Edge cases
 
 - Anonymous accounts never receive organization update email.
 - Layer5 Cloud checks the preference when it is about to send the email. Turning a preference back on does not resend email that was skipped while it was off.
 - If saving fails, the page shows the reason, and your previous setting stays in force.
 
-Who receives comment email is described in [Managing comment notifications](/kanvas/designer/comments/#managing-comment-notifications). Profile and sign-in settings are on [Setting up a Layer5 account](/cloud/getting-started/getting-started-with-layer5-account/).
+Who receives comment email is described in [Managing comment notifications](https://docs.layer5.io/kanvas/designer/comments/#managing-comment-notifications). Profile and sign-in settings are on [Setting up a Layer5 account](https://docs.layer5.io/cloud/getting-started/getting-started-with-layer5-account/).
 

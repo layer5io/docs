@@ -18,14 +18,14 @@
 </div>
 <div>
 <h1 style="margin:4.5rem auto 1.5rem auto">Explore tutorials & documentation</h1>
-<a class="btn btn-lg btn-primary me-3 mb-4 l5btn" href="/cloud/" aria-label="Cloud Docs"
+<a class="btn btn-lg btn-primary me-3 mb-4 l5btn" href="https://docs.layer5.io/cloud/" aria-label="Cloud Docs"
 data-hover='/images/logos/layer5-light.svg' data-default='/images/logos/5-light-no-trim.svg'
 onmouseover="changeImage('layer5', this.dataset.hover)" onmouseout="restoreImage('layer5', this.dataset.default)">
     <img id="layer5" src='/images/logos/5-light-no-trim.svg' alt="Layer5 Cloud Docs Logo" />
     Cloud Docs
     <i class="fas fa-arrow-alt-circle-right ms-2"></i>
 </a>
-<a class="btn btn-lg btn-primary me-3 mb-4 l5btn" href="/kanvas/" aria-label="Kanvas Docs"
+<a class="btn btn-lg btn-primary me-3 mb-4 l5btn" href="https://docs.layer5.io/kanvas/" aria-label="Kanvas Docs"
 data-hover='/images/logos/kanvas-light.svg' data-default='/images/logos/kanvas-icon-color.svg'
 onmouseover="changeImage('Kanvas', this.dataset.hover)" onmouseout="restoreImage('Kanvas', this.dataset.default)">
     <img id="Kanvas" src='/images/logos/kanvas-icon-color.svg' alt="Layer5 Kanvas Docs Logo" />
@@ -56,7 +56,7 @@ onmouseover="changeImage('nighthawk', this.dataset.hover)" onmouseout="restoreIm
 
   <!-- Video Library -->
   <div class="playground-card grow-1">
-    <a href="/videos/">
+    <a href="https://docs.layer5.io/videos/">
     <!-- Wave Visualizer Background
     <canvas id="visualizer" style="position:absolute; top:0; left:0; margin:auto;  width:300px; height:300px;"></canvas> -->
       <div class="landing-card">

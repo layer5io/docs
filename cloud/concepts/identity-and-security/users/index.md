@@ -60,7 +60,7 @@ Teams allow you to organize users into groups and assign access to workspaces, o
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  Team Admin assigns the Team Admin role inside that team. It does not create user accounts. Organization Admin and Provider Admin hold Create User by default. See <a href="/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="/cloud/concepts/identity-and-security/roles/">Roles</a>.
+  Team Admin assigns the Team Admin role inside that team. It does not create user accounts. Organization Admin and Provider Admin hold Create User by default. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/teams/">Teams</a> and <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">Roles</a>.
 </div>
 
 
@@ -70,7 +70,7 @@ Users of one organization may be granted access to resources (for example worksp
 
 <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
-  Creating user accounts requires Create User, which Organization Admin and Provider Admin hold by default. Team Admins manage membership of their own team. They do not create user accounts. See <a href="/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
+  Creating user accounts requires Create User, which Organization Admin and Provider Admin hold by default. Team Admins manage membership of their own team. They do not create user accounts. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/">User Management</a>.
 </div>
 
 
@@ -169,7 +169,7 @@ Every account has a public profile. Display name, avatar, tagline, country, regi
 
 The public user directory lists active accounts by display name and avatar only, and can be searched without signing in. Accounts marked deleted are hidden from it. It never shows email addresses. An account without a first or last name appears as "Meshery User" followed by the first eight characters of its identifier.
 
-Badges are public claims about a person. Only a Provider Admin can award a badge by hand, and only a Provider Admin can withdraw one. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones](/cloud/guides/tutorials/assigning-user-badges/).
+Badges are public claims about a person. Only a Provider Admin can award a badge by hand, and only a Provider Admin can withdraw one. No one can grant a badge to their own account, a Provider Admin included. See [Recognizing User and Contributor Milestones](https://docs.layer5.io/cloud/guides/tutorials/assigning-user-badges/).
 
 **Active users** are accounts that signed in within the last 24 hours. The list does not reflect a live connection. The **Last Active** time on the Users page is the most recent sign-in.
 
@@ -177,13 +177,13 @@ Badges are public claims about a person. Only a Provider Admin can award a badge
 
 | Path | Starting point | Result |
 | --- | --- | --- |
-| Create a user | The person has no account | Layer5 Cloud creates a pending account and emails a link to set a password. The new account belongs to no organization until someone adds it. See [Create a user](/cloud/concepts/identity-and-security/users/user-management/#create-user-account). |
-| Add an existing user | The person already has an account | The account becomes a member with no role. Roles and teams are separate steps. See [User Management](/cloud/concepts/identity-and-security/users/user-management/). |
-| Invite | The person has an email address, a link, or an address in an allowed domain | The person joins when they accept, with the roles and teams the invitation lists. See [User Invitations](/cloud/concepts/identity-and-security/users/user-invitations/). |
+| Create a user | The person has no account | Layer5 Cloud creates a pending account and emails a link to set a password. The new account belongs to no organization until someone adds it. See [Create a user](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#create-user-account). |
+| Add an existing user | The person already has an account | The account becomes a member with no role. Roles and teams are separate steps. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/). |
+| Invite | The person has an email address, a link, or an address in an allowed domain | The person joins when they accept, with the roles and teams the invitation lists. See [User Invitations](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-invitations/). |
 
 ## Removal from an organization
 
-Removing a person from an organization ends their access to that organization only. Their membership, their organization roles, and their membership in the organization's teams end. Their account, their memberships in other organizations, the resources they created, and the audit trail remain. An organization's owner cannot be removed. Ownership cannot be transferred. See [User Management](/cloud/concepts/identity-and-security/users/user-management/#what-removal-ends).
+Removing a person from an organization ends their access to that organization only. Their membership, their organization roles, and their membership in the organization's teams end. Their account, their memberships in other organizations, the resources they created, and the audit trail remain. An organization's owner cannot be removed. Ownership cannot be transferred. See [User Management](https://docs.layer5.io/cloud/concepts/identity-and-security/users/user-management/#what-removal-ends).
 
 Removal ends membership. Account deletion, above, ends the account itself in every organization at once.
 

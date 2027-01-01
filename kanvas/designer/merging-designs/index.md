@@ -40,12 +40,12 @@ Because this discards what is on the canvas, Kanvas will not do it silently if y
 
 ## Importing rather than dragging
 
-The same merge decision appears when you import a design from a file, a Helm chart, a Kubernetes manifest or a Docker Compose file while a design is already open. If the canvas is empty the import is loaded directly; if it is not, you are asked whether to merge or to open the import as a new design. See [Importing Designs](/kanvas/getting-started/import-designs/).
+The same merge decision appears when you import a design from a file, a Helm chart, a Kubernetes manifest or a Docker Compose file while a design is already open. If the canvas is empty the import is loaded directly; if it is not, you are asked whether to merge or to open the import as a new design. See [Importing Designs](https://docs.layer5.io/kanvas/getting-started/import-designs/).
 
 ***
 
 ### See Also
 
-* **[Saving Designs](/kanvas/designer/saving-designs/):** How Kanvas persists the result.
-* **[Starting from scratch](/kanvas/getting-started/starting-scratch/):** The end-to-end walkthrough of building a design.
+* **[Saving Designs](https://docs.layer5.io/kanvas/designer/saving-designs/):** How Kanvas persists the result.
+* **[Starting from scratch](https://docs.layer5.io/kanvas/getting-started/starting-scratch/):** The end-to-end walkthrough of building a design.
 

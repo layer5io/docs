@@ -28,12 +28,12 @@ The `search` filter keeps resource names that contain the text. Search narrows w
 
 Operator supports connecting to Kubernetes pods via the following methods.
 
-- [Log Streaming](/kanvas/operator/log-streaming/): Learn how to live-tail logs from your Kubernetes pods and containers directly within the visual topology.
-- [Interactive Terminal](/kanvas/operator/interactive-terminal/): Learn how to establish an interactive shell session with your containers.
+- [Log Streaming](https://docs.layer5.io/kanvas/operator/log-streaming/): Learn how to live-tail logs from your Kubernetes pods and containers directly within the visual topology.
+- [Interactive Terminal](https://docs.layer5.io/kanvas/operator/interactive-terminal/): Learn how to establish an interactive shell session with your containers.
 
 ## Working in Operator Mode
 
-- [Views](/kanvas/operator/views/): Save, open, share and export named perspectives of your clusters.
-- [Instance Details](/kanvas/operator/resource-details/): Inspect the live state, metrics and events of any discovered resource.
-- [Performance Testing](/kanvas/operator/performance-testing/): Generate load against a Service or Ingress using a saved performance profile.
+- [Views](https://docs.layer5.io/kanvas/operator/views/): Save, open, share and export named perspectives of your clusters.
+- [Instance Details](https://docs.layer5.io/kanvas/operator/resource-details/): Inspect the live state, metrics and events of any discovered resource.
+- [Performance Testing](https://docs.layer5.io/kanvas/operator/performance-testing/): Generate load against a Service or Ingress using a saved performance profile.
 

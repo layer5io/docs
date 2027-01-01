@@ -66,9 +66,9 @@ The header of the Details panel carries the actions that apply to the selected r
 
 | Action | Available on | What it does |
 | --- | --- | --- |
-| Initiate Terminal Session | Pods and Containers | Opens a shell into the container. See [Interactive Terminal](/kanvas/operator/interactive-terminal/). |
-| Initiate Log Session | Pods and Containers | Live-tails the container's logs. See [Log Streaming](/kanvas/operator/log-streaming/). |
-| Initiate Performance Test | Services and Ingresses | Generates load against the resource's endpoint. See [Performance Testing in Operator](/kanvas/operator/performance-testing/). |
+| Initiate Terminal Session | Pods and Containers | Opens a shell into the container. See [Interactive Terminal](https://docs.layer5.io/kanvas/operator/interactive-terminal/). |
+| Initiate Log Session | Pods and Containers | Live-tails the container's logs. See [Log Streaming](https://docs.layer5.io/kanvas/operator/log-streaming/). |
+| Initiate Performance Test | Services and Ingresses | Generates load against the resource's endpoint. See [Performance Testing in Operator](https://docs.layer5.io/kanvas/operator/performance-testing/). |
 | Open In Design | Resources deployed by Meshery | Opens the design that produced this resource in Designer mode, with this component selected for configuration. |
 | Open Source Design | Resources deployed by Meshery | Opens the source design itself in Designer mode. |
 | Download | All resources | Downloads the resource's full JSON representation to your machine. |
