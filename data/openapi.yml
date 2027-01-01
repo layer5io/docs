@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.185
+  version: v1.3.186
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -34152,9 +34152,8 @@ paths:
                       json: lastName
                   avatarUrl:
                     type: string
-                    format: uri
                     maxLength: 500
-                    description: URL to user's avatar image
+                    description: URL to user's avatar image, or an empty string when the user has no avatar.
                     x-oapi-codegen-extra-tags:
                       db: avatar_url
                       json: avatarUrl
@@ -34173,14 +34172,15 @@ paths:
                   bio:
                     type: string
                     maxLength: 1000
-                    default: ''
-                    description: User's biography or description
+                    nullable: true
+                    description: User's biography or description. null when the user has not set one.
                     x-oapi-codegen-extra-tags:
                       db: bio
                       json: bio
                   country:
                     type: object
-                    description: User's country information stored as JSONB
+                    nullable: true
+                    description: User's country information stored as JSONB. null when none was recorded for the user.
                     additionalProperties: true
                     x-go-type: core.Map
                     x-go-type-skip-optional-pointer: true
@@ -34189,7 +34189,8 @@ paths:
                       json: country
                   region:
                     type: object
-                    description: User's region information stored as JSONB
+                    nullable: true
+                    description: User's region information stored as JSONB. null when none was recorded for the user.
                     additionalProperties: true
                     x-go-type: core.Map
                     x-go-type-skip-optional-pointer: true
@@ -34428,7 +34429,10 @@ paths:
                     x-go-type-skip-optional-pointer: true
                   socials:
                     type: array
-                    description: Various online profiles associated with the user account
+                    nullable: true
+                    description: >-
+                      Various online profiles associated with the user account. null when none were ever recorded for
+                      the user.
                     x-go-type: UserSocials
                     items:
                       x-go-type: Social
@@ -34458,6 +34462,29 @@ paths:
                     x-oapi-codegen-extra-tags:
                       db: socials
                       json: socials
+                  linkedAccounts:
+                    type: array
+                    readOnly: true
+                    description: >-
+                      Social sign-in providers linked to the signed-in user's account. Sent only by getUser, and only
+                      for a request that carries a browser session; absent otherwise, including when no provider is
+                      linked. Not stored on the user record.
+                    x-go-type-skip-optional-pointer: true
+                    items:
+                      x-go-type: LinkedAccountProvider
+                      type: string
+                      description: >
+                        A social sign-in provider that can be linked to a user account, as listed in
+                        `User.linkedAccounts`: `github` or `google`.
+                      enum:
+                        - github
+                        - google
+                      x-enum-varnames:
+                        - LinkedAccountProviderGithub
+                        - LinkedAccountProviderGoogle
+                    x-oapi-codegen-extra-tags:
+                      db: '-'
+                      json: linkedAccounts,omitempty
                   deletedAt:
                     type: string
                     format: date-time
