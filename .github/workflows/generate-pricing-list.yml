@@ -5,7 +5,7 @@ on:
       spreadsheet_uri:
         description: Link of the spreadsheet containing subscription details.
         type: string
-        default: https://docs.google.com/spreadsheets/d/1Ck_5q7U_vLSIDTtplugG3pCVC5zugXgTHtO7T7-yL8g/pub?output=csv
+        default: https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv
   schedule:
     - cron: "0 0 * * *"
 jobs:
@@ -19,21 +19,48 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 1
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
       - name: Set spreadsheet_uri as environment variable
+        env:
+          INPUT_SPREADSHEET_URI: ${{ inputs.spreadsheet_uri }}
         run: |
-          if [ -n "${{ inputs.spreadsheet_uri }}" ]; then
-            echo "spreadsheet_uri=${{ inputs.spreadsheet_uri }}" >> $GITHUB_ENV
+          if [ -n "$INPUT_SPREADSHEET_URI" ]; then
+            case "$INPUT_SPREADSHEET_URI" in
+              *$'\n'*|*$'\r'*) echo "Error: spreadsheet_uri must be a single line."; exit 1 ;;
+            esac
+            echo "spreadsheet_uri=$INPUT_SPREADSHEET_URI" >> "$GITHUB_ENV"
           else
-            echo "spreadsheet_uri=https://docs.google.com/spreadsheets/d/1Ck_5q7U_vLSIDTtplugG3pCVC5zugXgTHtO7T7-yL8g/pub?output=csv" >> $GITHUB_ENV
+            echo "spreadsheet_uri=https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv" >> "$GITHUB_ENV"
           fi
 
       - name: Dump pricing list from the spreadsheet
         run: |
-          curl -L "$spreadsheet_uri" -o "./pricing-list.csv";
+          curl -f -L "$spreadsheet_uri" -o "./pricing-list.csv"
+          node -e '
+            const fs = require("fs");
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
+              fs.readFileSync("./pricing-list.csv", "utf8"),
+              [
+                "category",
+                "function",
+                "feature",
+                "subscription tier",
+                "free",
+                "team designer",
+                "team operator",
+                "enterprise",
+              ],
+              "Pricing CSV"
+            );
+          '
       - name: Create data folder
         run: |
-          [ ! -d "./static/data/csv" ] && mkdir -p "./static/data/csv";
-          mv pricing-list.csv static/data/csv/pricing-list.csv;
+          [ ! -d "./static/data/csv" ] && mkdir -p "./static/data/csv"
+          mv pricing-list.csv static/data/csv/pricing-list.csv
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v7
         with:

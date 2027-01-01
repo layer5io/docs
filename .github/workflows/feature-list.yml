@@ -15,6 +15,7 @@ jobs:
     env:
       FEATURES_FILE: 'data/feature_data.json'
       SPREADSHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=1153419764&single=true&output=csv'
+      PERMISSIONS_SPREADSHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQwzrUSKfuSRcpkp7sJTw1cSB63s4HCjYLJeGPWECsvqn222hjaaONQlN4X8auKvlaB0es3BqV5rQyz/pub?gid=829069645&single=true&output=csv'
 
     steps:
       - name: Checkout current repository
@@ -25,18 +26,53 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: |
-          npm install csvtojson --legacy-peer-deps
+      - name: Run feature CSV tests
+        run: node --test .github/build/features-to-json.test.js
 
-      - name: Fetch spreadsheet and process updates
+      - name: Fetch spreadsheets and process updates
         run: |
-          # Download the spreadsheet
-          curl -L $SPREADSHEET_URL -o .github/build/spreadsheet.csv
-          ls -al
+          curl -f -L "$SPREADSHEET_URL" -o .github/build/spreadsheet.csv
+          node -e '
+            const fs = require("fs");
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
+              fs.readFileSync(".github/build/spreadsheet.csv", "utf8"),
+              [
+                "category",
+                "function",
+                "feature",
+                "subscription tier",
+                "free",
+                "team designer",
+                "team operator",
+                "enterprise",
+              ],
+              "Published Features CSV"
+            );
+          '
 
-          # Process the CSV, filter data, and append to feature_data.json
-          node .github/build/features-to-json.js
+          curl -f -L "$PERMISSIONS_SPREADSHEET_URL" -o .github/build/features-permissions.csv
+          node -e '
+            const fs = require("fs");
+            const { validateExportCsv } = require("./.github/build/features-to-json.js");
+            validateExportCsv(
+              fs.readFileSync(".github/build/features-permissions.csv", "utf8"),
+              [
+                "category",
+                "function",
+                "feature",
+                "tech",
+                "subscription tier",
+                "free comparison tier",
+                "teamdesigner comparison tier",
+                "teamoperator comparison tier",
+                "enterprise comparison tier",
+              ],
+              "Features & Permissions CSV"
+            );
+          '
+
+          node .github/build/features-to-json.js .github/build/spreadsheet.csv "$FEATURES_FILE" .github/build/features-permissions.csv
 
       - name: Commit changes
         id: commit-changes
