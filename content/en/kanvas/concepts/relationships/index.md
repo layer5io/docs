@@ -22,7 +22,7 @@ Here is a list of the different types of relationships that Kanvas supports:
 
 ### 1. Edge Relationships
 
-Edge relationships indicate the possibility of traffic flow between two components. They enable communication and interaction between different Components within the system. There are 4 subtypes of the edge relationship.
+Edge relationships indicate the possibility of traffic flow between two components. They enable communication and interaction between different Components within the system. There are 6 subtypes of the edge relationship.
 
 **i. Edge-Network:**
 
@@ -88,21 +88,33 @@ spec:
 
    ![example of edge-reference relationship](images/reference-deployment-configmap.png)
 
+**vi. Edge-Annotation**
+
+The **Edge-Annotation** relationship type depicts a connection between components without conveying any specific semantic meaning. It exists to help you, the designer, communicate how components relate to one another; Meshery does not manage or evaluate it. For example, you can use it to show how a set of AWS components connect to one another in an architecture diagram.
+
+   ![example of edge-annotation relationship](images/Edge_Annotation_Relationship.svg)
+
 ### 2. Hierarchical Relationships
 
-Hierarchical relationships involve either an ancestral connection of the components (i.e. the creation/deletion of a component higher up affects the existence of the components below in the lineage) or a connection which involves the inheritence of features from one component to the other. There are 2 subtypes of the hierarchical relationship.
+Hierarchical relationships involve either an ancestral connection of the components (i.e. the creation/deletion of a component higher up affects the existence of the components below in the lineage) or a connection which involves the inheritance of features from one component to the other. There are 3 subtypes of the hierarchical relationship (TagSets, which Kanvas also lists under Hierarchical, are covered separately in section 3).
 
 **i. Hierarchical-Inventory**
 
-  This is a relationship between components where the configuration settings of one component, known as the parent, are combined or integrated with the configuration settings of another component, known as the child. This implies that changes or updates made to the parent component can affect or influence the configuration of the child component. Here's an example of a Hierarchical-Inventory relationship
+  In this relationship the parent component contains or scopes its child components, and the parent's identity is patched onto each child. This implies that the parent component must be present or established before the child component can be created. For instance, in Kubernetes, a 'Namespace' can serve as a parent to 'Pods' within that namespace. Therefore, the namespace must be created beforehand for pods to be deployed within it. Here's an example of a Hierarchical-Inventory relationship
 
-   ![example of edge-permission relationship](images/Hierachical_Inventory_Relationships.svg)
+   ![example of hierarchical-inventory relationship](images/Hierarchical_Parent_Relationship.svg)
 
-**ii. Hierarchical-Parent**
+**ii. Hierarchical-Wallet**
 
-A parent-child relationship implies that the parent component must be present or established before the child component can be created. For instance, in Kubernetes, a 'Namespace' can serve as a parent to 'Pods' within that namespace. Therefore, the namespace must be created beforehand for pods to be deployed within it. Here's an example of a Hierarchical-Parent relationship
+  In this relationship the configuration of the child component is patched into the parent component. For example, a WASMFilter (binary and configuration) can be patched into an Istio EnvoyFilter. This implies that the configuration settings of the child are combined or integrated with the configuration settings of the parent. Here's an example of a Hierarchical-Wallet relationship
 
-   ![example of edge-permission relationship](images/Hierarchical_Parent_Relationship.svg)
+   ![example of hierarchical-wallet relationship](images/Hierachical_Inventory_Relationships.svg)
+
+**iii. Hierarchical-Alias**
+
+  In this relationship the child component is a nested object inside the parent component, and the child's configuration is patched into the parent. For example, a 'Container' is nested inside a 'Pod'. Here's an example of a Hierarchical-Alias relationship
+
+   ![example of hierarchical-alias relationship](images/Hierarchical_Alias_Relationship.svg)
 
 ### 3. TagSets Relationships
 
