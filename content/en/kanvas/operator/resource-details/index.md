@@ -85,7 +85,7 @@ For Pods, Deployments, StatefulSets and DaemonSets the panel reports ready and a
 The Pods table in the Meshery dashboard has **Ready** and **Status** columns, with the same values as `kubectl get pods`:
 
 - **Ready** - ready containers out of the total, such as `1/2`. Sidecar containers are counted. A completed Pod shows `0/1`, because its container is no longer running.
-- **Status** - the state of the Pod, such as `Running`, `Pending` or `Completed`. When a container cannot start, this is the reason it is waiting:
+- **Status** - the state of the Pod, such as `Running`, `Pending` or `Completed`. If a container is waiting, it can show the reason instead. Common values:
 
 | Status | What it means |
 | --- | --- |
