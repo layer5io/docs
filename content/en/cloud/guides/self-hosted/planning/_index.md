@@ -116,7 +116,8 @@ You can set the `INIT_CONFIG` environment variable using several methods:
 ```bash
 helm install layer5-cloud layer5/layer5-cloud \
   --namespace layer5-cloud \
-  --set-file env.initConfig=./provider-init.yaml
+  --set-file env.initConfig=./provider-init.yaml \
+  --values values.yaml
 ```
 
 **Option C (Direct environment variable)**: Set the `INIT_CONFIG` environment variable with the YAML content as a string

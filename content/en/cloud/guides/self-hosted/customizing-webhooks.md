@@ -47,6 +47,8 @@ Upgrade the release. The pods restart because the values land in the ConfigMap.
 helm upgrade layer5-cloud layer5/layer5-cloud -n layer5-cloud --values values.yaml
 ```
 
+If your deployment uses a GitHub App, add `--set-file env.githubAppPrivateKey=<path to the PEM file>` to this command. Without it, the upgrade clears the key. See [Upgrade]({{< ref "cloud/guides/self-hosted/deployment/_index.md#upgrade" >}}).
+
 ### Step 4: Testing the Webhooks
 
 Trigger each one through its real action: submit the Help and Support form, approve a test signup request, or register a test user. There is no signature and no shared secret header. Restrict the receiver by network policy, or put an unguessable token in the URL path.
