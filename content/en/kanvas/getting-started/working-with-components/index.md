@@ -17,9 +17,9 @@ Once you’ve added components to your design in Kanvas, configuring them is a c
 
 **Steps to Configure Components:**
 
-1. **Select the Component:** Click on the component on the Kanvas canvas that you want to configure. This action opens the Configuration Panel.
+1. **Open the Configurator:** Double-click the component on the Kanvas canvas, or right-click it and choose **Configure**, to open the component configurator.
 
-2. **Adjust Component Settings:** In the Configuration Panel, you can modify various settings, such as resource limits, environment variables, replicas, and more, depending on the type of component you’re working with (e.g., microservices, databases).
+2. **Adjust Component Settings:** In the configurator, you can modify settings such as resource limits, environment variables, replicas, and labels depending on the component type (for example, Kubernetes `Deployment` or `Service`). Hover or click the **?** icon next to any field for its upstream description, or use the header **Search** box to filter large forms; see [Configuring Components]({{< ref "kanvas/designer/configuring-components/index.md" >}}) for all tabs and field help options.
 
 3. **Real-time Updates:** As you adjust configurations, Kanvas will reflect those changes in real-time, allowing you to visualize how the changes affect your overall design. This feature ensures that the design is always up-to-date with the latest configurations.
 
