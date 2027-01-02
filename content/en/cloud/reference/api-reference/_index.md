@@ -192,7 +192,7 @@ The following example demonstrates how to retrieve information from the Academy 
 
 ### Get the total number of registered learners in Academy
 
-Use the Layer5 Cloud API to retrieve the *total* number of registered learners. The Academy curricula endpoint is public. It needs no token. It returns curricula, each with its registration count. The path is `/api/academy/curricula`.
+Use the Layer5 Cloud API to retrieve the *total* number of registered learners. The Academy curricula endpoint is public. It needs no token. The `/api/academy/curricula` response can omit `registrationCount` for some curricula. The examples treat missing counts as zero.
 
 
 {{< tabpane >}}
@@ -207,7 +207,7 @@ curl -s "https://cloud.layer5.io/api/academy/curricula" \
 async function getTotalLearners() {
   const res = await fetch("https://cloud.layer5.io/api/academy/curricula");
   const data = await res.json();
-  const total = data.data.reduce((sum, path) => sum + path.registrationCount, 0);
+  const total = data.data.reduce((sum, path) => sum + (path.registrationCount ?? 0), 0);
   console.log(total);
 }
 
@@ -223,7 +223,7 @@ url = "https://cloud.layer5.io/api/academy/curricula"
 
 res = requests.get(url)
 data = res.json()
-total = sum(item["registrationCount"] for item in data["data"])
+total = sum(item.get("registrationCount", 0) for item in data["data"])
 print(total)
 
 {{< /tab >}}
