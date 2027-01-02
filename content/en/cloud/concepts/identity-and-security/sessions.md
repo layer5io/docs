@@ -12,7 +12,7 @@ aliases:
 
 ## What sessions are
 
-A session is the credential Layer5 Cloud issues each time someone signs in. It is what keeps a browser tab, a second device, or a connected Meshery Server signed in, and it is what you end when you want one of those sign-ins to stop working. Sessions expire on their own. [API tokens]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}) do not.
+A session is the credential Layer5 Cloud issues each time someone signs in. It is what keeps a browser tab, a second device, or a connected Meshery Server signed in, and it is what you end when you want one of those sign-ins to stop working. Sessions expire on their own. [API tokens]({{< ref "cloud/concepts/identity-and-security/tokens.md" >}}) created on the Tokens tab have no expiry. API tokens created through the API can have an explicit expiry.
 
 Layer5 Cloud sessions use [OAuth 2.0](https://oauth.net/2/) for authentication. OAuth 2.0 is a standard protocol for authorization and focuses on client developer simplicity while providing specific authorization flows for web applications, desktop applications, mobile phones, and so on.
 
