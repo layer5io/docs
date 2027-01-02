@@ -246,7 +246,7 @@ The following example demonstrates how to retrieve information from the Academy 
 
 ### Get the total number of registered learners in Academy
 
-Use the Layer5 Cloud API to retrieve the *total* number of registered learners. The Academy curricula endpoint is public. It needs no token. It returns curricula, each with its registration count. The path is `/api/academy/curricula`.
+Use the Layer5 Cloud API to retrieve the *total* number of registered learners. The Academy curricula endpoint is public. It needs no token. The `/api/academy/curricula` response can omit `registrationCount` for some curricula. The examples treat missing counts as zero.
 
 
 
@@ -290,14 +290,14 @@ Use the Layer5 Cloud API to retrieve the *total* number of registered learners. 
     <div class="tab-pane fade show active"
         id="tabs-10-00" role="tabpanel" aria-labelled-by="tabs-10-00-tab" tabindex="10">
         <pre tabindex="0"><code>curl -s &#34;https://cloud.layer5.io/api/academy/curricula&#34; \
-  | jq &#39;[.data[].registration_count] | add&#39;</code></pre>
+  | jq &#39;[.data[].registrationCount] | add&#39;</code></pre>
     </div>
     <div class="tab-pane fade"
         id="tabs-10-01" role="tabpanel" aria-labelled-by="tabs-10-01-tab" tabindex="10">
         <pre tabindex="0"><code>async function getTotalLearners() {
   const res = await fetch(&#34;https://cloud.layer5.io/api/academy/curricula&#34;);
   const data = await res.json();
-  const total = data.data.reduce((sum, path) =&gt; sum + path.registration_count, 0);
+  const total = data.data.reduce((sum, path) =&gt; sum + (path.registrationCount ?? 0), 0);
   console.log(total);
 }
 
@@ -311,7 +311,7 @@ url = &#34;https://cloud.layer5.io/api/academy/curricula&#34;
 
 res = requests.get(url)
 data = res.json()
-total = sum(item[&#34;registration_count&#34;] for item in data[&#34;data&#34;])
+total = sum(item.get(&#34;registrationCount&#34;, 0) for item in data[&#34;data&#34;])
 print(total)</code></pre>
     </div>
     <div class="tab-pane fade"
@@ -326,7 +326,7 @@ import (
 )
 
 type Path struct {
-	RegistrationCount int `json:&#34;registration_count&#34;`
+	RegistrationCount int `json:&#34;registrationCount&#34;`
 }
 
 type Response struct {
@@ -363,7 +363,7 @@ func main() {
 </div>
 
 
-The result is a single number, the total of `registration_count` across the curricula returned.
+The result is a single number, the total of `registrationCount` across the curricula returned.
 
 ## Pagination
 
