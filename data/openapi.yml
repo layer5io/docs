@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.188
+  version: v1.3.189
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -6291,6 +6291,7 @@ paths:
       tags:
         - Support_Support
       summary: Submit a support request
+      description: Submits a new support request on behalf of the authenticated user.
       operationId: submitSupportRequest
       requestBody:
         required: true
@@ -10962,6 +10963,7 @@ paths:
       x-internal:
         - cloud
       operationId: deleteBadgeById
+      description: Deletes the badge identified by badgeId from the organization.
       tags:
         - Badge_Badge
       summary: Delete a badge by its ID
@@ -11107,6 +11109,7 @@ paths:
       x-internal:
         - cloud
       operationId: getBadgeById
+      description: Retrieves the badge identified by badgeId.
       tags:
         - Badge_Badge
       summary: Get a badge by its ID
@@ -11360,6 +11363,7 @@ paths:
       x-internal:
         - cloud
       operationId: createOrUpdateBadge
+      description: Creates a new badge or updates an existing organization badge.
       tags:
         - Badge_Badge
       summary: Create a new badge or update an existing badge
@@ -11682,6 +11686,7 @@ paths:
       x-internal:
         - cloud
       operationId: getAvailableBadges
+      description: Returns a map of available badges keyed by label in the identity system.
       tags:
         - Badge_Badge
       summary: Get available badges
@@ -11835,6 +11840,7 @@ paths:
       x-internal:
         - cloud
       operationId: assignBadges
+      description: Assigns or updates the badges associated with a user.
       tags:
         - Badge_Badge
       summary: Assign badges to a user
@@ -14397,21 +14403,24 @@ paths:
         - Key_users
       operationId: getUserKeys
       summary: Get User Keys
-      description: Get all keys based on roles assigned to user
+      description: >-
+        Get all keys based on roles assigned to user. An `orgId` of `all` reads every organization and needs View All
+        Organizations; from anyone else it answers 403 with the `AllOrganizationsScopeRefusedError` body. A 403 with a
+        `MeshkitError` body is a permission refusal, such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
           required: true
           schema:
             type: string
-            format: uuid
             description: >-
-              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
-              used across different schemas.
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: page
           in: query
           description: Get responses by page
@@ -14485,33 +14494,29 @@ paths:
                         - updatedAt
                       properties:
                         id:
-                          type: string
-                          format: uuid
-                          description: >-
-                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                            definition is used across different schemas.
-                          x-go-type: uuid.UUID
-                          x-go-type-import:
-                            path: github.com/gofrs/uuid
+                          description: Unique identifier for the key.
                           x-go-name: ID
                           x-oapi-codegen-extra-tags:
                             db: id
                             json: id
                           x-order: 1
-                        owner:
                           type: string
                           format: uuid
-                          description: >-
-                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                            definition is used across different schemas.
                           x-go-type: uuid.UUID
                           x-go-type-import:
                             path: github.com/gofrs/uuid
+                        owner:
+                          description: Owner of the key.
                           x-go-name: Owner
                           x-oapi-codegen-extra-tags:
                             db: owner
                             json: owner
                           x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
                         function:
                           type: string
                           description: Operation permitted by the key.
@@ -14688,6 +14693,132 @@ paths:
                         items:
                           type: string
                           minLength: 1
+        '403':
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -14792,33 +14923,29 @@ paths:
                         - updatedAt
                       properties:
                         id:
-                          type: string
-                          format: uuid
-                          description: >-
-                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                            definition is used across different schemas.
-                          x-go-type: uuid.UUID
-                          x-go-type-import:
-                            path: github.com/gofrs/uuid
+                          description: Unique identifier for the key.
                           x-go-name: ID
                           x-oapi-codegen-extra-tags:
                             db: id
                             json: id
                           x-order: 1
-                        owner:
                           type: string
                           format: uuid
-                          description: >-
-                            A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                            definition is used across different schemas.
                           x-go-type: uuid.UUID
                           x-go-type-import:
                             path: github.com/gofrs/uuid
+                        owner:
+                          description: Owner of the key.
                           x-go-name: Owner
                           x-oapi-codegen-extra-tags:
                             db: owner
                             json: owner
                           x-order: 2
+                          type: string
+                          format: uuid
+                          x-go-type: uuid.UUID
+                          x-go-type-import:
+                            path: github.com/gofrs/uuid
                         function:
                           type: string
                           description: Operation permitted by the key.
@@ -15023,17 +15150,15 @@ paths:
               description: Payload for creating or updating a key.
               properties:
                 id:
-                  type: string
-                  format: uuid
-                  description: >-
-                    A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                    definition is used across different schemas.
-                  x-go-type: uuid.UUID
-                  x-go-type-import:
-                    path: github.com/gofrs/uuid
+                  description: Existing key identifier for updates.
                   x-order: 1
                   x-oapi-codegen-extra-tags:
                     json: id,omitempty
+                  type: string
+                  format: uuid
+                  x-go-type: uuid.UUID
+                  x-go-type-import:
+                    path: github.com/gofrs/uuid
                 function:
                   type: string
                   description: Operation permitted by the key.
@@ -15074,33 +15199,29 @@ paths:
                   - updatedAt
                 properties:
                   id:
-                    type: string
-                    format: uuid
-                    description: >-
-                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                      definition is used across different schemas.
-                    x-go-type: uuid.UUID
-                    x-go-type-import:
-                      path: github.com/gofrs/uuid
+                    description: Unique identifier for the key.
                     x-go-name: ID
                     x-oapi-codegen-extra-tags:
                       db: id
                       json: id
                     x-order: 1
-                  owner:
                     type: string
                     format: uuid
-                    description: >-
-                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                      definition is used across different schemas.
                     x-go-type: uuid.UUID
                     x-go-type-import:
                       path: github.com/gofrs/uuid
+                  owner:
+                    description: Owner of the key.
                     x-go-name: Owner
                     x-oapi-codegen-extra-tags:
                       db: owner
                       json: owner
                     x-order: 2
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
                   function:
                     type: string
                     description: Operation permitted by the key.
@@ -15329,33 +15450,29 @@ paths:
                   - updatedAt
                 properties:
                   id:
-                    type: string
-                    format: uuid
-                    description: >-
-                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                      definition is used across different schemas.
-                    x-go-type: uuid.UUID
-                    x-go-type-import:
-                      path: github.com/gofrs/uuid
+                    description: Unique identifier for the key.
                     x-go-name: ID
                     x-oapi-codegen-extra-tags:
                       db: id
                       json: id
                     x-order: 1
-                  owner:
                     type: string
                     format: uuid
-                    description: >-
-                      A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core
-                      definition is used across different schemas.
                     x-go-type: uuid.UUID
                     x-go-type-import:
                       path: github.com/gofrs/uuid
+                  owner:
+                    description: Owner of the key.
                     x-go-name: Owner
                     x-oapi-codegen-extra-tags:
                       db: owner
                       json: owner
                     x-order: 2
+                    type: string
+                    format: uuid
+                    x-go-type: uuid.UUID
+                    x-go-type-import:
+                      path: github.com/gofrs/uuid
                   function:
                     type: string
                     description: Operation permitted by the key.
@@ -15706,6 +15823,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: List keychains
+      description: Returns a paginated list of keychains.
       operationId: getKeychains
       parameters:
         - name: page
@@ -15981,6 +16099,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Create a keychain
+      description: Creates a new keychain for grouping authorization keys.
       operationId: createKeychain
       requestBody:
         required: true
@@ -16217,6 +16336,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Get keychain by ID
+      description: Retrieves the keychain identified by keychainId.
       operationId: getKeychainById
       parameters:
         - name: keychainId
@@ -16446,6 +16566,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Update keychain
+      description: Updates an existing keychain's metadata or properties.
       operationId: updateKeychain
       parameters:
         - name: keychainId
@@ -16701,6 +16822,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Delete keychain
+      description: Deletes the keychain identified by keychainId.
       operationId: deleteKeychain
       parameters:
         - name: keychainId
@@ -16853,6 +16975,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Add key to keychain
+      description: Associates an authorization key with the specified keychain.
       operationId: addKeyToKeychain
       parameters:
         - name: keychainId
@@ -17017,6 +17140,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: Remove key from keychain
+      description: Disassociates an authorization key from the specified keychain.
       operationId: removeKeyFromKeychain
       parameters:
         - name: keychainId
@@ -17182,6 +17306,7 @@ paths:
       tags:
         - Keychain_Keychain
       summary: List keys in a keychain
+      description: Returns a paginated list of keys belonging to the specified keychain.
       operationId: getKeysOfKeychain
       parameters:
         - name: keychainId
@@ -17508,6 +17633,7 @@ paths:
       tags:
         - Model_Models
       summary: Get mesh model models
+      description: Returns a paginated list of registered models with optional filtering and ordering.
       operationId: getMeshModelModels
       parameters:
         - name: page
@@ -27672,23 +27798,24 @@ paths:
         - Team_teams
       operationId: getTeamById
       summary: Get a team by ID
-      description: Gets a team by its ID
+      description: >-
+        Gets a team by its ID. An `orgId` of `all` reads every organization and needs View All Organizations; from
+        anyone else it answers 403 with the `AllOrganizationsScopeRefusedError` body. A 403 with a `MeshkitError` body
+        is a permission refusal, such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+          required: true
           schema:
             type: string
-            format: uuid
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
-            x-oapi-codegen-extra-tags:
-              db: org_id
-              json: org_id
-            x-go-type-name: OrganizationId
-            x-go-type-skip-optional-pointer: true
-          required: true
+            description: >-
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: teamId
           in: path
           description: Team ID
@@ -27912,11 +28039,131 @@ paths:
                           type: string
                           minLength: 1
         '403':
-          description: Forbidden
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
           content:
-            text/plain:
+            application/json:
               schema:
-                type: string
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -28545,6 +28792,7 @@ paths:
       security:
         - Organization_jwt: []
       summary: Add user to organization
+      description: Adds the specified user to the organization identified by orgId.
       operationId: addUserToOrg
       parameters:
         - name: orgId
@@ -28723,6 +28971,7 @@ paths:
       security:
         - Organization_jwt: []
       summary: Remove user from organization
+      description: Removes the specified user from the organization identified by orgId.
       operationId: deleteUserFromOrg
       parameters:
         - name: orgId
@@ -29203,21 +29452,24 @@ paths:
         Returns all roles defined for the specified organization — the seeded system roles plus any custom roles the
         organization has created. This is the canonical, drift-free source for surfacing roles to tooling (role pickers,
         dropdown defaults, docs): role names are free-form, user-defined strings (User.roleNames and Role.roleName are
-        open arrays, not an enumeration), so clients should list them here rather than hard-code a fixed set.
+        open arrays, not an enumeration), so clients should list them here rather than hard-code a fixed set. An `orgId`
+        of `all` reads every organization and needs View All Organizations; from anyone else it answers 403 with the
+        `AllOrganizationsScopeRefusedError` body. A 403 with a `MeshkitError` body is a permission refusal, such as a
+        keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
           required: true
           schema:
             type: string
-            format: uuid
             description: >-
-              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
-              used across different schemas.
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: page
           in: query
           description: Get responses by page
@@ -29468,6 +29720,132 @@ paths:
                         items:
                           type: string
                           minLength: 1
+        '403':
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -29981,21 +30359,24 @@ paths:
         - role_roles
       summary: Get keychains for role
       operationId: getRoleKeychains
-      description: Returns all keychains assigned to the specified role.
+      description: >-
+        Returns all keychains assigned to the specified role. An `orgId` of `all` reads every organization and needs
+        View All Organizations; from anyone else it answers 403 with the `AllOrganizationsScopeRefusedError` body. A 403
+        with a `MeshkitError` body is a permission refusal, such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
           required: true
           schema:
             type: string
-            format: uuid
             description: >-
-              A Universally Unique Identifier used to uniquely identify entities in Meshery. The UUID core definition is
-              used across different schemas.
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: roleId
           in: path
           description: Role ID
@@ -30252,6 +30633,132 @@ paths:
                         items:
                           type: string
                           minLength: 1
+        '403':
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -31142,23 +31649,24 @@ paths:
         - Team_teams
       operationId: getTeams
       summary: Get all teams for an organization
-      description: Gets all teams within an organization
+      description: >-
+        Gets all teams within an organization. An `orgId` of `all` reads every organization and needs View All
+        Organizations; from anyone else it answers 403 with the `AllOrganizationsScopeRefusedError` body. A 403 with a
+        `MeshkitError` body is a permission refusal, such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+          required: true
           schema:
             type: string
-            format: uuid
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
-            x-oapi-codegen-extra-tags:
-              db: org_id
-              json: org_id
-            x-go-type-name: OrganizationId
-            x-go-type-skip-optional-pointer: true
-          required: true
+            description: >-
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: search
           in: query
           description: Get responses that match search param value
@@ -31411,6 +31919,132 @@ paths:
                         items:
                           type: string
                           minLength: 1
+        '403':
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -32283,22 +32917,24 @@ paths:
         - Team_teams
       operationId: listUsersNotInTeam
       summary: Get users that are not in a team
+      description: >-
+        An `orgId` of `all` reads every organization and needs View All Organizations; from anyone else it answers 403
+        with the `AllOrganizationsScopeRefusedError` body. A 403 with a `MeshkitError` body is a permission refusal,
+        such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
-          description: Organization ID
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+          required: true
           schema:
             type: string
-            format: uuid
-            x-go-type: uuid.UUID
-            x-go-type-import:
-              path: github.com/gofrs/uuid
-            x-oapi-codegen-extra-tags:
-              db: org_id
-              json: org_id
-            x-go-type-name: OrganizationId
-            x-go-type-skip-optional-pointer: true
-          required: true
+            description: >-
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: teamId
           in: path
           description: Team ID
@@ -32505,11 +33141,131 @@ paths:
                           type: string
                           minLength: 1
         '403':
-          description: Forbidden
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
           content:
-            text/plain:
+            application/json:
               schema:
-                type: string
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -32535,15 +33291,23 @@ paths:
         Returns organization users, optionally filtered by team membership. Optional keyset paging (`cursor` and
         `limit`, docs/http-api-design.md) orders rows by `lastLoginTime DESC NULLS LAST, id ASC` and returns
         `nextCursor`; omitting both keeps offset paging unchanged. Combining `cursor` or `limit` with `page`,
-        `pageSize`, or `order` answers 400.
+        `pageSize`, or `order` answers 400. An `orgId` of `all` reads every organization and needs View All
+        Organizations; from anyone else it answers 403 with the `AllOrganizationsScopeRefusedError` body. A 403 with a
+        `MeshkitError` body is a permission refusal, such as a keychain-scoped token that may not make the call.
       parameters:
         - name: orgId
           in: path
+          description: >-
+            Organization ID, or `all` for every organization at once. Only a holder of View All Organizations may send
+            `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
           required: true
-          description: Organization ID
           schema:
             type: string
-            format: uuid
+            description: >-
+              An organization ID, or `all` for every organization at once. Only a holder of View All Organizations may
+              send `all`; anyone else is answered 403 with the `AllOrganizationsScopeRefusedError` body.
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
         - name: page
           in: query
           description: Get responses by page
@@ -33359,11 +34123,131 @@ paths:
                           type: string
                           minLength: 1
         '403':
-          description: Forbidden
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
           content:
-            text/plain:
+            application/json:
               schema:
-                type: string
+                oneOf:
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: Result not found
           content:
@@ -41007,16 +41891,19 @@ paths:
         - name: type
           in: path
           required: true
+          description: Type of academy content (for example, learning-paths or challenges).
           schema:
             type: string
         - name: orgId
           in: path
           required: true
+          description: Unique identifier of the organization owning the academy content.
           schema:
             type: string
         - name: slug
           in: path
           required: true
+          description: URL-friendly slug identifying the academy content.
           schema:
             type: string
       responses:
@@ -41409,6 +42296,7 @@ paths:
       tags:
         - Academy_API_Academy
       summary: Register a user to academy content
+      description: Registers the authenticated user for the specified academy curriculum or challenge.
       operationId: registerToAcademyContent
       requestBody:
         required: true
@@ -41756,6 +42644,7 @@ paths:
       tags:
         - Academy_API_Academy
       summary: Withdraw a user from academy content
+      description: Withdraws the authenticated user from an active academy curriculum registration.
       operationId: withdrawFromAcademyContent
       parameters:
         - name: id
@@ -44294,6 +45183,7 @@ paths:
         - cloud
       operationId: updateCurrentItemInProgressTracker
       summary: Update the current item in the progress tracker
+      description: Updates the learner's current item position in the academy registration progress tracker.
       parameters:
         - name: registrationId
           in: path
@@ -46415,6 +47305,7 @@ paths:
         - cloud
       operationId: submitQuiz
       summary: Submit a quiz for evaluation
+      description: Submits a learner's quiz test session answers for grading and records the result.
       requestBody:
         required: true
         content:
@@ -66962,6 +67853,7 @@ paths:
       tags:
         - Claim_claims
       summary: Get a claim by ID
+      description: Retrieves the claim record identified by claimId, including its holder and release status.
       operationId: getClaim
       parameters:
         - name: claimId
@@ -90802,6 +91694,7 @@ paths:
       tags:
         - ContentItem_contentItems
       summary: Get a content item by ID
+      description: Retrieves a single content item by its unique identifier, including its optional typed data field.
       operationId: getContentItem
       x-mcp:
         expose: true
@@ -98869,6 +99762,7 @@ paths:
       tags:
         - Design_designs
       summary: Get design by ID
+      description: Retrieves the design definition identified by designId.
       operationId: getPattern
       parameters:
         - name: designId
@@ -99924,6 +100818,7 @@ paths:
       tags:
         - Design_designs
       summary: Delete design by ID
+      description: Deletes the design identified by designId.
       operationId: deletePattern
       parameters:
         - name: designId
@@ -104214,6 +105109,7 @@ paths:
       tags:
         - Design_designs
       summary: Import Design
+      description: Imports a design from a base64-encoded file payload or a remote URL.
       operationId: importDesign
       requestBody:
         required: true
@@ -108518,12 +109414,14 @@ paths:
       tags:
         - Design_designs
       summary: Get catalog content
+      description: Returns a paginated list of published catalog content for the specified type with optional filters.
       operationId: getCatalogContent
       security: []
       parameters:
         - name: type
           in: path
           required: true
+          description: Catalog content type to retrieve (for example, patterns or filters).
           schema:
             type: string
         - name: page
@@ -108551,46 +109449,55 @@ paths:
         - name: type
           in: query
           required: false
+          description: Optional catalog content type filter.
           schema:
             type: string
         - name: technology
           in: query
           required: false
+          description: Filter catalog content by technology name.
           schema:
             type: string
         - name: metrics
           in: query
           required: false
+          description: When true, include usage and engagement metrics in the response.
           schema:
             type: boolean
         - name: class
           in: query
           required: false
+          description: Filter catalog content by class (for example, community or official).
           schema:
             type: string
         - name: userId
           in: query
           required: false
+          description: Filter catalog content by author user ID.
           schema:
             type: string
         - name: orgId
           in: query
           required: false
+          description: Filter catalog content by organization ID.
           schema:
             type: string
         - name: workspaceId
           in: query
           required: false
+          description: Filter catalog content by workspace ID.
           schema:
             type: string
         - name: teamId
           in: query
           required: false
+          description: Filter catalog content by team ID.
           schema:
             type: string
         - name: populate
           in: query
           required: false
+          description: When true, populate related metadata and nested fields in the response.
           schema:
             type: boolean
       responses:
@@ -109766,11 +110673,13 @@ paths:
       tags:
         - Design_designs
       summary: Publish catalog content
+      description: Submits a request to publish content of the specified type to the catalog.
       operationId: publishCatalogContent
       parameters:
         - name: type
           in: path
           required: true
+          description: Catalog content type to publish (for example, patterns or filters).
           schema:
             type: string
       requestBody:
@@ -110664,11 +111573,13 @@ paths:
       tags:
         - Design_designs
       summary: Unpublish catalog content
+      description: Unpublishes previously published content of the specified type from the catalog.
       operationId: unPublishCatalogContent
       parameters:
         - name: type
           in: path
           required: true
+          description: Catalog content type to unpublish (for example, patterns or filters).
           schema:
             type: string
       requestBody:
@@ -111562,6 +112473,7 @@ paths:
       tags:
         - Design_designs
       summary: Get catalog content classes
+      description: Returns the paginated list of available catalog content classification tiers.
       operationId: getCatalogContentClasses
       parameters:
         - name: page
@@ -111614,6 +112526,7 @@ paths:
       tags:
         - Design_designs
       summary: Approve a catalog request
+      description: Approves a pending catalog publication request.
       operationId: approveCatalogRequest
       requestBody:
         required: true
@@ -111760,6 +112673,7 @@ paths:
       tags:
         - Design_designs
       summary: Deny a catalog request
+      description: Denies a pending catalog publication request.
       operationId: denyCatalogRequest
       requestBody:
         required: true
@@ -112410,21 +113324,25 @@ paths:
       tags:
         - Design_designs
       summary: Get resource access actors by type
+      description: Returns the list of users or teams granted access to the specified resource.
       operationId: getResourceAccessActorsByType
       parameters:
         - name: resourceType
           in: path
           required: true
+          description: Kind of resource whose access actors are queried (pattern, filter, or view).
           schema:
             type: string
         - name: resourceId
           in: path
           required: true
+          description: ID of the resource whose access actors are queried.
           schema:
             type: string
         - name: actorType
           in: path
           required: true
+          description: Actor type to list access records for (user or team).
           schema:
             type: string
       responses:
@@ -112766,6 +113684,7 @@ paths:
       tags:
         - Design_designs
       summary: Get catalog requests
+      description: Returns a paginated list of catalog publication requests with optional filtering.
       operationId: getCatalogRequest
       parameters:
         - name: page
@@ -112793,6 +113712,7 @@ paths:
         - name: filter
           in: query
           required: false
+          description: Optional filter expression for catalog requests (for example, status or requester).
           schema:
             type: string
       responses:
@@ -115253,6 +116173,7 @@ paths:
         - Environment_environments
       operationId: updateEnvironment
       summary: Update an environment
+      description: Updates the name, description, or metadata of an existing environment.
       parameters:
         - name: environmentId
           in: path
@@ -115700,6 +116621,7 @@ paths:
         - Environment_environments
       operationId: deleteEnvironment
       summary: Delete an environment
+      description: Deletes the environment identified by environmentId.
       parameters:
         - name: environmentId
           in: path
@@ -115851,6 +116773,7 @@ paths:
         - Environment_environments
       operationId: getEnvironmentConnections
       summary: Get environment connections
+      description: Returns a paginated list of connections associated with the specified environment.
       parameters:
         - name: environmentId
           in: path
@@ -122563,6 +123486,7 @@ paths:
         - Events_events
       operationId: getEventTypes
       summary: Get event types
+      description: Returns the list of event types available for filtering and categorizing events.
       parameters:
         - name: page
           in: query
@@ -123923,6 +124847,7 @@ paths:
       tags:
         - Filter_filters
       summary: Get filter by ID
+      description: Retrieves the filter definition identified by filterId.
       operationId: getFilter
       parameters:
         - name: filterId
@@ -124785,6 +125710,7 @@ paths:
       tags:
         - Filter_filters
       summary: Delete filter by ID
+      description: Deletes the filter identified by filterId.
       operationId: deleteFilter
       parameters:
         - name: filterId
@@ -130578,6 +131504,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: getIdentityProvidersEnvironment
       summary: Get the identity-providers environment
+      description: Retrieves the dedicated identity-providers environment for the specified organization.
       parameters:
         - name: orgId
           in: path
@@ -130799,6 +131726,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: createIdentityProvidersEnvironment
       summary: Create the identity-providers environment
+      description: Creates the dedicated identity-providers environment for the specified organization.
       parameters:
         - name: orgId
           in: path
@@ -131086,6 +132014,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: deleteIdentityProvidersEnvironment
       summary: Delete the identity-providers environment
+      description: Deletes the dedicated identity-providers environment for the specified organization.
       parameters:
         - name: orgId
           in: path
@@ -131244,6 +132173,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: listIdentityProviderConnections
       summary: List identity provider connections
+      description: Returns all identity provider connections configured in the organization's identity-providers environment.
       parameters:
         - name: orgId
           in: path
@@ -131518,6 +132448,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: createIdentityProviderConnection
       summary: Create an identity provider connection
+      description: Creates a new identity provider connection in the organization's identity-providers environment.
       parameters:
         - name: orgId
           in: path
@@ -131839,6 +132770,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: getIdentityProviderConnection
       summary: Get an identity provider connection
+      description: Retrieves a specific identity provider connection by providerId.
       parameters:
         - name: orgId
           in: path
@@ -132116,6 +133048,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: updateIdentityProviderConnection
       summary: Update an identity provider connection
+      description: Updates configuration details for an existing identity provider connection.
       parameters:
         - name: orgId
           in: path
@@ -132447,6 +133380,7 @@ paths:
         - IdentityProvider_IdentityProviders
       operationId: deleteIdentityProviderConnection
       summary: Delete an identity provider connection
+      description: Deletes the identity provider connection identified by providerId.
       parameters:
         - name: orgId
           in: path
@@ -132615,6 +133549,7 @@ paths:
       x-internal:
         - cloud
       operationId: getInvitation
+      description: Retrieves the organization invitation identified by invitationId.
       tags:
         - Invitation_Invitation
       summary: Get an invitation by ID
@@ -132997,6 +133932,7 @@ paths:
       x-internal:
         - cloud
       operationId: deleteInvitation
+      description: Deletes or revokes the organization invitation identified by invitationId.
       tags:
         - Invitation_Invitation
       summary: Delete an invitation by ID
@@ -133560,6 +134496,7 @@ paths:
       x-internal:
         - cloud
       operationId: updateInvitation
+      description: Updates the configuration of an existing organization invitation.
       tags:
         - Invitation_Invitation
       summary: Update an existing invitation
@@ -134525,6 +135462,7 @@ paths:
       x-internal:
         - cloud
       operationId: getInvitations
+      description: Returns a paginated list of invitations for the organization.
       tags:
         - Invitation_Invitation
       summary: Get a paginated list of invitations for the organization
@@ -134952,6 +135890,9 @@ paths:
       x-internal:
         - cloud
       operationId: createInvitation
+      description: >-
+        Creates an organization invitation that either adds users to the inviting organization or creates a child
+        organization, and can be used by multiple users when its quota permits.
       tags:
         - Invitation_Invitation
       summary: Create a new invitation for the organization
@@ -135800,6 +136741,7 @@ paths:
       x-internal:
         - cloud
       operationId: acceptInvitation
+      description: Accepts the organization invitation identified by invitationId.
       tags:
         - Invitation_Invitation
       summary: Accept an invitation by ID
@@ -136492,6 +137434,7 @@ paths:
       x-internal:
         - cloud
       operationId: handleUserInvite
+      description: Sends organization invitations to one or more users by email.
       tags:
         - Invitation_Invitation
       summary: Invite users to an organization
@@ -136650,6 +137593,7 @@ paths:
       x-internal:
         - cloud
       operationId: signupRequest
+      description: Submits a new user signup request for administrator review.
       tags:
         - Invitation_Invitation
       summary: Create a signup request
@@ -136794,6 +137738,7 @@ paths:
       x-internal:
         - cloud
       operationId: getSignupRequests
+      description: Returns a paginated list of user signup requests.
       tags:
         - Invitation_Invitation
       summary: Get signup requests
@@ -137083,6 +138028,7 @@ paths:
       x-internal:
         - cloud
       operationId: approveSignupRequest
+      description: Approves a pending user signup request.
       tags:
         - Invitation_Invitation
       summary: Approve a signup request
@@ -137295,6 +138241,7 @@ paths:
       x-internal:
         - cloud
       operationId: denySignupRequest
+      description: Denies a pending user signup request.
       tags:
         - Invitation_Invitation
       summary: Deny a signup request
@@ -137507,6 +138454,7 @@ paths:
       x-internal:
         - cloud
       operationId: getSignupRequestNotification
+      description: Returns the most recent pending signup request in signupData along with a preProcessed flag.
       tags:
         - Invitation_Invitation
       summary: Get signup request notification summary
@@ -145854,6 +146802,7 @@ paths:
       tags:
         - MediaAsset_mediaAssets
       summary: Get a media asset by ID
+      description: Retrieves metadata for the media asset identified by mediaAssetId.
       operationId: getMediaAsset
       x-mcp:
         expose: true
@@ -171345,6 +172294,7 @@ paths:
       tags:
         - PatternResource_patternResources
       summary: Get pattern resource by ID
+      description: Retrieves a pattern resource record by its unique identifier.
       operationId: getPatternResource
       parameters:
         - name: patternResourceId
@@ -174812,6 +175762,7 @@ paths:
       x-internal:
         - cloud
       operationId: getPlans
+      description: Returns a paginated list of subscription plans supported by the platform.
       tags:
         - Plan_Plans
       summary: Get all plans supported by the system
@@ -209575,6 +210526,7 @@ paths:
       summary: >-
         Cancel an existing subscription. The subscription will remain active until the end of the billing period and
         then it will be canceled.
+      description: Cancels an active subscription at the end of the current billing period.
       security:
         - Subscription_jwt: []
       parameters:
@@ -210007,6 +210959,7 @@ paths:
         - Subscription_Subscriptions
       operationId: createSubscription
       summary: Create a new subscription for an organization
+      description: Creates a new billing subscription for an organization with the selected plan and quantity.
       security:
         - Subscription_jwt: []
       requestBody:
@@ -210208,6 +211161,7 @@ paths:
         - Subscription_Subscriptions
       operationId: upgradeSubscription
       summary: Upgrade or downgrade an existing subscription by changing one of the plans in the subscription
+      description: Upgrades or downgrades an existing subscription to a different plan.
       security:
         - Subscription_jwt: []
       parameters:
@@ -210636,6 +211590,7 @@ paths:
       summary: >-
         Preview the invoice for upgrading or downgrading an existing subscription by changing one of the plans in the
         subscription
+      description: Returns an invoice preview for a proposed subscription plan upgrade or downgrade.
       security:
         - Subscription_jwt: []
       parameters:
@@ -210820,6 +211775,7 @@ paths:
         - Subscription_Payment Processors
       operationId: handleSubscriptionWebhook
       summary: Handle webhook events from payment processors
+      description: Processes incoming webhook notifications from payment processors for subscription lifecycle events.
       security: []
       requestBody:
         required: true
@@ -220471,8 +221427,8 @@ paths:
         - name: orgId
           in: query
           description: >-
-            Organization ID used to scope the workspace listing, or `all` for every organization. Only a holder of View
-            All Organizations may send `all`; anyone else is answered 403.
+            Organization ID the read is scoped to, or `all` for every organization. Only a holder of View All
+            Organizations may send `all`; anyone else is answered 403.
           schema:
             type: string
             pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
@@ -221298,20 +222254,28 @@ paths:
           Read-only. Returns the workspace with the given ID as a summary: `id`, `name`, `description`, `organizationId`
           and its timestamps; its owner and metadata never reach this tool. `getProfilesOfWorkspace` lists the
           publishing profiles assigned to it. The call acts in the organization `X-Current-Orgid` (the `organizationId`
-          argument) names, or the caller's selected organization; when the organization named by `X-Current-Orgid` does
-          not exist or the caller is not a live member of it, the call answers 404 (organization not found), and for a
-          live member a workspace outside that organization answers the same 404 as an unknown one. When the caller
-          named no organization and several qualify, the call answers 409 with `choices`: repeat it with one
-          `choices[].id` as the `organizationId` argument. A `workspaceId` or `X-Current-Orgid` that is not a UUID
-          answers 400.
+          argument) or the `orgId` query names, else the caller's selected organization; when both are sent they must
+          name the same organization, and a mismatch answers 400 (the organization selector in
+          docs/mcp-operation-contract.md). When the organization named by `X-Current-Orgid` or `orgId` does not exist or
+          the caller is not a live member of it, the call answers 404 (organization not found), and for a live member a
+          workspace outside that organization answers the same 404 as an unknown one. When the caller named no
+          organization and several qualify, the call answers 409 with `choices`: repeat it with one `choices[].id` as
+          the `organizationId` argument. A holder of View All Organizations may send `orgId` `all` to find the workspace
+          in any organization; from anyone else it answers 403. A `workspaceId` or `X-Current-Orgid` that is not a UUID,
+          or an `orgId` that is neither a UUID nor `all`, answers 400.
       summary: Get a workspace by ID
       description: >-
-        Gets a workspace by its ID. When an organization is supplied via `X-Current-Orgid`, the request is answered with
-        404 (`OrganizationNotFoundError` body) if that organization does not exist or the caller is not a live member of
-        it. Membership may be direct, through a live team, or through the Provider Organization; a holder of View All
-        Organizations (a provider admin) may name any organization. For a live member, a workspace outside the
-        organization named by `X-Current-Orgid` answers the same plain-text 404 as an unknown one. A 403
-        (`MeshkitError403`) is a permission refusal, such as a keychain-scoped token whose scope lacks View Workspace.
+        Gets a workspace by its ID, looked up in the organization `X-Current-Orgid` or the optional `orgId` query names,
+        else the caller's selected organization. When both are sent, they must name the same organization; a mismatch is
+        refused with a 400 (the organization selector in docs/mcp-operation-contract.md). When an organization is
+        supplied via `X-Current-Orgid` or `orgId`, the request is answered with 404 (`OrganizationNotFoundError` body)
+        if that organization does not exist or the caller is not a live member of it. Membership may be direct, through
+        a live team, or through the Provider Organization; a holder of View All Organizations (a provider admin) may
+        name any organization, or every organization at once with `orgId=all`. For a live member, a workspace outside
+        the named organization answers the same plain-text 404 as an unknown one. An `orgId` that is neither a UUID nor
+        `all` is answered 400. A 403 with a `MeshkitError` body is a permission refusal, such as a keychain-scoped token
+        whose scope lacks View Workspace; a 403 with an `AllOrganizationsScopeRefusedError` body answers `orgId=all`
+        from a caller who does not hold View All Organizations.
       parameters:
         - name: workspaceId
           in: path
@@ -221347,6 +222311,16 @@ paths:
             minLength: 36
             maxLength: 36
             pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+        - name: orgId
+          in: query
+          description: >-
+            Organization ID the read is scoped to, or `all` for every organization. Only a holder of View All
+            Organizations may send `all`; anyone else is answered 403.
+          schema:
+            type: string
+            pattern: ^(all|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$
+            maxLength: 36
+          required: false
       responses:
         '200':
           description: Workspace
@@ -221575,114 +222549,131 @@ paths:
                           type: string
                           minLength: 1
         '403':
-          description: Forbidden
+          description: >-
+            Forbidden. A `MeshkitError` body means the credential may not make this call, such as a keychain-scoped
+            token whose keys do not admit it. An `AllOrganizationsScopeRefusedError` body means the request's `orgId` is
+            `all`, the scope of every organization, and the caller does not hold View All Organizations.
           content:
             application/json:
               schema:
-                type: object
-                description: >-
-                  A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's long
-                  description is never serialized. Use the `MeshkitError400`, `MeshkitError401`, `MeshkitError403`,
-                  `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and `MeshkitError502`
-                  responses for an operation whose server answers its refusals this way.
-                required:
-                  - error
-                additionalProperties: false
-                properties:
-                  error:
-                    type: string
-                    minLength: 1
-                    description: The sentence the caller is shown.
-                  code:
-                    type: string
-                    minLength: 1
+                oneOf:
+                  - type: object
                     description: >-
-                      MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
-                      `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that is
-                      not a MeshKit error.
-                  severity:
-                    type: string
-                    description: MeshKit severity name. Omitted when MeshKit reports none.
-                    enum:
-                      - emergency
-                      - alert
-                      - critical
-                      - fatal
-                  probableCause:
-                    type: array
-                    description: MeshKit's probable causes of the error.
-                    items:
-                      type: string
-                  suggestedRemediation:
-                    type: array
-                    description: MeshKit's suggested remediations for the error.
-                    items:
-                      type: string
-                  planRequirement:
-                    type: object
-                    description: >-
-                      The call needs a feature or a plan that the acting organization's subscription does not include.
-                      Present only on a refusal whose cause is the plan, never on a permission refusal. Nothing was done
-                      by the request; the same call succeeds once the organization is on one of `eligiblePlans`.
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
                     required:
-                      - organizationId
-                      - currentPlans
-                      - eligiblePlans
-                      - upgradeRoles
+                      - error
                     additionalProperties: false
                     properties:
-                      organizationId:
+                      error:
                         type: string
-                        format: uuid
-                        x-go-type: uuid.UUID
-                        x-go-type-import:
-                          path: github.com/gofrs/uuid
-                        x-go-name: OrganizationID
-                        description: The organization whose plan was checked, the acting organization of the call.
-                      feature:
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
                         type: string
                         minLength: 1
                         description: >-
-                          The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
-                          needs a plan by name rather than a feature.
-                      featureTitle:
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
+                          type: string
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
+                          type: string
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
+                  - type: object
+                    description: >-
+                      Forbidden. The request named the "all" organization scope, which only a holder of View All
+                      Organizations may use. Nothing was read.
+                    required:
+                      - message
+                    additionalProperties: false
+                    properties:
+                      message:
                         type: string
                         minLength: 1
-                        description: >-
-                          The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a sentence a
-                          person reads. Present exactly when `feature` is.
-                      currentPlans:
-                        type: array
-                        description: >-
-                          The names of the plans the organization's active or trialing subscriptions are on. Empty when
-                          the organization has no such subscription.
-                        items:
-                          type: string
-                          minLength: 1
-                      eligiblePlans:
-                        type: array
-                        description: >-
-                          The names of the plans that include what the call needs. Empty when no plan offered today
-                          includes it.
-                        items:
-                          type: string
-                          minLength: 1
-                      upgradeUrl:
-                        type: string
-                        format: uri
-                        description: >-
-                          Where a person changes the organization's plan: the provider's plans page, taken from the
-                          provider's configuration and never built from the request's host. Absent when the provider
-                          configures none.
-                      upgradeRoles:
-                        type: array
-                        minItems: 1
-                        description: >-
-                          The organization roles whose members may change the plan, for example `Organization Admin`. A
-                          caller in none of them asks a person who is.
-                        items:
-                          type: string
-                          minLength: 1
+                        description: The sentence the caller is shown.
         '404':
           description: >-
             Not found. An `application/json` body (`OrganizationNotFoundError`) means the organization the request names
