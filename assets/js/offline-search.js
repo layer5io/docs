@@ -79,10 +79,15 @@
             // Every term below is REQUIRED, so drop what the index does not contain: stop
             // words and surrounding punctuation. If nothing is left, search as typed.
             const toTerms = (pipeline) =>
-              pipeline
-                .run(lunr.tokenizer(searchQuery.toLowerCase()))
-                .map((token) => token.toString())
-                .filter((term) => term !== '');
+              lunr.tokenizer(searchQuery.toLowerCase()).flatMap((token) => {
+                // The index pipeline also trims a leading wildcard ("*anvas"): put it back.
+                const wildcard = token.toString().startsWith('*') ? '*' : '';
+                return pipeline
+                  .run([token])
+                  .map((term) => term.toString())
+                  .filter((term) => term !== '')
+                  .map((term) => wildcard + term);
+              });
             let terms = toTerms(indexPipeline);
             if (terms.length === 0) {
               terms = toTerms(idx.pipeline);

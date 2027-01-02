@@ -51,6 +51,8 @@ jobs:
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
       - name: Test theme controller
         run: npm run test:theme
+      - name: Test offline search
+        run: npm run test:offline-search
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

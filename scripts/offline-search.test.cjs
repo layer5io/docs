@@ -71,6 +71,11 @@ test('every remaining word is still required', () => {
   assert.deepEqual(search('roles kanvas'), []);
 });
 
+test('a leading wildcard still matches the end of a word', () => {
+  assert.deepEqual(search('*anvas'), ['/kanvas/']);
+  assert.deepEqual(search('operate and *anvas'), ['/kanvas/']);
+});
+
 test('a query with only stop words or punctuation is searched as typed', () => {
   assert.deepEqual(search('get'), ['/start/']);
   assert.deepEqual(search('???'), []);
