@@ -2,7 +2,7 @@ openapi: 3.0.0
 info:
   title: Meshery Cloud
   description: Documentation for Meshery Cloud REST APIs.
-  version: v1.3.187
+  version: v1.3.188
   contact:
     name: Meshery Maintainers
     email: maintainers@meshery.io
@@ -12369,9 +12369,10 @@ paths:
                           type: object
                           description: >-
                             Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to
-                            a caller who may read the credential. Planned and not yet served
-                            (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential. Today
-                            the list returns it for every credential.
+                            a caller who may read the credential, except that a `linkedin-oauth` credential's
+                            `refreshToken`, `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any
+                            read. Planned and not yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits
+                            it for a managed credential. Today the list returns it for every credential.
                           x-order: 6
                           x-go-type: core.Map
                           x-go-type-import:
@@ -12779,9 +12780,10 @@ paths:
                     type: object
                     description: >-
                       Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a
-                      caller who may read the credential. Planned and not yet served (layer5io/meshery-cloud#6856):
-                      `getUserCredentials` omits it for a managed credential. Today the list returns it for every
-                      credential.
+                      caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`,
+                      `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not
+                      yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential.
+                      Today the list returns it for every credential.
                     x-order: 6
                     x-go-type: core.Map
                     x-go-type-import:
@@ -13228,9 +13230,10 @@ paths:
                     type: object
                     description: >-
                       Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a
-                      caller who may read the credential. Planned and not yet served (layer5io/meshery-cloud#6856):
-                      `getUserCredentials` omits it for a managed credential. Today the list returns it for every
-                      credential.
+                      caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`,
+                      `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not
+                      yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential.
+                      Today the list returns it for every credential.
                     x-order: 6
                     x-go-type: core.Map
                     x-go-type-import:
@@ -13804,7 +13807,8 @@ paths:
       description: >
         Retrieves a specific credential by its ID. A credential of type `youtube-oauth` is held by the account service
         and never returned: it answers `404`, as for a credential the caller may not read. Meshery Cloud does not serve
-        that 404 yet (layer5io/meshery-cloud#6856).
+        that 404 yet (layer5io/meshery-cloud#6856). A `linkedin-oauth` credential is read without `refreshToken`,
+        `refreshTokenExpiresAt` and `memberEmailDigest`, which the server keeps for itself.
       parameters:
         - name: credentialId
           in: path
@@ -13894,9 +13898,10 @@ paths:
                     type: object
                     description: >-
                       Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a
-                      caller who may read the credential. Planned and not yet served (layer5io/meshery-cloud#6856):
-                      `getUserCredentials` omits it for a managed credential. Today the list returns it for every
-                      credential.
+                      caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`,
+                      `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not
+                      yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential.
+                      Today the list returns it for every credential.
                     x-order: 6
                     x-go-type: core.Map
                     x-go-type-import:
@@ -14190,9 +14195,10 @@ paths:
                     type: object
                     description: >-
                       Key-value pairs containing the sensitive credential data. `getCredentialById` returns it to a
-                      caller who may read the credential. Planned and not yet served (layer5io/meshery-cloud#6856):
-                      `getUserCredentials` omits it for a managed credential. Today the list returns it for every
-                      credential.
+                      caller who may read the credential, except that a `linkedin-oauth` credential's `refreshToken`,
+                      `refreshTokenExpiresAt` and `memberEmailDigest` are never returned by any read. Planned and not
+                      yet served (layer5io/meshery-cloud#6856): `getUserCredentials` omits it for a managed credential.
+                      Today the list returns it for every credential.
                     x-order: 6
                     x-go-type: core.Map
                     x-go-type-import:
@@ -51696,10 +51702,10 @@ paths:
         description: >-
           Read-only. Returns the organization's posts, videos, submissions, comments and releases with their latest
           figures, newest first by `publishedAt`, or highest first by one figure when `rankBy` names it (which requires
-          `since`). Filter by `subjectId`, `platform`, `kind`, `contentItemId`, `platformRef`, `since` and `until`. The
-          plan's window applies: no activity published before `historyWindow.earliestShown` is returned, and
-          `historyWindow` says how much more is kept. Send `nextCursor` back as `cursor`, with the same filters, until
-          it is null; a ranked list can shift between pages.
+          `since`). Filter by `subjectId`, `platform`, `kind`, `contentItemId`, `platformRef` (which matches an
+          activity's `platformRefAliases` too), `since` and `until`. The plan's window applies: no activity published
+          before `historyWindow.earliestShown` is returned, and `historyWindow` says how much more is kept. Send
+          `nextCursor` back as `cursor`, with the same filters, until it is null; a ranked list can shift between pages.
       description: |
         Returns activities published in a range, newest first by (`publishedAt`,
         `id`), rows with no `publishedAt` last. With `rankBy`, ordered instead by
@@ -51756,7 +51762,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -51775,6 +51782,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -51819,7 +51842,9 @@ paths:
         - name: platformRef
           in: query
           required: false
-          description: Only the activity with this identifier on its platform.
+          description: >-
+            Only the activity with this identifier on its platform: the one whose `platformRef` or one of whose
+            `platformRefAliases` it is.
           schema:
             type: string
             minLength: 1
@@ -51982,6 +52007,28 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
+                        platformRefAliases:
+                          type: array
+                          maxItems: 8
+                          uniqueItems: true
+                          description: >-
+                            Other identifiers of the same post on its platform, each in the form of `platformRef`, so a
+                            post one platform names two ways is one row found by either. The first address stored stays
+                            `platformRef`; a LinkedIn post first written with its `urn:li:share:<id>` address keeps it
+                            and holds a `urn:li:activity:<id>` address that arrives later here. Never repeats
+                            `platformRef`. Empty when the post has no other address. Holds at most 8: a write or a join
+                            that would leave a row with more answers 400 and writes nothing.
+                          items:
+                            type: string
+                            minLength: 1
+                            maxLength: 512
+                          x-go-type: pq.StringArray
+                          x-go-type-import:
+                            path: github.com/lib/pq
+                          x-go-type-skip-optional-pointer: true
+                          x-oapi-codegen-extra-tags:
+                            db: platform_ref_aliases
+                          x-order: 5
                         kind:
                           type: string
                           enum:
@@ -51995,7 +52042,7 @@ paths:
                             `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
-                          x-order: 5
+                          x-order: 6
                         publishedAt:
                           type: string
                           format: date-time
@@ -52007,7 +52054,7 @@ paths:
                           description: When the activity was published; null when the source does not say.
                           x-oapi-codegen-extra-tags:
                             db: published_at
-                          x-order: 6
+                          x-order: 7
                         contentItemId:
                           type: string
                           format: uuid
@@ -52021,7 +52068,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: content_item_id
                             json: contentItemId,omitempty
-                          x-order: 7
+                          x-order: 8
                         title:
                           type: string
                           maxLength: 3000
@@ -52029,7 +52076,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: title
                             json: title,omitempty
-                          x-order: 8
+                          x-order: 9
                         link:
                           type: string
                           maxLength: 2048
@@ -52037,7 +52084,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: link
                             json: link,omitempty
-                          x-order: 9
+                          x-order: 10
                         postType:
                           type: string
                           maxLength: 64
@@ -52047,7 +52094,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: post_type
-                          x-order: 10
+                          x-order: 11
                         postedBy:
                           type: string
                           maxLength: 255
@@ -52057,7 +52104,7 @@ paths:
                             the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: posted_by
-                          x-order: 11
+                          x-order: 12
                         audience:
                           type: string
                           maxLength: 255
@@ -52067,7 +52114,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: audience
-                          x-order: 12
+                          x-order: 13
                         contentType:
                           type: string
                           maxLength: 64
@@ -52077,7 +52124,7 @@ paths:
                             named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_type
-                          x-order: 13
+                          x-order: 14
                         contentRow:
                           type: integer
                           nullable: true
@@ -52087,7 +52134,7 @@ paths:
                             row is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_row
-                          x-order: 14
+                          x-order: 15
                         contentProfile:
                           type: string
                           maxLength: 255
@@ -52097,7 +52144,7 @@ paths:
                             until one is recorded, then the last one recorded is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_profile
-                          x-order: 15
+                          x-order: 16
                         sourceFile:
                           type: string
                           maxLength: 1024
@@ -52105,7 +52152,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: source_file
                             json: sourceFile,omitempty
-                          x-order: 16
+                          x-order: 17
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -52120,7 +52167,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 17
+                          x-order: 18
                         latestReadingDate:
                           type: string
                           format: date
@@ -52132,12 +52179,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 18
+                          x-order: 19
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 19
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -52145,7 +52192,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 20
+                          x-order: 21
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -52530,12 +52577,47 @@ paths:
         - Activity_analytics
       summary: Create or update activities
       operationId: upsertActivities
-      description: |
+      description: >
         Upserts each activity by (`subjectId`, `platformRef`) and answers the stored
-        rows in request order, with their IDs. An omitted optional field keeps its
+
+        rows in request order, with their IDs. A row is the stored activity of the
+
+        subject whose `platformRef` or any alias equals the write's `platformRef`
+
+        or any of its `platformRefAliases`; the stored row keeps its
+
+        `platformRef`, and gains every address of the write other than it
+
+        (its aliases and, when matched through an alias, its `platformRef`); a write or a join that would leave a row
+        with
+
+        more than 8 aliases answers 400 and writes nothing. A write whose
+
+        addresses match two stored activities joins them in the same transaction. Every matched row joins the oldest by
+        `createdAt`, which is
+
+        kept with its `platformRef` and `id`. A reading date both rows hold keeps one reading under the
+
+        existing `readAt` rule (the newer `readAt` wins); other readings and every address move onto the
+
+        kept row, which keeps its own fields and takes the other's only where its own is empty, and the
+
+        kept row's `latestValues` and `latestReadingDate` are recomputed from the readings it then holds.
+
+        The other rows are deleted. A write answers `409`
+
+        when it names a `platformRef` among its own `platformRefAliases`. An omitted optional field keeps its
+
         stored value. A subject or content item that is not the organization's
+
         answers 404. All rows are written or none; a row named twice in one batch
-        answers 400. Authorization: a live member of the session organization, the
+
+        (two rows of one `subjectId` that share a `platformRef` or an address in `platformRefAliases`, or one row's
+        `platformRef` that is an address in another's `platformRefAliases`; a row naming `platformRef` A and another
+        naming an alias B, where A and B are addresses of one stored row, also name that row twice; the same address
+        under two subjects names two activities) answers 400. Authorization: a live member of the session organization,
+        the
+
         rule of the ledger writes these replace.
       parameters:
         - name: X-Current-Orgid
@@ -52578,8 +52660,9 @@ paths:
                     type: object
                     additionalProperties: false
                     description: >-
-                      One activity to write, upserted by (`subjectId`, `platformRef`). Its latest figures come from its
-                      readings and are not client-settable.
+                      One activity to write, upserted by (`subjectId`, `platformRef`), or by any `platformRefAliases`
+                      address the subject's stored activity holds, so the write that names a post by its other address
+                      updates the same row. Its latest figures come from its readings and are not client-settable.
                     required:
                       - subjectId
                       - platformRef
@@ -52609,6 +52692,23 @@ paths:
                           id>:<comment id>` or, for a release, `github:release:<repository id>:<release id>`.
                         x-oapi-codegen-extra-tags:
                           db: platform_ref
+                      platformRefAliases:
+                        type: array
+                        maxItems: 8
+                        uniqueItems: true
+                        description: >-
+                          Other identifiers of the same post, each in the form of `platformRef` and never `platformRef`
+                          itself. The addresses of a post only accumulate: the stored row keeps its `platformRef` and
+                          every alias it has, and gains every address of the write other than the stored `platformRef`,
+                          the write's aliases and, when the row was matched through an alias, the write's own
+                          `platformRef`. A write cannot remove one.
+                        items:
+                          type: string
+                          minLength: 1
+                          maxLength: 512
+                        x-oapi-codegen-extra-tags:
+                          db: platform_ref_aliases
+                          json: platformRefAliases,omitempty
                       kind:
                         type: string
                         enum:
@@ -52816,6 +52916,28 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
+                        platformRefAliases:
+                          type: array
+                          maxItems: 8
+                          uniqueItems: true
+                          description: >-
+                            Other identifiers of the same post on its platform, each in the form of `platformRef`, so a
+                            post one platform names two ways is one row found by either. The first address stored stays
+                            `platformRef`; a LinkedIn post first written with its `urn:li:share:<id>` address keeps it
+                            and holds a `urn:li:activity:<id>` address that arrives later here. Never repeats
+                            `platformRef`. Empty when the post has no other address. Holds at most 8: a write or a join
+                            that would leave a row with more answers 400 and writes nothing.
+                          items:
+                            type: string
+                            minLength: 1
+                            maxLength: 512
+                          x-go-type: pq.StringArray
+                          x-go-type-import:
+                            path: github.com/lib/pq
+                          x-go-type-skip-optional-pointer: true
+                          x-oapi-codegen-extra-tags:
+                            db: platform_ref_aliases
+                          x-order: 5
                         kind:
                           type: string
                           enum:
@@ -52829,7 +52951,7 @@ paths:
                             `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
-                          x-order: 5
+                          x-order: 6
                         publishedAt:
                           type: string
                           format: date-time
@@ -52841,7 +52963,7 @@ paths:
                           description: When the activity was published; null when the source does not say.
                           x-oapi-codegen-extra-tags:
                             db: published_at
-                          x-order: 6
+                          x-order: 7
                         contentItemId:
                           type: string
                           format: uuid
@@ -52855,7 +52977,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: content_item_id
                             json: contentItemId,omitempty
-                          x-order: 7
+                          x-order: 8
                         title:
                           type: string
                           maxLength: 3000
@@ -52863,7 +52985,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: title
                             json: title,omitempty
-                          x-order: 8
+                          x-order: 9
                         link:
                           type: string
                           maxLength: 2048
@@ -52871,7 +52993,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: link
                             json: link,omitempty
-                          x-order: 9
+                          x-order: 10
                         postType:
                           type: string
                           maxLength: 64
@@ -52881,7 +53003,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: post_type
-                          x-order: 10
+                          x-order: 11
                         postedBy:
                           type: string
                           maxLength: 255
@@ -52891,7 +53013,7 @@ paths:
                             the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: posted_by
-                          x-order: 11
+                          x-order: 12
                         audience:
                           type: string
                           maxLength: 255
@@ -52901,7 +53023,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: audience
-                          x-order: 12
+                          x-order: 13
                         contentType:
                           type: string
                           maxLength: 64
@@ -52911,7 +53033,7 @@ paths:
                             named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_type
-                          x-order: 13
+                          x-order: 14
                         contentRow:
                           type: integer
                           nullable: true
@@ -52921,7 +53043,7 @@ paths:
                             row is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_row
-                          x-order: 14
+                          x-order: 15
                         contentProfile:
                           type: string
                           maxLength: 255
@@ -52931,7 +53053,7 @@ paths:
                             until one is recorded, then the last one recorded is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_profile
-                          x-order: 15
+                          x-order: 16
                         sourceFile:
                           type: string
                           maxLength: 1024
@@ -52939,7 +53061,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: source_file
                             json: sourceFile,omitempty
-                          x-order: 16
+                          x-order: 17
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -52954,7 +53076,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 17
+                          x-order: 18
                         latestReadingDate:
                           type: string
                           format: date
@@ -52966,12 +53088,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 18
+                          x-order: 19
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 19
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -52979,7 +53101,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 20
+                          x-order: 21
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -53112,59 +53234,165 @@ paths:
                 type: string
         '409':
           description: >-
-            Conflict - the call needs an organization, none was named, and more than one of the caller's organizations
-            qualifies. Pass one of `choices[].id` as `X-Current-Orgid` (the `organizationId` tool argument). The body's
-            `code` is `organization_selection_required`.
+            Conflict - either the call needs an organization and none was named (`organization_selection_required`, as
+            `OrganizationSelectionRequired`), or a row names its own `platformRef` among its aliases, a MeshKit error
+            naming the row. Nothing is written.
           content:
             application/json:
               schema:
-                type: object
-                description: >-
-                  The call needs an acting organization, the caller named none, and more than one of the caller's live
-                  organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices` as
-                  `X-Current-Orgid` (the `organizationId` tool argument).
-                required:
-                  - code
-                  - message
-                  - choices
-                additionalProperties: false
-                properties:
-                  code:
-                    type: string
-                    description: Machine-readable reason. Always `organization_selection_required` for this body.
-                    enum:
-                      - organization_selection_required
-                  message:
-                    type: string
-                    minLength: 1
-                    description: The sentence the caller is shown.
-                  choices:
-                    type: array
-                    minItems: 2
-                    description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
-                    items:
-                      type: object
-                      description: An organization the call could act in. Same fields as AvailableOrganization.
-                      required:
-                        - id
-                        - name
-                        - description
-                      additionalProperties: false
-                      properties:
-                        id:
+                oneOf:
+                  - type: object
+                    description: >-
+                      The call needs an acting organization, the caller named none, and more than one of the caller's
+                      live organizations qualifies. Nothing was done by this request. Repeat it naming one of `choices`
+                      as `X-Current-Orgid` (the `organizationId` tool argument).
+                    required:
+                      - code
+                      - message
+                      - choices
+                    additionalProperties: false
+                    properties:
+                      code:
+                        type: string
+                        description: Machine-readable reason. Always `organization_selection_required` for this body.
+                        enum:
+                          - organization_selection_required
+                      message:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      choices:
+                        type: array
+                        minItems: 2
+                        description: The caller's own live organizations the call could act in. Pass one `id` as `X-Current-Orgid`.
+                        items:
+                          type: object
+                          description: An organization the call could act in. Same fields as AvailableOrganization.
+                          required:
+                            - id
+                            - name
+                            - description
+                          additionalProperties: false
+                          properties:
+                            id:
+                              type: string
+                              format: uuid
+                              x-go-type: uuid.UUID
+                              x-go-type-import:
+                                path: github.com/gofrs/uuid
+                              description: Organization ID.
+                              x-go-name: ID
+                            name:
+                              type: string
+                              description: Name of the organization.
+                            description:
+                              type: string
+                              description: Description of the organization.
+                  - type: object
+                    description: >-
+                      A MeshKit error answered as a JSON body. `error` is the sentence the caller is shown; MeshKit's
+                      long description is never serialized. Use the `MeshkitError400`, `MeshkitError401`,
+                      `MeshkitError403`, `MeshkitError404`, `MeshkitError409`, `MeshkitError429`, `MeshkitError500` and
+                      `MeshkitError502` responses for an operation whose server answers its refusals this way.
+                    required:
+                      - error
+                    additionalProperties: false
+                    properties:
+                      error:
+                        type: string
+                        minLength: 1
+                        description: The sentence the caller is shown.
+                      code:
+                        type: string
+                        minLength: 1
+                        description: >-
+                          MeshKit error code, a component-scoped identifier allocated by the emitting service (e.g.
+                          `<component>-<number>`); it is not a stable part of this contract. Omitted for an error that
+                          is not a MeshKit error.
+                      severity:
+                        type: string
+                        description: MeshKit severity name. Omitted when MeshKit reports none.
+                        enum:
+                          - emergency
+                          - alert
+                          - critical
+                          - fatal
+                      probableCause:
+                        type: array
+                        description: MeshKit's probable causes of the error.
+                        items:
                           type: string
-                          format: uuid
-                          x-go-type: uuid.UUID
-                          x-go-type-import:
-                            path: github.com/gofrs/uuid
-                          description: Organization ID.
-                          x-go-name: ID
-                        name:
+                      suggestedRemediation:
+                        type: array
+                        description: MeshKit's suggested remediations for the error.
+                        items:
                           type: string
-                          description: Name of the organization.
-                        description:
-                          type: string
-                          description: Description of the organization.
+                      planRequirement:
+                        type: object
+                        description: >-
+                          The call needs a feature or a plan that the acting organization's subscription does not
+                          include. Present only on a refusal whose cause is the plan, never on a permission refusal.
+                          Nothing was done by the request; the same call succeeds once the organization is on one of
+                          `eligiblePlans`.
+                        required:
+                          - organizationId
+                          - currentPlans
+                          - eligiblePlans
+                          - upgradeRoles
+                        additionalProperties: false
+                        properties:
+                          organizationId:
+                            type: string
+                            format: uuid
+                            x-go-type: uuid.UUID
+                            x-go-type-import:
+                              path: github.com/gofrs/uuid
+                            x-go-name: OrganizationID
+                            description: The organization whose plan was checked, the acting organization of the call.
+                          feature:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature the call needs, a `FeatureName` value (v1beta1/feature). Absent when the call
+                              needs a plan by name rather than a feature.
+                          featureTitle:
+                            type: string
+                            minLength: 1
+                            description: >-
+                              The feature's name in human terms, the `x-enumTitles` entry of `FeatureName`, for a
+                              sentence a person reads. Present exactly when `feature` is.
+                          currentPlans:
+                            type: array
+                            description: >-
+                              The names of the plans the organization's active or trialing subscriptions are on. Empty
+                              when the organization has no such subscription.
+                            items:
+                              type: string
+                              minLength: 1
+                          eligiblePlans:
+                            type: array
+                            description: >-
+                              The names of the plans that include what the call needs. Empty when no plan offered today
+                              includes it.
+                            items:
+                              type: string
+                              minLength: 1
+                          upgradeUrl:
+                            type: string
+                            format: uri
+                            description: >-
+                              Where a person changes the organization's plan: the provider's plans page, taken from the
+                              provider's configuration and never built from the request's host. Absent when the provider
+                              configures none.
+                          upgradeRoles:
+                            type: array
+                            minItems: 1
+                            description: >-
+                              The organization roles whose members may change the plan, for example `Organization
+                              Admin`. A caller in none of them asks a person who is.
+                            items:
+                              type: string
+                              minLength: 1
         '429':
           description: >-
             Too many requests - the caller exceeded the server's per-user request rate for this route family. Wait the
@@ -56912,7 +57140,9 @@ paths:
         else 403 with `planRequirement`; `workspace` scope also needs
         `BlowhornAnalyticsRollup` above 0. A range of more than 40 periods, a
         `profileId` that names no profile of the organization, or a `profileId`
-        with `scope=workspace` answers 400. Authorization: View Ledger Entries
+        with `scope=workspace` answers 400. A `csv` answer that would be longer
+        than its `text/csv` `maxLength` also answers 400: ask for a shorter range,
+        one profile, or `json` or `pdf`. Authorization: View Ledger Entries
         (Workflow Management / Ledgers) in the session organization.
       parameters:
         - name: grain
@@ -57146,6 +57376,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -58911,6 +59157,22 @@ paths:
                                 - layer5
                                 - meshery
                               x-ts-const: Platforms
+                              x-enumTitles:
+                                linkedin: LinkedIn
+                                x: X
+                                reddit: Reddit
+                                hn: Hacker News
+                                slack: Slack
+                                bluesky: Bluesky
+                                github: GitHub
+                                blog: Blog
+                                youtube: YouTube
+                                tiktok: TikTok
+                                instagram: Instagram
+                                facebook: Facebook
+                                whatsapp: WhatsApp
+                                layer5: Layer5
+                                meshery: Meshery
                               x-enum-varnames:
                                 - PlatformLinkedin
                                 - PlatformX
@@ -59930,6 +60192,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -60337,6 +60615,28 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: platform_ref
                           x-order: 4
+                        platformRefAliases:
+                          type: array
+                          maxItems: 8
+                          uniqueItems: true
+                          description: >-
+                            Other identifiers of the same post on its platform, each in the form of `platformRef`, so a
+                            post one platform names two ways is one row found by either. The first address stored stays
+                            `platformRef`; a LinkedIn post first written with its `urn:li:share:<id>` address keeps it
+                            and holds a `urn:li:activity:<id>` address that arrives later here. Never repeats
+                            `platformRef`. Empty when the post has no other address. Holds at most 8: a write or a join
+                            that would leave a row with more answers 400 and writes nothing.
+                          items:
+                            type: string
+                            minLength: 1
+                            maxLength: 512
+                          x-go-type: pq.StringArray
+                          x-go-type-import:
+                            path: github.com/lib/pq
+                          x-go-type-skip-optional-pointer: true
+                          x-oapi-codegen-extra-tags:
+                            db: platform_ref_aliases
+                          x-order: 5
                         kind:
                           type: string
                           enum:
@@ -60350,7 +60650,7 @@ paths:
                             `release`.
                           x-oapi-codegen-extra-tags:
                             db: kind
-                          x-order: 5
+                          x-order: 6
                         publishedAt:
                           type: string
                           format: date-time
@@ -60362,7 +60662,7 @@ paths:
                           description: When the activity was published; null when the source does not say.
                           x-oapi-codegen-extra-tags:
                             db: published_at
-                          x-order: 6
+                          x-order: 7
                         contentItemId:
                           description: >-
                             The organization's content item that posted it (`content_items.id`); omitted for an activity
@@ -60371,7 +60671,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: content_item_id
                             json: contentItemId,omitempty
-                          x-order: 7
+                          x-order: 8
                           type: string
                           format: uuid
                           x-go-type: uuid.UUID
@@ -60384,7 +60684,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: title
                             json: title,omitempty
-                          x-order: 8
+                          x-order: 9
                         link:
                           type: string
                           maxLength: 2048
@@ -60392,7 +60692,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: link
                             json: link,omitempty
-                          x-order: 9
+                          x-order: 10
                         postType:
                           type: string
                           maxLength: 64
@@ -60402,7 +60702,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: post_type
-                          x-order: 10
+                          x-order: 11
                         postedBy:
                           type: string
                           maxLength: 255
@@ -60412,7 +60712,7 @@ paths:
                             the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: posted_by
-                          x-order: 11
+                          x-order: 12
                         audience:
                           type: string
                           maxLength: 255
@@ -60422,7 +60722,7 @@ paths:
                             is named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: audience
-                          x-order: 12
+                          x-order: 13
                         contentType:
                           type: string
                           maxLength: 64
@@ -60432,7 +60732,7 @@ paths:
                             named, then the last one named is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_type
-                          x-order: 13
+                          x-order: 14
                         contentRow:
                           type: integer
                           nullable: true
@@ -60442,7 +60742,7 @@ paths:
                             row is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_row
-                          x-order: 14
+                          x-order: 15
                         contentProfile:
                           type: string
                           maxLength: 255
@@ -60452,7 +60752,7 @@ paths:
                             until one is recorded, then the last one recorded is kept.
                           x-oapi-codegen-extra-tags:
                             db: content_profile
-                          x-order: 15
+                          x-order: 16
                         sourceFile:
                           type: string
                           maxLength: 1024
@@ -60460,7 +60760,7 @@ paths:
                           x-oapi-codegen-extra-tags:
                             db: source_file
                             json: sourceFile,omitempty
-                          x-order: 16
+                          x-order: 17
                         latestValues:
                           type: object
                           x-go-type-skip-optional-pointer: true
@@ -60475,7 +60775,7 @@ paths:
                           description: Each figure's value in the newest reading that carries it; empty before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_values
-                          x-order: 17
+                          x-order: 18
                         latestReadingDate:
                           type: string
                           format: date
@@ -60487,12 +60787,12 @@ paths:
                           description: Day of the newest reading; null before the first reading.
                           x-oapi-codegen-extra-tags:
                             db: latest_reading_date
-                          x-order: 18
+                          x-order: 19
                         createdAt:
                           description: Timestamp of row creation.
                           x-oapi-codegen-extra-tags:
                             db: created_at
-                          x-order: 19
+                          x-order: 20
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -60500,7 +60800,7 @@ paths:
                           description: Timestamp of the last write to the row.
                           x-oapi-codegen-extra-tags:
                             db: updated_at
-                          x-order: 20
+                          x-order: 21
                           type: string
                           format: date-time
                           x-go-type-skip-optional-pointer: true
@@ -69675,10 +69975,22 @@ paths:
         status `registered`, no credential and no `credentialId`, and the `201` connection carries
         `metadata.connectUrl`: a single-use Cloud address, valid for about 60 seconds and bound to the user and the
         organization, that it opens in the browser where the person is signed in to LinkedIn. Cloud returns it only in
-        that answer and never stores or returns it from a read. Any other registration naming that kind and sub-type,
-        with another status or with a credential, is refused with a `409` MeshKit error. See "Connecting LinkedIn from a
-        client with no browser session" in `docs/http-api-design.md`. Registering a `linkedin` connection of any other
-        sub-type is unchanged.
+        that answer and never stores or returns it from a read. The registration may carry `metadata.requestedGrants`
+        (`LinkedInGrant` values), which the connect address requests exactly, or, when it carries none, the grants the
+        connection `metadata.connectionId` names holds (when it holds none, `posting`, as `startLinkedInAuthorization`
+        does), and `metadata.connectionId`, the caller's own `oauth` `linkedin` connection that the sign-in is for,
+        which the connect address seals as `startLinkedInAuthorization`'s `connectionId` does, so a client with no
+        browser session widens the grants of a connection without making a second. A `connectionId` that is not the
+        caller's own such connection is refused with a `409` MeshKit error, as is a placeholder whose grants include
+        `ownFigures` or `pages` and that names no connection, or one holding no credential that carries a
+        `memberEmailDigest`, as a disconnected connection does until a posting sign-in fills it. A `requestedGrants`
+        value that is empty, repeats a grant or names anything but a `LinkedInGrant` is refused with a `400`. When the
+        callback stores the credential on the connection `metadata.connectionId` names, the placeholder is removed, so
+        the person keeps one connection. The placeholder's `requestedGrants` stay apart from `metadata.grants`, the
+        grants a stored token holds, which the sign-in then writes. Any other registration naming that kind and
+        sub-type, with another status or with a credential, is refused with a `409` MeshKit error. See "Connecting
+        LinkedIn from a client with no browser session" in `docs/http-api-design.md`. Registering a `linkedin`
+        connection of any other sub-type is unchanged.
 
 
         A `youtube` connection of sub-type `oauth` gets its credential only from `handleYouTubeCallback`. A client with
@@ -69690,6 +70002,14 @@ paths:
         with another status or with a credential, is refused with a `409` MeshKit error. See "Connecting YouTube from a
         client with no browser session" in `docs/http-api-design.md`. Registering a `youtube` connection of any other
         sub-type is unchanged.
+
+
+        A registration of a Kubernetes or Meshery connection that names a connection already stored is a re-register.
+        When another request deletes that connection after the registration read it and before the registration wrote
+        it, the delete stands: the server does not bring the connection back, and answers `409` with a MeshKit error
+        (Meshery Cloud: `meshery_cloud-4116`). Part of an earlier step, such as storing a Kubernetes credential, may
+        already have been saved. Registering again revives the deleted connection into the acting organization through
+        the normal path.
 
 
         Every connection belongs to exactly one organization. The server assigns `organizationId` from the session
@@ -73706,20 +74026,20 @@ paths:
         `chromeProfileMappings` and `chromeProfileMappingsReportedAt` are likewise carried forward from the stored row:
         an edit can neither set nor erase them, so a report can only be written through `reportDesktopPlatformSessions`
         or `reportDesktopChromeProfileMappings`. On a `linkedin` connection of sub-type `oauth`, the server-written
-        metadata keys `userId`, `memberName`, `expiresAt`, `scopes` and `credentialFingerprint`
-        (`LinkedInConnectionMetadata`) are likewise carried forward: an edit can neither set nor erase them. The
-        connection's `status` is carried forward too, so only `handleLinkedInCallback` and `disconnectLinkedIn` change
-        it. An edit that would give a connection kind `linkedin` with sub-type `oauth`, or change the kind, sub-type or
-        `credentialId` of one that has them, is refused with a `409` MeshKit error: only `handleLinkedInCallback` gives
-        it a credential or changes it, apart from the `registered` placeholder `registerConnection` accepts. The same
-        holds for a `youtube` connection of sub-type `oauth`: its server-written metadata keys `accountId`,
-        `accountName`, `scopes`, `consentCheckedAt` and `disconnectedReason` (`HeldSignInConnectionMetadata`) and its
-        `status` are carried forward, and an edit that would give a connection that kind and sub-type, or change the
-        kind, sub-type or `credentialId` of one that has them, is refused with a `409` MeshKit error. Only
-        `handleYouTubeCallback` gives it a credential, apart from the `registered` placeholder `registerConnection`
-        accepts, and only `handleYouTubeCallback`, `revokeYouTubeSignIn`, a consent check and a token request that finds
-        the consent gone change its status. `organizationId` is not in the body. The server keeps the organization
-        assigned at registration.
+        metadata keys `userId`, `memberName`, `postingMemberName`, `expiresAt`, `scopes`, `credentialFingerprint`,
+        `app`, `grants`, `lastGrants`, `needsReconnect` and `reconnectReason` (`LinkedInConnectionMetadata`) are
+        likewise carried forward: an edit can neither set nor erase them. The connection's `status` is carried forward
+        too, so only `handleLinkedInCallback` and `disconnectLinkedIn` change it. An edit that would give a connection
+        kind `linkedin` with sub-type `oauth`, or change the kind, sub-type or `credentialId` of one that has them, is
+        refused with a `409` MeshKit error: only `handleLinkedInCallback` gives it a credential or changes it, apart
+        from the `registered` placeholder `registerConnection` accepts. The same holds for a `youtube` connection of
+        sub-type `oauth`: its server-written metadata keys `accountId`, `accountName`, `scopes`, `consentCheckedAt` and
+        `disconnectedReason` (`HeldSignInConnectionMetadata`) and its `status` are carried forward, and an edit that
+        would give a connection that kind and sub-type, or change the kind, sub-type or `credentialId` of one that has
+        them, is refused with a `409` MeshKit error. Only `handleYouTubeCallback` gives it a credential, apart from the
+        `registered` placeholder `registerConnection` accepts, and only `handleYouTubeCallback`, `revokeYouTubeSignIn`,
+        a consent check and a token request that finds the consent gone change its status. `organizationId` is not in
+        the body. The server keeps the organization assigned at registration.
       parameters:
         - name: connectionId
           in: path
@@ -83003,13 +83323,41 @@ paths:
         Browser navigation, not a data call. Issues a single-use state bound to the signed-in user, the acting
         organization and the request host, then redirects to LinkedIn's authorization page. The UI never links to
         LinkedIn directly. Meshery Cloud holds the LinkedIn application's client secret and exchanges the code itself:
-        LinkedIn offers no PKCE or refresh token to this application, so the client gets neither.
+        LinkedIn offers no PKCE, so the client has no part in the exchange. When LinkedIn issues a refresh token the
+        server keeps it in the credential and no read returns it (see `LinkedInCredential`).
 
 
-        The server always requests `openid`, `profile` and `w_member_social` (Share on LinkedIn). The `redirect_uri`
-        sent to LinkedIn is the request host plus `/api/integrations/linkedin/callback` when that host is a served Cloud
-        host; otherwise it is the configured fallback redirect URL. The later code exchange uses the same URI. Failures
+        The server requests the permissions of each grant in `grants` (`LinkedInGrant`): the union of the named grants'
+        permissions, never more. For `posting` alone, which the posting application serves, it adds `openid`, `profile`
+        and `email`. LinkedIn requires the Community Management application to be the only product on its developer
+        application, so it cannot request them: a sign-in through it requests the permissions of the grants and
+        `r_basicprofile`, which gives the member's id and name (one read-only profile line on the consent screen), and
+        carries no member email. A call with no `grants` names the grants the connection named by `connectionId` holds
+        (`metadata.grants`). When it holds none, as a disconnected connection or a registered placeholder, the server
+        requests `posting`, which the posting application issues: only a posting sign-in fills a connection that holds
+        no credential, so a reconnect that names no grants never asks for figures first, and the grants it held when it
+        was disconnected stay in `metadata.lastGrants` for the client to name in `grants` once the posting sign-in is
+        stored. A call naming no connection also gets `posting`, what this operation requested before grants existed. A
+        request for `ownFigures` or `pages` that names no connection, or names one that holds no credential that carries
+        a `memberEmailDigest` (a posting sign-in records one, and a Community Management sign-in keeps it), as a
+        disconnected connection does, cannot be stored by the callback, so it is refused before any redirect to LinkedIn
+        with `linkedinError=account-identity`, and the callback keeps its own check. A `grants` value that is empty or
+        names anything but a `LinkedInGrant` is reported as `linkedinError=grants-invalid` and nothing is requested. The
+        server picks the LinkedIn application whose permissions cover the grants: the posting application for `posting`
+        alone, the Community Management application when `ownFigures` or `pages` is named. The `redirect_uri` sent to
+        LinkedIn is the request host plus `/api/integrations/linkedin/callback` when that host is a served Cloud host;
+        otherwise it is the configured fallback redirect URL. The later code exchange uses the same URI. Failures
         redirect to the return path with `kind=linkedin&linkedinError=<reason>`, as the callback does.
+
+
+        `connectionId` names the caller's own `linkedin` connection of sub-type `oauth` that this authorization is for:
+        a reconnect, or a widening of its grants. The server seals it in the state, and the callback stores the new
+        credential on that connection only when the sign-in passes the identity rules of `handleLinkedInCallback`: which
+        sign-in fills a connection with no credential, the same member within one application, the name check for a
+        sign-in whose grants include `posting` or `ownFigures`, the pages-only exception, and the verified email that
+        joins the two applications. Any other sign-in is refused with `account-identity` (see `handleLinkedInCallback`).
+        A `connectionId` that is not the caller's own `oauth` `linkedin` connection is reported as
+        `linkedinError=connection-failed`.
 
 
         `returnTo` names the page the browser comes back to. The server seals it in the state, so the callback cannot be
@@ -83028,6 +83376,60 @@ paths:
             returns to `/spaces/integrations`.
           schema:
             type: string
+        - name: grants
+          in: query
+          required: false
+          description: >-
+            The grants to request, a comma separated list of `LinkedInGrant` values, each at most once
+            (`grants=posting,ownFigures`). The request asks LinkedIn for the union of their permissions, plus `openid`,
+            `profile` and `email` when `posting` alone is requested, else `r_basicprofile`, and nothing else. When
+            absent it is the grants the connection named by `connectionId` holds, else `posting`: a disconnected
+            connection is filled again by a posting sign-in first, and `metadata.lastGrants` lists what to widen to. An
+            empty list, a repeated value or an unknown value is reported as `linkedinError=grants-invalid`. A request
+            for `ownFigures` or `pages` that names no connection, or one holding no credential that carries a
+            `memberEmailDigest`, as a disconnected connection does, is refused before any redirect with
+            `linkedinError=account-identity`.
+          style: form
+          explode: false
+          schema:
+            type: array
+            minItems: 1
+            maxItems: 3
+            uniqueItems: true
+            items:
+              type: string
+              description: >-
+                What a profile turned on for its LinkedIn connection. Each grant is the set of LinkedIn permissions
+                listed here, and `startLinkedInAuthorization` requests the union of the grants it is given and no
+                permission outside them, apart from the identity permissions that belong to no grant (below). `posting`:
+                `w_member_social` (post as the member). `ownFigures`: `r_member_postAnalytics` and
+                `r_member_profileAnalytics` (the member's own post and profile figures). `pages`:
+                `rw_organization_admin` (the permission the Community Management API grants for page statistics;
+                Blowhorn only reads with it), `r_organization_social` and `r_organization_followers` (the figures, posts
+                and followers of the pages the member administers). `openid`, `profile` and `email` belong to no grant;
+                the posting application requests them with `posting` alone, and every other grant set adds
+                `r_basicprofile` (the member's id and name). A `pages` read is checked against the page and not the
+                member: a page's figures are written to the subject whose `externalRef` is the page's
+                `urn:li:organization:<id>` only when they were read for that URN, and the signed-in member must
+                administer that page, so a sign-in whose grants are `pages` alone is not compared with the posting
+                member.
+              enum:
+                - posting
+                - ownFigures
+                - pages
+              x-enum-varnames:
+                - LinkedInGrantPosting
+                - LinkedInGrantOwnFigures
+                - LinkedInGrantPages
+        - name: connectionId
+          in: query
+          required: false
+          description: >-
+            The caller's own `linkedin` connection of sub-type `oauth` this authorization is for, so the callback stores
+            the new credential on it and the person keeps one connection. Absent for a first connection.
+          schema:
+            type: string
+            format: uuid
       responses:
         '302':
           description: >
@@ -83038,8 +83440,9 @@ paths:
               required: true
               description: >
                 On success, LinkedIn's authorization URL (`https://www.linkedin.com/oauth/v2/authorization`) whose query
-                includes `response_type=code`, `client_id`, `redirect_uri` (as described), `state` and `scope` (`openid
-                profile w_member_social`). On failure, the return path, with the LinkedInCallbackLanding keys added to
+                includes `response_type=code`, `client_id`, `redirect_uri` (as described), `state` and `scope` (the
+                permissions of the named grants, each once, then `openid profile email` for `posting` alone or
+                `r_basicprofile` otherwise). On failure, the return path, with the LinkedInCallbackLanding keys added to
                 its query.
               schema:
                 type: string
@@ -83286,15 +83689,72 @@ paths:
 
 
         The server then exchanges the code, using the same `redirect_uri` rule as `startLinkedInAuthorization`, reads
-        the member's id and name from LinkedIn, and stores a `LinkedInCredential` on a `linkedin` connection of sub-type
-        `oauth`: the caller's existing one for that LinkedIn member in the organization, else a new one. It never
-        touches a `linkedin` connection of any other sub-type, such as the one that holds a browser session, and never
-        replaces its credential. Every outcome of the flow answers a `302` to the return path, adding `kind=linkedin`
-        and then `connectionId=<connectionId>&linkedinConnected=1` on success, else `linkedinError=<reason>`, `reason`
-        one of `authorization-failed`, `authorization-stale`, `authorization-unavailable`, `account-identity`,
-        `connection-failed`, `organization-unresolved`, `posting-access-not-granted`. LinkedIn's `error` (a declined
+        the member's id and name from LinkedIn (the OpenID userinfo for the posting application, the basic profile read
+        for the Community Management application), and stores a `LinkedInCredential` on a `linkedin` connection of
+        sub-type `oauth`: the one `startLinkedInAuthorization` sealed as `connectionId`, else the caller's existing one
+        for that LinkedIn member in the organization, else a new one. LinkedIn names a member differently for each of
+        two applications, so a state that names no connection can match only a connection the same application issued; a
+        person always keeps one connection when the sign-in names it. When the state names a connection whose stored
+        credential came from the same application (`app`, `posting` when absent) and LinkedIn names a different member,
+        nothing is stored and the reason is `account-identity`: a connection never changes member within one
+        application, except that a sign-in whose grants are `pages` alone may replace a Community Management credential
+        with another member's (below). LinkedIn names a member differently for each application, so a posting sign-in
+        replaces a credential from the other application only when both carry a verified email (`email_verified` true)
+        and the two emails are equal when lower-cased; otherwise nothing is stored and the reason is `account-identity`.
+        The Community Management application carries no email (see `startLinkedInAuthorization`), so it cannot prove by
+        email who signed in. A sign-in through it whose grants include `posting` or `ownFigures`, which are about the
+        member, is compared by name, every time, including one that follows a pages-only sign-in by another member: the
+        member's name from `r_basicprofile` (`localizedFirstName`, one space, `localizedLastName`) must equal the
+        `metadata.postingMemberName` the posting sign-in recorded (OpenID `given_name`, one space, `family_name`, else
+        the OpenID `name`) once both are trimmed, whitespace-collapsed, Unicode-normalized (NFC) and case-folded, else
+        nothing is stored, the previous sign-in stays, the browser returns to the return path with
+        `linkedinError=account-identity`, and the person signs in to the right LinkedIn account or connects again
+        through the posting application, which records the name anew. Only a posting sign-in sets `postingMemberName`; a
+        sign-in through the Community Management application, a pages-only one included, never replaces it. Two members
+        who share a name are not told apart. A sign-in whose grants are `pages` alone is about pages and not a member,
+        so it is compared with no member and who signed in does not matter; the figures are checked against the page
+        instead (see `LinkedInGrant`). It is stored only on the connection the state names, and only when that
+        connection already holds a credential that carries a `memberEmailDigest` (a posting sign-in records one and a
+        Community Management sign-in keeps it); a connection with no credential, as after `disconnectLinkedIn`, refuses
+        it with `account-identity` until a posting sign-in fills it. Once a Community Management credential is held, a
+        later sign-in through it (other than one whose grants are `pages` alone, which may replace it with another
+        member's) must carry the same member as the credential it replaces, and, when its grants include `posting` or
+        `ownFigures`, the name check above must also pass, so a sign-in by the member of another member's pages-only
+        credential is still refused when the name differs from `postingMemberName`; it keeps the `memberEmailDigest` of
+        the credential it replaces. A sign-in through it that names no connection is refused with `account-identity`.
+        The server keeps only a keyed one-way digest of the verified email in the credential's `memberEmailDigest`,
+        never the email, and no read returns it. A posting sign-in records it and a Community Management sign-in keeps
+        the one it replaces, so every Community Management credential carries one. A connection that never held a
+        sign-in is filled only by a posting sign-in. A connection with no credential (after `disconnectLinkedIn`) is
+        filled again only by a posting sign-in, whatever application its last credential came from: the sign-in is
+        stored when its name passes the name check above against the `postingMemberName` the connection recorded (a
+        connection that recorded none takes any posting sign-in), and otherwise nothing is stored and the reason is
+        `account-identity`. A person whose LinkedIn name changed since the posting sign-in is refused this way on every
+        reconnect of a disconnected connection, because the same posting sign-in that records the name anew is the one
+        refused: they remove the connection with `deleteConnection` and connect anew. The member id of the credential
+        that was removed is not compared, so another member's earlier pages-only sign-in does not lock the owner out. A
+        sign-in through the Community Management application on such a connection is refused with `account-identity`
+        until a posting sign-in is stored; the client then names the grants in `metadata.lastGrants` to widen it again.
+        When the callback replaces a credential, the server then asks the replaced credential's LinkedIn application to
+        revoke its access token, as `disconnectLinkedIn` does, without waiting on LinkedIn. The stored credential
+        records the application that issued it (`app`), and the connection's `metadata.userId` follows the member id of
+        the newest credential. It never touches a `linkedin` connection of any other sub-type, such as the one that
+        holds a browser session, and never replaces its credential. Every outcome of the flow answers a `302` to the
+        return path, adding `kind=linkedin` and then `connectionId=<connectionId>&linkedinConnected=1` on success, else
+        `linkedinError=<reason>`, `reason` one of `authorization-failed`, `authorization-stale`,
+        `authorization-unavailable`, `account-identity`, `connection-failed`, `organization-unresolved`,
+        `posting-access-not-granted`, `figures-access-not-granted`, `grants-invalid`. LinkedIn's `error` (a declined
         authorization included) or a missing `code` is reported as `authorization-failed` after a valid state is
-        redeemed. `posting-access-not-granted` means LinkedIn did not grant `w_member_social`; nothing is stored then.
+        redeemed.
+
+
+        The grants the credential holds are those the state requested whose every permission LinkedIn granted, written
+        to `metadata.grants`. When none is held nothing is stored: the reason is `posting-access-not-granted` when
+        `posting` was requested, else `figures-access-not-granted`. When some but not all requested grants are held, the
+        connection is stored with those and `metadata.needsReconnect` is true with `reconnectReason` `grant-missing`; a
+        callback that holds every requested grant, and every grant the connection held before, clears both. When a grant
+        the connection held before is not among those the new credential holds, it is stored the same way with
+        `needsReconnect` true and `grant-missing`.
 
 
         The return path is the one `startLinkedInAuthorization` sealed in the state, else `/spaces/integrations`. A
@@ -83579,21 +84039,25 @@ paths:
       description: >
         Ends the caller's own `linkedin` connection of sub-type `oauth`: the server asks LinkedIn to revoke the access
         token, deletes the stored `LinkedInCredential` and sets the connection's status to `disconnected`. The
-        connection and its links to profiles stay, so connecting again restores them. Removing the stored token does not
-        wait on LinkedIn: when LinkedIn cannot be reached or refuses the revocation the credential is deleted anyway and
-        the call still answers `200`. Disconnecting a connection that is already `disconnected` answers `200` and
-        changes nothing.
+        connection and its links to profiles stay, so connecting again restores them. The server first writes the grants
+        the connection held, together with any already in `metadata.lastGrants` (the union, so a second disconnect
+        before a client widens the connection again forgets none), to `metadata.lastGrants`, so a client can name them
+        again once a posting sign-in fills the connection; a reconnect that names no grants asks for `posting`. A
+        connection that held none keeps the `lastGrants` it already has. Removing the stored token does not wait on
+        LinkedIn: when LinkedIn cannot be reached or refuses the revocation the credential is deleted anyway and the
+        call still answers `200`. Disconnecting a connection that is already `disconnected` answers `200` and changes
+        nothing.
 
 
         A caller scopes the call to one sign-in by sending `expectedFingerprint`, the `metadata.credentialFingerprint`
         it read from the connection (see `LinkedInDisconnectPayload`). The call then ends only that sign-in: when the
-        connection is `connected` and its stored credential's fingerprint differs, the person connected again after the
-        caller read it, so the call is refused with a 409 MeshKit error and changes nothing: no revocation is asked of
-        LinkedIn, the credential is kept and the status stays `connected`. A repeat of a scoped call that already took
-        effect finds the connection `disconnected` and answers `200`, whatever fingerprint it carries, so a caller that
-        lost the first reply can retry safely. Without `expectedFingerprint`, or with no body, the call ends whatever
-        sign-in the connection holds when it arrives. Meshery Cloud does not serve the scoped call yet (tracking:
-        meshery/schemas#1607).
+        connection is `connected` and its stored credential's fingerprint differs, the credential was rewritten after
+        the caller read it (the person connected again, or the server refreshed the token), so the call is refused with
+        a 409 MeshKit error and changes nothing: no revocation is asked of LinkedIn, the credential is kept and the
+        status stays `connected`. A repeat of a scoped call that already took effect finds the connection `disconnected`
+        and answers `200`, whatever fingerprint it carries, so a caller that lost the first reply can retry safely.
+        Without `expectedFingerprint`, or with no body, the call ends whatever sign-in the connection holds when it
+        arrives. Meshery Cloud does not serve the scoped call yet (tracking: meshery/schemas#1607).
 
 
         The call reads no other connection: a `connectionId` that is not the caller's own `linkedin` connection of
@@ -85615,6 +86079,22 @@ paths:
                       - layer5
                       - meshery
                     x-ts-const: Platforms
+                    x-enumTitles:
+                      linkedin: LinkedIn
+                      x: X
+                      reddit: Reddit
+                      hn: Hacker News
+                      slack: Slack
+                      bluesky: Bluesky
+                      github: GitHub
+                      blog: Blog
+                      youtube: YouTube
+                      tiktok: TikTok
+                      instagram: Instagram
+                      facebook: Facebook
+                      whatsapp: WhatsApp
+                      layer5: Layer5
+                      meshery: Meshery
                     x-enum-varnames:
                       - PlatformLinkedin
                       - PlatformX
@@ -149913,7 +150393,8 @@ paths:
                 means every platform, and a social link's `company` and `personal` are
                 websites, not platforms. validation/platform_contract_test.go fails when
                 any of those lists gains a value that is neither a Platform value nor a
-                listed extra, so a new platform is added here first.
+                listed extra, so a new platform is added here first. `x-enumTitles` holds
+                the name each platform is written with for a reader.
               type: string
               enum:
                 - linkedin
@@ -149932,6 +150413,22 @@ paths:
                 - layer5
                 - meshery
               x-ts-const: Platforms
+              x-enumTitles:
+                linkedin: LinkedIn
+                x: X
+                reddit: Reddit
+                hn: Hacker News
+                slack: Slack
+                bluesky: Bluesky
+                github: GitHub
+                blog: Blog
+                youtube: YouTube
+                tiktok: TikTok
+                instagram: Instagram
+                facebook: Facebook
+                whatsapp: WhatsApp
+                layer5: Layer5
+                meshery: Meshery
               x-enum-varnames:
                 - PlatformLinkedin
                 - PlatformX
@@ -150064,6 +150561,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -150514,6 +151027,22 @@ paths:
                           - layer5
                           - meshery
                         x-ts-const: Platforms
+                        x-enumTitles:
+                          linkedin: LinkedIn
+                          x: X
+                          reddit: Reddit
+                          hn: Hacker News
+                          slack: Slack
+                          bluesky: Bluesky
+                          github: GitHub
+                          blog: Blog
+                          youtube: YouTube
+                          tiktok: TikTok
+                          instagram: Instagram
+                          facebook: Facebook
+                          whatsapp: WhatsApp
+                          layer5: Layer5
+                          meshery: Meshery
                         x-enum-varnames:
                           - PlatformLinkedin
                           - PlatformX
@@ -150633,6 +151162,22 @@ paths:
                         - layer5
                         - meshery
                       x-ts-const: Platforms
+                      x-enumTitles:
+                        linkedin: LinkedIn
+                        x: X
+                        reddit: Reddit
+                        hn: Hacker News
+                        slack: Slack
+                        bluesky: Bluesky
+                        github: GitHub
+                        blog: Blog
+                        youtube: YouTube
+                        tiktok: TikTok
+                        instagram: Instagram
+                        facebook: Facebook
+                        whatsapp: WhatsApp
+                        layer5: Layer5
+                        meshery: Meshery
                       x-enum-varnames:
                         - PlatformLinkedin
                         - PlatformX
@@ -151286,7 +151831,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -151305,6 +151851,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -152890,7 +153452,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -152909,6 +153472,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -153063,6 +153642,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -153094,16 +153689,16 @@ paths:
                             db: subject_kind
                           x-order: 2
                         scope:
-                          type: string
-                          enum:
-                            - account
-                            - activity
                           description: >-
                             `account` for a figure of the subject itself (`metric_daily`, `metric_rollups`), `activity`
                             for a figure of one post (`activity_readings`).
                           x-oapi-codegen-extra-tags:
                             db: scope
                           x-order: 3
+                          type: string
+                          enum:
+                            - account
+                            - activity
                         key:
                           type: string
                           minLength: 1
@@ -153114,6 +153709,14 @@ paths:
                             db: key
                           x-order: 4
                         kind:
+                          description: >-
+                            How the figure combines. `flow` is a day's amount and adds across days; `stock` is a level
+                            at a moment and never adds across days; `cumulative` is a running total, where the latest
+                            reading wins; `window` covers a period as the platform measured it (a distinct count, a
+                            rate, a 30 day total) and never adds.
+                          x-oapi-codegen-extra-tags:
+                            db: kind
+                          x-order: 5
                           type: string
                           enum:
                             - flow
@@ -153125,15 +153728,11 @@ paths:
                             - MetricKindStock
                             - MetricKindCumulative
                             - MetricKindWindow
-                          description: >-
-                            How the figure combines. `flow` is a day's amount and adds across days; `stock` is a level
-                            at a moment and never adds across days; `cumulative` is a running total, where the latest
-                            reading wins; `window` covers a period as the platform measured it (a distinct count, a
-                            rate, a 30 day total) and never adds.
-                          x-oapi-codegen-extra-tags:
-                            db: kind
-                          x-order: 5
                         unit:
+                          description: Unit of the value. A `ratio` is a fraction (0.05 is 5%).
+                          x-oapi-codegen-extra-tags:
+                            db: unit
+                          x-order: 6
                           type: string
                           enum:
                             - count
@@ -153145,10 +153744,6 @@ paths:
                             - MetricUnitRatio
                             - MetricUnitMinutes
                             - MetricUnitSeconds
-                          description: Unit of the value. A `ratio` is a fraction (0.05 is 5%).
-                          x-oapi-codegen-extra-tags:
-                            db: unit
-                          x-order: 6
                         platformName:
                           type: string
                           maxLength: 128
@@ -153584,7 +154179,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -153603,6 +154199,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -154982,7 +155594,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -155001,6 +155614,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -155186,6 +155815,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -155666,6 +156311,22 @@ paths:
                           - layer5
                           - meshery
                         x-ts-const: Platforms
+                        x-enumTitles:
+                          linkedin: LinkedIn
+                          x: X
+                          reddit: Reddit
+                          hn: Hacker News
+                          slack: Slack
+                          bluesky: Bluesky
+                          github: GitHub
+                          blog: Blog
+                          youtube: YouTube
+                          tiktok: TikTok
+                          instagram: Instagram
+                          facebook: Facebook
+                          whatsapp: WhatsApp
+                          layer5: Layer5
+                          meshery: Meshery
                         x-enum-varnames:
                           - PlatformLinkedin
                           - PlatformX
@@ -155822,6 +156483,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -156646,7 +157323,8 @@ paths:
               means every platform, and a social link's `company` and `personal` are
               websites, not platforms. validation/platform_contract_test.go fails when
               any of those lists gains a value that is neither a Platform value nor a
-              listed extra, so a new platform is added here first.
+              listed extra, so a new platform is added here first. `x-enumTitles` holds
+              the name each platform is written with for a reader.
             type: string
             enum:
               - linkedin
@@ -156665,6 +157343,22 @@ paths:
               - layer5
               - meshery
             x-ts-const: Platforms
+            x-enumTitles:
+              linkedin: LinkedIn
+              x: X
+              reddit: Reddit
+              hn: Hacker News
+              slack: Slack
+              bluesky: Bluesky
+              github: GitHub
+              blog: Blog
+              youtube: YouTube
+              tiktok: TikTok
+              instagram: Instagram
+              facebook: Facebook
+              whatsapp: WhatsApp
+              layer5: Layer5
+              meshery: Meshery
             x-enum-varnames:
               - PlatformLinkedin
               - PlatformX
@@ -174507,7 +175201,8 @@ paths:
                         means every platform, and a social link's `company` and `personal` are
                         websites, not platforms. validation/platform_contract_test.go fails when
                         any of those lists gains a value that is neither a Platform value nor a
-                        listed extra, so a new platform is added here first.
+                        listed extra, so a new platform is added here first. `x-enumTitles` holds
+                        the name each platform is written with for a reader.
                       type: string
                       enum:
                         - linkedin
@@ -174526,6 +175221,22 @@ paths:
                         - layer5
                         - meshery
                       x-ts-const: Platforms
+                      x-enumTitles:
+                        linkedin: LinkedIn
+                        x: X
+                        reddit: Reddit
+                        hn: Hacker News
+                        slack: Slack
+                        bluesky: Bluesky
+                        github: GitHub
+                        blog: Blog
+                        youtube: YouTube
+                        tiktok: TikTok
+                        instagram: Instagram
+                        facebook: Facebook
+                        whatsapp: WhatsApp
+                        layer5: Layer5
+                        meshery: Meshery
                       x-enum-varnames:
                         - PlatformLinkedin
                         - PlatformX
@@ -206791,7 +207502,10 @@ paths:
         no session or account is needed, so the link's secret, sent in the
         `X-Snapshot-Share-Token` header, is the only credential. The answer is a
         `SharedSnapshot`: the snapshot's period, its figures, the profile names
-        and the top posts, and nothing else. It carries no credential, run
+        and the top posts, and nothing else. Each platform and figure comes with
+        the name to show for it and how to format it (`platformDisplayName`,
+        `figures`, `totalFigures`), so a page needs no name table of its own.
+        It carries no credential, run
         record, other period, later day, organization or recipient. A token that
         does not match, a share past `expiresAt`, a revoked share and an unknown
         id all answer the same 404, so the answer never says which. Each answered
@@ -206841,9 +207555,10 @@ paths:
                 additionalProperties: false
                 description: >-
                   What a person holding a share's link sees of one snapshot: its period, its figures, the profile names
-                  and the top posts, and nothing else. It is its own shape, not the report document: it carries no
-                  subject, profile, organization, snapshot or revision identifier, and no credential, run record, other
-                  period, later day or recipient.
+                  and the top posts, and nothing else. Every platform and figure is named for display and every figure
+                  says how it is formatted, so a reader never sees a catalog key. It is its own shape, not the report
+                  document: it carries no subject, profile, organization, snapshot or revision identifier, and no
+                  credential, run record, other period, later day or recipient.
                 required:
                   - grain
                   - periodStart
@@ -206851,6 +207566,7 @@ paths:
                   - expiresAt
                   - subjects
                   - totals
+                  - totalFigures
                 properties:
                   grain:
                     type: string
@@ -206894,11 +207610,13 @@ paths:
                       description: One subject's figures for the shared period.
                       required:
                         - platform
+                        - platformDisplayName
                         - kind
                         - displayName
                         - daysCovered
                         - daysExpected
                         - values
+                        - figures
                       properties:
                         platform:
                           x-go-type: platformv1beta3.Platform
@@ -206926,6 +207644,22 @@ paths:
                             - layer5
                             - meshery
                           x-ts-const: Platforms
+                          x-enumTitles:
+                            linkedin: LinkedIn
+                            x: X
+                            reddit: Reddit
+                            hn: Hacker News
+                            slack: Slack
+                            bluesky: Bluesky
+                            github: GitHub
+                            blog: Blog
+                            youtube: YouTube
+                            tiktok: TikTok
+                            instagram: Instagram
+                            facebook: Facebook
+                            whatsapp: WhatsApp
+                            layer5: Layer5
+                            meshery: Meshery
                           x-enum-varnames:
                             - PlatformLinkedin
                             - PlatformX
@@ -206942,6 +207676,13 @@ paths:
                             - PlatformWhatsapp
                             - PlatformLayer5
                             - PlatformMeshery
+                        platformDisplayName:
+                          type: string
+                          minLength: 1
+                          maxLength: 64
+                          description: >-
+                            The platform's name as it is written for a reader, such as LinkedIn or Hacker News: the
+                            `x-enumTitles` entry of `Platform`.
                         kind:
                           x-go-type: metric_definitionv1beta3.MetricSubjectKind
                           x-go-type-import:
@@ -206981,6 +207722,93 @@ paths:
                           description: >-
                             The frozen figures, keyed by the catalog's `key`. A figure not reported is absent, never
                             zero.
+                        figures:
+                          type: array
+                          maxItems: 101
+                          description: >-
+                            How to name and format the subject's figures: one entry of scope `account` per key of
+                            `values`, then one of scope `activity` for the key `topActivities` is ranked by, each read
+                            from the catalog row of the subject's platform and kind. Ordered by `scope`, then `key`. A
+                            key the catalog no longer lists has no entry.
+                          items:
+                            x-go-type: SharedSnapshotFigure
+                            type: object
+                            additionalProperties: false
+                            description: >-
+                              How to show one figure of a shared snapshot: its name and how its value is formatted, read
+                              from the figure catalog (`metric_definition`) so the reader never sees the catalog key.
+                            required:
+                              - key
+                              - scope
+                              - displayName
+                              - kind
+                              - unit
+                            properties:
+                              key:
+                                type: string
+                                minLength: 1
+                                maxLength: 64
+                                description: >-
+                                  The catalog key the entry describes: a key of `values` when `scope` is `account`, the
+                                  `key` of `topActivities` when it is `activity`.
+                              scope:
+                                x-go-type: metric_definitionv1beta3.MetricDefinitionScope
+                                x-go-type-import:
+                                  path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                                  name: metric_definitionv1beta3
+                                description: >-
+                                  `account` for a figure of the subject, `activity` for the figure its top posts are
+                                  ranked by. One key can be both, as two entries.
+                                type: string
+                                enum:
+                                  - account
+                                  - activity
+                              displayName:
+                                type: string
+                                minLength: 1
+                                maxLength: 512
+                                description: >-
+                                  The name to show for the figure: the catalog row's `platformName` for the subject's
+                                  platform and kind, such as Followers or Engagement rate.
+                              kind:
+                                x-go-type: metric_definitionv1beta3.MetricDefinitionKind
+                                x-go-type-import:
+                                  path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                                  name: metric_definitionv1beta3
+                                description: >-
+                                  How the figure combines, so how its value reads for the period: `flow` is the amount
+                                  over the period, `stock` the level at its end, `cumulative` a running total at its
+                                  latest reading, `window` a figure the platform measured over a span.
+                                type: string
+                                enum:
+                                  - flow
+                                  - stock
+                                  - cumulative
+                                  - window
+                                x-enum-varnames:
+                                  - MetricKindFlow
+                                  - MetricKindStock
+                                  - MetricKindCumulative
+                                  - MetricKindWindow
+                              unit:
+                                x-go-type: metric_definitionv1beta3.MetricDefinitionUnit
+                                x-go-type-import:
+                                  path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                                  name: metric_definitionv1beta3
+                                description: >-
+                                  How to format the value: `count` is a whole number, `ratio` a fraction shown as a
+                                  percentage (0.05 is 5%), `minutes` and `seconds` a duration.
+                                type: string
+                                enum:
+                                  - count
+                                  - ratio
+                                  - minutes
+                                  - seconds
+                                x-enum-varnames:
+                                  - MetricUnitCount
+                                  - MetricUnitRatio
+                                  - MetricUnitMinutes
+                                  - MetricUnitSeconds
                         topActivities:
                           type: array
                           maxItems: 10
@@ -207109,6 +207937,95 @@ paths:
                           description: >-
                             True when every contributing rollup revision is closed; false while any is open. A closed
                             rollup can still receive a new revision, so a closed total can change.
+                  totalFigures:
+                    type: array
+                    maxItems: 200
+                    description: >-
+                      How to name and format the figures of `totals`: one entry per key of its `values` and of its
+                      `unaddable`, each of scope `account`, ordered by `key`. Subjects of different platforms can name
+                      one key differently (`followers` is Followers on LinkedIn and Subscribers on YouTube), so an
+                      entry's `displayName` is each distinct name the subjects reporting the key give it, once, in the
+                      order of `subjects`, joined by ` / `. Its `kind` and `unit` are those of the first such subject. A
+                      key no subject's `figures` names has no entry. Empty when `totals` is empty.
+                    items:
+                      x-go-type: SharedSnapshotFigure
+                      type: object
+                      additionalProperties: false
+                      description: >-
+                        How to show one figure of a shared snapshot: its name and how its value is formatted, read from
+                        the figure catalog (`metric_definition`) so the reader never sees the catalog key.
+                      required:
+                        - key
+                        - scope
+                        - displayName
+                        - kind
+                        - unit
+                      properties:
+                        key:
+                          type: string
+                          minLength: 1
+                          maxLength: 64
+                          description: >-
+                            The catalog key the entry describes: a key of `values` when `scope` is `account`, the `key`
+                            of `topActivities` when it is `activity`.
+                        scope:
+                          x-go-type: metric_definitionv1beta3.MetricDefinitionScope
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            `account` for a figure of the subject, `activity` for the figure its top posts are ranked
+                            by. One key can be both, as two entries.
+                          type: string
+                          enum:
+                            - account
+                            - activity
+                        displayName:
+                          type: string
+                          minLength: 1
+                          maxLength: 512
+                          description: >-
+                            The name to show for the figure: the catalog row's `platformName` for the subject's platform
+                            and kind, such as Followers or Engagement rate.
+                        kind:
+                          x-go-type: metric_definitionv1beta3.MetricDefinitionKind
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            How the figure combines, so how its value reads for the period: `flow` is the amount over
+                            the period, `stock` the level at its end, `cumulative` a running total at its latest
+                            reading, `window` a figure the platform measured over a span.
+                          type: string
+                          enum:
+                            - flow
+                            - stock
+                            - cumulative
+                            - window
+                          x-enum-varnames:
+                            - MetricKindFlow
+                            - MetricKindStock
+                            - MetricKindCumulative
+                            - MetricKindWindow
+                        unit:
+                          x-go-type: metric_definitionv1beta3.MetricDefinitionUnit
+                          x-go-type-import:
+                            path: github.com/meshery/schemas/models/v1beta3/metric_definition
+                            name: metric_definitionv1beta3
+                          description: >-
+                            How to format the value: `count` is a whole number, `ratio` a fraction shown as a percentage
+                            (0.05 is 5%), `minutes` and `seconds` a duration.
+                          type: string
+                          enum:
+                            - count
+                            - ratio
+                            - minutes
+                            - seconds
+                          x-enum-varnames:
+                            - MetricUnitCount
+                            - MetricUnitRatio
+                            - MetricUnitMinutes
+                            - MetricUnitSeconds
         '400':
           description: Invalid request body or request param
           content:
