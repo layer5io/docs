@@ -25,7 +25,7 @@ How the controls behave:
 
 - **Everything is on until you turn it off.** A new account receives every notification. You opt out of the ones you do not want, and a notification added later is on for you until you turn it off.
 - **Preferences save themselves.** About one second after your last change, Layer5 Cloud saves it and confirms with "Notification preferences updated". There is no Save button.
-- **Preferences are grouped.** The preferences appear under categories and sub-categories. Each category has a switch that turns every preference in it on or off at once. To opt out of all email, turn every category off.
+- **Preferences are grouped.** The preferences appear under categories and sub-categories. Each category has a switch that turns every preference in it on or off at once. To opt out of all email, turn every category off and turn off the unread profile email switch under **Analytics**, which is not one of these categories.
 - **A preference suppresses email, not the event.** The event still happens and still appears in the audit trail. Only the email is skipped.
 
 The categories below are the ones the account page lists. Layer5 Cloud reads the list of available preferences from its own configuration, so a deployment can list more or fewer.
@@ -45,7 +45,7 @@ To stop email from one thread without turning the preference off, mute that thre
 
 Three preferences appear greyed out and unchecked, and cannot be changed: **Changes to designs**, **Deployments in environments**, and **Weekly summary**. Layer5 Cloud does not send those emails today. Do not rely on them.
 
-There is no separate Approval Requests category, and there is no single switch that opts out of every email at once. Turn each category off to stop all email.
+There is no separate Approval Requests category, and there is no single switch that opts out of every email at once. Turn each category off to stop all email. The unread profile email is not in any category: to stop it as well, turn off its switch under **Analytics** (see [Unread profile email](#unread-profile-email)).
 
 ## Unread profile email
 
