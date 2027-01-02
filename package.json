@@ -26,8 +26,9 @@
     "precheck:links": "npm run build",
     "postbuild:preview": "npm run _check:links",
     "postbuild:production": "npm run _check:links",
-    "test": "npm run test:theme && npm run check:links && npm run test:toc-scrollspy",
+    "test": "npm run test:theme && npm run test:offline-search && npm run check:links && npm run test:toc-scrollspy",
     "test:theme": "node --test scripts/theme-toggle.test.cjs",
+    "test:offline-search": "node --test scripts/offline-search.test.cjs",
     "test:toc-scrollspy": "node --test assets/js/docs-toc-scrollspy.test.mjs",
     "_lint:md": "markdownlint-cli2 \"content/**/*.md\"",
     "lint": "npm run _lint:md",
@@ -38,6 +39,7 @@
   "devDependencies": {
     "autoprefixer": "^10.5.0",
     "hugo-extended": "0.158.0",
+    "lunr": "2.3.9",
     "markdownlint-cli2": "^0.24.2",
     "postcss": "^8.5.25",
     "postcss-cli": "^11.0.1"

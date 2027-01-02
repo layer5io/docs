@@ -72,6 +72,9 @@ jobs:
       - name: Test theme controller
         run: npm run test:theme
 
+      - name: Test offline search
+        run: npm run test:offline-search
+
       - name: Build PR preview
         env:
           HUGO_PREVIEW: "true"
