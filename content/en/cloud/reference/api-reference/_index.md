@@ -198,7 +198,7 @@ Use the Layer5 Cloud API to retrieve the *total* number of registered learners. 
 {{< tabpane >}}
 {{< tab header="cURL"  >}}
 curl -s "https://cloud.layer5.io/api/academy/curricula" \
-  | jq '[.data[].registration_count] | add'
+  | jq '[.data[].registrationCount] | add'
 
 {{< /tab >}}
 
@@ -207,7 +207,7 @@ curl -s "https://cloud.layer5.io/api/academy/curricula" \
 async function getTotalLearners() {
   const res = await fetch("https://cloud.layer5.io/api/academy/curricula");
   const data = await res.json();
-  const total = data.data.reduce((sum, path) => sum + path.registration_count, 0);
+  const total = data.data.reduce((sum, path) => sum + path.registrationCount, 0);
   console.log(total);
 }
 
@@ -223,7 +223,7 @@ url = "https://cloud.layer5.io/api/academy/curricula"
 
 res = requests.get(url)
 data = res.json()
-total = sum(item["registration_count"] for item in data["data"])
+total = sum(item["registrationCount"] for item in data["data"])
 print(total)
 
 {{< /tab >}}
@@ -240,7 +240,7 @@ import (
 )
 
 type Path struct {
-	RegistrationCount int `json:"registration_count"`
+	RegistrationCount int `json:"registrationCount"`
 }
 
 type Response struct {
@@ -278,7 +278,7 @@ func main() {
 
 {{< /tabpane >}}
 
-The result is a single number, the total of `registration_count` across the curricula returned.
+The result is a single number, the total of `registrationCount` across the curricula returned.
 
 ## Pagination
 
