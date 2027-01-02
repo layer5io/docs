@@ -20,7 +20,7 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 ## Provider Admin Role
 
 {{< cardpane >}}
-{{% card header="<a href='https://docs.layer5.io/cloud/reference/default-permissions/#Provider+Admin' target='_blank'>Provider Admin Role</a>" %}}
+{{% card header="<a href='https://docs.layer5.io/cloud/reference/default-permissions/#provider-admin-role' target='_blank'>Provider Admin Role</a>" %}}
 ![role-provider](images/role-provider-admin.svg)
 {{% /card %}}
 {{% card %}}
@@ -63,7 +63,7 @@ Roles map permissions to users. Roles contain any number of keychains, which con
 {{< /cardpane >}}
 
 {{< cardpane >}}
-{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#Org+Admin' target='_blank'>Organization Administrator</a>" %}}
+{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#org-admin-role' target='_blank'>Organization Administrator</a>" %}}
 
 **What is the purpose of this role?**
 
@@ -109,7 +109,7 @@ For more information, see [Organizations]({{< ref "cloud/concepts/identity-and-s
 {{< /cardpane >}}
 
 {{< cardpane >}}
-{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#Workspace+Admin' target='_blank'>Workspace Administrator</a>" %}}
+{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#workspace-admin-role' target='_blank'>Workspace Administrator</a>" %}}
 
 **What is the purpose of this role?**
 
@@ -147,7 +147,7 @@ There is no Workspace Owner role, and creating a workspace does not grant a role
 {{< /cardpane >}}
 
 {{< cardpane >}}
-{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#Team+Admin' target='_blank'>Team Administrator</a>" %}}
+{{% card header="### <a href='https://docs.layer5.io/cloud/reference/default-permissions/#team-admin-role' target='_blank'>Team Administrator</a>" %}}
 **What is the purpose of this role?**
 
 - Administration of teams

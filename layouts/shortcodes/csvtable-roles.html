@@ -48,7 +48,7 @@
       {{ else }}
         {{ $urlPath = print "roles/" $sectionName | urlize }}
       {{ end }}
-      <h2><a href="{{ printf "cloud/concepts/identity-and-security/%s" $urlPath | relURL }}">{{ $category }} Role</a></h2>
+      <h2 id="{{ printf "%s Role" $category | anchorize }}"><a href="{{ printf "cloud/concepts/identity-and-security/%s" $urlPath | relURL }}">{{ $category }} Role</a></h2>
       <table class="csvtable td-initial">
         <thead>
           <tr>
@@ -117,6 +117,22 @@
       </table>
     </div>
   {{ end }} 
+  <script>
+    (() => {
+      // A link to a role heading lands inside a tab that may be closed.
+      const openLinkedRole = () => {
+        const heading = document.getElementById(window.location.hash.slice(1));
+        const pane = heading?.closest('.csvtable-div')?.closest('.tab-pane');
+        const tab = pane && document.querySelector(`[data-bs-target="#${pane.id}"]`);
+        if (!tab) return;
+        bootstrap.Tab.getOrCreateInstance(tab).show();
+        heading.scrollIntoView();
+      };
+      // Docsy reopens the last used tab on DOMContentLoaded, so wait for load.
+      window.addEventListener('load', openLinkedRole);
+      window.addEventListener('hashchange', openLinkedRole);
+    })();
+  </script>
 {{ else }}
   <p>No data available.</p>
 {{ end }}
