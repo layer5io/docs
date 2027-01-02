@@ -4,9 +4,10 @@
 {{- $defaultTitles := dict "danger" "Danger" "info" "Info" "warning" "Warning" "note" "Note" -}}
 {{- $customColor := index $customColors $type | default "" -}}
 {{- $color := .Get "color" | default (cond (eq $type "danger") "danger" "primary") -}}
+{{- $variant := cond (ne $customColor "") "custom" $color -}}
 {{- $titleKey := cond (or (eq $type "danger") (ne $customColor "")) $type $color -}}
 {{- $title := .Get "title" | default (index $defaultTitles $titleKey | default "Success") -}}
-<div class="alert alert-{{ cond (ne $customColor "") "custom" $color }}"{{ with $customColor }} style="border-color: {{ . | safeCSS }};"{{ end }} role="alert">
+<div class="alert alert-{{ $variant }} docs-alert docs-alert--{{ $variant }}"{{ with $customColor }} style="border-color: {{ . | safeCSS }};"{{ end }} role="alert">
   <h4 class="alert-heading"{{ with $customColor }} style="color: {{ . | safeCSS }};"{{ end }}>{{ $title | safeHTML }}</h4>
   {{- if and .Page.File (eq .Page.File.Ext "md") }}
   {{ .Inner | .Page.RenderString }}

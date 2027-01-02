@@ -97,7 +97,8 @@ body {
   overflow-x: hidden;
 }
 
-.td-content .card img {
+.td-content .td-card img,
+.td-content .related-video-card img {
   width: 100%;
 }
 
@@ -147,11 +148,8 @@ a:not([href]):not([class]):hover {
   }
 
   .article-teaser {
-    &.card {
-      padding: 1em;
-      margin-bottom: 1.5em;
-      background-color: $dark;
-    }
+    padding: 1em;
+    margin-bottom: 1.5em;
 
     .breadcrumb {
       margin-bottom: 0em;
@@ -447,13 +445,13 @@ a:not([href]):not([class]):hover {
 }
 
 // Style alert boxes.
-.alert {
+.docs-alert {
   font-weight: $font-weight-medium;
   background: $gray-900;
   color: inherit;
   border-radius: 0;
 
-  &.alert-custom {
+  &--custom {
     background-color: $gray-900;
     border-style: solid;
     border-width: 0 0 0 4px;
@@ -688,17 +686,14 @@ a:not([href]):not([class]):hover {
 }
 
 // Cards
-.card {
+.td-card,
+.article-teaser {
   background-color: $dark;
 }
 
-.card-header {
+.td-card > .card-header {
   font-weight: bold;
   font-size: larger;
-}
-
-.bg-dark {
-  background-color: $dark;
 }
 
 .td-content .highlight pre button.td-click-to-copy {
@@ -882,7 +877,7 @@ h1, h2, h3, h4, h5, h6 {
       color: var(--docs-text);
     }
 
-    .lead {
+    .docs-lead {
       color: var(--docs-text-secondary);
     }
 
@@ -1017,34 +1012,35 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   // Cards
-  .card {
+  .td-card,
+  .related-video-card {
     background-color: var(--docs-surface);
     border: 1px solid var(--docs-border-subtle);
     color: var(--docs-text);
   }
 
   // Alerts
-  .alert {
+  .docs-alert {
     background-color: #f0fbff;
     border: 1px solid #9eddff;
     border-left: 1px solid #2196f3;
     color: #0754a6;
 
-    &.alert-warning {
+    &--warning {
       background-color: #fffee6;
       border-color: #fffbbd;
       border-left: 1px solid #ebc017;
       color: #785400;
     }
 
-    &.alert-danger {
+    &--danger {
       background-color: #fff0f0;
       border-color: #ffb3b9;
       border-left: 1px solid #ff385c;
       color: #8c0a2f;
     }
 
-    &.alert-info {
+    &--info {
       background-color: #f0fbff;
       border-color: #9eddff;
       border-left: 1px solid #2196f3;
@@ -1247,7 +1243,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--docs-text-secondary);
   }
 
-  .article-teaser.card {
+  .article-teaser {
     background-color: var(--docs-surface);
     border: 1px solid var(--docs-border);
     color: var(--docs-text);

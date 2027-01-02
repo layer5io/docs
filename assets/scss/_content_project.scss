@@ -162,12 +162,12 @@ h6 {
     }
   }
 
-  .alert:not(:first-child) {
+  .docs-alert:not(:first-child) {
     margin-top: 2 * $spacer;
     margin-bottom: 2 * $spacer;
   }
 
-  .lead {
+  .docs-lead {
     margin-bottom: 1.5rem;
   }
 }

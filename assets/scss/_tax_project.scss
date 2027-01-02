@@ -152,11 +152,8 @@
   }
   
   .article-teaser {
-    &.card {
-      padding: 1em;
-      margin-bottom: 1.5em;
-      background-color: $dark;
-    }
+    padding: 1em;
+    margin-bottom: 1.5em;
   
     .breadcrumb {
       margin-bottom: 0em;
