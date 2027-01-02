@@ -110,8 +110,12 @@ The `kratos.kratos.config` tree is passed to Kratos unchanged. The values you mu
 | `kratos.kratos.config.dsn` | In-cluster URL for the `kratos` database | Your connection string. |
 | `kratos.kratos.config.secrets.cookie`, `.cipher` | `[""]` | Long random strings. |
 | `kratos.kratos.config.serve.public.base_url` | `http://localhost:9010/` | `https://<host>/kratos`. |
+| `kratos.kratos.config.selfservice.default_browser_return_url`, `.allowed_return_urls` | `http://localhost:9876` | `https://<host>`. Kratos refuses a return address that `allowed_return_urls` does not cover. |
+| `kratos.kratos.config.selfservice.flows.*.ui_url` | `http://localhost:9876` followed by `/login`, `/registration`, `/recovery`, `/verification`, `/error`, or, for the `settings` flow, `/reset` | `https://<host>` followed by the same path. |
+| `kratos.kratos.config.selfservice.flows.*.after.default_browser_return_url` | `http://localhost:9876` followed by `/oauth/callback` (`login`), `/registered` (`registration`), `/account/profile` (`settings`), or `/login` (`logout`) | `https://<host>` followed by the same path. |
 | `kratos.kratos.config.selfservice.flows.registration.after.*.hooks` | `web_hook` to `http://localhost:9876/identity/users` | `https://<host>/api/identity/users` and your `kratosWebhookApiKey`. |
 | `kratos.kratos.config.selfservice.methods.oidc.config.providers` | GitHub and Google with empty credentials | Your `client_id` and `client_secret`. |
+| `kratos.kratos.config.selfservice.methods.passkey.config.rp.id`, `.origins` | `localhost`, `http://localhost:9876` | `<host>` and `https://<host>`. In chart v1.0.371 and later. See [Passkeys](https://docs.layer5.io/cloud/guides/self-hosted/planning/identity-services/#passkeys). |
 | `kratos.kratos.config.courier` | SMTP courier, empty connection string | Your courier. |
 
 Password sign-in is on with a minimum length of 8. Login flows last `720m`, registration `24h`, recovery and verification `720h`. A list in a values file replaces the chart's list as a whole.
@@ -124,6 +128,7 @@ Password sign-in is on with a minimum length of 8. Login flows last `720m`, regi
 | `hydra.hydra.config.dsn` | In-cluster URL for the `hydra` database | Your connection string. |
 | `hydra.hydra.config.secrets.system` | `[""]` | A long random string. |
 | `hydra.hydra.config.urls.self.public`, `.self.issuer` | `https://public.hydra.localhost/hydra/` | `https://<host>/hydra/`. |
+| `hydra.hydra.config.urls.login`, `.consent`, `.error`, `.post_logout_redirect` | `https://public.hydra.localhost` followed by `/login`, `/consent`, `/error`, and `/login` | `https://<host>` followed by the same path, without the `/hydra` prefix. |
 | `hydra.hydra.dangerousForceHttp` | `true` | `false` once Hydra is reached over TLS. |
 | `hydra.hydra.config.strategies.access_token` | `jwt` | Keep `jwt`. |
 | `hydra.hydra.config.ttl.access_token`, `.refresh_token`, `.id_token`, `.auth_code` | `24h`, `1000h`, `1h`, `1h` | Token lifetimes. |

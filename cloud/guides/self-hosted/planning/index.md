@@ -150,7 +150,7 @@ Layer5 Cloud starts with unsafe placeholder values for every secret and with `lo
 | Decision | What to settle | Where it is configured |
 | --- | --- | --- |
 | Database | A PostgreSQL server that hosts `meshery`, `kratos`, and `hydra`. The chart does not install a database. | `env.db`, `env.kratosdb`, `env.hydradb`, and the subchart `dsn` values |
-| Hostname and TLS | One public hostname, a certificate for it, and `https`. The chart does not create a certificate. | `ingress.*`, `env.serverbaseurl`, `env.serverHost`, `env.proto` |
+| Hostname and TLS | One public hostname, a certificate for it, and `https`. The chart does not create a certificate. | `ingress.*`, `env.serverbaseurl`, `env.serverHost`, `env.proto`, and the Kratos and Hydra [URLs](https://docs.layer5.io/cloud/guides/self-hosted/deployment/helm-chart-values/#kratos-kratos) |
 | Secrets | Replace every placeholder. A 32-byte key is `openssl rand -base64 32`. | `env.oauthsecret`, `env.cloudCredentialEncryptionKey`, `env.cloudOidcStateHmacKey`, `env.kratosWebhookApiKey`, Kratos and Hydra secrets |
 | Identity providers | The Google and GitHub OAuth applications used as defaults. | `env.providerOrg*` and the Kratos OIDC providers |
 | Mail | A relay on a public address that offers STARTTLS, or implicit TLS on 465. | `smtp.*` and the Kratos courier |
