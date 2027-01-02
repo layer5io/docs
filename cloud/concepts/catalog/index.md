@@ -82,7 +82,7 @@ WebAssembly filters can be brought into Layer5 Cloud in two ways:
 
 An imported filter is saved under the name you enter on the import form, whichever method you use.
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">URL import cannot reach private networks</h4>
   <p>Layer5 Cloud is a hosted, multi-tenant service, so a URL import is fetched from Cloud&rsquo;s own network rather than from your machine. A URL whose host resolves - or redirects - to a loopback, link-local, private, carrier-grade NAT, or IPv6 unique-local address is refused, and only <code>http</code> and <code>https</code> URLs are accepted.</p>
 <p>If your filter lives on an internal host, a private network, or anything else Cloud cannot reach from the public internet - an internal Git server, for example - use <strong>File Upload</strong> instead. It is the supported path for those sources and no capability is lost. There is deliberately no allowlist or opt-out setting.</p>

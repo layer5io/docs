@@ -15,7 +15,7 @@ When you work in Layer5 Cloud, your current organization context determines:
 - Where new resources are created when you add them
 - What permissions and access levels apply to your actions
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Organization-Scoped Experience</h4>
   An organization session scopes the UI, meaning all queries and resources displayed are only from the selected organization. Any new designs, environments, or other resources you create are automatically placed in the currently selected organization.
 </div>
@@ -56,7 +56,7 @@ To navigate between organizations in Layer5 Cloud:
 3. Select the organization you want to switch to.
 4. The UI will refresh to display resources from the newly selected organization.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Access Requirements</h4>
   You can only switch to organizations where you have active membership. Members who hold View All Organizations, a Provider Admin by default, can also select All Organizations. If you need access to an additional organization, contact an Organization Administrator or use an invitation link. A parent administrator who is not a member of a child can edit that child&rsquo;s settings from the parent but cannot switch into the child.
 </div>
@@ -82,7 +82,7 @@ All new resources you create are automatically associated with your currently se
 - New workspaces are established under the selected organization.
 - New connections and credentials are scoped to the selected organization.
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Verify Your Organization Before Creating Resources</h4>
   Before creating important resources, verify that you have the correct organization selected. New resources are created in the selected organization and do not follow you when you switch.
 </div>

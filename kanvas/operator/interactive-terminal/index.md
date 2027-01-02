@@ -65,7 +65,7 @@ The Interactive Terminal is built on an event-driven architecture designed for s
 3. **Data Transport:** Input and output data are streamed via **NATS** through the Meshery Broker. Shell output is preprocessed and transcribed before being delivered to the UI.
 4. **Session Isolation:** Each terminal session is mapped to a unique topic ID within the subscription, ensuring that data streams for multiple open terminals do not overlap.
 
-<div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">Distinct Capabilities</h4>
   Note that each component offers its own capabilities, and that these capabilities differ between Designer mode and Operator mode. For example, in operator mode, if you right-click (and hold) on a Kubernetes pod, you will see actions unique to the Pod component, which are to open either an interactive terminal to one or all of the containers in the pod or to start streaming logs from any/all of the containers in the pod.
 </div>

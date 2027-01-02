@@ -50,7 +50,7 @@ Start by preparing a dedicated Git repository for your learning content. Using o
   ```
 4. Save the file, then commit and push this change to your repository.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Critical Step</h4>
   This step is essential. It updates your repository&rsquo;s &ldquo;identity card&rdquo; (<code>go.mod</code>) to match its new &ldquo;address&rdquo; (your GitHub URL). Without this change, the Academy publishing process will fail.
 </div>
@@ -73,7 +73,7 @@ The Academy uses a specific directory layout to keep each organization's content
 
 ### Find Your Organization UUID and Content ID
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Important: Replace UUIDs</h4>
   Throughout this guide, you&rsquo;ll see references to <code>&lt;your-organization-uuid&gt;</code> and <code>&lt;your-content-uuid&gt;</code> placeholders. Make sure to replace all of these with your actual UUIDs from the <a href="https://cloud.layer5.io/academy/instructors-console">Instructor Console</a> when implementing your content.
 </div>
@@ -85,7 +85,7 @@ You'll need two types of UUIDs:
 - **Content ID**: A unique identifier for your specific content (learning path, certification, or challenge) that gets added to the front matter of your content's index file
 - **Organization ID**: Your organization's UUID that's used in directory paths
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Generating Your IDs from the Instructor Console</h4>
   <p>The easiest way to get the correct IDs is by using the content creation tool.</p>
 <ul>
@@ -264,7 +264,7 @@ additionalAttributes:
 
 > For a complete list of all predefined variables and advanced usage, please refer to the official [Hugo Front Matter documentation](https://gohugo.io/content-management/front-matter/).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Be Careful About the Content ID</h4>
   Renaming content after publication breaks nothing as long as the <code>id</code> is unchanged. Changing the <code>id</code> orphans every existing registration, because progress is recorded against that identifier. Two items that share an <code>id</code> are rejected at publish time.
 </div>
@@ -274,7 +274,7 @@ additionalAttributes:
 
 Enhance your course with images and other visual aids. The recommended and standard method for adding images is Page Bundling. This approach involves placing your image files directly alongside the Markdown content they belong to, which is simpler and keeps content organized.
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Recommended Method: Page Bundling</h4>
   For all assets, please use the Page Bundling method. It simplifies asset management by co-locating images with the Markdown files that use them.
 </div>
@@ -295,7 +295,7 @@ The Academy does not enforce a size limit. Large assets slow builds and can make
     ![The Hugo Logo](hugo-logo.png)
     ```
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Legacy Method: Do Not Use</h4>
   The <code>usestatic</code> shortcode is <strong>deprecated</strong> and should not be used!
 </div>
@@ -353,7 +353,7 @@ make site
 This will start a local development server, where you can view your content as you build it.
 ![Preview site](./images/preview-site.png)
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Local Previews</h4>
   <p>The local preview uses a generic theme to show the structure and content. It <strong>will not</strong> display your organization&rsquo;s specific branding, such as custom logos or color schemes.</p>
 <p>You can configure your organization&rsquo;s branding in the <a href="https://cloud.layer5.io/identity/organizations">Layer5 Cloud Organization Settings</a>.</p>
@@ -468,7 +468,7 @@ Now, create the two required secrets in your repository.
 
        **Value:** Paste the personal access token generated from Layer5 Cloud by following the instructions below.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How to Correctly Copy Your Token</h4>
   <p>When you generate a token from the <a href="https://cloud.layer5.io/security/tokens">Layer5 Cloud Tokens page</a>, you will get a JSON object like this:
 <code>{&quot;meshery-provider&quot;:&quot;Meshery&quot;,&quot;token&quot;:&quot;eyj...your-long-token-string...&quot;}</code> You must copy only the token string itself—the value inside the quotes for the <code>&quot;token&quot;</code> key.</p>
@@ -480,7 +480,7 @@ Now, create the two required secrets in your repository.
 Once configured correctly, your secrets page should look like this:
 ![Secrets page showing correct configuration](./images/setting.png)
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Alternative Method (Not Recommended)</h4>
   While you can hardcode your <code>ACADEMY_ORG_ID</code> directly in the workflow file, we strongly recommend using secrets for better security and flexibility.
 </div>
@@ -529,7 +529,7 @@ go: upgraded github.com/layer5io/academy-theme v0.1.5 => v0.1.6
 go: upgraded github.com/twbs/bootstrap v5.3.6+incompatible => v5.3.7+incompatible
 ```
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">When to Update?</h4>
   It&rsquo;s a good practice to update the theme before creating a new release or when you notice that your local preview is missing recent design changes.
 </div>
@@ -612,7 +612,7 @@ This will show all attempts to upload content, including which ones failed and w
 - **Missing Required Fields**
  Ensure that title, description, type, and id are included in the content's frontmatter.
 
- <div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+ <div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Tip</h4>
   Use the event filter <code>AcademyRegisteredToContent</code> to track user activity, like who enrolled in which content.
 </div>

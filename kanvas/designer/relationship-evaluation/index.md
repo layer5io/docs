@@ -27,7 +27,7 @@ The default preference is **Automatic**, not the server. At load, Kanvas tries t
 Both engines produce the same relationship results. The choice affects
 performance, and where toil (evaluation) is done, not correctness.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Editing is never blocked</h4>
   Relationship
 evaluation runs alongside your work — it never blocks editing or saving a
@@ -53,7 +53,7 @@ The engine is controlled by the **Relationship Evaluation Engine** preference.
 The engine is selected **once per session**. Changing the preference takes full
 effect on the next session (for example, after reloading Kanvas).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">When to prefer the server engine</h4>
   Leave the
 preference on <strong>Automatic</strong> unless you have a specific reason to change it. If
@@ -127,7 +127,7 @@ Relationship Evaluation Diagnostics view so the issue can be reproduced:
 - The engine type, WASM or SERVER, and any initialization error.
 - The relationships you expected versus what Kanvas showed, and the design or a minimal version of it.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Related reading</h4>
   For an overview of what
 relationships are and the kinds Kanvas supports, see

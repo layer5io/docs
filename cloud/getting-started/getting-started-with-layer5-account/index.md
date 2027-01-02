@@ -141,7 +141,7 @@ Your first sign-in normally opens your [dashboard](#6-dashboard). One exception 
 
 The **Import from GitHub** page holds one card. It explains that connecting GitHub lets you pick repositories and import Kubernetes manifests, Helm charts, and Docker Compose files as designs. It also names your organization and workspace: "Organizations own workspaces. You're in My Organization, working in My Workspace. Rename either anytime." Select **Import from GitHub** to start the [GitHub integration](https://docs.layer5.io/cloud/getting-started/github-integration/) wizard, or skip to your dashboard.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   Layer5 Cloud remembers where you started only for the browser session you signed up in. If you sign in from a different browser, or after closing the browser you signed up in, you land on your dashboard. The <strong>Import from GitHub</strong> page is always available at <a href="https://cloud.layer5.io/register/choose-start">https://cloud.layer5.io/register/choose-start</a>.
 </div>
@@ -155,7 +155,7 @@ Layer5 Cloud also creates a team named **My Team** (description "Default Team"),
 
 Layer5 Cloud records your primary email address so that one person signing in by a different method reuses the same account instead of creating a second one. Layer5 Cloud accepts open organization invitation links on every sign-in, not only the first. See [Using the open organization invitation link](https://docs.layer5.io/cloud/guides/organizations/org-management/#using-the-open-organization-invitation-link).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/organizations/">Organizations</a>.
 </div>
@@ -167,7 +167,7 @@ You can rename **My Organization** and change its description at any time. See [
 
 Workspaces are logical groups of shared resources such as environments, connections, credentials, and designs. On your first sign-in, Layer5 Cloud creates a workspace named **My Workspace** (description "Default Workspace") in **My Organization**, owned by you. You can create more workspaces and share access to their resources through teams. If any of your organizations ever has no workspace, Layer5 Cloud re-creates **My Workspace** in it.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   For more information, see <a href="https://docs.layer5.io/cloud/concepts/spaces/workspaces/">Workspaces</a>.
 </div>

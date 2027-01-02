@@ -218,32 +218,32 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 
 ### Alerts
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Success</h4>
   This is an alert.
 </div>
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   This is an alert with a title.
 </div>
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   This is an alert with a title and <strong>Markdown</strong>.
 </div>
 
-<div class="alert alert-success" role="alert">
+<div class="alert alert-success docs-alert docs-alert--success" role="alert">
   <h4 class="alert-heading">Success</h4>
   This is a successful alert.
 </div>
 
-<div class="alert alert-warning" role="alert">
+<div class="alert alert-warning docs-alert docs-alert--warning" role="alert">
   <h4 class="alert-heading">Warning</h4>
   This is a warning.
 </div>
 
-<div class="alert alert-warning" role="alert">
+<div class="alert alert-warning docs-alert docs-alert--warning" role="alert">
   <h4 class="alert-heading">Warning</h4>
   This is a warning with a title.
 </div>

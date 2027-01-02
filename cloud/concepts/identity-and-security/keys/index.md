@@ -10,7 +10,7 @@ Keys, keychains, and roles are defined once for the whole Layer5 Cloud deploymen
 
 For instance, consider the system-shipped default key `Create Organization`, which corresponds to the permission to create an organization in the Cloud. To create an organization, you need the `Create Organization` key in a keychain that is assigned to a role associated with your user account in that organization.
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   <ol>
 <li>The same key can be assigned to multiple keychains.</li>
@@ -81,7 +81,7 @@ To grant an existing key to a user, assign a role that already carries it. Do no
 
 A Provider Admin who needs a new combination of keys creates a keychain, includes it in a role, and then assigns that role. See [Keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/#create-keychains).
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Permission Assignment at Teams, Organization and Provider Levels</h4>
   <ol>
 <li>Team Admin can assign roles to users in a team. Team Admin cannot edit keys or keychains.</li>

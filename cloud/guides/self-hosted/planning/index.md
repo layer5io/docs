@@ -127,7 +127,7 @@ The `INIT_CONFIG` environment variable allows you to pre-configure your provider
 
 For detailed configuration options, see the configuration schema below.
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Important</h4>
   <code>INIT_CONFIG</code> creates the provider organization only when that organization does not exist yet. After the first successful start, changing or removing it has no effect. Change the administrator through the product. The full field list, failure modes, and password handling are in <a href="https://docs.layer5.io/cloud/guides/self-hosted/deployment/#provider-initialization">Provider initialization</a>.
 </div>

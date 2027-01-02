@@ -232,7 +232,7 @@ The "Marching-ants" animation effect can be added to any edge to:
 - Highlight specific connections in team reviews
 - Emphasize critical paths
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Learn More About Interpreting Designs</h4>
   To learn how to interpret and understand designs in practice, including how components work together in a design, visit our comprehensive guide in the <a href="https://cloud.layer5.io/academy/learning-paths/mastering-meshery/introduction-to-meshery?chapter=interpreting-meshery-designs">Layer5 Academy</a>.
 </div>

@@ -254,32 +254,32 @@ _The photo above of the Spruce Picea abies shoot with foliage buds: Bjørn Erik 
 
 ### Alerts
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Success</h4>
   This is an alert.
 </div>
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   This is an alert with a title.
 </div>
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   This is an alert with a title and <strong>Markdown</strong>.
 </div>
 
-<div class="alert alert-success" role="alert">
+<div class="alert alert-success docs-alert docs-alert--success" role="alert">
   <h4 class="alert-heading">Success</h4>
   This is a successful alert.
 </div>
 
-<div class="alert alert-warning" role="alert">
+<div class="alert alert-warning docs-alert docs-alert--warning" role="alert">
   <h4 class="alert-heading">Warning</h4>
   This is a warning.
 </div>
 
-<div class="alert alert-warning" role="alert">
+<div class="alert alert-warning docs-alert docs-alert--warning" role="alert">
   <h4 class="alert-heading">Warning</h4>
   This is a warning with a title.
 </div>
@@ -322,7 +322,7 @@ Validation runs in the browser, needs no cluster, and changes nothing. It is dis
 
 Kanvas records each design validation as a `pattern/validate` event in Meshery's events list. The event identifies the design, links to it, and reports either the result or why validation could not run. For how Meshery shows and manages events, see [Using the Notification Center for Troubleshooting](https://docs.layer5.io/kanvas/tasks/designs/deploying-designs/#using-the-notification-center-for-troubleshooting).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Note</h4>
   Validation events require Meshery Server v1.0.58 or later.
 </div>

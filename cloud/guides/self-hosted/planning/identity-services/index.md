@@ -8,7 +8,7 @@ Layer5 Cloud offers a built-in identity provider (IDP), supporting OIDC for norm
 
 Layer5 Cloud identity services include account recovery, email verification, and social sign-in with Google and GitHub. Password sign-in is on, with a minimum of 8 characters, a check against known-breached passwords, and a rejection when the password is too similar to the account identifier.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   For more information, see <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/users/">User Account Linking</a>.
 </div>
@@ -18,7 +18,7 @@ Ory Kratos owns user accounts and sign-in. Ory Hydra issues OAuth2 tokens. The L
 
 ## Identity providers and custom domains
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   This page covers the <em>mechanics</em> of identity providers and authentication boundaries. For the named, end-to-end <strong>organization configurations</strong> that combine these choices with custom domains  -  and guidance on when to pick each  -  see <a href="/cloud/guides/organizations/configuration-scenarios/">Organization Configuration Scenarios</a>.
 </div>
@@ -60,7 +60,7 @@ By default, every host class  -  canonical, on-eTLD, and off-eTLD  -  draws on t
 
 This is the authentication (host-class) view of the boundary. It composes with the **authorization** view  -  where each organization context independently scopes what a user is permitted to do via [keys](https://docs.layer5.io/cloud/concepts/identity-and-security/keys/), [keychains](https://docs.layer5.io/cloud/concepts/identity-and-security/keychains/), and [roles](https://docs.layer5.io/cloud/concepts/identity-and-security/roles/)  -  and with **granular** resource-access sharing that can cross organizations. For the complete picture of how these layers fit together, see [Identity and Security → Security Boundaries](https://docs.layer5.io/cloud/concepts/identity-and-security/#security-boundaries).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   For the custom-domain setup walkthrough and the on-eTLD vs. off-eTLD distinction, see <a href="https://docs.layer5.io/cloud/guides/self-hosted/white-labeling/#social-sign-in-on-a-custom-domain">White-labeling: Social sign-in on a custom domain</a>.
 </div>

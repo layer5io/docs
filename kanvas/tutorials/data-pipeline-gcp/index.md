@@ -74,7 +74,7 @@ With validation passing, Zara opens **Share**. Share is available once the desig
 
 The `data-pipeline-gcp` design is now in `orbital-production` and ready for collaborative review. It is not connected to live infrastructure.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   Meet Zara and the rest of the team at <a href="">Meet Five and the Cast</a>.
 </div>

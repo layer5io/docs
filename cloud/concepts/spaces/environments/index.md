@@ -11,7 +11,7 @@ An environment is a named group of connections, such as Kubernetes clusters, tog
 
 Group connections the way you deploy: one environment per pipeline stage, region, or purpose. An environment belongs to one organization for its whole life. Editing an environment never changes its organization. Every member of the organization can list and open every environment in it. Team membership does not narrow the list.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Looking for Practical Environment Management?</h4>
   For step-by-step instructions on how to view, create, and edit environments, and how to assign connections to an environment or remove them from it, see the <a href="https://docs.layer5.io/cloud/guides/workspaces/managing-environments/">Managing Environments</a> guide.
 </div>
@@ -106,7 +106,7 @@ Five repeats the process for GCP to give Orbital Labs multi-cloud flexibility:
 
 Both environments are now readable by teams assigned to the `orbital-production` workspace. Deploying a design still offers environments from the organization's whole list, so choose the target deliberately.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">dev-local for Getting Started</h4>
   The <code>dev-local</code> environment uses a local Kubernetes cluster (kind) and LocalStack to emulate AWS services, with no cloud credentials required. If you are following along with these docs for the first time, start with <code>dev-local</code> in the <code>orbital-dev</code> workspace.
 </div>

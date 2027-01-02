@@ -22,7 +22,7 @@ To understand its unique role, here is a comparison with other content types in 
 | Main Content | Lessons, informational pages, labs, and progressive assessments. | A set of instructions for a practical task and a validation mechanism. | A series of exams, potentially with a brief study guide. |
 | Outcome | Acquired knowledge and skills. | A score, rank status. | An optional, paid official certificate and a verifiable badge.|
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Certification: Focus on Assessment, Not Instruction</h4>
   A Certification is ideal when the main objective is to test, not teach. It assumes learners have prior knowledge and are ready to prove their expertise. If the objective is instead for the learner to solve a concrete, hands-on problem, build a <a href="https://docs.layer5.io/cloud/academy/creating-content/building-challenges/">Challenge</a> rather than a Certification.
 </div>
@@ -34,7 +34,7 @@ Building a new certification involves setting up the correct directory structure
 
 ### Find Your Organization ID and Certification ID {#find-your-organization-uuid-and-certification-id}
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Important: Replace the Placeholder IDs</h4>
   Throughout this guide, you&rsquo;ll see references to <code>&lt;your-organization-uuid&gt;</code> and <code>&lt;your-certification-uuid&gt;</code> placeholders. Make sure to replace all of these with your actual IDs from the <a href="https://cloud.layer5.io/academy/instructors-console">Instructor Console</a> when you build your certification.
 </div>
@@ -46,7 +46,7 @@ You'll need two IDs:
 - **Certification ID**: A unique identifier for your specific certification that gets added to the front matter of your certification's index file
 - **Organization ID**: Your organization's own ID, used in directory paths
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Generating Your IDs from the Instructor Console</h4>
   <p>The easiest way to get the correct IDs is by using the content creation tool.</p>
 <ul>
@@ -129,7 +129,7 @@ A certification is primarily composed of exams. However, you can also include st
   - **Exams:** The core assessable components. A certification can contain one or multiple exams.
   - **Informational Pages:** Standard Markdown pages that can serve as an introduction, a study guide, or a list of helpful resources.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">How to Create and Configure Exams</h4>
   <p>Every &ldquo;Exam&rdquo; file within a certification follows the unified Academy assessment standard.</p>
 <p>For detailed instructions on how to write an exam file, define various question types, set scoring and passing percentages, and use advanced options, please refer to our comprehensive <a href="https://docs.layer5.io/cloud/academy/creating-content/integrating-assessments-in-the-academy/">Integrating Assessments in the Academy</a> guide.</p>
@@ -150,7 +150,7 @@ To ensure even division, the **total number of questions** must be a **multiple*
 
 By default, the **number of retries** is set to the number of generated sets. However, you can increase it, in which case the question sets will **cycle** through repeatedly across attempts.
 
-<div class="alert alert-custom" style="border-color: #EBC017;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #EBC017;" role="alert">
   <h4 class="alert-heading" style="color: #EBC017;">Multi-Exam Certification Settings</h4>
   For certifications containing multiple exams, each exam may have its own test bank, question count, and retry settings.<br>
 These configurations are defined per test and may differ across exams within the same certification.

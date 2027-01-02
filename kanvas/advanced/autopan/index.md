@@ -45,7 +45,7 @@ Open the **Options** panel (the gear icon in the Designer toolbar) and look unde
 
 The toggle takes effect immediately. You do not need to refresh the page or re-open the design. If autopan was already running when you flipped the switch, it detaches its drag listeners on the spot; if it was off and you turn it on, it re-attaches them. The switch is per-user (stored as a user preference in your Kanvas profile), so the setting follows you across devices.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Finding the setting</h4>
   The toggle lives in the <strong>Options</strong> modal under <strong>Canvas Settings</strong>. If you don&rsquo;t see it, make sure you&rsquo;re in Designer mode — autopan is a Designer-only feature because it affects component dragging, which is disabled in read-only Operator views.
 </div>
@@ -96,7 +96,7 @@ Autopan is not a static decision taken when you load a design. Kanvas re-evaluat
 
 This is driven by the shared `useReactiveFeatureGate` hook in Kanvas's source, which any future feature gated by (user preference × render mode × graph size) can reuse.
 
-<div class="alert alert-custom" style="border-color: #7A848E;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #7A848E;" role="alert">
   <h4 class="alert-heading" style="color: #7A848E;">When autopan is disabled automatically</h4>
   If you are working on a large design and autopan seems to not kick in at the edge, check the <a href="https://docs.layer5.io/kanvas/advanced/render-modes/">Render Modes</a> page. Your graph has probably exceeded the threshold for the current render mode and Kanvas has disabled autopan for performance. You can either switch to a lower-fidelity render mode — which raises the threshold — or pan manually for the remaining operations.
 </div>

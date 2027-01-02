@@ -9,7 +9,7 @@ Metrics provide valuable insights into how users engage with the designs, allowi
 
 The design catalog can be accessed from the _Layer5 Cloud_ catalog page at [Layer5 Cloud Catalog](https://cloud.layer5.io/catalog).
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Design Capabilities</h4>
   Designs can be imported, exported, versioned, forked, merged, snapshotted, published, shared, embedded, templatized, and more. Learn more about <a href="https://docs.layer5.io/kanvas/getting-started/">Designs</a>
 </div>

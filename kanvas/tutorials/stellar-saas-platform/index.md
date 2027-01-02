@@ -69,7 +69,7 @@ Marcus opens the **Share** panel on `stellar-saas-platform`. He types Five's nam
 
 Marcus clicks **Share**. Five receives an in-app notification in his Orbital Labs account.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Cross-Org Access</h4>
   Cross-organization design sharing requires that both organizations exist under a shared Provider (Constellation Cloud in this scenario). The Provider Admin (Dr. Aiko Sato) must have configured cross-org permissions before sharing can occur. See <a href="https://docs.layer5.io/cloud/concepts/identity-and-security/roles/">Roles and Keychains</a> for the permission model.
 </div>
@@ -99,7 +99,7 @@ Marcus resolves Five's WAF comment and replies: "Added Application Gateway (WAF 
 
 The `stellar-saas-platform` design now reflects the correct architecture, the review loop is documented in the comment history, and the cross-org collaboration happened entirely within Kanvas — no design files exported, no screenshots emailed.
 
-<div class="alert alert-custom" style="border-color: #3772ff;" role="alert">
+<div class="alert alert-custom docs-alert docs-alert--custom" style="border-color: #3772ff;" role="alert">
   <h4 class="alert-heading" style="color: #3772ff;">Info</h4>
   Meet Marcus, Five, Dr. Aiko, and the rest of the cast at <a href="">Meet Five and the Cast</a>.
 </div>

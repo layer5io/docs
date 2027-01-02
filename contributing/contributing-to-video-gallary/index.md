@@ -4,7 +4,7 @@
 > A detailed contribution guide for adding videos to Layer5 Docs video gallary
 
 
-<div class="alert alert-primary" role="alert">
+<div class="alert alert-primary docs-alert docs-alert--primary" role="alert">
   <h4 class="alert-heading">Note</h4>
   In Hugo, a section is a directory containing an <code>_index.md</code> file.
 </div>
