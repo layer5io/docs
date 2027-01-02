@@ -98,7 +98,8 @@ body {
 }
 
 .td-content .td-card img,
-.td-content .related-video-card img {
+.td-content .related-video-card img,
+.td-content .video-grid-card img {
   width: 100%;
 }
 
@@ -1013,7 +1014,8 @@ h1, h2, h3, h4, h5, h6 {
 
   // Cards
   .td-card,
-  .related-video-card {
+  .related-video-card,
+  .video-grid-card {
     background-color: var(--docs-surface);
     border: 1px solid var(--docs-border-subtle);
     color: var(--docs-text);
