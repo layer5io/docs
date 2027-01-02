@@ -44,9 +44,28 @@ The configurator is organized into tabs. Which are present depends on the compon
 
 ## Field help and validation
 
-Each field carries its documentation with it. A **?** icon at the right of a field opens a tooltip containing that field's description, taken straight from the component's definition - so the guidance you get is the upstream project's own, not a Kanvas paraphrase. Nested objects and arrays carry the same help on their group headings.
+Fields whose model definition includes a description carry their documentation with them. A **?** icon at the right of a field opens a tooltip containing that field's description, taken straight from the component's definition - so the guidance you get is the upstream project's own, not a Kanvas paraphrase. Nested objects and arrays carry the same help on their group headings.
+
+If a field does not show a **?** icon (for example, OpenAPI meta-schema fields inside `CustomResourceDefinition` `openAPIV3Schema` or custom model definitions that omit a `description`), open the **Json Schema** tab to inspect its JSON type, format, and constraints and follow the link to the component's Meshery registry entry, or check the upstream project's API documentation.
 
 When a value is not valid for that field, a red error icon appears alongside, and its tooltip gives the validation message. The component itself also picks up a validation warning badge on the canvas, so a problem you scroll past in the form is still visible when you close the panel. See [Interpreting Component Badges]({{< ref "kanvas/designer/interpreting-component-badges/index.md" >}}).
+
+## Navigating Kubernetes component properties
+
+Kubernetes components (such as `Deployment`, `Service`, `StatefulSet`, `DaemonSet`, `Job`, `CronJob`, and `Pod`) generate their **Config** forms and **?** tooltips directly from the Kubernetes OpenAPI v3 specification for the selected model version. That includes scalar fields such as `replicas`, `minReadySeconds`, and `progressDeadlineSeconds`, as well as nested objects such as `selector` and `strategy`.
+
+Because workload components like `Deployment` and `Pod` expose over a thousand fields across nested `spec` and `template` sections, use these controls instead of scrolling through the full tree:
+
+- Use **Search** in the configurator header to filter straight to a property name (for example `replicas`, `minReadySeconds`, `progressDeadlineSeconds`, `strategy`, or `ports`).
+- Use the **Labels** tab for Kubernetes `labels` and `annotations` so metadata stays separate from `spec` settings.
+- Use the **Json Schema** tab to check exact value types, formats, and enum constraints, and refer to the official [Kubernetes API Reference](https://kubernetes.io/docs/reference/kubernetes-api/) for full cluster behavior (including meta-schema fields like `CustomResourceDefinition` `openAPIV3Schema` rules that omit inline descriptions).
+
+| Where in the configurator | Kubernetes properties found there |
+| --- | --- |
+| **Labels** tab | Component `labels` and `annotations` |
+| **Config** tab | Resource `name`, `namespace`, and `spec` fields (for example `Deployment` `replicas`, `strategy`, `selector`, `minReadySeconds`, `progressDeadlineSeconds`, `revisionHistoryLimit`, `paused`, `template`; `Service` `type`, `ports`, `selector`, `clusterIP`) |
+| **Json Schema** tab | Raw JSON schema types, formats, and Meshery registry link |
+| **Relationships** tab | Canvas connections and bindings involving the component |
 
 ## Changes take effect as you type
 
