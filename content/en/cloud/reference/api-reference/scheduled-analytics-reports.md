@@ -29,7 +29,7 @@ The message leaves through your organization's own mail relay when you have set 
 
 ## Unsubscribing
 
-The link in each message opens a short page that unsubscribes that one address from that one schedule. The address stays unsubscribed for the life of the schedule, even if you remove it and add it again. Anyone can use their own link, with no sign-in. The link carries a secret, so it cannot unsubscribe anyone else.
+The link in each message opens a short page of Layer5 Cloud, in your organization's branding, that unsubscribes that one address from that one schedule when the recipient presses its button. The address stays unsubscribed for the life of the schedule, even if you remove it and add it again. Anyone can use their own link, with no sign-in. The link carries a secret, so it cannot unsubscribe anyone else.
 
 ## Failed sends
 
