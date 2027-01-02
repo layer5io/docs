@@ -27,12 +27,14 @@
       //
   
       let idx = null; // Lunr index
+      let indexPipeline = null; // Pipeline that processed the indexed text
       const resultDetails = new Map(); // Will hold the data for the search results (titles and summaries)
   
       // Set up for an Ajax call to request the JSON data file that is created by Hugo's build process
       $.ajax($searchInput.data('offline-search-index-json-src')).then((data) => {
         idx = lunr(function () {
           this.ref('ref');
+          indexPipeline = this.pipeline;
   
           // If you added more searchable fields to the search index, list them here.
           // Here you can specify searchable fields to the search index - e.g. individual toxonomies for you project
@@ -74,9 +76,18 @@
   
         const results = idx
           .query((q) => {
-            const tokens = lunr.tokenizer(searchQuery.toLowerCase());
-            idx.pipeline.run(tokens).forEach((token) => {
-              const queryString = token.toString();
+            // Every term below is REQUIRED, so drop what the index does not contain: stop
+            // words and surrounding punctuation. If nothing is left, search as typed.
+            const toTerms = (pipeline) =>
+              pipeline
+                .run(lunr.tokenizer(searchQuery.toLowerCase()))
+                .map((token) => token.toString())
+                .filter((term) => term !== '');
+            let terms = toTerms(indexPipeline);
+            if (terms.length === 0) {
+              terms = toTerms(idx.pipeline);
+            }
+            terms.forEach((queryString) => {
               q.term(queryString, { boost: 100 });
               q.term(queryString, {
                 presence: lunr.Query.presence.REQUIRED,
