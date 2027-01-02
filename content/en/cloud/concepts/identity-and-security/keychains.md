@@ -130,7 +130,7 @@ Layer5 Cloud enforces keychain operations in two places. The interface enables o
 | Delete a keychain | Provider Admin. The interface also requires Delete Keychain. | Server and interface |
 | Include a keychain in a role, or remove it | Provider Admin | Server |
 
-When the server refuses a change to a keychain, it answers HTTP 403 with a JSON error. A caller who lacks the route's key receives code `meshery_cloud-1108`. A caller who holds the key without being a Provider Admin for the whole deployment receives code `meshery_cloud-3336`, "Only a Provider Admin can change roles, keychains or permission keys".
+When the server refuses a change to a keychain, it answers HTTP 403 with a JSON error. A caller who lacks the route's key receives code `cloud-1108`. A caller who holds the key without being a Provider Admin for the whole deployment receives code `cloud-3336`, "Only a Provider Admin can change roles, keychains or permission keys".
 
 {{< alert title="Note" >}}
 Create Keychain, Edit Keychain, Delete Keychain, and Assign Keychains to Roles belong to the Provider Management keychain, so by default only Provider Admins see these controls enabled. Everyone else can still view keychains.
@@ -156,7 +156,7 @@ As with every keychain, only a Provider Admin can edit or delete a default keych
 | --- | --- | --- |
 | The Keychains tab shows a permission error | You lack View Keychains in the selected organization. | Ask an Organization Admin to check your role. |
 | Create Keychain is disabled | You lack the Create Keychain key. | Use a Provider Admin account. |
-| `403` with code `meshery_cloud-1108` or `meshery_cloud-3336` | You are not a Provider Admin for the whole deployment. Keychains and their assignment to roles apply across the whole provider. | Ask a Provider Admin to make the change. |
+| `403` with code `cloud-1108` or `cloud-3336` | You are not a Provider Admin for the whole deployment. Keychains and their assignment to roles apply across the whole provider. | Ask a Provider Admin to make the change. |
 | A user still lacks a capability | The keychain is not on the user's role, or the user holds the role in a different organization. | Add the keychain to the role, and check the role is held in the organization in use. |
 
 ### Keychain endpoints

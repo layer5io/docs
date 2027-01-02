@@ -32,15 +32,15 @@ There is no cache, worker queue, or HPA signal inside Layer5 Cloud unless you tu
 
 The server writes logs in syslog format. The chart default level is `4` (info). Set `env.loglevel` to `5` for debug and `6` for trace, and return it to `4` when you finish. Logs are not JSON.
 
-Errors carry a stable code of the form `meshery_cloud-NNNN`.
+Errors carry a stable code of the form `cloud-NNNN`. Earlier releases wrote the same numbers with the prefix `meshery_cloud-` (a few with `meshery-cloud-`), so update alerts and log searches that match the old prefix when you upgrade.
 
 | Code | Level | Meaning |
 | --- | --- | --- |
-| `meshery_cloud-3301` | Error, then the process exits | The shared mail relay fails a startup screen. |
-| `meshery_cloud-3302` | Error | The mail relay is unreachable. |
-| `meshery_cloud-3304` | Error | The mail relay's certificate does not verify. |
-| `meshery_cloud-3300` | Critical | An organization's own mail relay refused a message and fallback is off. |
-| `meshery_cloud-3303` | Critical | An organization's mail relay accepted a message and never confirmed it. |
+| `cloud-3301` | Error, then the process exits | The shared mail relay fails a startup screen. |
+| `cloud-3302` | Error | The mail relay is unreachable. |
+| `cloud-3304` | Error | The mail relay's certificate does not verify. |
+| `cloud-3300` | Critical | An organization's own mail relay refused a message and fallback is off. |
+| `cloud-3303` | Critical | An organization's mail relay accepted a message and never confirmed it. |
 
 See [Email / SMTP Troubleshooting]({{< ref "cloud/guides/self-hosted/operating/smtp.md" >}}).
 

@@ -89,11 +89,11 @@ A refused request receives:
 
 - Status `429 Too Many Requests`.
 - A `Retry-After` header: the whole number of seconds until your bucket holds a token again, at least 1. Every family refills at 1 token per second or faster, so with the current limits the value is `1`.
-- A JSON body in the MeshKit error format, with code `meshery_cloud-3629`.
+- A JSON body in the MeshKit error format, with code `cloud-3629`.
 
 ```json
 {
-  "code": "meshery_cloud-3629",
+  "code": "cloud-3629",
   "error": "Too many requests",
   "severity": "alert",
   "probableCause": [
@@ -105,7 +105,7 @@ A refused request receives:
 }
 ```
 
-The body does not name the route family. Identify a refusal by the code `meshery_cloud-3629` and the `Retry-After` header, and do not parse the message text.
+The body does not name the route family. Identify a refusal by the code `cloud-3629` and the `Retry-After` header, and do not parse the message text.
 
 ### Handling a 429
 
@@ -126,8 +126,8 @@ The daily schedule limit is not a rate bucket, and it is not in the [limits tabl
 
 - The count is every schedule the organization created since midnight UTC, deleted schedules included, whoever created it: a person in the browser or the desktop app, a personal token, or an AI app.
 - No role or key lifts the limit. An Organization Admin or a Provider Admin is limited like any other caller.
-- A create at the limit receives HTTP 429 with the code `meshery_cloud-3963`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity. The code differs from the rate-limit code `meshery_cloud-3629` above, so identify each refusal by its code.
-- An organization whose plan does not grant `SchedulesPerDay` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`.
+- A create at the limit receives HTTP 429 with the code `cloud-3963`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity. The code differs from the rate-limit code `cloud-3629` above, so identify each refusal by its code.
+- An organization whose plan does not grant `SchedulesPerDay` is refused with the plan-miss error, HTTP 403 and code `cloud-3924`.
 
 The count is checked after the create's other checks, so a create that the [live-engagement rule](#live-engagement-schedules) refuses is refused before it is counted.
 
@@ -135,7 +135,7 @@ The count is checked after the create's other checks, so a create that the [live
 
 On a plan with publish approval, arming a live ad-hoc schedule needs the Decide Content Item Approvals permission. A schedule is ad-hoc when its action is an engagement action (follow, invite, connect, accept, a comment with `args.message`, or a post with `args.amplify`). It is armed when a create or update leaves it with `dryRun` set to false.
 
-- Without the permission, the request is refused with HTTP 403 and code `meshery_cloud-3961`, and nothing is stored.
+- Without the permission, the request is refused with HTTP 403 and code `cloud-3961`, and nothing is stored.
 - A caller holds the permission through a role in the organization. A token also needs the permission in its scopes, because a token's scopes narrow what its user can do.
 - A dry run, a pause, a cancel and a rename are never refused by this rule.
 
@@ -145,16 +145,16 @@ The daily content item limit is a plan entitlement, `ContentItemsPerDay`, like t
 
 - The count is every content item the organization created since midnight UTC, deleted items included, whoever created it: a person in the browser or the desktop app, a personal token, or an AI app.
 - No role or key lifts the limit. An Organization Admin or a Provider Admin is limited like any other caller.
-- A create at the limit receives HTTP 429 with the code `meshery_cloud-3826`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity.
-- An organization whose plan does not grant `ContentItemsPerDay` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`.
+- A create at the limit receives HTTP 429 with the code `cloud-3826`. The `Retry-After` header is the number of seconds to the next UTC midnight, and the message names the plan's quantity.
+- An organization whose plan does not grant `ContentItemsPerDay` is refused with the plan-miss error, HTTP 403 and code `cloud-3924`.
 
 ## Pending media uploads per member
 
 The pending media limit is a plan entitlement, `PendingMediaUploadsPerMember`. Every plan grants 25. It limits how many uploads one member may hold in the `pending` state in an organization, not how many a day.
 
 - The count is per member, over every caller acting for that member. A person, the desktop app and an AI app share one count, so one member's runaway client does not block another member.
-- A create at the limit receives HTTP 429 with the code `meshery_cloud-3882`, and no upload session is opened. The `Retry-After` header is 60 seconds: a slot frees when an upload completes, is deleted or lapses.
-- An organization whose plan does not grant `PendingMediaUploadsPerMember` is refused with the plan-miss error, HTTP 403 and code `meshery_cloud-3924`, never a 429.
+- A create at the limit receives HTTP 429 with the code `cloud-3882`, and no upload session is opened. The `Retry-After` header is 60 seconds: a slot frees when an upload completes, is deleted or lapses.
+- An organization whose plan does not grant `PendingMediaUploadsPerMember` is refused with the plan-miss error, HTTP 403 and code `cloud-3924`, never a 429.
 
 ## Held content item writes
 
