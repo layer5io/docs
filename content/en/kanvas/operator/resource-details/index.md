@@ -80,6 +80,22 @@ These gauges describe how the node's capacity is divided between Kubernetes itse
 
 For Pods, Deployments, StatefulSets and DaemonSets the panel reports ready and available replica counts, per-container restart counts and states, and the QoS class assigned to the pod - the numbers you need to tell a slow rollout from a stuck one.
 
+### Pod readiness and status in the Meshery dashboard
+
+The Pods table in the Meshery dashboard has **Ready** and **Status** columns, with the same values as `kubectl get pods`:
+
+- **Ready** - ready containers out of the total, such as `1/2`. Sidecar containers are counted. A completed single-container Pod shows `0/1`, because its container is no longer running.
+- **Status** - the state of the Pod, such as `Running`, `Pending` or `Completed`. If a container is waiting, it can show the reason instead. Common values:
+
+| Status | What it means |
+| --- | --- |
+| `ImagePullBackOff` | Kubernetes cannot pull the container image and is waiting before it tries again. |
+| `CrashLoopBackOff` | The container keeps exiting, and Kubernetes is waiting before it restarts it. |
+| `Init:0/1`, `Init:CrashLoopBackOff` | The Pod is still starting. An init container has not finished, or has failed. |
+| `Terminating` | The Pod is being deleted. |
+
+Both columns are blank when the Pod's spec or status cannot be read. The table does not refresh on its own, so reload the page to see the latest values.
+
 ### Kubernetes events
 
 MeshSync discovers Kubernetes `Event` objects like any other resource, so events can be drawn on the Operator canvas alongside the resources they describe. Open the Layers panel, expand **Monitoring**, and enable **Events**. Selecting an event component shows its full detail - reason, message, involved object, count and timestamps - in the Details panel.
